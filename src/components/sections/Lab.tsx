@@ -1,14 +1,14 @@
+import Link from "next/link";
 import { lab, labHref, labLive, labUrl } from "@/content/lab";
+import { builds } from "@/lab/registry";
 import type { Experiment } from "@/content/types";
 import { LabPreview } from "@/components/LabPreview";
 import { SectionHead } from "@/components/SectionHead";
 import { sheet } from "@/content/sections";
 
-const host = labUrl.replace(/^https?:\/\//, "");
-
 /**
- * Three featured experiments as one compact list, each linking out to the
- * lab, a separate site. Until that site is deployed (`labLive`) the section
+ * Three featured experiments as one compact list, each opening its page in
+ * the lab (/lab). Until the featured ones are built (`labLive`) the section
  * is not on the page at all, and the sheet numbers close up around it
  * (content/sections.ts).
  */
@@ -22,16 +22,16 @@ export function Lab() {
         id="lab-title"
         title="Lab"
         aside={
-          <a href={labUrl} target="_blank" rel="noreferrer" className="link-draw">
-            {host} ↗
-          </a>
+          <Link href={labUrl} className="link-draw">
+            All {builds.length} experiments →
+          </Link>
         }
       />
 
       <div className="grid-12 mt-6 gap-y-6 sm:mt-10">
         <p className="col-span-12 max-w-[46ch] text-ink-2 lg:col-span-3" data-reveal>
-          Small experiments in motion, rendering and layout, each about a single idea. They live on their own site, so
-          they can be as heavy as they need to be without slowing this one down.
+          Small experiments in motion, rendering, sound and layout, each about a single idea and each on the web platform
+          alone. Every page loads only its own code, so none of them slows this one down.
         </p>
 
         <ol className="col-span-12 border-t border-rule lg:col-span-9">
@@ -43,15 +43,9 @@ export function Lab() {
               className="border-b border-rule py-4"
               style={{ ["--i" as string]: i }}
             >
-              <a
-                href={labHref(e.slug)}
-                target="_blank"
-                rel="noreferrer"
-                className="group block"
-                aria-label={`${e.title}: ${e.summary} Opens on ${host}.`}
-              >
+              <Link href={labHref(e.slug)} className="group block" aria-label={`${e.title}: ${e.summary}`}>
                 <Entry e={e} />
-              </a>
+              </Link>
             </li>
           ))}
         </ol>
@@ -75,7 +69,7 @@ function Entry({ e }: { e: Experiment }) {
       </div>
       <div className="t-meta col-start-2 mt-3 sm:col-start-3 sm:mt-1.5 sm:text-right">
         <span aria-hidden="true" className="text-ink-3 transition-colors group-hover:text-ink">
-          Open ↗
+          Open →
         </span>
       </div>
     </div>

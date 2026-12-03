@@ -52,3 +52,18 @@ test("no experiment imports a package outside the site's own dependencies", () =
     }
   }
 });
+
+test("the home page's featured experiments match their pages in the lab", () => {
+  // read as text: src/content imports without extensions, which node cannot resolve
+  const src = readFileSync(join(import.meta.dirname, "../src/content/lab.ts"), "utf8");
+  if (!/labLive = true/.test(src)) return;
+  const featured = [...src.matchAll(/slug: "([^"]+)",\s*index: "(\d{3})",\s*title: "([^"]+)"/g)];
+  assert.ok(featured.length >= 3, "three featured entries");
+  for (const [, slug, index, title] of featured) {
+    const file = join(labDir, slug!, "meta.ts");
+    assert.ok(existsSync(file), `featured ${slug} is not built`);
+    const meta = readFileSync(file, "utf8");
+    assert.match(meta, new RegExp(`index: "${index}"`), `${slug}: index differs from the featured entry`);
+    assert.match(meta, new RegExp(`title: "${title}"`), `${slug}: title differs from the featured entry`);
+  }
+});

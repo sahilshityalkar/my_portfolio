@@ -65,7 +65,7 @@ export type CaseStudy = {
 
 export type Education = { school: string; degree: string; years: string };
 
-/** A featured experiment. It lives on the lab site at `${labUrl}/${slug}`. */
+/** A featured experiment on the home page. Its page is /lab/<slug>. */
 export type Experiment = {
   slug: string;
   index: string;
