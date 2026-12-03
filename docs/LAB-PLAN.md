@@ -81,15 +81,41 @@ is called sample data on the page.
 2. `npx tsc --noEmit 2>&1 | grep "src/app/lab/<slug>"` prints nothing (other
    builders work in parallel; ignore errors in their folders).
 3. `npx eslint src/app/lab/<slug>` is clean.
-4. `node <scratchpad>/labcheck.js <slug>` (dev server on :3000) reports no
-   problems: overflow, errors, dashes, focus.
-5. Look at the screenshots it writes (`<scratchpad>/labshots/<slug>-390-day.png`
-   and `<slug>-1440-night.png` at least) and fix anything that looks off:
+4. `node docs/tools/labcheck.cjs --out <dir> <slug>` (dev server on :3000;
+   `bash docs/tools/dev-up.sh` starts it) reports no problems: overflow,
+   errors, dashes, focus.
+5. Look at the screenshots it writes (`<dir>/<slug>-390-day.png` and
+   `<slug>-1440-night.png` at least) and fix anything that looks off:
    clipped labels, empty stage, unreadable night colours, cramped mobile.
 6. Drive the main interaction once with Playwright (click, drag or key) and
    confirm the stage changes.
 
 Do not commit; the integrator does.
+
+## Process (for the integrator)
+
+The run survives container swaps because everything it needs is in the
+repo: `docs/tools/lab-batch.workflow.js` (the Workflow script: a builder
+agent per group of two or three experiments, then a reviewer that drives,
+scores and fixes them), `docs/tools/labcheck.cjs`, `docs/tools/verify-site.cjs`,
+`docs/tools/dev-up.sh` and `docs/tools/restart-prod.sh`. Uncommitted work
+does not survive, so each batch is committed as soon as it passes.
+
+1. Launch a batch: Workflow with `scriptPath: docs/tools/lab-batch.workflow.js`
+   and `args: {date, scratch, groups}`, where `groups` holds about 19 of the
+   next unticked entries, in groups of two or three by theme, each entry
+   `{index, slug, title, category, spec}` from the list below.
+2. When it returns: remove any experiment with verdict "cut" (note why
+   here), then `npm run lab:registry`, `npx tsc --noEmit`, `npx eslint .`,
+   `npm test`, `bash docs/tools/restart-prod.sh`,
+   `node docs/tools/labcheck.cjs --base http://localhost:3100 <new slugs>`,
+   `node docs/tools/verify-site.cjs`. Look at some screenshots yourself.
+3. Tick the entries, commit, push to `main`, launch the next batch.
+
+Each reviewer also commits its group and pushes `HEAD` to the `lab-wip`
+branch as a backup. After a container swap mid-batch: `git fetch origin
+lab-wip`, then `git merge --ff-only origin/lab-wip` brings the reviewed
+experiments back; relaunch the batch with only the groups still missing.
 
 ## The list
 
