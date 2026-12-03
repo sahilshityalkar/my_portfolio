@@ -128,9 +128,9 @@ Featured on the home page: 001 Glass, 002 Springs, 003 Blueprint.
 - [x] 006 fluid-type · Fluid type · A clamp() builder: minimum and maximum size and viewport, a draggable simulated viewport, the size against viewport graph, and the CSS to copy.
 - [x] 007 type-scale · Type scale · A modular scale from a base and a ratio, set as a specimen at every step, with the custom properties to copy.
 - [x] 008 text-wrap · Text wrap · text-wrap: wrap, balance and pretty side by side at a width you drag, with each line's width charted to show the rag.
-- [ ] 009 baseline-grid · Baseline grid · An article on a baseline grid; line height and grid unit sliders; where headings and images push text off the grid is marked.
-- [ ] 010 container-queries · Container queries · A card in a container you resize (drag or keys); the @container rule that applies is highlighted as it changes.
-- [ ] 011 flex-or-grid · Flex or grid · The same items in flex-wrap and in grid auto-fill and auto-fit side by side, at a container width you set; the orphan row explained.
+- [x] 009 baseline-grid · Baseline grid · An article on a baseline grid; line height and grid unit sliders; where headings and images push text off the grid is marked.
+- [x] 010 container-queries · Container queries · A card in a container you resize (drag or keys); the @container rule that applies is highlighted as it changes.
+- [x] 011 flex-or-grid · Flex or grid · The same items in flex-wrap and in grid auto-fill and auto-fit side by side, at a container width you set; the orphan row explained.
 - [ ] 012 focal-point · Focal point · object-fit and object-position with a draggable focal point on a generated picture, previewed in square, wide and tall crops.
 - [ ] 013 kerning · Kerning · A word set large with font-kerning on and off and per-pair tracking you adjust with keys; each glyph's box drawn from Range rects.
 - [ ] 014 hanging-punctuation · Hanging punctuation · Quotes and bullets hung outside the measure versus set inside it, with the optical edge drawn.
@@ -141,10 +141,10 @@ Featured on the home page: 001 Glass, 002 Springs, 003 Blueprint.
 - [x] 016 interruption · Interruption · A tween and a spring retargeted mid-flight by clicking: the tween restarts with a jolt, the spring keeps its velocity; the velocity of both plotted.
 - [x] 017 flip · FLIP · Shuffle and sort a grid animated with First, Last, Invert, Play; slow motion; ghost boxes for first and last positions.
 - [x] 018 fling · Fling · Drag and release a strip: velocity estimated from the last pointer samples, exponential friction, snapping to items; the velocity plotted.
-- [ ] 019 rubber-band · Rubber band · Drag past the edge of a panel: the resistance curve plotted against the pointer's offset, with the constant on a slider.
-- [ ] 020 stagger · Stagger · A grid that animates with delays by distance from the cell you pick: linear, radial and seeded random orders, with the Web Animations API.
+- [x] 019 rubber-band · Rubber band · Drag past the edge of a panel: the resistance curve plotted against the pointer's offset, with the constant on a slider.
+- [x] 020 stagger · Stagger · A grid that animates with delays by distance from the cell you pick: linear, radial and seeded random orders, with the Web Animations API.
 - [x] 021 view-transitions · View transitions · A list item morphs into its detail with document.startViewTransition and view-transition-name; a slow-motion switch; an instant fallback.
-- [ ] 022 scroll-timeline · Scroll timeline · CSS scroll-driven animations (animation-timeline: view() and scroll()) inside a scroller, with a support check and a JavaScript fallback.
+- [x] 022 scroll-timeline · Scroll timeline · CSS scroll-driven animations (animation-timeline: view() and scroll()) inside a scroller, with a support check and a JavaScript fallback.
 - [ ] 023 path-following · Path following · A marker follows an SVG path by parameter and by arc length (getPointAtLength), so you see why one speeds up on curves; editable control points.
 - [x] 024 frame-budget · Frame budget · Add milliseconds of work per frame and watch a JavaScript animation drop frames while a compositor-only CSS transform keeps going; a frame time histogram.
 - [ ] 025 double-pendulum · Double pendulum · Integrated with RK4 or Euler; the energy drift of each read out; the bob's trace in ink.
@@ -156,13 +156,13 @@ Featured on the home page: 001 Glass, 002 Springs, 003 Blueprint.
 - [ ] 028 isometric · Isometric · Stack cubes on an isometric grid by click or keyboard cursor; export the drawing as SVG.
 - [x] 029 voronoi · Voronoi · Drag seed points; cells by half-plane clipping; the Delaunay dual on a switch.
 - [x] 030 contours · Contours · Value-noise terrain drawn as a contour map with marching squares; levels slider; reseed.
-- [ ] 031 l-systems · L-systems · Koch, Hilbert, Sierpinski and a plant from their grammars, with iterations and angle.
+- [x] 031 l-systems · L-systems · Koch, Hilbert, Sierpinski and a plant from their grammars, with iterations and angle.
 - [ ] 032 truchet · Truchet tiles · Click tiles to turn them; arc and diagonal sets; seeded fill.
 - [x] 033 de-casteljau · Bézier construction · The De Casteljau construction of a cubic curve at a t you slide; draggable points; arc length.
 - [ ] 034 raymarching · Raymarching · A WebGL2 signed distance scene in ink on paper with outline shading; orbit by drag or keys; shadows on a switch.
-- [ ] 035 dithering · Dithering · Threshold, ordered Bayer, Floyd and Steinberg, and Atkinson dithering on a generated picture or a file you choose (it stays on your device).
+- [x] 035 dithering · Dithering · Threshold, ordered Bayer, Floyd and Steinberg, and Atkinson dithering on a generated picture or a file you choose (it stays on your device).
 - [ ] 036 halftone · Halftone · A halftone screen with angle and cell size over a generated picture or your own; export PNG.
-- [ ] 037 spirograph · Spirograph · Ring and wheel teeth and pen offset; the curve draws itself; the greatest common divisor says how many laps it takes.
+- [x] 037 spirograph · Spirograph · Ring and wheel teeth and pen offset; the curve draws itself; the greatest common divisor says how many laps it takes.
 - [ ] 038 moire · Moiré · Two line or circle gratings, one rotated or scaled; the fringes and the beat frequency that makes them.
 - [ ] 039 distance-fields · Distance fields · 2D signed distance shapes drawn as iso-lines; union, intersection and smooth union with a radius slider.
 - [x] 040 crisp-lines · Crisp lines · Why a 1px line blurs: lines at whole and half pixel offsets at your device pixel ratio, magnified.
@@ -171,16 +171,16 @@ Featured on the home page: 001 Glass, 002 Springs, 003 Blueprint.
 - [x] 041 oscillator · Oscillator · Waveform, frequency and gain, with a live oscilloscope and spectrum from an AnalyserNode; silent until you press play.
 - [x] 042 step-sequencer · Step sequencer · Sixteen steps of synthesised kick, snare and hat on a lookahead scheduler; tempo and swing; the grid works by keyboard.
 - [x] 043 plucked-string · Plucked string · Karplus and Strong synthesis played from the keyboard; decay and brightness; the delay line drawn.
-- [ ] 044 envelope · Envelope · An ADSR editor with draggable points; play a note and see the gain automation.
-- [ ] 045 temperament · Temperament · Chords in equal temperament and just intonation; the beating between them drawn and heard.
-- [ ] 046 hear-the-chart · Hear the chart · A line chart you can listen to: value as pitch, scrubbed with arrow keys; an accessible chart pattern.
+- [x] 044 envelope · Envelope · An ADSR editor with draggable points; play a note and see the gain automation.
+- [x] 045 temperament · Temperament · Chords in equal temperament and just intonation; the beating between them drawn and heard.
+- [x] 046 hear-the-chart · Hear the chart · A line chart you can listen to: value as pitch, scrubbed with arrow keys; an accessible chart pattern.
 - [ ] 047 spectrogram · Spectrogram · A scrolling spectrogram of a built-in sweep or, if you allow it, your microphone; FFT size select.
 - [x] 048 clock-drift · Clock drift · A setInterval metronome against one scheduled on the AudioContext clock; the timer jitter of each as a histogram.
 
 ### Data
-- [ ] 049 bins · Bins · The same sample drawn with a bin width you slide, a rug plot under it, and the Freedman and Diaconis suggestion.
+- [x] 049 bins · Bins · The same sample drawn with a bin width you slide, a rug plot under it, and the Freedman and Diaconis suggestion.
 - [ ] 050 scales · Scales · One growth series on linear, log and square root axes.
-- [ ] 051 smoothing · Smoothing · A noisy sample series under a simple and an exponential moving average; window slider; the lag each adds.
+- [x] 051 smoothing · Smoothing · A noisy sample series under a simple and an exponential moving average; window slider; the lag each adds.
 - [x] 052 least-squares · Least squares · Click to add points; the regression line and each residual's square drawn literally; drag points.
 - [x] 053 percentiles · Percentiles · A simulated latency distribution with a long tail: mean against p50, p95 and p99, and why the average hides the slow requests.
 - [x] 054 calendar · Calendar · A year of days as a heat map of sample data; a keyboard grid with roving focus and announcements.
@@ -188,7 +188,7 @@ Featured on the home page: 001 Glass, 002 Springs, 003 Blueprint.
 - [ ] 056 treemap · Treemap · Squarified against slice-and-dice on sample data, with the mean aspect ratio of each.
 - [ ] 057 sparklines · Sparklines · Small multiples of sample series with first, last, minimum and maximum marked and a text description for screen readers.
 - [ ] 058 benford · Benford's law · Leading digits of powers of two, Fibonacci numbers and factorials against uniform random numbers.
-- [ ] 059 monte-carlo · Monte Carlo · Estimate pi by sampling; the estimate converging inside its error band.
+- [x] 059 monte-carlo · Monte Carlo · Estimate pi by sampling; the estimate converging inside its error band.
 - [ ] 060 angle-or-length · Angle or length · The same values as a pie and as bars; guess them and see your error for each.
 
 ### Interface
@@ -197,9 +197,9 @@ Featured on the home page: 001 Glass, 002 Springs, 003 Blueprint.
 - [x] 063 virtual-list · Virtual list · A hundred thousand rows of varying height, windowed; the count of DOM nodes read out; keyboard navigation.
 - [x] 064 sortable · Sortable · Reorder a list by drag or by keyboard (Space to lift, arrows to move, Space to drop) with live announcements.
 - [ ] 065 toasts · Toasts · A queue that stacks, pauses on hover and focus, announces through a live region and dismisses by keyboard.
-- [ ] 066 tabs · Tabs · Automatic and manual activation side by side, with roving tabindex.
-- [ ] 067 split-pane · Split pane · Resizable panes with a keyboard-operable separator (aria-valuenow) that collapses on Enter.
-- [ ] 068 pan-and-zoom · Pan and zoom · An infinite canvas that zooms toward the pointer by wheel, pinch or keys, with the transform shown.
+- [x] 066 tabs · Tabs · Automatic and manual activation side by side, with roving tabindex.
+- [x] 067 split-pane · Split pane · Resizable panes with a keyboard-operable separator (aria-valuenow) that collapses on Enter.
+- [x] 068 pan-and-zoom · Pan and zoom · An infinite canvas that zooms toward the pointer by wheel, pinch or keys, with the transform shown.
 - [ ] 069 undo · Undo · Command-pattern history on a small drawing; undo, redo and a timeline you scrub.
 - [ ] 070 optimistic-ui · Optimistic UI · A simulated flaky server (latency and failure sliders); optimistic updates that roll back against waiting ones.
 - [x] 071 dialog · Dialog · A modal built on dialog and showModal: focus moves in, the page goes inert, Escape closes, focus returns.
@@ -210,13 +210,13 @@ Featured on the home page: 001 Glass, 002 Springs, 003 Blueprint.
 ### Tools
 - [x] 075 oklch · OKLCH · Lightness, chroma and hue sliders with the sRGB and Display P3 gamut edges drawn in the chroma and lightness plane; the CSS to copy.
 - [x] 076 contrast · Contrast · WCAG 2 contrast ratio and APCA lightness contrast side by side for any text and background, on sample text at several sizes.
-- [ ] 077 tonal-ramp · Tonal ramp · A ten-step ramp in OKLCH from one colour, with the contrast of every pair and the custom properties.
+- [x] 077 tonal-ramp · Tonal ramp · A ten-step ramp in OKLCH from one colour, with the contrast of every pair and the custom properties.
 - [ ] 078 layered-shadows · Layered shadows · Build a soft shadow from layers on an easing curve and compare it with a single box-shadow; copy the CSS.
 - [x] 079 regex · Regex · Matches highlighted, groups tabled, flags toggled; patterns run in a worker with a time limit so a runaway one cannot freeze the page.
 - [ ] 080 json-explorer · JSON explorer · Paste JSON: a collapsible tree, the path of any node to copy, size counts and the exact place of a syntax error.
-- [ ] 081 diff · Diff · A Myers diff of two texts by line or by word, with the edit script.
+- [x] 081 diff · Diff · A Myers diff of two texts by line or by word, with the edit script.
 - [ ] 082 cron · Cron · A cron expression in words and its next ten runs in your time zone.
-- [ ] 083 svg-path · SVG path · Edit a path's d string; each command listed; points draggable; convert between relative and absolute.
+- [x] 083 svg-path · SVG path · Edit a path's d string; each command listed; points draggable; convert between relative and absolute.
 - [ ] 084 grid-areas · Grid areas · Paint cells to name grid-template-areas; the CSS and a live preview.
 - [ ] 085 pixel-icon · Pixel icon · A 16 by 16 pixel editor with a palette, previews at 1x and 2x, and PNG export.
 - [ ] 086 units · Units · px, rem, em, ch and vw converted in a live context of root size, parent size and viewport.
