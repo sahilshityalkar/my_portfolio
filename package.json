@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "node --test tests/*.test.ts"
+    "test": "node --test tests/*.test.ts",
+    "lab:registry": "node scripts/lab-registry.mjs"
   },
   "dependencies": {
     "next": "16.3.8",

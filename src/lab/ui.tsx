@@ -1,0 +1,142 @@
+"use client";
+
+import { useId, type ReactNode } from "react";
+
+/**
+ * The lab's controls, in the site's drafting hand: mono labels, hairline
+ * borders, the vermilion (brass at night) pencil for the live value. Every
+ * experiment uses these instead of inventing its own, so a hundred pages
+ * read as one instrument panel.
+ */
+
+/** A row of controls under (or beside) the stage. Wraps on small screens. */
+export function Controls({ children, label = "Controls" }: { children: ReactNode; label?: string }) {
+  return (
+    <div role="group" aria-label={label} className="flex flex-wrap items-end gap-x-6 gap-y-4">
+      {children}
+    </div>
+  );
+}
+
+export function Slider({
+  label,
+  value,
+  min,
+  max,
+  step = 1,
+  onChange,
+  format = (v) => String(v),
+  width = "w-40",
+}: {
+  label: string;
+  value: number;
+  min: number;
+  max: number;
+  step?: number;
+  onChange: (v: number) => void;
+  format?: (v: number) => string;
+  width?: string;
+}) {
+  const id = useId();
+  return (
+    <div className={`flex flex-col gap-1.5 ${width} max-w-full`}>
+      <div className="t-meta flex items-baseline justify-between gap-3">
+        <label htmlFor={id} className="text-ink-3">
+          {label}
+        </label>
+        <output htmlFor={id} className="tabular-nums text-mark">
+          {format(value)}
+        </output>
+      </div>
+      <input
+        id={id}
+        type="range"
+        min={min}
+        max={max}
+        step={step}
+        value={value}
+        onChange={(e) => onChange(Number(e.target.value))}
+        className="lab-range w-full"
+      />
+    </div>
+  );
+}
+
+export function Button({
+  children,
+  onClick,
+  pressed,
+  disabled,
+  label,
+}: {
+  children: ReactNode;
+  onClick: () => void;
+  /** Set for a toggle: renders aria-pressed and the pressed style. */
+  pressed?: boolean;
+  disabled?: boolean;
+  /** An accessible name when the visible text is a symbol. */
+  label?: string;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={pressed}
+      aria-label={label}
+      disabled={disabled}
+      className="t-meta h-9 border border-(--rule-strong) px-3 text-ink transition-colors hover:border-ink disabled:opacity-40 aria-pressed:border-mark aria-pressed:bg-(--mark-soft) aria-pressed:text-mark"
+    >
+      {children}
+    </button>
+  );
+}
+
+export function Select<T extends string>({
+  label,
+  value,
+  options,
+  onChange,
+}: {
+  label: string;
+  value: T;
+  options: readonly { value: T; label: string }[];
+  onChange: (v: T) => void;
+}) {
+  const id = useId();
+  return (
+    <div className="flex flex-col gap-1.5">
+      <label htmlFor={id} className="t-meta text-ink-3">
+        {label}
+      </label>
+      <select
+        id={id}
+        value={value}
+        onChange={(e) => onChange(e.target.value as T)}
+        className="t-meta h-9 border border-(--rule-strong) bg-paper px-2 text-ink"
+      >
+        {options.map((o) => (
+          <option key={o.value} value={o.value}>
+            {o.label}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+}
+
+/** A labelled number or value, read-only. `live` announces changes politely. */
+export function Readout({ label, value, live }: { label: string; value: ReactNode; live?: boolean }) {
+  return (
+    <div className="flex flex-col gap-1.5">
+      <span className="t-meta text-ink-3">{label}</span>
+      <span className="t-mono tabular-nums text-ink" aria-live={live ? "polite" : undefined}>
+        {value}
+      </span>
+    </div>
+  );
+}
+
+/** A short line of guidance under the stage ("Drag the handles", "Press Space to play"). */
+export function Hint({ children }: { children: ReactNode }) {
+  return <p className="t-meta text-ink-3">{children}</p>;
+}

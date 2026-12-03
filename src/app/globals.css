@@ -1229,3 +1229,12 @@ html:not(.js) .asbuilt-toggle {
     font-size: 7pt;
   }
 }
+
+/* ------------------------------------------------------------------ lab
+   The lab's range inputs (src/lab/ui.tsx): a hairline track and a square
+   thumb in the drafting pencil's colour. */
+.lab-range {
+  accent-color: var(--mark);
+  height: 1.25rem;
+  cursor: pointer;
+}

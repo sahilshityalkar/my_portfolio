@@ -12,10 +12,10 @@ const INK3 = "#6e685f";
 const MARK = "#a8402a";
 
 /**
- * The writing share card, set like the pages: a red label and a meta line,
+ * The writing (and lab) share card, set like the pages: a red label and a meta line,
  * the title at a size that fits its length, a dek, and the byline.
  */
-export async function noteCard({ label, meta, title, kicker }: { label: string; meta: string; title: string; kicker: string }) {
+export async function noteCard({ label, meta, title, kicker, path = "/writing" }: { label: string; meta: string; title: string; kicker: string; path?: string }) {
   const dir = join(process.cwd(), "src/assets/og");
   const [serif, mono] = await Promise.all([
     readFile(join(dir, "newsreader-400.woff")),
@@ -45,7 +45,7 @@ export async function noteCard({ label, meta, title, kicker }: { label: string; 
             {profile.name} · {profile.role}
           </span>
           <span style={{ color: INK3, textTransform: "none", letterSpacing: 0 }}>
-            {profile.siteUrl.replace(/^https?:\/\//, "")}/writing
+            {profile.siteUrl.replace(/^https?:\/\//, "")}{path}
           </span>
         </div>
       </div>
