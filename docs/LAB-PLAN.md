@@ -131,9 +131,9 @@ Featured on the home page: 001 Glass, 002 Springs, 003 Blueprint.
 - [x] 009 baseline-grid · Baseline grid · An article on a baseline grid; line height and grid unit sliders; where headings and images push text off the grid is marked.
 - [x] 010 container-queries · Container queries · A card in a container you resize (drag or keys); the @container rule that applies is highlighted as it changes.
 - [x] 011 flex-or-grid · Flex or grid · The same items in flex-wrap and in grid auto-fill and auto-fit side by side, at a container width you set; the orphan row explained.
-- [ ] 012 focal-point · Focal point · object-fit and object-position with a draggable focal point on a generated picture, previewed in square, wide and tall crops.
-- [ ] 013 kerning · Kerning · A word set large with font-kerning on and off and per-pair tracking you adjust with keys; each glyph's box drawn from Range rects.
-- [ ] 014 hanging-punctuation · Hanging punctuation · Quotes and bullets hung outside the measure versus set inside it, with the optical edge drawn.
+- [x] 012 focal-point · Focal point · object-fit and object-position with a draggable focal point on a generated picture, previewed in square, wide and tall crops.
+- [x] 013 kerning · Kerning · A word set large with font-kerning on and off and per-pair tracking you adjust with keys; each glyph's box drawn from Range rects.
+- [x] 014 hanging-punctuation · Hanging punctuation · Quotes and bullets hung outside the measure versus set inside it, with the optical edge drawn.
 
 ### Motion
 - [x] 002 springs · Springs · The site's spring engine opened up: stiffness, damping and mass, one curve at 30, 60 and 144Hz, and a per-frame integrator for contrast. (The reference build.)
@@ -145,21 +145,21 @@ Featured on the home page: 001 Glass, 002 Springs, 003 Blueprint.
 - [x] 020 stagger · Stagger · A grid that animates with delays by distance from the cell you pick: linear, radial and seeded random orders, with the Web Animations API.
 - [x] 021 view-transitions · View transitions · A list item morphs into its detail with document.startViewTransition and view-transition-name; a slow-motion switch; an instant fallback.
 - [x] 022 scroll-timeline · Scroll timeline · CSS scroll-driven animations (animation-timeline: view() and scroll()) inside a scroller, with a support check and a JavaScript fallback.
-- [ ] 023 path-following · Path following · A marker follows an SVG path by parameter and by arc length (getPointAtLength), so you see why one speeds up on curves; editable control points.
+- [x] 023 path-following · Path following · A marker follows an SVG path by parameter and by arc length (getPointAtLength), so you see why one speeds up on curves; editable control points.
 - [x] 024 frame-budget · Frame budget · Add milliseconds of work per frame and watch a JavaScript animation drop frames while a compositor-only CSS transform keeps going; a frame time histogram.
-- [ ] 025 double-pendulum · Double pendulum · Integrated with RK4 or Euler; the energy drift of each read out; the bob's trace in ink.
-- [ ] 026 choreography · Choreography · A Web Animations API sequence with a scrubber: play, pause, reverse and playback rate, with currentTime read out.
+- [x] 025 double-pendulum · Double pendulum · Integrated with RK4 or Euler; the energy drift of each read out; the bob's trace in ink.
+- [x] 026 choreography · Choreography · A Web Animations API sequence with a scrubber: play, pause, reverse and playback rate, with currentTime read out.
 
 ### Graphics
 - [x] 001 glass · Glass · A lens you drag over a block of live text drawn into a WebGL2 texture; it refracts like a thin lens and splits colour at the rim. Sliders for power and dispersion, arrow keys move it, and a quiet fallback without WebGL2.
 - [x] 027 hatching · Hatching · A sphere and a torus shaded by cross-hatching whose density follows the light, which you drag; pen-plotter strokes on Canvas 2D.
-- [ ] 028 isometric · Isometric · Stack cubes on an isometric grid by click or keyboard cursor; export the drawing as SVG.
+- [x] 028 isometric · Isometric · Stack cubes on an isometric grid by click or keyboard cursor; export the drawing as SVG.
 - [x] 029 voronoi · Voronoi · Drag seed points; cells by half-plane clipping; the Delaunay dual on a switch.
 - [x] 030 contours · Contours · Value-noise terrain drawn as a contour map with marching squares; levels slider; reseed.
 - [x] 031 l-systems · L-systems · Koch, Hilbert, Sierpinski and a plant from their grammars, with iterations and angle.
-- [ ] 032 truchet · Truchet tiles · Click tiles to turn them; arc and diagonal sets; seeded fill.
+- [x] 032 truchet · Truchet tiles · Click tiles to turn them; arc and diagonal sets; seeded fill.
 - [x] 033 de-casteljau · Bézier construction · The De Casteljau construction of a cubic curve at a t you slide; draggable points; arc length.
-- [ ] 034 raymarching · Raymarching · A WebGL2 signed distance scene in ink on paper with outline shading; orbit by drag or keys; shadows on a switch.
+- [x] 034 raymarching · Raymarching · A WebGL2 signed distance scene in ink on paper with outline shading; orbit by drag or keys; shadows on a switch.
 - [x] 035 dithering · Dithering · Threshold, ordered Bayer, Floyd and Steinberg, and Atkinson dithering on a generated picture or a file you choose (it stays on your device).
 - [ ] 036 halftone · Halftone · A halftone screen with angle and cell size over a generated picture or your own; export PNG.
 - [x] 037 spirograph · Spirograph · Ring and wheel teeth and pen offset; the curve draws itself; the greatest common divisor says how many laps it takes.
@@ -179,13 +179,13 @@ Featured on the home page: 001 Glass, 002 Springs, 003 Blueprint.
 
 ### Data
 - [x] 049 bins · Bins · The same sample drawn with a bin width you slide, a rug plot under it, and the Freedman and Diaconis suggestion.
-- [ ] 050 scales · Scales · One growth series on linear, log and square root axes.
+- [x] 050 scales · Scales · One growth series on linear, log and square root axes.
 - [x] 051 smoothing · Smoothing · A noisy sample series under a simple and an exponential moving average; window slider; the lag each adds.
 - [x] 052 least-squares · Least squares · Click to add points; the regression line and each residual's square drawn literally; drag points.
 - [x] 053 percentiles · Percentiles · A simulated latency distribution with a long tail: mean against p50, p95 and p99, and why the average hides the slow requests.
 - [x] 054 calendar · Calendar · A year of days as a heat map of sample data; a keyboard grid with roving focus and announcements.
-- [ ] 055 link-graph · Link graph · This site's own pages and links in a force-directed layout; drag nodes.
-- [ ] 056 treemap · Treemap · Squarified against slice-and-dice on sample data, with the mean aspect ratio of each.
+- [x] 055 link-graph · Link graph · This site's own pages and links in a force-directed layout; drag nodes.
+- [x] 056 treemap · Treemap · Squarified against slice-and-dice on sample data, with the mean aspect ratio of each.
 - [ ] 057 sparklines · Sparklines · Small multiples of sample series with first, last, minimum and maximum marked and a text description for screen readers.
 - [ ] 058 benford · Benford's law · Leading digits of powers of two, Fibonacci numbers and factorials against uniform random numbers.
 - [x] 059 monte-carlo · Monte Carlo · Estimate pi by sampling; the estimate converging inside its error band.
@@ -196,12 +196,12 @@ Featured on the home page: 001 Glass, 002 Springs, 003 Blueprint.
 - [x] 062 command-palette · Command palette · Ctrl K or Cmd K opens a palette with fuzzy scoring, highlighted matches and the score explained.
 - [x] 063 virtual-list · Virtual list · A hundred thousand rows of varying height, windowed; the count of DOM nodes read out; keyboard navigation.
 - [x] 064 sortable · Sortable · Reorder a list by drag or by keyboard (Space to lift, arrows to move, Space to drop) with live announcements.
-- [ ] 065 toasts · Toasts · A queue that stacks, pauses on hover and focus, announces through a live region and dismisses by keyboard.
+- [x] 065 toasts · Toasts · A queue that stacks, pauses on hover and focus, announces through a live region and dismisses by keyboard.
 - [x] 066 tabs · Tabs · Automatic and manual activation side by side, with roving tabindex.
 - [x] 067 split-pane · Split pane · Resizable panes with a keyboard-operable separator (aria-valuenow) that collapses on Enter.
 - [x] 068 pan-and-zoom · Pan and zoom · An infinite canvas that zooms toward the pointer by wheel, pinch or keys, with the transform shown.
-- [ ] 069 undo · Undo · Command-pattern history on a small drawing; undo, redo and a timeline you scrub.
-- [ ] 070 optimistic-ui · Optimistic UI · A simulated flaky server (latency and failure sliders); optimistic updates that roll back against waiting ones.
+- [x] 069 undo · Undo · Command-pattern history on a small drawing; undo, redo and a timeline you scrub.
+- [x] 070 optimistic-ui · Optimistic UI · A simulated flaky server (latency and failure sliders); optimistic updates that roll back against waiting ones.
 - [x] 071 dialog · Dialog · A modal built on dialog and showModal: focus moves in, the page goes inert, Escape closes, focus returns.
 - [x] 072 tooltip-placement · Tooltip placement · Drag an anchor around a bounded box; the flip and shift rules that keep the tooltip inside, drawn.
 - [ ] 073 swipe-actions · Swipe actions · Swipe a row to reveal actions, with distance and velocity thresholds and buttons for keyboards.
@@ -224,8 +224,8 @@ Featured on the home page: 001 Glass, 002 Springs, 003 Blueprint.
 ### Browser
 - [x] 087 event-loop · Event loop · Snippets of promises, timeouts, animation frames and microtasks: predict the order, then run them and compare.
 - [x] 088 page-load · This page's load · The navigation and resource timings of this very page as a waterfall, with LCP and CLS from PerformanceObserver.
-- [ ] 089 pointer-events · Pointer events · Draw with pressure and tilt, with coalesced and predicted events counted.
-- [ ] 090 intersection · Intersection observer · Targets in a scroller with thresholds and root margin drawn and the ratios read out.
+- [x] 089 pointer-events · Pointer events · Draw with pressure and tilt, with coalesced and predicted events counted.
+- [x] 090 intersection · Intersection observer · Targets in a scroller with thresholds and root margin drawn and the ratios read out.
 - [x] 091 workers · Workers · The same sieve of primes on the main thread and in a worker, with a moving marker that shows which one blocks.
 - [ ] 092 intl · Intl · Numbers, currencies, dates, relative times, plurals and lists formatted across locales.
 - [ ] 093 font-loading · Font loading · This site's fonts through the FontFace API: their load states, the document.fonts events, and a swap you can replay.
@@ -234,7 +234,7 @@ Featured on the home page: 001 Glass, 002 Springs, 003 Blueprint.
 ### Algorithms
 - [x] 095 sorting · Sorting · Insertion, merge, quick and heap sort stepping through the same seeded data, with comparisons and swaps counted.
 - [x] 096 pathfinding · Pathfinding · Draw walls; breadth-first search, Dijkstra and A* expand across the grid side by side.
-- [ ] 097 maze · Maze · Generate with the recursive backtracker, Prim or Kruskal, then solve; seeded.
-- [ ] 098 life · Life · Conway's Game of Life with classic patterns, stepping and a wraparound switch.
-- [ ] 099 consistent-hashing · Consistent hashing · A ring of nodes and keys; add or remove a node and count the keys that move, against modulo hashing.
+- [x] 097 maze · Maze · Generate with the recursive backtracker, Prim or Kruskal, then solve; seeded.
+- [x] 098 life · Life · Conway's Game of Life with classic patterns, stepping and a wraparound switch.
+- [x] 099 consistent-hashing · Consistent hashing · A ring of nodes and keys; add or remove a node and count the keys that move, against modulo hashing.
 - [ ] 100 rate-limiting · Rate limiting · A token bucket, a fixed window and a sliding window under the same request stream.
