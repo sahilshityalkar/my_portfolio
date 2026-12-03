@@ -113,7 +113,23 @@ export function useCanvasSize(ref: RefObject<HTMLCanvasElement | null>, maxDpr =
     };
     const ro = new ResizeObserver(measure);
     ro.observe(canvas);
-    return () => ro.disconnect();
+    // a browser zoom or a move to another screen changes the pixel ratio
+    // without resizing the box: watch the current ratio and measure again
+    let mq: MediaQueryList | null = null;
+    const onRatio = () => {
+      measure();
+      watchRatio();
+    };
+    const watchRatio = () => {
+      mq?.removeEventListener("change", onRatio);
+      mq = matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`);
+      mq.addEventListener("change", onRatio);
+    };
+    watchRatio();
+    return () => {
+      ro.disconnect();
+      mq?.removeEventListener("change", onRatio);
+    };
   }, [ref, maxDpr]);
   return size;
 }

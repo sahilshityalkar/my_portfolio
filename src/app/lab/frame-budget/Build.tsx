@@ -154,6 +154,8 @@ function drawTrail(canvas: HTMLCanvasElement | null, size: CanvasSize | null, tk
   tc.stroke();
 }
 
+const AUTO_RUN_MS = 6000;
+
 export default function Build() {
   const [work, setWork] = useState(22);
   const [play, setPlay] = useState<boolean | null>(null);
@@ -170,6 +172,17 @@ export default function Build() {
   }, []);
   const playing = play ?? (auto && !reduced);
   const running = playing && visible;
+  // the opening run is short: long enough to fill the histogram, short
+  // enough that the busy loop does not slow the page while you read it
+  const [autoStopped, setAutoStopped] = useState(false);
+  useEffect(() => {
+    if (play !== null || !auto || reduced || !visible) return;
+    const id = setTimeout(() => {
+      setPlay(false);
+      setAutoStopped(true);
+    }, AUTO_RUN_MS);
+    return () => clearTimeout(id);
+  }, [play, auto, reduced, visible]);
 
   const figure = useRef<HTMLElement>(null);
   const trackJs = useRef<HTMLDivElement>(null);
@@ -359,7 +372,12 @@ export default function Build() {
       <div className="space-y-4">
         <Controls label="Frame budget">
           <Slider label="Work a frame" value={work} min={0} max={50} onChange={setWork} format={(v) => `${v} ms`} width="w-56" />
-          <Button onClick={() => setPlay(!playing)}>
+          <Button
+            onClick={() => {
+              setAutoStopped(false);
+              setPlay(!playing);
+            }}
+          >
             {playing ? "Pause" : "Play"}
           </Button>
           <Button onClick={() => setWork(0)} disabled={work === 0}>
@@ -373,6 +391,8 @@ export default function Build() {
             ? "Measuring the display with no work first."
             : reduced && !playing
               ? "Paused because your system asks for reduced motion. Play starts both squares and the busy loop."
+              : autoStopped && !playing
+                ? "The opening run stopped after six seconds so the busy loop does not slow this page. Play runs it again."
               : "The work is a busy loop on the main thread, run inside each animation frame."}
         </Hint>
       </div>

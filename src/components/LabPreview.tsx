@@ -62,7 +62,7 @@ function Spring() {
       <g style={MONO}>
         <text x="36" y="34" fill={MARK}>k 170 · c 19</text>
         <text x="285" y="128" textAnchor="end" fill={INK} opacity="0.6">t →</text>
-        <text x="285" y="190" textAnchor="end" fill={INK} opacity="0.6">60 · 120 · 144 Hz</text>
+        <text x="285" y="190" textAnchor="end" fill={INK} opacity="0.6">30 · 60 · 144 Hz</text>
       </g>
     </g>
   );

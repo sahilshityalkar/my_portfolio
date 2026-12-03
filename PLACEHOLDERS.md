@@ -83,13 +83,12 @@ would rather not stand behind (remove it from `src/content/writing.ts`).
 5. [ ] **About, paragraph 1** (`src/content/about.ts`): the paragraph about
    the part of an interface nobody screenshots. Written for you; make it
    sound like you. Paragraph 2 (MERN to Next.js, ReplyAI) is also demo.
-6. [ ] **Lab entries** (`src/content/lab.ts`): Glass, Springs and Blueprint
-   are demo entries. While `labLive = false` the whole Lab section is left
-   off the home page (its one entry only repeated the hero's glass), and
-   the nav, ruler and sheet numbers close up around it. When the lab site
-   is deployed, update titles, summaries and slugs to match what you
-   published, then set `labLive = true`: the section, its links and its
-   nav entry come back, numbered in place.
+6. [ ] **The lab** (`/lab`, `src/app/lab`, `docs/LAB-PLAN.md`): the
+   experiments are built and live, featured on the home page (Glass,
+   Springs, Blueprint). They were built by AI agents working from a brief
+   and reviewed by another agent, so read the ones you will talk about in an
+   interview, and decide whether the lab should say how it was made. Each
+   page's "How it works" is written to be true of its code.
 7. [ ] **Source repo visibility**: if this site's repo is made public, set
    `links.source` in `profile.ts` to its GitHub URL. The footer title block
    then shows "Source ↗". It stays hidden while `null`.
@@ -151,8 +150,7 @@ would rather not stand behind (remove it from `src/content/writing.ts`).
 - [ ] **Résumé PDF**: see priority 1.
 - [x] **Site URL**: defaults to `https://sahilshityalkar.com`. Override with
       `NEXT_PUBLIC_SITE_URL` only for a staging copy.
-- [ ] **Lab site**: build and deploy lab.sahilshityalkar.com (separate app),
-      then set `labLive = true`.
+- [x] **Lab**: lives on this site at /lab (no separate deploy).
 
 ## Deliberately not used
 

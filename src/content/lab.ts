@@ -1,4 +1,4 @@
-import { demo, type Experiment } from "./types";
+import type { Experiment } from "./types";
 
 /**
  * The lab lives on this site at /lab: one page per experiment, each folder in
@@ -14,30 +14,30 @@ export const labUrl = "/lab";
  * True once every featured experiment below is built. While false the Lab
  * section is left off the home page and the sheet numbers close up.
  */
-export const labLive = false;
+export const labLive = true;
 
 export const lab: Experiment[] = [
   {
     slug: "glass",
     index: "001",
     title: "Glass",
-    summary: demo("A lens you can drag over live type, with real refraction and dispersion, written as one WebGL shader."),
-    tech: "WebGL2 · GLSL",
+    summary: "A magnifying lens over live text in a WebGL2 shader: change its power and dispersion and see the optics drawn to scale beside it.",
+    tech: "WebGL2 · GLSL · Canvas 2D",
     preview: "glass",
   },
   {
     slug: "springs",
     index: "002",
     title: "Springs",
-    summary: demo("The motion engine behind this site, opened up: tune stiffness and damping and watch one spring behave the same at 60, 120 and 144Hz."),
-    tech: "TypeScript · Canvas",
+    summary: "The motion engine behind this site, opened up: tune stiffness, damping and mass and watch one spring trace the same curve at 30, 60 and 144Hz.",
+    tech: "TypeScript · Canvas 2D",
     preview: "spring",
   },
   {
     slug: "blueprint",
     index: "003",
     title: "Blueprint",
-    summary: demo("Point it at any layout and it draws the page’s own construction drawing: boxes, spacing, line boxes and type metrics, measured live."),
+    summary: "Edit a small layout and watch its construction drawing redraw: every box, gap, line box and baseline read back from the browser.",
     tech: "DOM geometry · Canvas 2D",
     preview: "blueprint",
   },
