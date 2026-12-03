@@ -31,14 +31,14 @@ function inRange(d: DayInfo, m0: number, d0: number, m1: number, d1: number) {
   return k >= m0 * 100 + d0 && k <= m1 * 100 + d1;
 }
 
-export type Dataset = "commits" | "pages";
+export type Dataset = "tickets" | "pages";
 export const datasets: Record<Dataset, { label: string; unit: string; one: string; values: number[] }> = {
-  commits: { label: "Commits", unit: "commits", one: "commit", values: commits() },
+  tickets: { label: "Support tickets", unit: "tickets", one: "ticket", values: tickets() },
   pages: { label: "Pages read", unit: "pages", one: "page", values: pages() },
 };
 
-/** Work days busy, weekends mostly quiet, two weeks off in August, a slow end of December, a push before each release. */
-function commits() {
+/** A sample support desk: work days busy, weekends mostly quiet, two weeks closed in August, a slow end of December, a rush after each release. */
+function tickets() {
   const r = rng(54);
   const base = [0.4, 5, 6, 6, 5.5, 4, 0.6]; // Sunday to Saturday
   const active = [0.12, 0.92, 0.95, 0.95, 0.93, 0.85, 0.18];

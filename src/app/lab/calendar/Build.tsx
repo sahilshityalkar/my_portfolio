@@ -7,7 +7,7 @@ import { datasets, days, DAYS, levels, longDate, monthStart, MONTHS, shortDate, 
 
 type WeekStart = "1" | "0";
 const datasetOptions = [
-  { value: "commits", label: "Commits per day" },
+  { value: "tickets", label: "Support tickets per day" },
   { value: "pages", label: "Pages read per day" },
 ] as const satisfies readonly { value: Dataset; label: string }[];
 const weekOptions = [
@@ -36,13 +36,13 @@ function place(row: number, col: number) {
 const fill = (lv: number) => (lv ? { background: `color-mix(in oklab, var(--mark) ${SHADE[lv]}, var(--paper))` } : undefined);
 
 export default function Build() {
-  const [set, setSet] = useState<Dataset>("commits");
+  const [set, setSet] = useState<Dataset>("tickets");
   const [ws, setWs] = useState<WeekStart>("1");
   const data = datasets[set];
   const values = data.values;
   const stats = useMemo(() => summary(values), [values]);
   const lv = useMemo(() => levels(values), [values]);
-  const [focusIdx, setFocusIdx] = useState(() => summary(datasets.commits.values).top);
+  const [focusIdx, setFocusIdx] = useState(() => summary(datasets.tickets.values).top);
   const [hover, setHover] = useState<number | null>(null);
   const [said, setSaid] = useState("");
   const cells = useRef<(HTMLDivElement | null)[]>([]);
