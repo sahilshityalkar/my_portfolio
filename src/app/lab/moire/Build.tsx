@@ -184,11 +184,10 @@ export default function Build() {
     const X = (v: Pt) => O.x + v.x * sc;
     const Y = (v: Pt) => O.y + v.y * sc;
 
+    const title = kind === "lines" ? "CYCLES PER 100 PX" : "CYCLES PER 100 PX, RADIAL";
     ctx.font = `10px ${tokens.mono}`;
     ctx.fillStyle = tokens.ink3;
     ctx.textBaseline = "alphabetic";
-    ctx.textAlign = "left";
-    ctx.fillText(kind === "lines" ? "CYCLES PER 100 PX" : "CYCLES PER 100 PX, RADIAL", O.x, 14);
     // the axis, ticked above
     ctx.strokeStyle = tokens.ruleStrong;
     ctx.lineWidth = 1;
@@ -246,6 +245,14 @@ export default function Build() {
     ctx.fillStyle = tokens.ink3;
     ctx.textAlign = "left";
     ctx.fillText(`TIPS × ${Z.toFixed(Z < 10 ? 1 : 0)}`, D.x + 8, D.y + D.h - 8);
+    // the axis title last, on the panel's own paper, so the dashed box never runs through it
+    ctx.font = `10px ${tokens.mono}`;
+    ctx.textBaseline = "alphabetic";
+    const tw = ctx.measureText(title).width;
+    ctx.fillStyle = tokens.paper2;
+    ctx.fillRect(O.x - 2, 3, tw + 4, 14);
+    ctx.fillStyle = tokens.ink3;
+    ctx.fillText(title, O.x, 14);
 
     ctx.save();
     ctx.beginPath();
@@ -382,7 +389,8 @@ export default function Build() {
         <Button pressed={predict} onClick={() => setPredict((v) => !v)}>
           Show prediction
         </Button>
-        <Button onClick={() => setO({ x: 0, y: 0 })} disabled={o.x === 0 && o.y === 0}>
+        {/* never disabled: pressing it must not drop keyboard focus */}
+        <Button onClick={() => setO({ x: 0, y: 0 })}>
           Centre B
         </Button>
       </Controls>

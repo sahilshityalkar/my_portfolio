@@ -16,6 +16,7 @@ import {
   lightAt,
   meanInk,
   samplesOf,
+  WEDGE,
   type Screen,
   type Shape,
 } from "./screen";
@@ -100,6 +101,22 @@ export default function Build() {
     ctx.fillRect(0, 0, size.w, size.h);
     ctx.fillStyle = ink;
     ctx.fill(path);
+    // the sample's wedge, labelled in the print's own ink where there is room beside it
+    if (!picture && size.w >= 500) {
+      ctx.font = `10px ${tokens.mono}`;
+      ctx.textBaseline = "middle";
+      ctx.textAlign = "left";
+      const x = WEDGE.x1 * size.h + 6;
+      for (let k = 0; k <= 10; k += 2) {
+        const y = (WEDGE.y0 + (k + 0.5) * WEDGE.step) * size.h;
+        const text = `${k * 10}%`;
+        const tw = ctx.measureText(text).width;
+        ctx.fillStyle = sheet;
+        ctx.fillRect(x - 2, y - 7, tw + 4, 14);
+        ctx.fillStyle = ink;
+        ctx.fillText(text, x, y + 0.5);
+      }
+    }
     const id = requestAnimationFrame(() => {
       // drawn again in black on white on a canvas kept for reading back, so
       // each pixel's ink is simply 1 minus its value
@@ -119,7 +136,7 @@ export default function Build() {
       setPrinted(sum / 255 / (d.length / 4));
     });
     return () => cancelAnimationFrame(id);
-  }, [size, tokens, path, sheet, ink]);
+  }, [size, tokens, path, sheet, ink, picture]);
 
   // the loupe: LOUPE by LOUPE cells around the centre cell, magnified, with the screen drawn in
   useEffect(() => {
@@ -264,7 +281,12 @@ export default function Build() {
     const dy = e.key === "ArrowUp" ? -1 : e.key === "ArrowDown" ? 1 : 0;
     if (!dx && !dy) return;
     e.preventDefault();
-    setAt((p) => ({ x: clamp(p.x + (dx * n * cell) / w, 0, 1), y: clamp(p.y + (dy * n * cell) / h, 0, 1) }));
+    // step from the centre of the current cell, so every press lands on another cell
+    // (from a raw position a turned lattice can round back to the same one)
+    setAt((p) => {
+      const c = cellAt(scr, p.x * w, p.y * h);
+      return { x: clamp((c.x + dx * n * cell) / w, 0, 1), y: clamp((c.y + dy * n * cell) / h, 0, 1) };
+    });
   };
 
   const onFile = (e: ChangeEvent<HTMLInputElement>) => {
@@ -313,7 +335,7 @@ export default function Build() {
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      setSaid(`Saved ${name}: ${c.width} × ${c.height} pixels, ${dots.toLocaleString("en-GB")} inked cells in black on white, ${(blob.size / 1024).toFixed(0)} kB.`);
+      setSaid(`Saved ${name}: ${c.width} × ${c.height} pixels, the screen as shown scaled ${k.toFixed(2)} times (cells of ${(cell * k).toFixed(1)} px), ${dots.toLocaleString("en-GB")} inked cells in black on white, ${(blob.size / 1024).toFixed(0)} kB.`);
     }, "image/png");
   };
 
@@ -350,7 +372,13 @@ export default function Build() {
                 onKeyDown={onKey}
                 aria-label={`Loupe, on the cell at ${Math.round((centre.x / w) * 100)}% across and ${Math.round((centre.y / h) * 100)}% down. Arrow keys move it one cell, Shift moves it five.`}
                 className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 border border-mark"
-                style={{ left: `${(centre.x / w) * 100}%`, top: `${(centre.y / h) * 100}%`, width: LOUPE * cell, height: LOUPE * cell }}
+                style={{
+                  left: `${(centre.x / w) * 100}%`,
+                  top: `${(centre.y / h) * 100}%`,
+                  width: LOUPE * cell,
+                  // the loupe is wider than tall on phones: mark only what it shows
+                  height: lsize ? (LOUPE * cell * lsize.h) / lsize.w : LOUPE * cell,
+                }}
               />
             ) : null}
           </div>

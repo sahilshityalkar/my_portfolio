@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { clamp, useCanvasSize, useTokens, type Tokens } from "@/lab/kit";
 import { Button, Controls, Hint, Readout, Select, Slider } from "@/lab/ui";
-import { combine, contours, nearest, sample, sdBox, sdCircle, type Op, type Seg } from "./sdf";
+import { combine, contours, nearestEdge, sample, sdBox, sdCircle, type Op, type Seg } from "./sdf";
 
 const ops = [
   { value: "union", label: "Union" },
@@ -112,10 +112,10 @@ export default function Build() {
   const fa = sdCircle(circle, P.x, P.y);
   const fb = sdBox(box, P.x, P.y);
   const f = combine(op, fa, fb, k);
-  const near = drawing && drawing.segs.length ? nearest(drawing.segs, P.x, P.y) : null;
+  const near = drawing && drawing.segs.length ? nearestEdge(drawing.segs, field, P.x, P.y, GRID) : null;
   const truth = near ? Math.sign(f || 1) * near.d : NaN;
   const err = f - truth;
-  const verdict = !near ? "" : Math.abs(err) < 0.5 ? "exact" : Math.abs(f) < near.d ? `${Math.abs(err).toFixed(1)} px short` : `${Math.abs(err).toFixed(1)} px over`;
+  const verdict = !near ? "" : Math.abs(err) < 0.25 ? "exact" : Math.abs(f) < near.d ? `${Math.abs(err).toFixed(1)} px short` : `${Math.abs(err).toFixed(1)} px over`;
 
   // the stage
   useEffect(() => {
@@ -179,6 +179,11 @@ export default function Build() {
         const L = Math.max(lv, nv) * step;
         const text = L === 0 ? "0" : signed(L, 0);
         const tw = ctx.measureText(text).width + 6;
+        // a label that would be cut by the stage's edge is left out
+        if (x - tw / 2 < 2 || x + tw / 2 > W - 2) {
+          prev = v;
+          continue;
+        }
         ctx.fillStyle = tokens.paper;
         ctx.fillRect(x - tw / 2, P.y - 15, tw, 13);
         ctx.fillStyle = L === 0 ? tokens.mark : tokens.ink3;
@@ -450,7 +455,7 @@ export default function Build() {
       </div>
 
       <Hint>
-        Drag the probe, or the crosses at the centres of a and b. The measured edge is found from the drawn outline itself, the nearest point on its segments, so it shows where the field is a true distance and where it is only a bound.
+        Drag the probe, or the crosses at the centres of a and b. The measured edge is found from the drawn outline itself, the nearest point on its segments refined on a quarter pixel grid, so it shows where the field is a true distance and where it is only a bound.
       </Hint>
     </div>
   );

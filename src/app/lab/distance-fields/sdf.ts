@@ -135,3 +135,38 @@ export function nearest(segs: Seg[], px: number, py: number) {
   }
   return { d: best, x: bx, y: by };
 }
+
+/**
+ * The nearest point of the zero level, measured rather than trusted. The
+ * outline traced on the stage's grid cuts corners by up to a pixel, so the
+ * closest stretches of it are traced again on a grid of `fine` px in a small
+ * window around each, and the nearest point is taken from those.
+ */
+export function nearestEdge(segs: Seg[], f: (x: number, y: number) => number, px: number, py: number, coarse: number, fine = 0.25) {
+  const first = nearest(segs, px, py);
+  if (!Number.isFinite(first.d)) return first;
+  // candidates: the closest points of distinct stretches within a grid step of the best
+  const near: { d: number; x: number; y: number }[] = [];
+  for (const s of segs) {
+    const c = nearest([s], px, py);
+    if (c.d <= first.d + 2 * coarse) near.push(c);
+  }
+  near.sort((p, q) => p.d - q.d);
+  const reach = 2 * coarse;
+  const picked: { x: number; y: number }[] = [];
+  for (const c of near) {
+    if (picked.length >= 8) break;
+    if (picked.every((q) => Math.hypot(q.x - c.x, q.y - c.y) > reach)) picked.push(c);
+  }
+  let best = { d: Infinity, x: first.x, y: first.y };
+  for (const c of picked) {
+    const x0 = c.x - reach;
+    const y0 = c.y - reach;
+    const g = sample(2 * reach, 2 * reach, fine, (x, y) => f(x0 + x, y0 + y));
+    const local: Seg[] = [];
+    contours(g, 0, 0, (_L, ax, ay, bx, by) => local.push([x0 + ax, y0 + ay, x0 + bx, y0 + by]));
+    const r = nearest(local, px, py);
+    if (r.d < best.d) best = r;
+  }
+  return Number.isFinite(best.d) ? best : first;
+}
