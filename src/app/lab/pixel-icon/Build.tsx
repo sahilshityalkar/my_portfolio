@@ -13,6 +13,7 @@ const toolOptions = [
 
 type Png = { url: string; info: PngInfo | null };
 const PAD = { l: 22, t: 18 };
+const n2 = (v: number) => String(Number(v.toFixed(2)));
 const slotName = (palette: readonly (string | null)[], s: number) => (s === 0 ? "transparent" : palette[s]!);
 
 export default function Build() {
@@ -70,7 +71,7 @@ export default function Build() {
 
   // editing, with one undo step per stroke
   const commit = (next: number[]) => {
-    if (next === px) return;
+    if (next === px || next.every((v, i) => v === px[i])) return;
     setPast((p) => [...p.slice(-99), px]);
     setPx(next);
   };
@@ -83,8 +84,9 @@ export default function Build() {
     }
     return next;
   };
+  // the button stays enabled when there is nothing left, so pressing it never drops keyboard focus
   const undo = () => {
-    if (!past.length) return;
+    if (!past.length) return setSaid("Nothing to undo");
     setPx(past[past.length - 1]!);
     setPast((p) => p.slice(0, -1));
     setSaid("Undone");
@@ -270,30 +272,38 @@ export default function Build() {
   const label = `A 16 by 16 pixel icon, ${filled} of 256 pixels filled with ${used} colours, the rest transparent. Cursor at x ${cursor.x}, y ${cursor.y}: ${slotName(palette, under)}. Tool: ${tool}, slot ${slot}, ${slotName(palette, slot)}.`;
   const info = png.one?.info;
 
-  const preview = (scale: 1 | 2, ground: "paper" | "ink") => {
-    const p = scale === 1 ? png.one : png.two;
+  // three ways to show the icon at a size, each on a fixed light and dark ground taken from the palette:
+  // the 16 px file at 16 CSS px, the same file stretched to 32 CSS px by the browser, and the 32 px file
+  const VIEWS = [
+    { file: 16, css: 16, name: "16 px file at 16" },
+    { file: 16, css: 32, name: "16 px file at 32" },
+    { file: 32, css: 32, name: "32 px file at 32" },
+  ] as const;
+  const GROUNDS = [
+    { name: "light", colour: PALETTE[4]! },
+    { name: "dark", colour: PALETTE[1]! },
+  ] as const;
+  const preview = (v: (typeof VIEWS)[number], g: (typeof GROUNDS)[number]) => {
+    const p = v.file === 16 ? png.one : png.two;
     return (
-      <div className="flex flex-col items-start gap-2">
-        <div className={`grid h-20 w-full place-items-center border border-rule ${ground === "ink" ? "bg-ink" : "bg-paper"}`}>
-          {p ? (
-            // the exported file itself, at its CSS size
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={p.url}
-              alt={scale === 1 ? `The icon at 16 CSS pixels on ${ground}` : `The icon at 32 CSS pixels on ${ground}`}
-              width={16 * scale}
-              height={16 * scale}
-              style={{ imageRendering: rendering, width: 16 * scale, height: 16 * scale }}
-              draggable={false}
-            />
-          ) : null}
-        </div>
-        <span className="t-meta text-ink-3">
-          {scale}x on {ground} · {16 * scale} css px · {Math.round(16 * scale * dpr)} device px
-        </span>
+      <div key={`${v.name}-${g.name}`} className="grid h-16 place-items-center border border-rule" style={{ background: g.colour }}>
+        {p ? (
+          // the exported file itself, at a CSS size
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={p.url}
+            alt={`The ${v.file} px PNG at ${v.css} CSS pixels on a ${g.name} ground`}
+            width={v.css}
+            height={v.css}
+            style={{ imageRendering: rendering, width: v.css, height: v.css }}
+            draggable={false}
+          />
+        ) : null}
       </div>
     );
   };
+  /** Device pixels per image pixel: 1 means nothing is scaled, and image-rendering changes nothing. */
+  const factor = (v: (typeof VIEWS)[number]) => (v.css * dpr) / v.file;
 
   return (
     <div className="space-y-8">
@@ -320,15 +330,21 @@ export default function Build() {
             </p>
           </div>
           <div className="min-w-0 space-y-5 border-t border-rule p-4 sm:p-5 lg:border-l lg:border-t-0">
-            <p className="t-meta text-ink-3">The exported PNG, shown at its size</p>
-            <div className="grid grid-cols-2 gap-4">
-              {preview(1, "paper")}
-              {preview(2, "paper")}
-              {preview(1, "ink")}
-              {preview(2, "ink")}
+            <p className="t-meta text-ink-3">The exported PNG, as an img shows it</p>
+            <div className="grid grid-cols-3 gap-x-3 gap-y-2">
+              {GROUNDS.map((g) => VIEWS.map((v) => preview(v, g)))}
+              {VIEWS.map((v) => (
+                <p key={v.name} className="t-meta leading-snug text-ink-3">
+                  {v.file} px file
+                  <br />
+                  at {v.css} css px
+                  <br />
+                  <span className={factor(v) === 1 ? "" : "text-mark"}>{factor(v) === 1 ? "not scaled" : `scaled ${n2(factor(v))}x`}</span>
+                </p>
+              ))}
             </div>
             <p className="t-meta text-ink-3">
-              image-rendering: <span className="text-mark">{rendering}</span> · screen at {dpr}x
+              image-rendering: <span className="text-mark">{rendering}</span> · screen at {n2(dpr)}x
             </p>
             <div className="grid grid-cols-2 gap-x-4 gap-y-4 border-t border-rule pt-4">
               <Readout label="PNG, 16 px" value={png.one?.info ? `${png.one.info.bytes} bytes` : "..."} />
@@ -380,8 +396,8 @@ export default function Build() {
               className="h-9 w-20 border border-(--rule-strong) bg-paper p-1 disabled:opacity-40"
             />
           </div>
-          <Button onClick={undo} disabled={!past.length}>
-            Undo
+          <Button onClick={undo} label={`Undo, ${past.length} ${past.length === 1 ? "step" : "steps"} left`}>
+            Undo <span className="text-ink-3">{past.length}</span>
           </Button>
           <Button onClick={() => commit(blank())}>Clear</Button>
           <Button onClick={() => commit(sample())}>Sample</Button>

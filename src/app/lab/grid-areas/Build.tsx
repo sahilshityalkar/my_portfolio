@@ -172,8 +172,11 @@ export default function Build() {
         const cx = X(c) + cw / 2;
         const cy = Y(r) + ch / 2;
         if (n === EMPTY) {
+          // the dot of grid-template-areas, drawn as a dot rather than a glyph so it reads at any size
           ctx.fillStyle = t.ink3;
-          ctx.fillText(".", cx, cy - 3);
+          ctx.beginPath();
+          ctx.arc(cx, cy, 1.75, 0, Math.PI * 2);
+          ctx.fill();
         } else if (bad.has(n)) {
           ctx.fillStyle = t.mark;
           ctx.fillText(fit(n, cw - 6), cx, cy);
@@ -237,7 +240,8 @@ export default function Build() {
       e.preventDefault();
       const next = { r: clamp(cursor.r + d[0], 0, rows - 1), c: clamp(cursor.c + d[1], 0, cols - 1) };
       setCursor(next);
-      if (e.shiftKey) paint([next]);
+      // a keyboard stroke, like a drag, covers the cell it starts on as well as the one it reaches
+      if (e.shiftKey) paint([cursor, next]);
       setSaid(`Row ${next.r + 1}, column ${next.c + 1}: ${cells[next.r]![next.c] === EMPTY && !e.shiftKey ? "empty" : e.shiftKey ? brush : cells[next.r]![next.c]}`);
       return;
     }

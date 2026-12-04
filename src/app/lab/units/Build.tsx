@@ -15,12 +15,12 @@ const fontOptions = [
   { value: "serif", label: "serif" },
 ] as const satisfies readonly { value: Font; label: string }[];
 
-/** The value slider for each unit: its range and step. */
+/** The value slider for each unit: its range and step. Each reaches about 1920 px at the largest context. */
 const RANGE: Record<Unit, { max: number; step: number }> = {
-  px: { max: 960, step: 1 },
-  rem: { max: 48, step: 0.125 },
+  px: { max: 1920, step: 1 },
+  rem: { max: 80, step: 0.125 },
   em: { max: 48, step: 0.125 },
-  ch: { max: 120, step: 0.25 },
+  ch: { max: 80, step: 0.25 },
   vw: { max: 100, step: 0.25 },
 };
 
@@ -56,9 +56,11 @@ export default function Build() {
   const inUnit = (u: Unit) => (per[u] ? len / per[u]! : null);
   const span = held ?? spanFor(len);
 
+  // a new unit keeps the length (40px becomes 3.322ch, not the nearest step of the ch slider),
+  // unless it is past the end of that unit's slider
   const changeUnit = (u: Unit) => {
     const p = per[u];
-    if (p) setValue(snapTo(len / p, RANGE[u].step, RANGE[u].max));
+    if (p) setValue(Math.min(RANGE[u].max, Number((len / p).toFixed(4))));
     setUnit(u);
   };
 
@@ -144,13 +146,13 @@ export default function Build() {
       const sp = p * scale;
       const minor = [0.1, 0.25, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].find((k) => k * sp >= 7) ?? 1000;
       const major = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000].find((k) => k * sp >= 36 && Number.isInteger(Number((k / minor).toFixed(6)))) ?? 2000;
-      const per = Math.round(major / minor);
+      const ratio = Math.round(major / minor);
       ctx.strokeStyle = t.ink3;
       ctx.beginPath();
       for (let i = 0; i * minor * p <= span + 1e-9; i++) {
         const x = snap(X(i * minor * p));
-        const big = i % per === 0;
-        const mid = !big && per % 2 === 0 && i % (per / 2) === 0;
+        const big = i % ratio === 0;
+        const mid = !big && ratio % 2 === 0 && i % (ratio / 2) === 0;
         ctx.moveTo(x, base);
         ctx.lineTo(x, base + (big ? 9 : mid ? 6 : 4));
       }
@@ -178,8 +180,16 @@ export default function Build() {
     // the length itself, one vertical line through every scale
     ctx.strokeStyle = t.mark;
     ctx.lineWidth = 1.5;
+    // broken where it would cross a row's name, so the names stay legible near zero
     ctx.beginPath();
-    ctx.moveTo(snap(lx), TOP + 14);
+    let from = TOP + 14;
+    for (let row = 1; row < UNITS.length; row++) {
+      if (lx > rowLabels[row]! + 3) continue;
+      ctx.moveTo(snap(lx), from);
+      ctx.lineTo(snap(lx), TOP + row * ROW);
+      from = TOP + row * ROW + 15;
+    }
+    ctx.moveTo(snap(lx), from);
     ctx.lineTo(snap(lx), TOP + UNITS.length * ROW - 14);
     ctx.stroke();
     ctx.lineWidth = 1;
