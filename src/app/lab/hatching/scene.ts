@@ -158,12 +158,29 @@ export type Geometry = {
 };
 
 export function geometry(w: number, h: number, g: number): Geometry {
+  const job = geometryInBands(w, h, g);
+  job.step(Infinity);
+  return job.geo;
+}
+
+/**
+ * The same rays traced a band of rows at a time: `step(rows)` traces the
+ * next band and returns true once every row is done, so a page can spread
+ * the work over several tasks instead of blocking for one long one.
+ */
+export function geometryInBands(w: number, h: number, g: number) {
   const cam = camera(w, h);
   const nx = Math.ceil(w / g) + 1;
   const ny = Math.ceil(h / g) + 1;
   const hits: Hit[] = new Array(nx * ny);
-  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) hits[j * nx + i] = trace(cam, i * g, j * g);
-  return { cam, g, nx, ny, hits };
+  const geo: Geometry = { cam, g, nx, ny, hits };
+  let j = 0;
+  const step = (rows: number) => {
+    const end = Math.min(ny, j + rows);
+    for (; j < end; j++) for (let i = 0; i < nx; i++) hits[j * nx + i] = trace(cam, i * g, j * g);
+    return j >= ny;
+  };
+  return { geo, step };
 }
 
 /** The direction toward the light from azimuth (0 toward the viewer, positive to the right) and elevation, in degrees. */

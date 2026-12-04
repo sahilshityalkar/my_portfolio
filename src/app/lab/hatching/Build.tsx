@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { clamp, useCanvasSize, useTokens, type Tokens } from "@/lab/kit";
 import { Button, Controls, Hint, Readout, Slider } from "@/lab/ui";
-import { GROUND_LIT, GROUND_SHADOW, LAYERS, geometry, hatch, hatchField, lightDir, lightFromStage, lightOnStage, outline, shade, type Strokes } from "./scene";
+import { GROUND_LIT, GROUND_SHADOW, LAYERS, geometryInBands, hatch, hatchField, lightDir, lightFromStage, lightOnStage, outline, shade, type Geometry, type Strokes } from "./scene";
 
 const EL_MIN = 6;
 const EL_MAX = 88;
@@ -66,21 +66,43 @@ export default function Build() {
   const w = size?.w ?? 0;
   const h = size?.h ?? 0;
   const g = w && w < 700 ? 2 : 3;
-  const geo = useMemo(() => (w && h ? geometry(w, h, g) : null), [w, h, g]);
+  // Tracing the scene (about 90 ms, in four bands) and its outline (about 60)
+  // run as tasks of their own after the page has painted, not inside one long
+  // render, so loading never blocks the page for long; the hatching follows.
+  const [built, setBuilt] = useState<{ key: string; geo: Geometry; lines: Float32Array | null } | null>(null);
+  useEffect(() => {
+    if (!w || !h) return;
+    const key = `${w}x${h}x${g}`;
+    const job = geometryInBands(w, h, g);
+    const band = Math.ceil(job.geo.ny / 4);
+    let timer = 0;
+    const next = () => {
+      if (!job.step(band)) {
+        timer = window.setTimeout(next, 0);
+        return;
+      }
+      const geo = job.geo;
+      setBuilt({ key, geo, lines: null });
+      timer = window.setTimeout(() => setBuilt((b) => (b && b.key === key ? { ...b, lines: outline(geo) } : b)), 0);
+    };
+    timer = window.setTimeout(next, 0);
+    return () => clearTimeout(timer);
+  }, [w, h, g]);
+  const geo = built?.geo ?? null;
   const l = useMemo(() => lightDir(light.az, light.el), [light]);
   const shading = useMemo(() => (geo ? shade(geo, l) : null), [geo, l]);
   // a dark pen on light paper hatches the darkness; at night the pen is light on dark paper, so it hatches the light
   const night = tokens?.night ?? false;
   const field = shading ? (night ? shading.glow : shading.tone) : null;
   const strokes = useMemo(() => (geo && field ? hatch(geo, field, spacing) : null), [geo, field, spacing]);
-  const lines = useMemo(() => (geo ? outline(geo) : null), [geo]);
+  const lines = built?.lines ?? null;
   const R = Math.min(w, h) * 0.44;
   const marker = geo ? lightOnStage(geo.cam, l, R) : null;
 
   useEffect(() => {
     const el = canvas.current;
     const ctx = el?.getContext("2d");
-    if (!el || !ctx || !size || !tokens || !geo || !field || !strokes || !lines) return;
+    if (!el || !ctx || !size || !tokens || !geo || !field || !strokes) return;
     ctx.setTransform(size.dpr, 0, 0, size.dpr, 0, 0);
     ctx.clearRect(0, 0, size.w, size.h);
     if (tone) underlay(ctx, tokens, field, geo.nx, geo.ny, geo.g);
@@ -89,7 +111,7 @@ export default function Build() {
     ctx.lineWidth = 0.7;
     strokePath(ctx, strokes.segs);
     ctx.lineWidth = 1.4;
-    strokePath(ctx, lines);
+    if (lines) strokePath(ctx, lines);
 
     const m = lightOnStage(geo.cam, l, R);
     // the trackball the light rides on, while it is being moved

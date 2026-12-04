@@ -139,8 +139,12 @@ stiff spring and a drift readout; Glass fits phones; home summaries match
 the experiment pages; the lab JSON-LD no longer names an author.
 
 Left, none of which needs the owner:
-1. hatching: a 190 to 240 ms long task on load (geometry, shading and
-   hatching recomputed in render); move it to a worker or split it.
+1. ~~hatching: a 190 to 240 ms long task on load~~ Done 4 December: the
+   ray tracing runs in four bands and the outline in its own task, after
+   first paint; the longest load task is now 108 to 127 ms (5 runs, desktop
+   Chromium), the drawing pixel-identical. What remains is shading plus
+   hatching in one render (about 80 ms warm), kept together so a drag of
+   the light stays one update; a worker is the next step if phones need it.
 2. ~~Tap targets under 24 px on phones~~ Done 4 December: json-explorer's
    text buttons are 24 px tall. The other two were not real: least-squares
    points already take touches within 22 px (44 across), and the contours
