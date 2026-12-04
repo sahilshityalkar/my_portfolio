@@ -3,14 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useCanvasSize, useTokens, type Tokens } from "@/lab/kit";
 import { Button, Controls, Hint, Readout, Slider } from "@/lab/ui";
-import {
-  errors,
-  LETTERS,
-  logError,
-  makeRound,
-  meanAbs,
-  type Round,
-} from "./data";
+import { errors, LETTERS, logError, makeRound, meanAbs, type Round } from "./data";
 
 type Phase = "pie" | "bars" | "done";
 type Score = { pie: number; bars: number; pieLog: number; barsLog: number };
@@ -18,16 +11,11 @@ type Score = { pie: number; bars: number; pieLog: number; barsLog: number };
 const FIRST_SEED = 6;
 const START_GUESS = 50;
 
-const fresh = (round: Round): number[] =>
-  round.values.map((_, i) => (i === round.ref ? 100 : START_GUESS));
-const signed = (v: number) =>
-  v === 0 ? "0" : `${v > 0 ? "+" : "−"}${Math.abs(v)}`;
+const fresh = (round: Round): number[] => round.values.map((_, i) => (i === round.ref ? 100 : START_GUESS));
+const signed = (v: number) => (v === 0 ? "0" : `${v > 0 ? "+" : "−"}${Math.abs(v)}`);
 const one = (v: number) => v.toFixed(1);
 
-function prepare(
-  canvas: HTMLCanvasElement | null,
-  size: { w: number; h: number; dpr: number } | null,
-) {
+function prepare(canvas: HTMLCanvasElement | null, size: { w: number; h: number; dpr: number } | null) {
   const ctx = canvas?.getContext("2d");
   if (!ctx || !size) return null;
   ctx.setTransform(size.dpr, 0, 0, size.dpr, 0, 0);
@@ -36,14 +24,7 @@ function prepare(
 }
 
 /** Diagonal hairlines over a box (clip first): how the reference item is marked. */
-function hatch(
-  ctx: CanvasRenderingContext2D,
-  t: Tokens,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-) {
+function hatch(ctx: CanvasRenderingContext2D, t: Tokens, x: number, y: number, w: number, h: number) {
   ctx.strokeStyle = t.ruleStrong;
   ctx.lineWidth = 1;
   ctx.beginPath();
@@ -55,12 +36,7 @@ function hatch(
 }
 
 /** Diagonal hatching and a line of text: the bars, covered while you judge the pie. */
-function drawCover(
-  ctx: CanvasRenderingContext2D,
-  t: Tokens,
-  w: number,
-  h: number,
-) {
+function drawCover(ctx: CanvasRenderingContext2D, t: Tokens, w: number, h: number) {
   ctx.save();
   ctx.strokeStyle = t.rule;
   ctx.lineWidth = 1;
@@ -70,27 +46,17 @@ function drawCover(
     ctx.lineTo(x + h, 0);
   }
   ctx.stroke();
-  const lines =
-    w < 300
-      ? ["COVERED UNTIL YOU", "HAVE GUESSED THE PIE"]
-      : ["COVERED UNTIL YOU HAVE GUESSED THE PIE"];
+  const lines = w < 300 ? ["COVERED UNTIL YOU", "HAVE GUESSED THE PIE"] : ["COVERED UNTIL YOU HAVE GUESSED THE PIE"];
   ctx.font = `10px ${t.mono}`;
   const tw = Math.max(...lines.map((l) => ctx.measureText(l).width));
   const bh = lines.length * 14 + 12;
   ctx.fillStyle = t.paper2;
   ctx.fillRect(w / 2 - tw / 2 - 10, h / 2 - bh / 2, tw + 20, bh);
   ctx.strokeStyle = t.ruleStrong;
-  ctx.strokeRect(
-    Math.round(w / 2 - tw / 2 - 10) + 0.5,
-    Math.round(h / 2 - bh / 2) + 0.5,
-    Math.round(tw + 20),
-    Math.round(bh),
-  );
+  ctx.strokeRect(Math.round(w / 2 - tw / 2 - 10) + 0.5, Math.round(h / 2 - bh / 2) + 0.5, Math.round(tw + 20), Math.round(bh));
   ctx.fillStyle = t.ink2;
   ctx.textAlign = "center";
-  lines.forEach((l, i) =>
-    ctx.fillText(l, w / 2, h / 2 - bh / 2 + 6 + 10 + i * 14),
-  );
+  lines.forEach((l, i) => ctx.fillText(l, w / 2, h / 2 - bh / 2 + 6 + 10 + i * 14));
   ctx.restore();
 }
 
@@ -104,22 +70,19 @@ export default function Build() {
   const tokens = useTokens();
 
   const refLetter = LETTERS[round.ref]!;
-  const judged = useMemo(
-    () => round.values.map((_, i) => i).filter((i) => i !== round.ref),
-    [round],
-  );
+  const judged = useMemo(() => round.values.map((_, i) => i).filter((i) => i !== round.ref), [round]);
   const pieErr = useMemo(() => errors(round, pieGuess), [round, pieGuess]);
   const barErr = useMemo(() => errors(round, barGuess), [round, barGuess]);
   const done = phase === "done";
 
-  // each step swaps the controls for new ones; send focus on to the next thing to do instead of losing it
+  // each step swaps the controls for new ones: send focus on to the next thing to do instead of losing it
   const panel = useRef<HTMLDivElement>(null);
   const moved = useRef(false);
   useEffect(() => {
     if (!moved.current) return;
     moved.current = false;
     panel.current?.querySelector<HTMLElement>("input, button")?.focus();
-  }, [phase]);
+  }, [phase, seed]);
 
   const lockPie = () => {
     moved.current = true;
@@ -129,15 +92,7 @@ export default function Build() {
   };
   const check = () => {
     moved.current = true;
-    setScores((s) => [
-      ...s,
-      {
-        pie: meanAbs(pieErr),
-        bars: meanAbs(barErr),
-        pieLog: logError(pieErr),
-        barsLog: logError(barErr),
-      },
-    ]);
+    setScores((s) => [...s, { pie: meanAbs(pieErr), bars: meanAbs(barErr), pieLog: logError(pieErr), barsLog: logError(barErr) }]);
     setPhase("done");
   };
   const next = () => {
@@ -173,13 +128,7 @@ export default function Build() {
     ctx.save();
     ctx.beginPath();
     ctx.moveTo(cx, cy);
-    ctx.arc(
-      cx,
-      cy,
-      R,
-      starts[round.ref]!,
-      starts[round.ref]! + span(round.ref),
-    );
+    ctx.arc(cx, cy, R, starts[round.ref]!, starts[round.ref]! + span(round.ref));
     ctx.closePath();
     ctx.clip();
     hatch(ctx, t, cx - R, cy - R, 2 * R, 2 * R);
@@ -204,10 +153,7 @@ export default function Build() {
         ctx.setLineDash([4, 3]);
         ctx.beginPath();
         ctx.moveTo(cx, cy);
-        ctx.lineTo(
-          cx + Math.cos(s0 + g) * (R + 6),
-          cy + Math.sin(s0 + g) * (R + 6),
-        );
+        ctx.lineTo(cx + Math.cos(s0 + g) * (R + 6), cy + Math.sin(s0 + g) * (R + 6));
         ctx.stroke();
         ctx.setLineDash([]);
       }
@@ -226,40 +172,27 @@ export default function Build() {
       ctx.stroke();
     }
 
-    // labels outside the rim, at each slice's middle; two thin neighbouring slices
-    // near twelve or six o'clock would put their labels on top of each other, so a
-    // label that would touch one already placed steps outward until it is clear
+    // labels outside the rim, at each slice's middle; a label that would touch one
+    // already placed (two thin neighbouring slices) steps outward until it is clear
     ctx.font = `11px ${t.mono}`;
     ctx.textBaseline = "middle";
     const placed: { x: number; y: number; w: number }[] = [];
     round.values.forEach((v, i) => {
       const m = starts[i]! + span(i) / 2;
       const isRef = i === round.ref;
-      const text = isRef
-        ? `${LETTERS[i]} = 100`
-        : done
-          ? `${LETTERS[i]} ${v}`
-          : LETTERS[i]!;
+      const text = isRef ? `${LETTERS[i]} = 100` : done ? `${LETTERS[i]} ${v}` : LETTERS[i]!;
       const tw = ctx.measureText(text).width;
       const c = Math.cos(m);
       let lx = 0;
       let ly = 0;
       for (let k = 0; k < 4; k++) {
         const rr = R + 14 + k * 12;
-        const x = cx + c * rr;
         ly = Math.max(8, Math.min(h - 8, cy + Math.sin(m) * rr));
         // left edge of the label, anchored by the side of the pie it sits on, kept inside the canvas
+        const x = cx + c * rr;
         const left = Math.abs(c) < 0.25 ? x - tw / 2 : c > 0 ? x : x - tw;
         lx = Math.max(2, Math.min(w - tw - 2, left));
-        if (
-          !placed.some(
-            (p) =>
-              lx < p.x + p.w + 6 &&
-              p.x < lx + tw + 6 &&
-              Math.abs(p.y - ly) < 13,
-          )
-        )
-          break;
+        if (!placed.some((p) => lx < p.x + p.w + 6 && p.x < lx + tw + 6 && Math.abs(p.y - ly) < 13)) break;
       }
       placed.push({ x: lx, y: ly, w: tw });
       ctx.textAlign = "left";
@@ -304,12 +237,7 @@ export default function Build() {
       if (done && !isRef) {
         const gy = Math.round(Y(barGuess[i]!)) + 0.5;
         ctx.fillStyle = t.markSoft;
-        ctx.fillRect(
-          x0 - 4,
-          Math.min(gy, top),
-          Math.round(bw) + 8,
-          Math.abs(gy - top),
-        );
+        ctx.fillRect(x0 - 4, Math.min(gy, top), Math.round(bw) + 8, Math.abs(gy - top));
         ctx.strokeStyle = t.mark;
         ctx.lineWidth = 1.25;
         ctx.setLineDash([4, 3]);
@@ -344,23 +272,16 @@ export default function Build() {
     ctx.stroke();
   }, [barSize, tokens, round, phase, done, barGuess]);
 
-  const listTruth = judged
-    .map((i) => `${LETTERS[i]} ${round.values[i]}`)
-    .join(", ");
-  const listGuess = (g: number[]) =>
-    judged.map((i) => `${LETTERS[i]} ${g[i]}`).join(", ");
+  const listTruth = judged.map((i) => `${LETTERS[i]} ${round.values[i]}`).join(", ");
+  const listGuess = (g: number[]) => judged.map((i) => `${LETTERS[i]} ${g[i]}`).join(", ");
   const pieLabel = `Pie chart of five sample values, A to E, clockwise from twelve o'clock. ${refLetter}, the largest, is marked 100. ${
-    done
-      ? `Values: ${listTruth}. Your guesses: ${listGuess(pieGuess)}.`
-      : "The other values are hidden until you check."
+    done ? `Values: ${listTruth}. Your guesses: ${listGuess(pieGuess)}.` : "The other values are hidden until you check."
   }`;
   const barLabel =
     phase === "pie"
       ? "Bar chart, covered until you have guessed the pie."
       : `Bar chart of the same five values on a common baseline, with no value axis. ${refLetter} is marked 100. ${
-          done
-            ? `Values: ${listTruth}. Your guesses: ${listGuess(barGuess)}.`
-            : "The other values are hidden until you check."
+          done ? `Values: ${listTruth}. Your guesses: ${listGuess(barGuess)}.` : "The other values are hidden until you check."
         }`;
 
   const total = scores.length
@@ -380,43 +301,23 @@ export default function Build() {
   return (
     <div className="space-y-8">
       <figure className="border border-rule bg-paper-2">
-        <p
-          className="t-meta border-b border-rule px-4 py-3 text-ink"
-          aria-live="polite"
-        >
+        <p className="t-meta border-b border-rule px-4 py-3 text-ink" aria-live="polite">
           Round {scores.length + (done ? 0 : 1)} · {step}
         </p>
         <div className="grid gap-px bg-rule md:grid-cols-2">
           <div className="min-w-0 bg-paper-2 p-4">
             <p className="t-meta text-ink">Pie · angle and area</p>
-            <p className="t-meta mt-1 text-ink-3">
-              slices clockwise from twelve o&apos;clock
-            </p>
-            <canvas
-              ref={pieRef}
-              role="img"
-              aria-label={pieLabel}
-              className="mt-3 block h-[clamp(15rem,34vw,20rem)] w-full"
-            />
+            <p className="t-meta mt-1 text-ink-3">slices clockwise from twelve o&apos;clock</p>
+            <canvas ref={pieRef} role="img" aria-label={pieLabel} className="mt-3 block h-[clamp(15rem,34vw,20rem)] w-full" />
           </div>
           <div className="min-w-0 bg-paper-2 p-4">
-            <p className="t-meta text-ink">
-              Bars · length on a common baseline
-            </p>
-            <p className="t-meta mt-1 text-ink-3">
-              no value axis, so you judge rather than read
-            </p>
-            <canvas
-              ref={barRef}
-              role="img"
-              aria-label={barLabel}
-              className="mt-3 block h-[clamp(15rem,34vw,20rem)] w-full"
-            />
+            <p className="t-meta text-ink">Bars · length on a common baseline</p>
+            <p className="t-meta mt-1 text-ink-3">no value axis, so you judge rather than read</p>
+            <canvas ref={barRef} role="img" aria-label={barLabel} className="mt-3 block h-[clamp(15rem,34vw,20rem)] w-full" />
           </div>
         </div>
         <figcaption className="t-meta border-t border-rule px-4 py-3 text-ink-3">
-          The same sample values in both charts, each a percent of the largest
-          (hatched)
+          The same sample values in both charts, each a percent of the largest (hatched)
         </figcaption>
       </figure>
 
@@ -430,9 +331,7 @@ export default function Build() {
                 value={pieGuess[i]!}
                 min={0}
                 max={100}
-                onChange={(v) =>
-                  setPieGuess((g) => g.map((x, j) => (j === i ? v : x)))
-                }
+                onChange={(v) => setPieGuess((g) => g.map((x, j) => (j === i ? v : x)))}
               />
             ))}
             <Button onClick={lockPie}>Lock in, show the bars</Button>
@@ -447,9 +346,7 @@ export default function Build() {
                   value={barGuess[i]!}
                   min={0}
                   max={100}
-                  onChange={(v) =>
-                    setBarGuess((g) => g.map((x, j) => (j === i ? v : x)))
-                  }
+                  onChange={(v) => setBarGuess((g) => g.map((x, j) => (j === i ? v : x)))}
                 />
               ))}
               <Button onClick={check}>Check both</Button>
@@ -461,8 +358,7 @@ export default function Build() {
             <div className="overflow-x-auto">
               <table className="t-mono w-full min-w-[18rem] border-collapse text-left tabular-nums">
                 <caption className="t-meta pb-3 text-left text-ink-3">
-                  Each item, its true value and your guesses, in percent of{" "}
-                  {refLetter}
+                  Each item, its true value and your guesses, in percent of {refLetter}
                 </caption>
                 <thead>
                   <tr className="t-meta border-b border-(--rule-strong) text-ink-3">
@@ -489,17 +385,12 @@ export default function Build() {
                 <tbody>
                   {judged.map((i) => (
                     <tr key={i} className="border-b border-rule">
-                      <th
-                        scope="row"
-                        className="py-2 pr-3 font-normal text-ink"
-                      >
+                      <th scope="row" className="py-2 pr-3 font-normal text-ink">
                         {LETTERS[i]}
                       </th>
                       <td className="py-2 pr-3 text-ink">{round.values[i]}</td>
                       <td className="py-2 pr-3 text-ink-2">{pieGuess[i]}</td>
-                      <td className="py-2 pr-3 text-mark">
-                        {signed(pieErr[i]!)}
-                      </td>
+                      <td className="py-2 pr-3 text-mark">{signed(pieErr[i]!)}</td>
                       <td className="py-2 pr-3 text-ink-2">{barGuess[i]}</td>
                       <td className="py-2 text-mark">{signed(barErr[i]!)}</td>
                     </tr>
@@ -515,35 +406,19 @@ export default function Build() {
       </div>
 
       <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
-        <Readout
-          label="Pie, mean error"
-          value={last ? `${one(last.pie)} pts` : "after checking"}
-        />
-        <Readout
-          label="Bars, mean error"
-          value={last ? `${one(last.bars)} pts` : "after checking"}
-        />
-        <Readout
-          label="Log error, pie · bars"
-          value={
-            last
-              ? `${last.pieLog.toFixed(2)} · ${last.barsLog.toFixed(2)}`
-              : "after checking"
-          }
-        />
+        <Readout label="Pie, mean error" value={last ? `${one(last.pie)} pts` : "after checking"} />
+        <Readout label="Bars, mean error" value={last ? `${one(last.bars)} pts` : "after checking"} />
+        <Readout label="Log error, pie · bars" value={last ? `${last.pieLog.toFixed(2)} · ${last.barsLog.toFixed(2)}` : "after checking"} />
         <Readout
           label={`All rounds (${scores.length})`}
-          value={
-            total ? `${one(total.pie)} · ${one(total.bars)} pts` : "none yet"
-          }
+          value={total ? `${one(total.pie)} · ${one(total.bars)} pts` : "none yet"}
           live
         />
       </div>
 
       <Hint>
-        Errors are your guess minus the true value, in percentage points. The
-        log error is Cleveland and McGill&apos;s log2(|error| + 1/8), averaged:
-        lower is better, a perfect guess scores −3.
+        Errors are your guess minus the true value, in percentage points. The log error is Cleveland and McGill&apos;s
+        log2(|error| + 1/8), averaged: lower is better, a perfect guess scores −3.
       </Hint>
     </div>
   );
