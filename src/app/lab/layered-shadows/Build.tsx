@@ -20,7 +20,7 @@ const FAINT = 0.02;
 const DAY = {
   "--paper": "#f5f2ec",
   "--paper-2": "#ebe6dd",
-  "--ink-3": "#6e685f",
+  "--ink-3": "#625c54",
   "--rule": "rgb(28 27 25 / 0.14)",
   "--rule-strong": "rgb(28 27 25 / 0.32)",
   "--mark": "#a8402a",

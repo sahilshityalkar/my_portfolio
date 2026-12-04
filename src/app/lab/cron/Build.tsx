@@ -167,9 +167,13 @@ export default function Build() {
             setNow(Date.now());
           }}
         />
-        <Button pressed={from !== null} onClick={toggleFrom} disabled={!change && from === null}>
-          {change || from !== null ? "Start at the next clock change" : "No clock changes in this zone"}
-        </Button>
+        {change || from !== null ? (
+          <Button pressed={from !== null} onClick={toggleFrom}>
+            Start at the next clock change
+          </Button>
+        ) : (
+          <p className="t-meta self-center text-ink-3">No clock changes in this zone</p>
+        )}
       </Controls>
 
       <div className="border border-rule bg-paper-2">
@@ -195,7 +199,7 @@ export default function Build() {
                 <div key={f} className={`min-w-0 border-t pt-2 ${bad ? "border-mark" : "border-(--rule-strong)"}`}>
                   <p className={`t-mono truncate ${bad ? "text-mark" : "text-ink"}`}>{cron ? cron.fields[f].text : (text.trim().split(/\s+/)[ORDER.indexOf(f)] ?? "")}</p>
                   <p className="t-meta mt-1 text-ink-3">{LABEL[f]}</p>
-                  <p className="t-meta text-ink-3 opacity-80">
+                  <p className="t-meta text-ink-3">
                     {RANGE[f][0]} to {f === "dow" ? "7" : RANGE[f][1]}
                   </p>
                 </div>

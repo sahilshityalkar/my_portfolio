@@ -100,6 +100,9 @@ export function useCanvasSize(ref: RefObject<HTMLCanvasElement | null>, maxDpr =
     if (!canvas) return;
     const measure = () => {
       const r = canvas.getBoundingClientRect();
+      // a hidden canvas measures 0: keep the last size rather than draw into
+      // nothing (a radius worked out from 1 px goes negative and arc() throws)
+      if (r.width < 2 || r.height < 2) return;
       const dpr = Math.min(maxDpr, window.devicePixelRatio || 1);
       const w = Math.max(1, Math.round(r.width));
       const h = Math.max(1, Math.round(r.height));

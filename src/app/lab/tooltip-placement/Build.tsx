@@ -68,6 +68,8 @@ export default function Build() {
     const ro = new ResizeObserver(() => {
       const w = el.clientWidth;
       const h = el.clientHeight;
+      // hidden (a zero box): keep the last measurement
+      if (w < 2 || h < 2) return;
       setStageSize((s) => (s && s.w === w && s.h === h ? s : { w, h }));
       const tw = t.offsetWidth;
       const th = t.offsetHeight;

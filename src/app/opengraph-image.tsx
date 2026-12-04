@@ -9,7 +9,7 @@ export const contentType = "image/png";
 
 const PAPER = "#f5f2ec";
 const INK = "#1c1b19";
-const INK3 = "#6e685f";
+const INK3 = "#625c54";
 const MARK = "#a8402a";
 
 // Name block geometry, shared by the real type and its copy under the glass.

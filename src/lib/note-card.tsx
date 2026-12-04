@@ -8,7 +8,7 @@ export const cardSize = { width: 1200, height: 630 };
 const PAPER = "#f5f2ec";
 const INK = "#1c1b19";
 const INK2 = "#45413b";
-const INK3 = "#6e685f";
+const INK3 = "#625c54";
 const MARK = "#a8402a";
 
 /**

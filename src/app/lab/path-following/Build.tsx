@@ -57,6 +57,8 @@ function useBox(ref: RefObject<HTMLElement | null>) {
       if (!e) return;
       const w = Math.round(e.contentRect.width);
       const h = Math.round(e.contentRect.height);
+      // hidden (a zero box): keep the last measurement
+      if (w < 2 || h < 2) return;
       setBox((b) => (b && b.w === w && b.h === h ? b : { w, h }));
     });
     ro.observe(el);

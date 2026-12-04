@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, type ReactNode } from "react";
+import { useEffect, useId, useRef, type ReactNode } from "react";
 
 /**
  * The lab's controls, in the site's drafting hand: mono labels, hairline
@@ -10,6 +10,8 @@ import { useId, type ReactNode } from "react";
  */
 
 /** A row of controls under (or beside) the stage. Wraps on small screens. */
+const FOCUSABLE = 'button, input, select, textarea, a[href], [tabindex]:not([tabindex="-1"])';
+
 export function Controls({ children, label = "Controls" }: { children: ReactNode; label?: string }) {
   return (
     <div role="group" aria-label={label} className="flex flex-wrap items-end gap-x-6 gap-y-4">
@@ -78,10 +80,29 @@ export function Button({
   /** An accessible name when the visible text is a symbol. */
   label?: string;
 }) {
+  const ref = useRef<HTMLButtonElement>(null);
+  const hadFocus = useRef(false);
+  // A button that disables itself (Clear, a last step) would drop focus to
+  // the page; hand it to the nearest control in the experiment that still works.
+  useEffect(() => {
+    const el = ref.current;
+    if (!disabled || !el || !hadFocus.current) return;
+    hadFocus.current = false;
+    const scope = el.closest('[aria-label$="the experiment"]') ?? document.body;
+    const all = [...scope.querySelectorAll<HTMLElement>(FOCUSABLE)];
+    const i = all.indexOf(el);
+    const usable = (x: HTMLElement) => !(x as HTMLButtonElement).disabled && x.getClientRects().length > 0;
+    const next = [...all.slice(i + 1), ...all.slice(0, Math.max(0, i)).reverse()].find(usable);
+    next?.focus();
+  }, [disabled]);
   return (
     <button
+      ref={ref}
       type="button"
-      onClick={onClick}
+      onClick={() => {
+        hadFocus.current = document.activeElement === ref.current;
+        onClick();
+      }}
       aria-pressed={pressed}
       aria-label={label}
       disabled={disabled}

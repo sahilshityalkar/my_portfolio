@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import type { LabMeta } from "@/lab/types";
+import { inReadingOrder, labAnchor, type LabMeta } from "@/lab/types";
 import { builds } from "@/lab/registry";
 import { links, profile } from "@/content/profile";
-import { JsonLd, personId } from "@/lib/jsonld";
+import { JsonLd } from "@/lib/jsonld";
 
 /** Every experiment's page metadata, from its meta.ts. */
 export function labMetadata(m: LabMeta): Metadata {
@@ -28,9 +28,11 @@ const sourceHref = (slug: string) => (links.source ? `${links.source}/tree/main/
  * can do with it, the stage, then how it works and what it is made of.
  */
 export function LabPage({ meta, children }: { meta: LabMeta; children: ReactNode }) {
-  const i = builds.findIndex((b) => b.slug === meta.slug);
-  const prev = i > 0 ? builds[i - 1] : undefined;
-  const next = i >= 0 && i < builds.length - 1 ? builds[i + 1] : undefined;
+  // prev and next walk the lab in the order the index lists it
+  const order = inReadingOrder(builds);
+  const i = order.findIndex((b) => b.slug === meta.slug);
+  const prev = i > 0 ? order[i - 1] : undefined;
+  const next = i >= 0 && i < order.length - 1 ? order[i + 1] : undefined;
   const source = sourceHref(meta.slug);
 
   return (
@@ -42,7 +44,8 @@ export function LabPage({ meta, children }: { meta: LabMeta; children: ReactNode
           description: meta.summary,
           url: `${profile.siteUrl}/lab/${meta.slug}`,
           dateCreated: meta.added,
-          author: { "@type": "Person", "@id": personId, name: profile.name, url: profile.siteUrl },
+          // no author: who made the lab is the owner's to state (PLACEHOLDERS.md)
+          isPartOf: { "@type": "WebSite", name: profile.name, url: profile.siteUrl },
         }}
       />
       <nav aria-label="Breadcrumb" className="t-meta flex flex-wrap gap-x-3 text-ink-3">
@@ -50,7 +53,9 @@ export function LabPage({ meta, children }: { meta: LabMeta; children: ReactNode
           ← Lab
         </Link>
         <span aria-hidden="true">/</span>
-        <span>{meta.category}</span>
+        <Link href={`/lab#${labAnchor(meta.category)}`} className="link-draw hover:text-ink">
+          {meta.category}
+        </Link>
       </nav>
 
       <header className="mt-8">
@@ -60,10 +65,15 @@ export function LabPage({ meta, children }: { meta: LabMeta; children: ReactNode
       </header>
 
       <section aria-label={`${meta.title}: the experiment`} className="mt-10">
-        <p className="t-meta hidden border border-rule bg-paper-2 p-6 text-ink-3 [html:not(.js)_&]:block">
-          This experiment runs in the browser and needs JavaScript.
-        </p>
-        <div className="[html:not(.js)_&]:hidden">{children}</div>
+        {/* only with scripting off: the .js class can also be lifted by the boot
+            script's failsafe while a slow chunk loads, and the stage must stay */}
+        <noscript>
+          <style>{"[data-lab-stage]{display:none}"}</style>
+          <p className="t-meta border border-rule bg-paper-2 p-6 text-ink-3">
+            This experiment runs in the browser and needs JavaScript.
+          </p>
+        </noscript>
+        <div data-lab-stage="">{children}</div>
       </section>
 
       <div className="grid-12 mt-14 gap-y-10 border-t border-rule pt-10">

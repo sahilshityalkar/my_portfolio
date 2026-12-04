@@ -87,6 +87,8 @@ function useBox(ref: RefObject<Element | null>) {
     if (!el) return;
     const ro = new ResizeObserver(([e]) => {
       const r = e!.contentRect;
+      // hidden (a zero box): keep the last measurement
+      if (r.width < 2 || r.height < 2) return;
       setBox((b) => (b && b.w === r.width && b.h === r.height ? b : { w: r.width, h: r.height }));
     });
     ro.observe(el);

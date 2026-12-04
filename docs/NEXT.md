@@ -123,3 +123,28 @@ In priority order (details in PLACEHOLDERS.md):
 Known, deliberately left: 320x568 phones do not show the Work rule on the
 first screen. Case pages print on their own (two to three A4 pages, plates
 drawn, draft sections left out), but the résumé is the home page.
+
+## Lab review, 4 December (QA and hiring panel)
+
+Fixed: a hidden stage no longer crashes four canvases or floods five SVG
+experiments with NaN (the canvas-size hook and each SVG measure ignore a
+zero box); the no-JS note shows only with scripting off (noscript), not
+when the boot failsafe lifts `.js` during a slow load; a button that
+disables itself hands focus on instead of dropping it; `--ink-3` darkened
+to pass 4.5:1 on every panel in both themes; prev/next follows the index's
+subject order (Interface first) and the breadcrumb subject links back; a
+"Start here" six on /lab; the repeated "decision worth noticing" opener
+rewritten in 38 notes; Springs opens on the per-frame comparison with a
+stiff spring and a drift readout; Glass fits phones; home summaries match
+the experiment pages; the lab JSON-LD no longer names an author.
+
+Left, none of which needs the owner:
+1. hatching: a 190 to 240 ms long task on load (geometry, shading and
+   hatching recomputed in render); move it to a worker or split it.
+2. Tap targets under 24 px on phones: least-squares points (20), the
+   contours probe (16), json-explorer's text buttons (15 tall).
+
+Needs the owner: whether to say the lab was built by AI agents and
+reviewed; a public repo so `links.source` shows each experiment's source;
+first-person notes on the Start here six, in your own words.
+

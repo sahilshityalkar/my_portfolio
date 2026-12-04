@@ -43,8 +43,9 @@ JSX, not in canvas text, not in comments (the test fails on them). Use a
 comma, a colon, "to" for ranges ("45 to 75"), or a middle dot. No hype, no
 "blazing", no "seamless", no exclamation marks. `summary`: one plain
 sentence, what the visitor can do. `notes`: two to four short paragraphs,
-how it works and the one decision worth noticing, written so an engineer
-learns something. State only things that are true of the code. Never claim
+how it works and the one choice that shapes it, written so an engineer
+learns something. Vary the wording: no stock openers repeated across
+experiments (an early batch said "The decision worth noticing" 39 times). State only things that are true of the code. Never claim
 anything about the author (years, employers, clients, numbers). Sample data
 is called sample data on the page.
 

@@ -94,6 +94,8 @@ export default function Build() {
     const measure = () => {
       raf = 0;
       const o = st.getBoundingClientRect();
+      // hidden (a zero box): keep the last measurement
+      if (o.width < 2 || o.height < 2) return;
       const size = parseFloat(getComputedStyle(vis).fontSize) || fs;
       const rOn = rects(on, o, range);
       const rOff = rects(off, o, range);

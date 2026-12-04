@@ -13,7 +13,7 @@ const PRESETS = [
   { value: "orange-black", label: "Black on the same orange", text: "#000000", bg: "#f06d1f" },
   { value: "site-day", label: "This site: ink on paper", text: "#1c1b19", bg: "#f5f2ec" },
   { value: "site-pencil", label: "This site: pencil on paper", text: "#a8402a", bg: "#f5f2ec" },
-  { value: "site-night", label: "This site: faint labels at night", text: "#91897c", bg: "#11100f" },
+  { value: "site-night", label: "This site: faint labels at night", text: "#9a9285", bg: "#11100f" },
 ] as const;
 type PresetKey = (typeof PRESETS)[number]["value"] | "custom";
 const presetOptions = [...PRESETS.map((p) => ({ value: p.value as PresetKey, label: p.label })), { value: "custom" as PresetKey, label: "Your own colours" }];
