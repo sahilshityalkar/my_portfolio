@@ -5,10 +5,12 @@ import { Controls, Hint, Readout, Select, Slider } from "@/lab/ui";
 import { benford, fit, NMAX, pc, pp, sequences, type Fit, type Seq, type SeqId } from "./seq";
 
 const DIGITS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
-const TOP = 0.35; // the panels' vertical scale: 0 to 35%
+const RULER_H = 130;
+/** The panels' shared vertical scale: 0 to 35%, raised in 5% steps when a small sample piles more onto one digit. */
+const topFor = (fits: Fit[]) => Math.max(0.35, Math.ceil(Math.max(...fits.flatMap((f) => f.share)) * 20 - 1e-9) / 20);
 
 /** One small multiple: the observed share of each leading digit as bars, Benford's share as vermilion ticks. */
-function Panel({ seq, f, n, w, selected, onPick }: { seq: Seq; f: Fit; n: number; w: number; selected: boolean; onPick: () => void }) {
+function Panel({ seq, f, n, w, top: TOP, selected, onPick }: { seq: Seq; f: Fit; n: number; w: number; top: number; selected: boolean; onPick: () => void }) {
   const h = 170;
   const pad = { l: 30, r: 6, t: 14, b: 20 };
   const pw = Math.max(1, w - pad.l - pad.r);
@@ -19,7 +21,7 @@ function Panel({ seq, f, n, w, selected, onPick }: { seq: Seq; f: Fit; n: number
   const bar = Math.max(3, band * 0.56);
   const label = `${seq.name}, first ${n} terms. Share with each leading digit 1 to 9: ${DIGITS.map((d) => pc(f.share[d]!)).join(", ")}. Benford's law predicts ${DIGITS.map((d) => pc(benford(d))).join(", ")}. Mean absolute deviation ${(f.mad * 100).toFixed(2)} percentage points: ${f.verdict.toLowerCase()}.`;
   return (
-    <div onClick={onPick} className={`border bg-paper-2 ${selected ? "border-mark" : "border-rule"}`}>
+    <div onClick={onPick} className={`cursor-pointer border bg-paper-2 ${selected ? "border-mark" : "border-rule"}`}>
       <div className="flex items-baseline justify-between gap-3 border-b border-rule px-3 py-2">
         <h3 className={`font-serif text-lg leading-tight ${selected ? "text-mark" : "text-ink"}`}>{seq.name}</h3>
         <span className="t-meta whitespace-nowrap tabular-nums text-ink-3">MAD {(f.mad * 100).toFixed(2)} pp</span>
@@ -27,11 +29,11 @@ function Panel({ seq, f, n, w, selected, onPick }: { seq: Seq; f: Fit; n: number
       <p className="t-meta px-3 pt-2 text-ink-3">{seq.terms}</p>
       {w > 0 ? (
         <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} role="img" aria-label={label} className="block">
-          {[0, 0.1, 0.2, 0.3].map((v) => (
+          {[0, 0.1, 0.2, 0.3, 0.4].filter((v) => v <= TOP + 1e-9).map((v) => (
             <g key={v}>
               <line x1={pad.l} x2={pad.l + pw} y1={Math.round(Y(v)) + 0.5} y2={Math.round(Y(v)) + 0.5} stroke={v ? "var(--rule)" : "var(--rule-strong)"} />
               <text x={pad.l - 5} y={Y(v) + 3.5} textAnchor="end" fill="var(--ink-3)" className="font-mono text-[10px]">
-                {v * 100}%
+                {Math.round(v * 100)}%
               </text>
             </g>
           ))}
@@ -66,8 +68,8 @@ function Panel({ seq, f, n, w, selected, onPick }: { seq: Seq; f: Fit; n: number
 }
 
 /** A log ruler from 1 to 10: each digit owns log10(d + 1) minus log10(d) of it, and every term is a tick at its mantissa. */
-function Ruler({ seq, n, w }: { seq: Seq; n: number; w: number }) {
-  const h = 104;
+function Ruler({ seq, f, n, w }: { seq: Seq; f: Fit; n: number; w: number }) {
+  const h = RULER_H;
   const pad = { l: 10, r: 10 };
   const pw = Math.max(1, w - pad.l - pad.r);
   const X = (m: number) => pad.l + Math.log10(m) * pw;
@@ -78,7 +80,7 @@ function Ruler({ seq, n, w }: { seq: Seq; n: number; w: number }) {
     const x = Math.round(X(seq.mantissas[i]!) * 2) / 2;
     ticks += `M${x} ${y0}V${y1}`;
   }
-  const inOne = seq.digits.slice(0, n).filter((d) => d === 1).length / n;
+  const inOne = f.share[1]!;
   return (
     <svg
       width={w}
@@ -96,9 +98,14 @@ function Ruler({ seq, n, w }: { seq: Seq; n: number; w: number }) {
           <g key={d}>
             {d % 2 ? <rect x={a} y={y0} width={b - a} height={y1 - y0} fill="var(--mark-soft)" /> : null}
             {wide || d === 1 ? (
-              <text x={(a + b) / 2} y={y0 - 8} textAnchor="middle" fill="var(--mark)" className="font-mono text-[10px]">
-                {(benford(d) * 100).toFixed(1)}
-              </text>
+              <>
+                <text x={(a + b) / 2} y={y0 - 8} textAnchor="middle" fill="var(--mark)" className="font-mono text-[10px]">
+                  {(benford(d) * 100).toFixed(1)}
+                </text>
+                <text x={(a + b) / 2} y={y1 + 40} textAnchor="middle" fill="var(--ink)" className="font-mono text-[10px]">
+                  {(f.share[d]! * 100).toFixed(1)}
+                </text>
+              </>
             ) : null}
           </g>
         );
@@ -123,6 +130,9 @@ function Ruler({ seq, n, w }: { seq: Seq; n: number; w: number }) {
       <text x={pad.l} y={y0 - 22} textAnchor="start" fill="var(--ink-3)" className="font-mono text-[9px] uppercase tracking-wider">
         Benford: % of the ruler each digit owns
       </text>
+      <text x={pad.l} y={y1 + 54} textAnchor="start" fill="var(--ink-3)" className="font-mono text-[9px] uppercase tracking-wider">
+        % of the {n} ticks in each stretch
+      </text>
     </svg>
   );
 }
@@ -132,6 +142,7 @@ export default function Build() {
   const [n, setN] = useState(NMAX);
   const [pick, setPick] = useState<SeqId>("pow2");
   const fits = useMemo(() => all.map((s) => fit(s, n)), [all, n]);
+  const top = topFor(fits);
   const [w, setW] = useState(0);
   const [rw, setRw] = useState(0);
 
@@ -160,7 +171,7 @@ export default function Build() {
     <div className="space-y-8">
       <div ref={grid} className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {all.map((q, k) => (
-          <Panel key={q.id} seq={q} f={fits[k]!} n={n} w={w} selected={q.id === pick} onPick={() => setPick(q.id)} />
+          <Panel key={q.id} seq={q} f={fits[k]!} n={n} w={w} top={top} selected={q.id === pick} onPick={() => setPick(q.id)} />
         ))}
       </div>
       <p className="t-meta flex flex-wrap items-center gap-x-5 gap-y-1 text-ink-3">
@@ -186,7 +197,7 @@ export default function Build() {
 
       <figure className="border border-rule bg-paper-2">
         <div className="px-4 pt-3 sm:px-5">
-          <div ref={ruler}>{rw > 0 ? <Ruler seq={s} n={n} w={rw} /> : <div style={{ height: 104 }} />}</div>
+          <div ref={ruler}>{rw > 0 ? <Ruler seq={s} f={f} n={n} w={rw} /> : <div style={{ height: RULER_H }} />}</div>
         </div>
         <figcaption className="t-meta border-t border-rule px-4 py-3 text-ink-3 sm:px-5">
           {s.name}: each tick is one term scaled into 1 to 10, placed on a log ruler. Digit d owns log10(d + 1) minus log10(d) of the ruler.

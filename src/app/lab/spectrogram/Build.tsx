@@ -34,12 +34,18 @@ function dims(w: number, h: number) {
   return { cols: clamp(Math.round(p.w), 120, 640), rows: clamp(Math.round(p.h), 100, 480) };
 }
 
+const stillKey = (cols: number, rows: number, axis: Axis, n: number) => `${cols}x${rows} ${axis} ${n}`;
+
+/** FFTs per column of the still picture: enough that windows sit at most a quarter window apart. */
+const perColumn = (cols: number, n: number) => Math.max(1, Math.ceil((DURATION * RATE) / cols / (n / 4)));
+
 export default function Build() {
   const [n, setN] = useState<Size>(2048);
   const [axis, setAxis] = useState<Axis>("linear");
   const [mode, setMode] = useState<Mode>("still");
   const [rate, setRate] = useState(RATE);
-  const [busy, setBusy] = useState(false);
+  // the settings of the last finished still picture; anything else is still being computed
+  const [finished, setFinished] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const [support, setSupport] = useState<{ audio: boolean; mic: boolean } | null>(null);
   const [peak, setPeak] = useState<{ f: number; db: number } | null>(null);
@@ -55,6 +61,8 @@ export default function Build() {
   const peakRef = useRef<number | null>(null);
   const frames = useRef(0);
 
+  const still = size ? dims(size.w, size.h) : null;
+  const busy = mode === "still" && (!still || finished !== stillKey(still.cols, still.rows, axis, n));
   const view: View = mode === "still" ? "clip" : reduced ? "wipe" : "scroll";
   const blurs = useMemo(() => blur(n, rate), [n, rate]);
   const pair = useMemo(() => tonePair(n), [n]);
@@ -91,27 +99,42 @@ export default function Build() {
     if (grid.current) paintSheet(sheet.current, grid.current, lut.current);
   }, [tokens]);
 
-  // the still picture: the whole sample clip, one Blackman-windowed FFT per column, a few columns per frame
+  // the still picture: the whole sample clip, Blackman-windowed FFTs across each column, a few columns per frame
   useEffect(() => {
     if (mode !== "still" || !size) return;
     const { cols, rows } = dims(size.w, size.h);
+    const job = stillKey(cols, rows, axis, n);
     const next: Grid = { cols, rows, levels: new Uint8Array(cols * rows), head: 0, axis };
     const map = rowBins(rows, axis, n, RATE);
     const clip = getClip();
     const a = new Float32Array(n / 2 + 1);
     const b = new Float32Array(n / 2 + 1);
-    const centre = (c: number) => Math.round(((c + 0.5) / cols) * DURATION * RATE);
-    let c = 0;
+    // a column spans more samples than a small window holds: take several windows, at most a quarter of a
+    // window apart, and keep each bin's loudest, so a click between two column centres is not lost
+    const span = (DURATION * RATE) / cols;
+    const per = perColumn(cols, n);
+    const jobs = cols * per;
+    const centre = (j: number) => Math.round(Math.floor(j / per) * span + ((j % per) + 0.5) * (span / per));
+    const acc = new Float32Array(n / 2 + 1).fill(-Infinity);
+    const take = (db: Float32Array, j: number) => {
+      for (let k = 0; k < acc.length; k++) if (db[k]! > acc[k]!) acc[k] = db[k]!;
+      if (j % per === per - 1) {
+        column(acc, map, next.levels, Math.floor(j / per) * rows);
+        acc.fill(-Infinity);
+      }
+    };
+    let j = 0;
     let raf = 0;
     const step = () => {
       const t0 = performance.now();
-      while (c < cols && performance.now() - t0 < 10) {
-        const two = c + 1 < cols;
-        spectraAt(clip, [centre(c), two ? centre(c + 1) : null], n, a, two ? b : null);
-        column(a, map, next.levels, c * rows);
-        if (two) column(b, map, next.levels, (c + 1) * rows);
-        c += two ? 2 : 1;
+      while (j < jobs && performance.now() - t0 < 10) {
+        const two = j + 1 < jobs;
+        spectraAt(clip, [centre(j), two ? centre(j + 1) : null], n, a, two ? b : null);
+        take(a, j);
+        if (two) take(b, j + 1);
+        j += two ? 2 : 1;
       }
+      const c = Math.floor(j / per);
       const done = c >= cols;
       // progress is drawn column by column, unless motion is reduced: then only the finished picture
       if (done || !reduced) {
@@ -119,7 +142,7 @@ export default function Build() {
         sheet.current ??= document.createElement("canvas");
         if (lut.current) paintSheet(sheet.current, next, lut.current);
       }
-      setBusy(!done);
+      if (done) setFinished(job);
       if (!done) raf = requestAnimationFrame(step);
     };
     raf = requestAnimationFrame(step);
@@ -217,6 +240,8 @@ export default function Build() {
     e.start = e.ctx.currentTime;
     e.written = 0;
     frames.current = 0;
+    // the still picture is computed afresh when live mode ends
+    setFinished(null);
     peakRef.current = null;
     setPeak(null);
     setRate(e.ctx.sampleRate);
@@ -320,11 +345,13 @@ export default function Build() {
       ? `Spectrogram of the sample clip, 0 to ${DURATION} seconds across, ${axisWords}, darker is louder. FFT size ${n}. A sweep rises from 100 Hz to 11 kHz, three clicks run from bottom to top, and the two tones at 3000 and 3300 Hz ${pair.resolved ? "show as two lines" : "blur into one band"}.`
       : `Live spectrogram of ${mode === "mic" ? "your microphone" : "the sample clip as it plays"}, the last ${DURATION} seconds, ${axisWords}. FFT size ${n}.${peak ? ` Loudest now ${hz(peak.f)}.` : ""}`;
 
+  const cols = still?.cols ?? 0;
+  const hop = cols ? { s: DURATION / cols / perColumn(cols, n), per: perColumn(cols, n) } : null;
   const caption =
     mode === "still"
       ? busy
         ? `Computing ${n}-point spectra of the sample clip`
-        : `Sample clip: ${DURATION} seconds at ${RATE / 1000} kHz, computed here with the AnalyserNode's recipe, one FFT per column. Darker is louder.`
+        : `Sample clip: ${DURATION} seconds at ${RATE / 1000} kHz, computed here with the AnalyserNode's recipe, ${hop ? `an FFT every ${ms(hop.s)}${hop.per > 1 ? `, the loudest of ${hop.per} kept in each column` : ""}` : "FFTs across each column"}. Darker is louder.`
       : `Live: ${mode === "mic" ? "your microphone (stays on this device)" : "the sample clip, playing"}, an AnalyserNode at ${(rate / 1000).toFixed(1)} kHz${peak ? `, loudest now ${hz(peak.f)} at ${MINUS}${Math.abs(Math.round(peak.db))} dB` : ""}`;
 
   return (

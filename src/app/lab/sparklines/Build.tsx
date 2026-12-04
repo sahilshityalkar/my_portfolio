@@ -15,6 +15,37 @@ const H = 40; // the line's height in CSS pixels, about two lines of text
 const PX = 5; // room at the ends for the dots
 const PY = 6;
 
+const LH = 11; // the cursor label's box height
+
+/** The line's y at a horizontal position, interpolated between days. */
+function lineAt(values: number[], x: number, X: (i: number) => number) {
+  const step = X(1) - X(0) || 1;
+  const t = Math.max(0, Math.min(DAYS - 1, (x - X(0)) / step));
+  const i = Math.min(DAYS - 2, Math.floor(t));
+  return values[i]! + (values[i + 1]! - values[i]!) * (t - i);
+}
+
+/**
+ * Where the cursor's value label sits: right or left of the cursor, at the
+ * top or the bottom of the row, whichever the line crosses least (sampled
+ * every pixel across the label's box). Ties keep the earlier, more usual spot.
+ */
+function place(cx: number, lw: number, w: number, yAt: (x: number) => number) {
+  const xs = [cx + 4, cx - 4 - lw].filter((x) => x >= 0 && x + lw <= w);
+  if (!xs.length) xs.push(Math.max(0, Math.min(w - lw, cx + 4)));
+  let best = { x: xs[0]!, y: 0, hits: Infinity };
+  for (const x of xs)
+    for (const y of [0, H - LH]) {
+      let hits = 0;
+      for (let px = x; px <= x + lw; px++) {
+        const ly = yAt(px);
+        if (ly >= y - 1.5 && ly <= y + LH + 1.5) hits++;
+      }
+      if (hits < best.hits) best = { x, y, hits };
+    }
+  return best;
+}
+
 type Row = { name: string; values: number[]; st: Stats; text: string };
 
 export default function Build() {
@@ -94,10 +125,9 @@ export default function Build() {
             );
             const cx = day === null ? 0 : X(day);
             const label = day === null ? "" : fmt(r.values[day]!);
-            const leftSide = cx > w - 60;
-            // the value sits in whichever half of the row the line is not in at that day
-            const low = day !== null && Y(r.values[day]!) < H / 2;
-            const ty = low ? H - 2 : 9;
+            const lw = label.length * 6.2 + 4;
+            // the value label goes in whichever corner beside the cursor the line crosses least
+            const spot = day === null ? null : place(cx, lw, w, (x) => Y(lineAt(r.values, x, X)));
             return (
               <li key={r.name} className={`grid grid-cols-4 items-center gap-x-4 gap-y-1.5 py-3 sm:gap-y-0 sm:py-2 ${cols}`}>
                 <span className={`col-span-3 font-serif text-lg leading-tight sm:col-span-1 ${i === active ? "text-mark" : "text-ink"}`}>{r.name}</span>
@@ -112,7 +142,11 @@ export default function Build() {
                   aria-valuetext={`Day ${shown + 1} of ${DAYS}: ${fmt(r.values[shown]!)} visits`}
                   aria-describedby={descId}
                   onKeyDown={(e) => onKey(e, i)}
-                  onFocus={() => setActive(i)}
+                  onFocus={() => {
+                    setActive(i);
+                    // show the cursor where the keys will start, so focus has something to point at
+                    setDay((d) => d ?? DAYS - 1);
+                  }}
                   onPointerMove={(e) => {
                     setActive(i);
                     setDay(dayAt(e));
@@ -135,8 +169,8 @@ export default function Build() {
                         <g>
                           <line x1={Math.round(cx) + 0.5} x2={Math.round(cx) + 0.5} y1={0} y2={H} stroke="var(--rule-strong)" strokeWidth={1} />
                           <circle cx={cx} cy={Y(r.values[day]!)} r={3.5} fill="none" stroke="var(--ink)" strokeWidth={1} />
-                          <rect x={leftSide ? cx - 6 - label.length * 6.2 : cx + 4} y={ty - 9} width={label.length * 6.2 + 4} height={11} fill="var(--paper-2)" />
-                          <text x={leftSide ? cx - 4 : cx + 6} y={ty} textAnchor={leftSide ? "end" : "start"} fill="var(--ink)" className="font-mono text-[10px]">
+                          <rect x={spot!.x} y={spot!.y} width={lw} height={LH} fill="var(--paper-2)" fillOpacity={0.85} />
+                          <text x={spot!.x + 2} y={spot!.y + 9} fill="var(--ink)" className="font-mono text-[10px]">
                             {label}
                           </text>
                         </g>
