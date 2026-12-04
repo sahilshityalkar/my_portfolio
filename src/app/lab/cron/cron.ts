@@ -68,11 +68,11 @@ function value(name: FieldName, tok: string): number {
   if (name === "dow" && DAY3.includes(up)) return DAY3.indexOf(up);
   if (!/^\d+$/.test(tok)) {
     if (/^\d*[LW]$|#|^L/i.test(tok) && (name === "dom" || name === "dow"))
-      throw new Bad(name, `${tok} uses L, W or #, which are Quartz extensions, not standard cron`);
+      throw new Bad(name, `${tok}: L, W and # are Quartz extensions, not standard cron`);
     if (/^[A-Za-z]+$/.test(tok)) {
       if (name === "month") throw new Bad(name, `${tok} is not a month: use 1 to 12 or JAN to DEC`);
       if (name === "dow") throw new Bad(name, `${tok} is not a day: use 0 to 7 or SUN to SAT`);
-      throw new Bad(name, `${LABEL[name]} takes numbers, not names`);
+      throw new Bad(name, `${tok} is not a number: use ${RANGE[name][0]} to ${RANGE[name][1]}`);
     }
     throw new Bad(name, `${tok} is not a number`);
   }
@@ -311,7 +311,9 @@ export type Skip = { wall: Wall; after: number };
  * trying each allowed hour and minute, for up to `years` years. Wall times
  * that a clock change skips are reported apart.
  */
-export function nextRuns(c: Cron, tz: string, now: number, count = 10, years = 8) {
+export const YEARS = 40;
+
+export function nextRuns(c: Cron, tz: string, now: number, count = 10, years = YEARS) {
   const runs: Run[] = [];
   const skips: Skip[] = [];
   const start = wallAt(now, tz);

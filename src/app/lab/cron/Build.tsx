@@ -15,6 +15,7 @@ import {
   offsetAt,
   offsetText,
   parseCron,
+  YEARS,
   type FieldName,
   type Run,
 } from "./cron";
@@ -44,6 +45,11 @@ const SHORT_MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep"
 const pad = (n: number) => String(n).padStart(2, "0");
 const dateText = (y: number, mo: number, d: number) => `${DAYS[new Date(Date.UTC(y, mo - 1, d)).getUTCDay()]!.slice(0, 3)} ${d} ${SHORT_MON[mo - 1]} ${y}`;
 
+/** A span of time in words; a span already past reads "ago". */
+function span(ms: number) {
+  return ms < 0 ? `${fromNow(-ms)} ago` : `in ${fromNow(ms)}`;
+}
+
 function fromNow(ms: number) {
   const m = Math.round(ms / 60000);
   if (m < 60) return `${m} min`;
@@ -51,7 +57,8 @@ function fromNow(ms: number) {
   if (h < 48) return `${h} h ${m % 60} min`;
   const d = Math.floor(h / 24);
   if (d < 60) return `${d} d ${h % 24} h`;
-  return `${Math.round(d / 30.44)} months`;
+  if (d < 730) return `${Math.round(d / 30.44)} months`;
+  return `${(d / 365.25).toFixed(1)} years`;
 }
 
 /** Tick labels under each strip: [value, label, shown on phones too]. */
@@ -239,7 +246,7 @@ export default function Build() {
               const at = sel ? runValue(f, sel) : null;
               const on = new Set(field.values);
               return (
-                <div key={f} className="grid gap-x-4 gap-y-1.5 sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:items-start">
+                <div key={f} className="grid gap-x-4 gap-y-1.5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:items-start">
                   <p className="t-meta flex items-baseline justify-between gap-3 text-ink-3 sm:block">
                     <span>{LABEL[f]}</span>
                     <span className="text-ink sm:ml-2">
@@ -279,7 +286,8 @@ export default function Build() {
         <div className="p-4 sm:p-5">
           <div className="t-meta flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <p className="text-ink-3">
-              Next ten runs{zone ? ` · ${zone}` : ""}
+              {runs.length && runs.length < 10 ? `Only ${runs.length} ${runs.length === 1 ? "run" : "runs"} in the next ${YEARS} years` : "Next ten runs"}
+              {zone ? ` · ${zone}` : ""}
               {from !== null ? " · from two days before the next clock change" : ""}
             </p>
             {from !== null && changeLine ? <p className="text-mark">{changeLine}</p> : null}
@@ -289,7 +297,7 @@ export default function Build() {
           ) : start === null || !zone ? (
             <p className="t-meta mt-4 text-ink-3">Reading your clock</p>
           ) : !runs.length ? (
-            <p className="t-meta mt-4 text-mark">{nope ? `Never runs: ${nope}` : "No run in the next eight years"}</p>
+            <p className="t-meta mt-4 text-mark">{nope ? `Never runs: ${nope}` : `No run in the next ${YEARS} years`}</p>
           ) : (
             <ol className="mt-3" aria-label="Next runs">
               {runs.map((r, k) => (
@@ -312,7 +320,7 @@ export default function Build() {
                     </span>
                     <span className="hidden text-ink-3 sm:inline">{offsetText(r.offset)}</span>
                     <span className="col-span-2 col-start-2 text-[0.75rem] text-ink-3 sm:col-span-1 sm:col-start-auto sm:text-[0.8125rem]">
-                      in {fromNow(r.t - (now ?? start))}
+                      {span(r.t - (now ?? start))}
                       {r.repeat ? <span className="text-mark"> · {r.repeat === 1 ? "first" : "second"} pass of a repeated hour</span> : null}
                       <span className="sm:hidden"> · {offsetText(r.offset)}</span>
                     </span>
