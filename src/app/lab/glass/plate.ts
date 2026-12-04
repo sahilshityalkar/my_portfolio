@@ -91,8 +91,9 @@ export function paintPlate(canvas: HTMLCanvasElement, w: number, h: number, scal
   let size = 30;
   let set = fit(size);
   while (size > 15 && last(set) > h - pad) set = fit(--size);
-  // on a small stage the text runs on past the bottom edge, like a page under the glass
+  // on a small stage, set only the paragraphs that fit whole, so none ends mid-sentence at the edge
   ctx.fillStyle = t.ink;
-  for (const para of set) for (const l of para) if (l.y <= h - pad / 2) ctx.fillText(l.text, pad, l.y);
+  const whole = set.filter((para, i) => i === 0 || (para.at(-1)?.y ?? 0) <= h - pad / 2);
+  for (const para of whole) for (const l of para) if (l.y <= h - pad / 2) ctx.fillText(l.text, pad, l.y);
   return { tw, th };
 }

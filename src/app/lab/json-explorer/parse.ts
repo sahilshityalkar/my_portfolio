@@ -218,13 +218,15 @@ export function parse(text: string): Parsed {
       const children: JNode[] = [];
       const seen = new Map<string, JNode>();
       let bytes = 2;
+      // where the last comma stood: a trailing comma is reported there, not at the bracket
+      let comma = -1;
       if (text[i] === "}") {
         i++;
       } else {
         while (true) {
           ws();
           if (text[i] !== '"') {
-            if (text[i] === "}" && children.length) throw new Fail("A trailing comma before }: JSON allows none", i);
+            if (text[i] === "}" && children.length) throw new Fail("A trailing comma before }: JSON allows none", comma);
             if (text[i] === "'") throw new Fail("Property names take double quotes in JSON, not single quotes", i);
             if (text[i] !== undefined && /[A-Za-z_$]/.test(text[i]!)) throw new Fail("Property names must be in double quotes", i);
             notAValue("a property name in double quotes");
@@ -248,6 +250,7 @@ export function parse(text: string): Parsed {
           ws();
           if (text[i] === ",") {
             bytes += 1;
+            comma = i;
             i++;
             continue;
           }
@@ -268,12 +271,13 @@ export function parse(text: string): Parsed {
       ws();
       const children: JNode[] = [];
       let bytes = 2;
+      let comma = -1;
       if (text[i] === "]") {
         i++;
       } else {
         while (true) {
           ws();
-          if (text[i] === "]" && children.length) throw new Fail("A trailing comma before ]: JSON allows none", i);
+          if (text[i] === "]" && children.length) throw new Fail("A trailing comma before ]: JSON allows none", comma);
           if (text[i] === ",") throw new Fail("An empty slot: JSON arrays cannot skip a value", i);
           const child = value(children.length, [...path, children.length], depth + 1);
           children.push(child);
@@ -281,6 +285,7 @@ export function parse(text: string): Parsed {
           ws();
           if (text[i] === ",") {
             bytes += 1;
+            comma = i;
             i++;
             continue;
           }

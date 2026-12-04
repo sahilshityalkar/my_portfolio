@@ -6,7 +6,27 @@ import { profile } from "@/content/profile";
 import { JsonLd } from "@/lib/jsonld";
 import { labLede } from "./lede";
 
-const description = `Small experiments by ${profile.name} in motion, rendering, sound and layout. Each one is about a single idea and runs on the web platform alone.`;
+const description =
+  "A hundred small interactive experiments in interfaces, browser APIs, type and layout, motion, graphics, data and sound, each about a single idea and each explained.";
+
+/**
+ * A first look for someone with five minutes: the interface work a frontend
+ * team does every day, then layout and rendering. Every slug must exist.
+ */
+const startHere = ["optimistic-ui", "combobox", "command-palette", "blueprint", "kerning", "glass"];
+
+/** Subjects in the order a frontend reader is likely to care about them. */
+const order: (typeof categories)[number][] = [
+  "Interface",
+  "Browser",
+  "Type and layout",
+  "Motion",
+  "Tools",
+  "Data",
+  "Graphics",
+  "Sound",
+  "Algorithms",
+];
 const shareTitle = `Lab · ${profile.name}`;
 
 export const metadata: Metadata = {
@@ -18,9 +38,10 @@ export const metadata: Metadata = {
 };
 
 export default function LabIndex() {
-  const groups = categories
+  const groups = [...order, ...categories.filter((c) => !order.includes(c))]
     .map((c) => ({ category: c, items: builds.filter((b) => b.category === c) }))
     .filter((g) => g.items.length);
+  const picks = startHere.map((slug) => builds.find((b) => b.slug === slug)).filter((b) => b !== undefined);
 
   return (
     <div className="wrap pb-20 pt-[calc(var(--header-h)+3rem)]">
@@ -56,7 +77,30 @@ export default function LabIndex() {
         </nav>
       ) : null}
 
-      <div className="mt-12 space-y-14">
+      {picks.length ? (
+        <section aria-labelledby="start-title" className="mt-12">
+          <h2 id="start-title" className="t-meta border-b border-(--rule-strong) pb-3 text-ink">
+            Start here
+          </h2>
+          <ol className="grid gap-px border-b border-rule bg-rule sm:grid-cols-2 lg:grid-cols-3">
+            {picks.map((b) => (
+              <li key={b.slug} className="bg-paper">
+                <Link href={`/lab/${b.slug}`} className="group flex h-full flex-col gap-2 py-5 sm:px-5">
+                  <span className="t-meta text-ink-3">
+                    <span className="text-mark">{b.index}</span> · {b.category}
+                  </span>
+                  <span className="font-serif text-[1.5rem] leading-tight tracking-[-0.01em] text-ink transition-colors group-hover:text-mark">
+                    {b.title}
+                  </span>
+                  <span className="text-pretty text-ink-2">{b.summary}</span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ) : null}
+
+      <div className="mt-14 space-y-14">
         {groups.map((g) => (
           <section key={g.category} id={anchor(g.category)} aria-labelledby={`${anchor(g.category)}-title`} className="scroll-mt-[calc(var(--header-h)+1.5rem)]">
             <h2 id={`${anchor(g.category)}-title`} className="t-meta border-b border-(--rule-strong) pb-3 text-ink">
@@ -74,9 +118,9 @@ export default function LabIndex() {
                       <span className="block font-serif text-[1.35rem] leading-tight tracking-[-0.01em] text-ink transition-colors group-hover:text-mark">
                         {b.title}
                       </span>
-                      <span className="mt-1 block max-w-[60ch] text-pretty text-ink-2">{b.summary}</span>
+                      <span className="mt-1 line-clamp-2 max-w-[60ch] text-pretty text-ink-2 sm:line-clamp-none">{b.summary}</span>
                     </span>
-                    <span className="t-meta col-start-2 mt-2 text-ink-3 sm:col-start-3 sm:mt-1.5 sm:text-right">{b.tech}</span>
+                    <span className="t-meta col-start-2 mt-2 hidden text-ink-3 sm:col-start-3 sm:mt-1.5 sm:block sm:text-right">{b.tech}</span>
                   </Link>
                 </li>
               ))}

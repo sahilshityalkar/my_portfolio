@@ -292,7 +292,7 @@ export default function Build() {
                   >
                     Expand all
                   </button>
-                  <button type="button" className="t-meta text-ink-3 hover:text-ink" onClick={() => setOpened(new Map([["", true]]))}>
+                  <button type="button" className="t-meta text-ink-3 hover:text-ink" onClick={() => setOpened(new Map([...info!.byId.values()].filter((n) => n.children?.length).map((n) => [idOf(n), n.depth === 0])))}>
                     Collapse
                   </button>
                 </span>
@@ -425,7 +425,15 @@ export default function Build() {
             </dl>
             <p className="t-mono text-[0.75rem] text-ink-3">
               {bytesText(selected.bytes)}, {total ? ((selected.bytes / total) * 100).toFixed(1) : "0"}% of the document without whitespace
-              {selected.lossy ? `. JSON.parse reads ${selected.value} as ${selected.lossy}: a double holds every integer only up to 2^53, and nothing past about 1.8e308` : ""}
+              {selected.lossy
+                ? `. JSON.parse reads ${selected.value} as ${selected.lossy}: ${
+                    selected.lossy === "0"
+                      ? "a double holds nothing smaller than about 5e-324, so the number underflows"
+                      : selected.lossy.includes("Infinity")
+                        ? "a double holds nothing past about 1.8e308, so the number overflows"
+                        : "a double holds every integer only up to 2^53, and rounds past it"
+                  }`
+                : ""}
               {selected.shadowed ? ". A later key with the same name replaces this one: JSON.parse keeps only the last" : ""}
             </p>
           </div>

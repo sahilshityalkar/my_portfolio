@@ -136,20 +136,48 @@ All other visible text gets its line boxes drawn automatically.
 
 ## The lab
 
-Experiments live in a separate application at **lab.sahilshityalkar.com**,
-with its own repo and deploy. This site only features three of them. To
-change which ones, edit `src/content/lab.ts`: each entry has a title, a
-one-line summary, tech tags, a `slug` (opens `lab.sahilshityalkar.com/<slug>`)
-and a `preview` drawing (`glass`, `spring` or `blueprint`).
+The lab lives on this site at `/lab`: an index of 100 small experiments,
+each about a single idea and each on its own page at `/lab/<slug>`. They
+use the web platform and React only, with no other libraries.
 
-While `labLive` in `lab.ts` is `false` (the lab isn't deployed yet), the
-Lab section is left off the home page, and the nav, the ruler and the
-sheet numbers close up around it (`src/content/sections.ts`). Set it to
-`true` once the lab and each experiment's page are live: the section, its
-links and its nav entry return, numbered in place.
+Every experiment is a folder in `src/app/lab/<slug>/`:
 
-Later, the lab can publish an `experiments.json` feed and this list can be
-read from it at build time.
+| File | What it is |
+| --- | --- |
+| `meta.ts` | Title, index number, category, one-line summary, notes, controls, date added (`LabMeta` in `src/lab/types.ts`) |
+| `Build.tsx` | The experiment itself, a client component with no props |
+| `page.tsx`, `opengraph-image.tsx` | Generated; the same few lines for every experiment |
+
+Shared pieces are in `src/lab/kit.ts` (theme colours for canvases, reduced
+motion, canvas sizing, an animation loop that sleeps off screen, a seeded
+random generator) and `src/lab/ui.tsx` (sliders, buttons, selects,
+readouts). The page around each experiment is `src/components/lab/LabPage.tsx`.
+
+To add one, make the folder with `meta.ts` and `Build.tsx`, then run:
+
+```bash
+npm run lab:registry
+```
+
+It writes each folder's `page.tsx` and share image and the index of all
+experiments, `src/lab/registry.ts`. `npm test` fails if the registry is out
+of date, if an index or slug repeats, or if an experiment imports a package
+that is not in `package.json`. To check experiments in a browser (overflow
+at five widths in both themes, console errors, dashes, keyboard focus,
+reduced motion) against a running server:
+
+```bash
+node docs/tools/labcheck.cjs --base http://localhost:3000 halftone cron
+```
+
+The home page features three experiments, set in `src/content/lab.ts`
+(title, summary, tech, `slug`, and a `preview` drawing: `glass`, `spring`
+or `blueprint`). While `labLive` there is `false`, the Lab section is left
+off the home page and the nav, the ruler and the sheet numbers close up
+around it (`src/content/sections.ts`).
+
+How the 100 were planned, built and reviewed is in
+[docs/LAB-PLAN.md](docs/LAB-PLAN.md).
 
 ## Structure
 

@@ -110,7 +110,6 @@ function field(name: FieldName, text: string): Field {
       if (c !== undefined || !a || !b) throw new Bad(name, `${range} is not a range: write it as 1-5`);
       from = value(name, a);
       to = value(name, b);
-      if (name === "dow" && to === 7 && from > 0) to = 7;
       if (from > to) throw new Bad(name, `The range ${range} runs backwards: cron ranges do not wrap around`);
     } else {
       from = value(name, range!);
@@ -192,6 +191,12 @@ function partWords(f: FieldName, p: Part, unit: string) {
   const [lo, hi] = RANGE[f];
   const n = (v: number) => name(f, v);
   if (p.from === p.to) return n(p.from);
+  if ((f === "dow" || f === "month") && p.step > 1) {
+    // every 2nd day of the week or month reads better as the names themselves
+    const names: string[] = [];
+    for (let v = p.from; v <= p.to; v += p.step) if (!names.includes(n(v))) names.push(n(v));
+    return list(names, f === "dow" ? "or" : "and");
+  }
   const whole = p.from === lo && (p.to === hi || (f === "dow" && p.to === 7));
   if (p.step === 1) {
     if (whole) return `every ${unit}`;
@@ -215,17 +220,21 @@ export function describe(c: Cron): string {
     const last = `${pad(h.to)}:${pad(minute.values[minute.values.length - 1]!)}`;
     time = `${st === 1 ? "Every minute" : `Every ${st} minutes`} from ${first} through ${last}`;
   } else if (singles(minute) && isAll(hour)) {
-    time = `At minute ${list(minute.values.map(String))} of every hour`;
+    time = `At minute${minute.values.length > 1 ? "s" : ""} ${list(minute.values.map(String))} of every hour`;
   } else {
+    // lists and plain ranges of minutes read as "At minutes 0 and 30", "At minutes 1 through 5"
+    const plain = minute.parts.every((p) => p.step === 1 && !p.star);
     const m = isAll(minute)
       ? "Every minute"
       : minute.parts.length === 1 && minute.parts[0]!.star
         ? `Every ${minute.parts[0]!.step} minutes`
-        : singles(minute)
-          ? `At minute ${list(minute.values.map(String))}`
+        : plain
+          ? `At minute${minute.values.length > 1 ? "s" : ""} ${list(minute.parts.map((p) => (p.from === p.to ? String(p.from) : `${p.from} through ${p.to}`)))}`
           : `At minute ${list(minute.parts.map((p) => partWords("minute", p, "minute")))}`.replace("At minute every", "Every");
     const h = isAll(hour)
-      ? ""
+      ? plain
+        ? " of every hour"
+        : ""
       : singles(hour)
         ? ` past hour ${list(hour.values.map(String))}`
         : ` past ${list(hour.parts.map((p) => (p.from === p.to ? `hour ${p.from}` : partWords("hour", p, "hour"))))}`;
@@ -233,7 +242,7 @@ export function describe(c: Cron): string {
   }
   const domW = list(dom.parts.map((p) => partWords("dom", p, "day of the month")));
   const dowW = list(dow.parts.map((p) => partWords("dow", p, "day of the week")), "or");
-  const domP = domW.startsWith("every") ? domW : `day ${domW} of the month`;
+  const domP = domW.startsWith("every") ? domW : `day${dom.values.length > 1 ? "s" : ""} ${domW} of the month`;
   let day = "";
   const domAll = isAll(dom);
   const dowAll = isAll(dow);
@@ -331,15 +340,18 @@ export function nextRuns(c: Cron, tz: string, now: number, count = 10, years = Y
       for (const mi of minute.values) {
         if (runs.length >= count) break;
         const wall = { y, mo, d, h, mi };
-        if (k === 0 && (h < start.h || (h === start.h && mi <= start.mi))) continue;
+        // on the first day, a wall time at or before the clock now is past, except
+        // near a clock going back, where it can come round again: the instants decide
+        const past = k === 0 && (h < start.h || (h === start.h && mi <= start.mi));
+        if (past && (start.h - h) * 60 + start.mi - mi > 180) continue;
         const all = instantsOf(wall, tz);
         if (!all.length) {
-          skips.push({ wall, after: runs.length });
+          if (!past) skips.push({ wall, after: runs.length });
           continue;
         }
-        const ts = all.filter((t) => t > now);
-        ts.forEach((t, i) => {
-          if (runs.length < count) runs.push({ t, wall, offset: offsetAt(t, tz), why: { dom: why.dom, dow: why.dow }, repeat: ts.length > 1 ? ((i + 1) as 1 | 2) : undefined });
+        all.forEach((t, i) => {
+          if (t > now && runs.length < count)
+            runs.push({ t, wall, offset: offsetAt(t, tz), why: { dom: why.dom, dow: why.dow }, repeat: all.length > 1 ? ((i + 1) as 1 | 2) : undefined });
         });
       }
     }

@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import type { LabMeta } from "@/lab/types";
 import { builds } from "@/lab/registry";
 import { links, profile } from "@/content/profile";
-import { JsonLd, personId } from "@/lib/jsonld";
+import { JsonLd } from "@/lib/jsonld";
 
 /** Every experiment's page metadata, from its meta.ts. */
 export function labMetadata(m: LabMeta): Metadata {
@@ -42,7 +42,8 @@ export function LabPage({ meta, children }: { meta: LabMeta; children: ReactNode
           description: meta.summary,
           url: `${profile.siteUrl}/lab/${meta.slug}`,
           dateCreated: meta.added,
-          author: { "@type": "Person", "@id": personId, name: profile.name, url: profile.siteUrl },
+          // no author: who made the lab is the owner's to state (PLACEHOLDERS.md)
+          isPartOf: { "@type": "WebSite", name: profile.name, url: profile.siteUrl },
         }}
       />
       <nav aria-label="Breadcrumb" className="t-meta flex flex-wrap gap-x-3 text-ink-3">

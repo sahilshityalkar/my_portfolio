@@ -9,7 +9,7 @@ import { paintPlate, plateScale } from "./plate";
 import { drawSection } from "./section";
 
 /** The lens radius in CSS px for a stage of w by h. */
-const lensRadius = (w: number, h: number) => Math.round(Math.min(120, w * 0.3, h * 0.38));
+const lensRadius = (w: number, h: number) => Math.round(Math.min(120, w * 0.24, h * 0.38));
 
 /** A filled label in the site's tag style, kept inside the stage. */
 function tag(ctx: CanvasRenderingContext2D, text: string, x: number, y: number, w: number, h: number, fill: string, ink: string) {
@@ -27,7 +27,8 @@ export default function Build() {
   const [dispersion, setDispersion] = useState(1 / 30);
   const [construction, setConstruction] = useState(true);
   // the lens centre as a fraction of the stage, so a resize keeps it in place
-  const [pos, setPos] = useState({ x: 0.32, y: 0.36 });
+  // starts low enough that the lens clears the ruler and its label on a phone
+  const [pos, setPos] = useState({ x: 0.36, y: 0.52 });
   const [support, setSupport] = useState<"unknown" | "yes" | "no">("unknown");
   const [fonts, setFonts] = useState(0);
   const [generation, setGeneration] = useState(0);
@@ -235,7 +236,7 @@ export default function Build() {
           onPointerUp={onPointerUp}
           onPointerCancel={onPointerUp}
           onKeyDown={onKeyDown}
-          className={`relative h-[clamp(20rem,40vw,30rem)] w-full cursor-grab touch-none select-none active:cursor-grabbing ${support === "no" ? "hidden" : ""}`}
+          className={`relative h-[clamp(27rem,40vw,30rem)] w-full cursor-grab touch-none select-none active:cursor-grabbing ${support === "no" ? "hidden" : ""}`}
         >
           <canvas ref={glCanvas} className="absolute inset-0 block h-full w-full" aria-hidden="true" />
           <canvas ref={overlay} className="absolute inset-0 block h-full w-full" role="img" aria-label={label} />

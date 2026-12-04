@@ -336,7 +336,7 @@ export default function Build() {
       </div>
 
       <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
-        <Readout label="Next run" value={runs[0] && now !== null ? `in ${fromNow(runs[0].t - now)}` : "none"} />
+        <Readout label="Next run" value={runs[0] && now !== null ? span(runs[0].t - now) : "none"} />
         <Readout label="Shortest gap" value={gaps.length ? fromNow(Math.min(...gaps)) : "none"} />
         <Readout label="Longest gap" value={gaps.length ? fromNow(Math.max(...gaps)) : "none"} />
         <Readout label="Offset now" value={offsetNow === null ? "reading" : offsetText(offsetNow)} />

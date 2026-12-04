@@ -8,8 +8,12 @@ import { Button, Controls, Readout, Select, Slider } from "@/lab/ui";
 const DURATION = 1.6; // seconds plotted
 const RATES = [30, 60, 144] as const;
 
-type Preset = keyof typeof springs | "custom";
+/** Not used on the site: stiff enough that stepping once per frame visibly drifts. */
+const STIFF: Required<SpringConfig> = { stiffness: 600, damping: 24, mass: 1 };
+
+type Preset = keyof typeof springs | "stiff" | "custom";
 const presetOptions = [
+  { value: "stiff", label: "Stiff (not used on this site)" },
   { value: "aperture", label: "Aperture (the lens opening)" },
   { value: "glass", label: "Glass (following the pointer)" },
   { value: "flood", label: "Flood (lens to full screen)" },
@@ -57,15 +61,16 @@ function character(cfg: SpringConfig) {
 }
 
 export default function Build() {
-  const [preset, setPreset] = useState<Preset>("aperture");
-  const [cfg, setCfg] = useState<Required<SpringConfig>>({ ...springs.aperture, mass: 1 });
-  const [compare, setCompare] = useState(false);
+  const [preset, setPreset] = useState<Preset>("stiff");
+  const [cfg, setCfg] = useState<Required<SpringConfig>>(STIFF);
+  const [compare, setCompare] = useState(true);
   const tokens = useTokens();
   const reduced = useReducedMotion();
 
   const choose = (p: Preset) => {
     setPreset(p);
-    if (p !== "custom") setCfg({ ...springs[p], mass: springs[p].mass ?? 1 });
+    if (p === "stiff") setCfg(STIFF);
+    else if (p !== "custom") setCfg({ ...springs[p], mass: springs[p].mass ?? 1 });
   };
   const tune = (key: keyof SpringConfig, v: number) => {
     setPreset("custom");
@@ -74,6 +79,11 @@ export default function Build() {
 
   const zeta = cfg.damping / (2 * Math.sqrt(cfg.stiffness * cfg.mass));
   const { overshoot, settle } = useMemo(() => character(cfg), [cfg]);
+  // the overshoot a once-per-frame loop gets at each rate: the drift, as numbers
+  const perFrame = useMemo(
+    () => RATES.map((hz) => Math.max(0, Math.max(...frameTrace(cfg, hz)) - 1)),
+    [cfg],
+  );
 
   // the plot
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -250,11 +260,12 @@ export default function Build() {
         </Button>
       </Controls>
 
-      <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5">
         <Readout label="Damping ratio" value={zeta.toFixed(2)} />
         <Readout label="Character" value={zeta < 0.98 ? "Rings" : zeta <= 1.02 ? "Critical" : "Creeps"} />
         <Readout label="Overshoot" value={`${Math.round(overshoot * 100)}%`} />
         <Readout label="At rest after" value={`${settle.toFixed(2)} s`} />
+        <Readout label="Per frame, 30 · 60 · 144 Hz" value={perFrame.map((o) => `${Math.round(o * 100)}%`).join(" · ")} />
       </div>
 
       <div className="space-y-3">

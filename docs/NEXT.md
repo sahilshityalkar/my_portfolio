@@ -116,7 +116,8 @@ In priority order (details in PLACEHOLDERS.md):
 3. An in-app ReplyAI screenshot (inbox, replies, approval) to replace the
    marketing-page one in `public/work/replyai.png`.
 4. Confirm or remove the availability lines and the reply-time promise.
-5. Lab site at lab.sahilshityalkar.com (the section returns with `labLive`).
+5. Read the 100 lab experiments at /lab (built by AI agents and reviewed;
+   see PLACEHOLDERS.md) and decide whether to say how they were made.
 6. Deploy on Vercel and connect sahilshityalkar.com.
 
 Known, deliberately left: 320x568 phones do not show the Work rule on the

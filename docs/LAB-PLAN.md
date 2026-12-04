@@ -43,8 +43,9 @@ JSX, not in canvas text, not in comments (the test fails on them). Use a
 comma, a colon, "to" for ranges ("45 to 75"), or a middle dot. No hype, no
 "blazing", no "seamless", no exclamation marks. `summary`: one plain
 sentence, what the visitor can do. `notes`: two to four short paragraphs,
-how it works and the one decision worth noticing, written so an engineer
-learns something. State only things that are true of the code. Never claim
+how it works and the one choice that shapes it, written so an engineer
+learns something. Vary the wording: no stock openers repeated across
+experiments (an early batch said "The decision worth noticing" 39 times). State only things that are true of the code. Never claim
 anything about the author (years, employers, clients, numbers). Sample data
 is called sample data on the page.
 
@@ -161,10 +162,10 @@ Featured on the home page: 001 Glass, 002 Springs, 003 Blueprint.
 - [x] 033 de-casteljau · Bézier construction · The De Casteljau construction of a cubic curve at a t you slide; draggable points; arc length.
 - [x] 034 raymarching · Raymarching · A WebGL2 signed distance scene in ink on paper with outline shading; orbit by drag or keys; shadows on a switch.
 - [x] 035 dithering · Dithering · Threshold, ordered Bayer, Floyd and Steinberg, and Atkinson dithering on a generated picture or a file you choose (it stays on your device).
-- [ ] 036 halftone · Halftone · A halftone screen with angle and cell size over a generated picture or your own; export PNG.
+- [x] 036 halftone · Halftone · A halftone screen with angle and cell size over a generated picture or your own; export PNG.
 - [x] 037 spirograph · Spirograph · Ring and wheel teeth and pen offset; the curve draws itself; the greatest common divisor says how many laps it takes.
-- [ ] 038 moire · Moiré · Two line or circle gratings, one rotated or scaled; the fringes and the beat frequency that makes them.
-- [ ] 039 distance-fields · Distance fields · 2D signed distance shapes drawn as iso-lines; union, intersection and smooth union with a radius slider.
+- [x] 038 moire · Moiré · Two line or circle gratings, one rotated or scaled; the fringes and the beat frequency that makes them.
+- [x] 039 distance-fields · Distance fields · 2D signed distance shapes drawn as iso-lines; union, intersection and smooth union with a radius slider.
 - [x] 040 crisp-lines · Crisp lines · Why a 1px line blurs: lines at whole and half pixel offsets at your device pixel ratio, magnified.
 
 ### Sound
@@ -174,7 +175,7 @@ Featured on the home page: 001 Glass, 002 Springs, 003 Blueprint.
 - [x] 044 envelope · Envelope · An ADSR editor with draggable points; play a note and see the gain automation.
 - [x] 045 temperament · Temperament · Chords in equal temperament and just intonation; the beating between them drawn and heard.
 - [x] 046 hear-the-chart · Hear the chart · A line chart you can listen to: value as pitch, scrubbed with arrow keys; an accessible chart pattern.
-- [ ] 047 spectrogram · Spectrogram · A scrolling spectrogram of a built-in sweep or, if you allow it, your microphone; FFT size select.
+- [x] 047 spectrogram · Spectrogram · A scrolling spectrogram of a built-in sweep or, if you allow it, your microphone; FFT size select.
 - [x] 048 clock-drift · Clock drift · A setInterval metronome against one scheduled on the AudioContext clock; the timer jitter of each as a histogram.
 
 ### Data
@@ -186,10 +187,10 @@ Featured on the home page: 001 Glass, 002 Springs, 003 Blueprint.
 - [x] 054 calendar · Calendar · A year of days as a heat map of sample data; a keyboard grid with roving focus and announcements.
 - [x] 055 link-graph · Link graph · This site's own pages and links in a force-directed layout; drag nodes.
 - [x] 056 treemap · Treemap · Squarified against slice-and-dice on sample data, with the mean aspect ratio of each.
-- [ ] 057 sparklines · Sparklines · Small multiples of sample series with first, last, minimum and maximum marked and a text description for screen readers.
-- [ ] 058 benford · Benford's law · Leading digits of powers of two, Fibonacci numbers and factorials against uniform random numbers.
+- [x] 057 sparklines · Sparklines · Small multiples of sample series with first, last, minimum and maximum marked and a text description for screen readers.
+- [x] 058 benford · Benford's law · Leading digits of powers of two, Fibonacci numbers and factorials against uniform random numbers.
 - [x] 059 monte-carlo · Monte Carlo · Estimate pi by sampling; the estimate converging inside its error band.
-- [ ] 060 angle-or-length · Angle or length · The same values as a pie and as bars; guess them and see your error for each.
+- [x] 060 angle-or-length · Angle or length · The same values as a pie and as bars; guess them and see your error for each.
 
 ### Interface
 - [x] 061 combobox · Combobox · An accessible autocomplete over every CSS property name your browser knows, with the result count announced.
@@ -204,22 +205,22 @@ Featured on the home page: 001 Glass, 002 Springs, 003 Blueprint.
 - [x] 070 optimistic-ui · Optimistic UI · A simulated flaky server (latency and failure sliders); optimistic updates that roll back against waiting ones.
 - [x] 071 dialog · Dialog · A modal built on dialog and showModal: focus moves in, the page goes inert, Escape closes, focus returns.
 - [x] 072 tooltip-placement · Tooltip placement · Drag an anchor around a bounded box; the flip and shift rules that keep the tooltip inside, drawn.
-- [ ] 073 swipe-actions · Swipe actions · Swipe a row to reveal actions, with distance and velocity thresholds and buttons for keyboards.
+- [x] 073 swipe-actions · Swipe actions · Swipe a row to reveal actions, with distance and velocity thresholds and buttons for keyboards.
 - [x] 074 debounce · Debounce and throttle · Your input events on a timeline beside debounced, throttled and frame-throttled versions; a wait slider.
 
 ### Tools
 - [x] 075 oklch · OKLCH · Lightness, chroma and hue sliders with the sRGB and Display P3 gamut edges drawn in the chroma and lightness plane; the CSS to copy.
 - [x] 076 contrast · Contrast · WCAG 2 contrast ratio and APCA lightness contrast side by side for any text and background, on sample text at several sizes.
 - [x] 077 tonal-ramp · Tonal ramp · A ten-step ramp in OKLCH from one colour, with the contrast of every pair and the custom properties.
-- [ ] 078 layered-shadows · Layered shadows · Build a soft shadow from layers on an easing curve and compare it with a single box-shadow; copy the CSS.
+- [x] 078 layered-shadows · Layered shadows · Build a soft shadow from layers on an easing curve and compare it with a single box-shadow; copy the CSS.
 - [x] 079 regex · Regex · Matches highlighted, groups tabled, flags toggled; patterns run in a worker with a time limit so a runaway one cannot freeze the page.
-- [ ] 080 json-explorer · JSON explorer · Paste JSON: a collapsible tree, the path of any node to copy, size counts and the exact place of a syntax error.
+- [x] 080 json-explorer · JSON explorer · Paste JSON: a collapsible tree, the path of any node to copy, size counts and the exact place of a syntax error.
 - [x] 081 diff · Diff · A Myers diff of two texts by line or by word, with the edit script.
-- [ ] 082 cron · Cron · A cron expression in words and its next ten runs in your time zone.
+- [x] 082 cron · Cron · A cron expression in words and its next ten runs in your time zone.
 - [x] 083 svg-path · SVG path · Edit a path's d string; each command listed; points draggable; convert between relative and absolute.
-- [ ] 084 grid-areas · Grid areas · Paint cells to name grid-template-areas; the CSS and a live preview.
-- [ ] 085 pixel-icon · Pixel icon · A 16 by 16 pixel editor with a palette, previews at 1x and 2x, and PNG export.
-- [ ] 086 units · Units · px, rem, em, ch and vw converted in a live context of root size, parent size and viewport.
+- [x] 084 grid-areas · Grid areas · Paint cells to name grid-template-areas; the CSS and a live preview.
+- [x] 085 pixel-icon · Pixel icon · A 16 by 16 pixel editor with a palette, previews at 1x and 2x, and PNG export.
+- [x] 086 units · Units · px, rem, em, ch and vw converted in a live context of root size, parent size and viewport.
 
 ### Browser
 - [x] 087 event-loop · Event loop · Snippets of promises, timeouts, animation frames and microtasks: predict the order, then run them and compare.
@@ -227,9 +228,9 @@ Featured on the home page: 001 Glass, 002 Springs, 003 Blueprint.
 - [x] 089 pointer-events · Pointer events · Draw with pressure and tilt, with coalesced and predicted events counted.
 - [x] 090 intersection · Intersection observer · Targets in a scroller with thresholds and root margin drawn and the ratios read out.
 - [x] 091 workers · Workers · The same sieve of primes on the main thread and in a worker, with a moving marker that shows which one blocks.
-- [ ] 092 intl · Intl · Numbers, currencies, dates, relative times, plurals and lists formatted across locales.
-- [ ] 093 font-loading · Font loading · This site's fonts through the FontFace API: their load states, the document.fonts events, and a swap you can replay.
-- [ ] 094 broadcast · Broadcast channel · Open the page in two tabs and move one shared marker between them over BroadcastChannel.
+- [x] 092 intl · Intl · Numbers, currencies, dates, relative times, plurals and lists formatted across locales.
+- [x] 093 font-loading · Font loading · This site's fonts through the FontFace API: their load states, the document.fonts events, and a swap you can replay.
+- [x] 094 broadcast · Broadcast channel · Open the page in two tabs and move one shared marker between them over BroadcastChannel.
 
 ### Algorithms
 - [x] 095 sorting · Sorting · Insertion, merge, quick and heap sort stepping through the same seeded data, with comparisons and swaps counted.
@@ -237,4 +238,4 @@ Featured on the home page: 001 Glass, 002 Springs, 003 Blueprint.
 - [x] 097 maze · Maze · Generate with the recursive backtracker, Prim or Kruskal, then solve; seeded.
 - [x] 098 life · Life · Conway's Game of Life with classic patterns, stepping and a wraparound switch.
 - [x] 099 consistent-hashing · Consistent hashing · A ring of nodes and keys; add or remove a node and count the keys that move, against modulo hashing.
-- [ ] 100 rate-limiting · Rate limiting · A token bucket, a fixed window and a sliding window under the same request stream.
+- [x] 100 rate-limiting · Rate limiting · A token bucket, a fixed window and a sliding window under the same request stream.

@@ -30,7 +30,7 @@ export type LabMeta = {
   /** The web platform pieces it is made of, joined with " · ". No libraries: there are none. */
   tech: string;
   category: LabCategory;
-  /** Two to four short paragraphs: how it works and the one decision worth noticing. */
+  /** Two to four short paragraphs: how it works and the one choice that shapes it. Vary the wording. */
   notes: string[];
   /** The keys and gestures the experiment answers to, if any, as short lines. */
   controls?: string[];

@@ -30,8 +30,8 @@ export function Lab() {
 
       <div className="grid-12 mt-6 gap-y-6 sm:mt-10">
         <p className="col-span-12 max-w-[46ch] text-ink-2 lg:col-span-3" data-reveal>
-          Small experiments in motion, rendering, sound and layout, each about a single idea and each on the web platform
-          alone. Every page loads only its own code, so none of them slows this one down.
+          A hundred small experiments, each about a single idea, from interface patterns and browser APIs to type, motion
+          and rendering. Each page explains how it works. Three of them:
         </p>
 
         <ol className="col-span-12 border-t border-rule lg:col-span-9">
