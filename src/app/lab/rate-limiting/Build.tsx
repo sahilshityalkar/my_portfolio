@@ -65,6 +65,11 @@ export default function Build() {
     ctx.font = `10px ${t.mono}`;
     ctx.lineWidth = 1;
 
+    // the cursor's time label sits on the axis; axis labels it would cover are left out
+    const curLabel = sec(cursor);
+    const curW = ctx.measureText(curLabel).width + 8;
+    const curX = clamp(px(X(cursor)) - curW / 2, 0, w - curW);
+
     // seconds
     const step = pw / SPAN < 22 ? 4 : 2;
     ctx.textAlign = "center";
@@ -76,9 +81,14 @@ export default function Build() {
       ctx.lineTo(x, h - PAD.b + (s % step ? 3 : 6));
       ctx.stroke();
       if (s % step === 0) {
-        ctx.fillStyle = t.ink3;
-        ctx.textAlign = s === 0 ? "left" : s === SPAN ? "right" : "center";
-        ctx.fillText(`${s} s`, X(s), h - 7);
+        const text = `${s} s`;
+        const tw = ctx.measureText(text).width;
+        const l = s === 0 ? X(s) : s === SPAN ? X(s) - tw : X(s) - tw / 2;
+        if (l + tw + 3 < curX || l - 3 > curX + curW) {
+          ctx.fillStyle = t.ink3;
+          ctx.textAlign = "left";
+          ctx.fillText(text, l, h - 7);
+        }
       }
     }
     ctx.strokeStyle = t.ruleStrong;
@@ -123,7 +133,7 @@ export default function Build() {
       if (wst.n > 0) {
         ctx.fillStyle = t.markSoft;
         const x0 = X(wst.from) - 2;
-        ctx.fillRect(x0, top + 16, Math.max(4, X(wst.to) + 2 - x0), LANE_H - 18);
+        ctx.fillRect(x0, top + 16, Math.max(4, X(wst.to) + 2 - x0), LANE_H - 22);
       }
 
       // fixed windows: their edges
@@ -133,7 +143,7 @@ export default function Build() {
         for (let e = cfg.window; e < SPAN; e += cfg.window) {
           ctx.beginPath();
           ctx.moveTo(px(X(e)), top + 16);
-          ctx.lineTo(px(X(e)), top + LANE_H - 2);
+          ctx.lineTo(px(X(e)), top + LANE_H - 6);
           ctx.stroke();
         }
         ctx.setLineDash([]);
@@ -208,10 +218,9 @@ export default function Build() {
     ctx.lineTo(cx, h - PAD.b);
     ctx.stroke();
     ctx.setLineDash([]);
-    const label = sec(cursor);
-    ctx.font = `10px ${t.mono}`;
-    const lw = ctx.measureText(label).width + 8;
-    const lx = clamp(cx - lw / 2, 0, w - lw);
+    const label = curLabel;
+    const lw = curW;
+    const lx = curX;
     ctx.fillStyle = t.paper2;
     ctx.fillRect(lx, h - PAD.b + 2, lw, PAD.b - 2);
     ctx.strokeStyle = t.ink;
@@ -255,11 +264,13 @@ export default function Build() {
   };
 
   // the state of each limiter at the cursor, for the table and the cursor's text
+  // at the very end of the timeline, read the last instant inside it, not a new window that starts there
+  const tc = Math.min(cursor, SPAN - 1e-6);
   const at = runs.map((r) => {
-    const v = r.level(cursor);
+    const v = r.level(tc);
     if (r.kind === "bucket") return `${one(v)} of ${cfg.burst} tokens`;
     if (r.kind === "fixed") {
-      const from = Math.floor(cursor / cfg.window + 1e-9) * cfg.window;
+      const from = Math.floor(tc / cfg.window + 1e-9) * cfg.window;
       return `${v} of ${cfg.limit}, window ${sec(from)} to ${sec(Math.min(SPAN, from + cfg.window))}`;
     }
     return `${v} of ${cfg.limit} since ${sec(Math.max(0, Math.round((cursor - cfg.window) * 100) / 100))}`;

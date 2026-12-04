@@ -46,6 +46,9 @@ type Gesture = {
   /** The settle after release, t in ms since release. */
   after: Sample[];
   outcome: Outcome | null;
+  /** True while the row is still settling from this release toward `to`; only that motion is recorded as the settle. */
+  settling: boolean;
+  to: number;
 };
 type Last = { label: string; x: number; v: number; outcome: Outcome };
 
@@ -62,6 +65,8 @@ const sampleGesture = (): Gesture => ({
   release: { t: SAMPLE_REL.t, x: SAMPLE_REL.x, v: SAMPLE_V },
   after: settle(SAMPLE_REL.x, SAMPLE_V, restOf(SAMPLE_OUT.kind, 600)),
   outcome: SAMPLE_OUT,
+  settling: false,
+  to: restOf(SAMPLE_OUT.kind, 600),
 });
 
 const signedPx = (v: number) => `${v < 0 ? "−" : v > 0 ? "+" : ""}${Math.round(Math.abs(v))}`;
@@ -267,11 +272,15 @@ export default function Build() {
     // legend
     ctx.textAlign = "left";
     ctx.fillStyle = t.ink;
-    const head = g.outcome ? `${g.label} · ${kindLabel[g.outcome.kind]}` : `${g.label} · dragging`;
-    ctx.fillText(head.toUpperCase(), pad.l, 12);
+    const what = g.outcome ? kindLabel[g.outcome.kind] : "dragging";
+    // on a narrow plot the legend starts at the left edge, and drops the gesture's name if it still does not fit
+    let head = `${g.label} · ${what}`.toUpperCase();
+    if (ctx.measureText(head).width > w - 8) head = what.toUpperCase();
+    const hx = ctx.measureText(head).width > w - pad.l - 4 ? 4 : pad.l;
+    ctx.fillText(head, hx, 12);
     if (rel) {
       ctx.fillStyle = t.mark;
-      ctx.fillText(`RELEASED ${signedPx(rel.x)} PX AT ${signedPx(rel.v)} PX/S`, pad.l, 24);
+      ctx.fillText(`RELEASED ${signedPx(rel.x)} PX AT ${signedPx(rel.v)} PX/S`, hx, 24);
     }
   };
 
@@ -355,6 +364,10 @@ export default function Build() {
     g.after = [];
     setLast({ label, x, v, outcome });
     act(id, outcome.kind, v);
+    g.to = spring(id).target;
+    // with reduced motion the row jumps to its rest: the plot shows that jump, not a settle that did not happen
+    g.settling = !reducedRef.current;
+    if (reducedRef.current) g.after = [{ t: 0, x: g.to }];
     drawPlot();
   };
 
@@ -383,9 +396,14 @@ export default function Build() {
         if (s.value === s.target && s.velocity === 0) continue;
         const still = s.step(dt);
         apply(id);
-        if (id === g.row && g.release) {
-          const prev = g.after.length ? g.after[g.after.length - 1]!.t : 0;
-          g.after.push({ t: prev + dt * 1000, x: s.value });
+        // record the settle from the release only: a later close (another row opened, a tap, a focus) is not part of it
+        if (id === g.row && g.release && g.settling) {
+          if (s.target !== g.to) g.settling = false;
+          else {
+            const prev = g.after.length ? g.after[g.after.length - 1]!.t : 0;
+            g.after.push({ t: prev + dt * 1000, x: s.value });
+            if (!still) g.settling = false;
+          }
         }
         if (archiving.current.has(id) && s.value <= -rowWidth() + 1) archive(id);
         else moving ||= still;
@@ -413,7 +431,7 @@ export default function Build() {
         others(d.id);
         setRunning(true);
         const m = msgsRef.current.find((x) => x.id === d.id);
-        gesture.current = { row: d.id, label: `Your swipe on ${m?.from ?? "a row"}`, samples: [{ t: 0, x: d.off0 }], release: null, after: [], outcome: null };
+        gesture.current = { row: d.id, label: `Your swipe on ${m?.from ?? "a row"}`, samples: [{ t: 0, x: d.off0 }], release: null, after: [], outcome: null, settling: false, to: 0 };
       } else if (Math.abs(dy) > 6) {
         drag.current = null;
       }
@@ -484,7 +502,7 @@ export default function Build() {
     }
     const samples = demoSamples(demo, rowWidth());
     const label = demoOptions.find((o) => o.value === demo)!.label;
-    gesture.current = { row: row.id, label, samples: [], release: null, after: [], outcome: null };
+    gesture.current = { row: row.id, label, samples: [], release: null, after: [], outcome: null, settling: false, to: 0 };
     if (reducedRef.current) {
       gesture.current.samples = samples;
       const end = samples[samples.length - 1]!;
