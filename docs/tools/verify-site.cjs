@@ -116,7 +116,9 @@ const ROUTES = ["/", "/work/replyai", "/work/clyra-student-app", "/work/clyra-in
     if (await t.count()) {
       await t.scrollIntoViewIfNeeded();
       await t.click();
-      await page.waitForTimeout(800);
+      // wait for the state, not a fixed time: a busy machine (a dev build
+      // compiling alongside) can take longer than a second to respond
+      await page.waitForFunction(() => document.querySelector("button.asbuilt-toggle")?.getAttribute("aria-pressed") === "true", null, { timeout: 5000 }).catch(() => {});
       r.asBuiltOn = await t.getAttribute("aria-pressed");
       await page.keyboard.press("Escape");
       await page.waitForTimeout(600);

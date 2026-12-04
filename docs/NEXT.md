@@ -141,8 +141,10 @@ the experiment pages; the lab JSON-LD no longer names an author.
 Left, none of which needs the owner:
 1. hatching: a 190 to 240 ms long task on load (geometry, shading and
    hatching recomputed in render); move it to a worker or split it.
-2. Tap targets under 24 px on phones: least-squares points (20), the
-   contours probe (16), json-explorer's text buttons (15 tall).
+2. ~~Tap targets under 24 px on phones~~ Done 4 December: json-explorer's
+   text buttons are 24 px tall. The other two were not real: least-squares
+   points already take touches within 22 px (44 across), and the contours
+   probe is the whole map (any tap picks a cell).
 
 Needs the owner: whether to say the lab was built by AI agents and
 reviewed; a public repo so `links.source` shows each experiment's source;

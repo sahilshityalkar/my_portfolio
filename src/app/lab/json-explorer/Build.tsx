@@ -287,12 +287,12 @@ export default function Build() {
                 <span className="flex gap-4">
                   <button
                     type="button"
-                    className="t-meta text-ink-3 hover:text-ink"
+                    className="t-meta inline-flex min-h-6 items-center text-ink-3 hover:text-ink"
                     onClick={() => setOpened(new Map([...info!.byId.values()].filter((n) => n.children?.length).map((n) => [idOf(n), true])))}
                   >
                     Expand all
                   </button>
-                  <button type="button" className="t-meta text-ink-3 hover:text-ink" onClick={() => setOpened(new Map([...info!.byId.values()].filter((n) => n.children?.length).map((n) => [idOf(n), n.depth === 0])))}>
+                  <button type="button" className="t-meta inline-flex min-h-6 items-center text-ink-3 hover:text-ink" onClick={() => setOpened(new Map([...info!.byId.values()].filter((n) => n.children?.length).map((n) => [idOf(n), n.depth === 0])))}>
                     Collapse
                   </button>
                 </span>
@@ -404,7 +404,7 @@ export default function Build() {
                 Selected · <span className="text-ink">{selected.kind}</span>
                 {selected.children ? ` · ${plural(selected.children.length, selected.kind === "object" ? "key" : "item")} · ${plural(selected.count - 1, "value")} under it` : ""}
               </p>
-              <button type="button" className="t-meta text-ink-3 hover:text-ink" onClick={() => showInSource(selected.start, selected.end)}>
+              <button type="button" className="t-meta inline-flex min-h-6 items-center text-ink-3 hover:text-ink" onClick={() => showInSource(selected.start, selected.end)}>
                 Show in the source · {from.line}:{from.col} to {to.line}:{to.col}
               </button>
             </div>
