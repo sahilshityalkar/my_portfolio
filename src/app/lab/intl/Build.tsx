@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
 import { Button, Controls, Hint, Readout, Select, Slider } from "@/lab/ui";
 import {
   LOCALES,
@@ -12,6 +12,7 @@ import {
   initial,
   isInvisible,
   isJoin,
+  specialBlanks,
   kinds,
   localeName,
   partLabel,
@@ -69,24 +70,17 @@ function Field({
   );
 }
 
-/** A part's text with blank and invisible characters made visible. */
+/** A part's text with blank characters made visible: a plain space as a faint open box, any other blank as a dashed box. */
 function Glyphs({ value }: { value: string }) {
-  if (isInvisible(value))
-    return (
-      <span className="flex h-[1.4em] items-center justify-center gap-[2px]" aria-hidden="true">
-        {[...value].map((_, i) => (
-          <span key={i} className="inline-block h-[1.05em] w-[0.55em] border border-dashed border-mark" />
-        ))}
-      </span>
-    );
-  // spaces inside a literal such as " de " or " at "
   return (
     <span className="whitespace-pre">
       {[...value].map((ch, i) =>
-        isInvisible(ch) ? (
+        ch === " " ? (
           <span key={i} className="text-ink-3" aria-hidden="true">
             ␣
           </span>
+        ) : isInvisible(ch) ? (
+          <span key={i} className="mx-px inline-block h-[1.05em] w-[0.55em] border border-dashed border-mark align-[-0.2em]" aria-hidden="true" />
         ) : (
           ch
         ),
@@ -101,7 +95,7 @@ function Parts({ parts, dir, tag }: { parts: Part[]; dir: "ltr" | "rtl"; tag: st
     <ol dir={dir} className="mt-3 flex flex-wrap items-start gap-x-[3px] gap-y-3" aria-label={`Parts of the ${tag} result`}>
       {parts.map((p, i) => {
         const join = isJoin(p.type);
-        const blank = isInvisible(p.value);
+        const odd = specialBlanks(p.value);
         return (
           <li key={i} className="flex min-w-6 flex-col items-stretch">
             <span lang={tag} className={`t-mono px-0.5 text-center text-[0.9375rem] leading-[1.4] ${join ? "text-mark" : "text-ink"}`}>
@@ -110,7 +104,7 @@ function Parts({ parts, dir, tag }: { parts: Part[]; dir: "ltr" | "rtl"; tag: st
             <span className={`mt-0.5 h-1.5 border-x border-b ${join ? "border-mark" : "border-(--rule-strong)"}`} aria-hidden="true" />
             <span dir="ltr" className="t-meta mt-1 whitespace-nowrap px-0.5 text-center text-[0.5625rem] text-ink-3">
               {partLabel(p.type)}
-              {blank ? <span className="block text-mark">{codePoints(p.value)}</span> : <span className="sr-only">: {p.value}</span>}
+              {odd ? <span className="block text-mark">{codePoints(odd)}</span> : <span className="sr-only">: {p.value}</span>}
             </span>
           </li>
         );
@@ -163,12 +157,12 @@ function RowView({ row, kind, showParts, count, label }: { row: Row; kind: Kind;
       <div className="min-w-0">
         <p className="t-mono break-all text-ink">
           {row.tag}
-          {label ? <span className="t-meta ml-2 text-mark">{label}</span> : null}
+          {label ? <span className="t-meta block text-mark">{label}</span> : null}
         </p>
         <p className="t-meta mt-1 text-ink-3">{row.ok ? localeName(row.tag) : "not a locale"}</p>
         {row.ok ? (
           <p className="t-meta mt-0.5 text-ink-3">
-            {row.resolved !== row.tag ? <span className="text-mark">resolved {row.resolved}</span> : null}
+            {row.resolved !== row.tag ? <span className={sameLanguage(row.resolved, row.tag) ? undefined : "text-mark"}>resolved {row.resolved}</span> : null}
             {row.resolved !== row.tag && row.detail ? " · " : ""}
             {row.detail}
           </p>
@@ -192,6 +186,14 @@ function RowView({ row, kind, showParts, count, label }: { row: Row; kind: Kind;
   );
 }
 
+/** A resolved locale in the language that was asked for (en for en-US) is the browser dropping detail it has no data for; another language is a real fallback, drawn in mark. */
+const sameLanguage = (a: string, b: string) => {
+  try {
+    return new Intl.Locale(a).language === new Intl.Locale(b).language;
+  } catch {
+    return false;
+  }
+};
 const show = (v: string) => (isInvisible(v) ? codePoints(v) : v);
 const distinct = <T,>(xs: T[]) => [...new Set(xs)];
 
@@ -240,13 +242,28 @@ export default function Build() {
     const n = [...r.text].length;
     return !m || n > m.n ? { n, tag: r.tag } : m;
   }, null);
-  const invisible = okRows.reduce((sum, r) => sum + [...r.text].filter((ch) => isInvisible(ch)).length, 0);
-  const third = (() => {
+  const most = okRows.reduce<{ n: number; tag: string } | null>((m, r) => {
+    const n = r.categories?.length ?? 0;
+    return !m || n > m.n ? { n, tag: r.tag } : m;
+  }, null);
+  const invisible = okRows.reduce((sum, r) => sum + [...specialBlanks(r.text)].length, 0);
+  const third = ((): { label: string; value: ReactNode } => {
     switch (kind) {
       case "number":
       case "currency": {
         const groups = distinct(okRows.flatMap((r) => r.parts.filter((p) => p.type === "group").map((p) => show(p.value))));
-        return { label: "Group separators", value: groups.length ? groups.join("  ") : "none" };
+        return {
+          label: "Group separators",
+          value: groups.length ? (
+            <span className="flex flex-wrap gap-x-3">
+              {groups.map((g) => (
+                <span key={g}>{g}</span>
+              ))}
+            </span>
+          ) : (
+            "none"
+          ),
+        };
       }
       case "date": {
         const hc = distinct(okRows.map((r) => r.detail.split(" · ")[1] ?? "none"));
@@ -399,10 +416,10 @@ export default function Build() {
           {kind === "plural"
             ? "PluralRules returns a category, not text: the message for each category is yours to write"
             : kind === "date"
-              ? `Sample instant ${SAMPLE_DATE} · in mark: separators and literals the locale adds`
+              ? `Sample instant ${SAMPLE_DATE} · in mark: separators and literals the locale adds · ␣ a plain space · dashed boxes: other blanks`
               : kind === "list"
                 ? "Sample items in English: ListFormat supplies only the joins · in mark: the literals"
-                : "In mark: separators and literals the locale adds · dashed boxes: characters that print as blank"}
+                : "In mark: separators and literals the locale adds · ␣ a plain space · dashed boxes: other characters that print as blank"}
         </figcaption>
       </figure>
 
@@ -431,9 +448,13 @@ export default function Build() {
 
       <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
         <Readout label="Distinct results" value={rows.length ? `${unique} of ${okRows.length}` : "none"} />
-        <Readout label="Longest" value={longest ? `${longest.n} chars · ${longest.tag}` : "none"} />
-        <Readout label={third.label} value={rows.length ? <span className="break-all">{third.value}</span> : "none"} />
-        <Readout label="Invisible characters" value={rows.length ? String(invisible) : "none"} />
+        {kind === "plural" ? (
+          <Readout label="Most categories" value={most ? `${most.n} · ${most.tag}` : "none"} />
+        ) : (
+          <Readout label="Longest" value={longest ? `${longest.n} chars · ${longest.tag}` : "none"} />
+        )}
+        <Readout label={third.label} value={rows.length ? third.value : "none"} />
+        <Readout label="Blanks other than U+0020" value={rows.length ? String(invisible) : "none"} />
       </div>
     </div>
   );

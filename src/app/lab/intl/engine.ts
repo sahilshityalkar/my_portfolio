@@ -280,9 +280,21 @@ const LABELS: Record<string, string> = {
 };
 export const partLabel = (type: string) => LABELS[type] ?? type;
 
-/** Characters that print as nothing or as blank space, shown by code point instead. */
-const INVISIBLE = /^[\s ​-‏‪- ⁠-⁩؜﻿]+$/u;
-export const isInvisible = (v: string) => INVISIBLE.test(v);
+/** Code points that print as blank space or nothing: spaces, no-break spaces, bidi marks and isolates, joiners. */
+const blank = (c: number) =>
+  c === 0x20 ||
+  (c >= 0x09 && c <= 0x0d) ||
+  c === 0xa0 ||
+  c === 0x61c ||
+  c === 0x1680 ||
+  (c >= 0x2000 && c <= 0x200f) ||
+  (c >= 0x2028 && c <= 0x202f) ||
+  (c >= 0x205f && c <= 0x2069) ||
+  c === 0x3000 ||
+  c === 0xfeff;
+export const isInvisible = (v: string) => v.length > 0 && [...v].every((ch) => blank(ch.codePointAt(0)!));
+/** The blank characters in `v` other than a plain U+0020 space, or "" when there are none. */
+export const specialBlanks = (v: string) => [...v].filter((ch) => ch !== " " && isInvisible(ch)).join("");
 export const codePoints = (v: string) =>
   [...v].map((ch) => `U+${ch.codePointAt(0)!.toString(16).toUpperCase().padStart(4, "0")}`).join(" ");
 
