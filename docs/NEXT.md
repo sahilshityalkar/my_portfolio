@@ -141,9 +141,9 @@ reviews are queued here, highest impact first.
   into the layout, sheet named for the route).
 - [ ] D3. Case pages: numbered callouts on the plate, one per decision,
   linked both ways; text-balance on the h1.
-- [ ] D4. Header résumé button: never wraps, same case on every route.
-- [ ] D5. The fixed ruler's labels touch right-aligned content at lg.
-- [ ] D6. Touch: the Inspect control is a bare magnifier read as Search;
+- [x] D4. Header résumé button: never wraps, same case on every route.
+- [x] D5. The fixed ruler's labels touch right-aligned content at lg.
+- [x] D6. Touch: the Inspect control is a bare magnifier read as Search;
   show its label from about 360 px.
 - [ ] D7. Springs: the time axis is three quarters flat; scale it to the
   settle time. Check other charts.
@@ -152,9 +152,9 @@ reviews are queued here, highest impact first.
 - [ ] D9. Home Work: compact Clyra rows show no plate below lg; dead half at
   1440; a 130 px gap before Experience.
 - [ ] D10. Tap targets under 32 px on phones (mono links), 2 px focus ring.
-- [ ] D11. Separators: no line starting with a dot (ProofLine); names do
-  not break at hyphens in the lab tech column.
-- [ ] D12. As built at Night: brightness(0.8) muddies the product white.
+- [ ] D11. Separators: ~~no line starting with a dot (ProofLine)~~ done;
+  names do not break at hyphens in the lab tech column (with D1).
+- [x] D12. As built at Night: brightness(0.8) muddies the product white.
 - [x] Queue the hiring panel findings. Panel, 13 December: EM 6, staff
   7.5, recruiter 5.5 (capped by owner facts, as before). Changes that need
   no new facts, in order:

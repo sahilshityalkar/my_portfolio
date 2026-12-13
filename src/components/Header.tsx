@@ -85,7 +85,7 @@ export function Header() {
             aria-label={inspecting ? "Close the glass" : "Inspect the page"}
             aria-keyshortcuts="L"
             onClick={() => (inspecting ? inspect.set("off") : openGlass())}
-            className="group flex h-9 items-center gap-2 rounded-full px-2.5 text-ink-2 [html:not(.js)_&]:hidden sm:px-3 transition-colors hover:text-ink data-[on]:text-mark"
+            className="group flex h-9 items-center gap-1.5 rounded-full px-2 uppercase sm:gap-2 text-ink-2 [html:not(.js)_&]:hidden sm:px-3 transition-colors hover:text-ink data-[on]:text-mark"
           >
             <svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true" className="overflow-visible">
               <circle cx="5.5" cy="5.5" r="4.75" fill="none" stroke="currentColor" />
@@ -100,7 +100,9 @@ export function Header() {
             </svg>
             {/* both labels share one cell, so switching never resizes the button
                 (an automatic switch would otherwise count as a layout shift) */}
-            <span className="hidden sm:inline-grid">
+            {/* on phones the label shows wherever it fits: a bare magnifier
+                reads as Search */}
+            <span className="hidden min-[370px]:inline-grid">
               <span className={`col-start-1 row-start-1 ${inspecting ? "invisible" : ""}`}>Inspect</span>
               <span aria-hidden="true" className={`col-start-1 row-start-1 ${inspecting ? "" : "invisible"}`}>
                 Close
@@ -112,7 +114,7 @@ export function Header() {
             <kbd
               aria-hidden="true"
               data-key="L"
-              className="hidden rounded border border-(--rule-strong) px-1 font-[inherit] text-[0.625rem] text-ink-3 after:content-[attr(data-key)] lg:inline"
+              className="hidden rounded border border-(--rule-strong) px-1 font-[inherit] text-[0.625rem] text-ink-3 after:content-[attr(data-key)] xl:inline"
             />
           </button>
 
@@ -120,7 +122,7 @@ export function Header() {
             type="button"
             onClick={() => setTheme(t === "day" ? "night" : "day")}
             aria-label={t === "day" ? "Day theme, switch to night" : "Night theme, switch to day"}
-            className="flex h-9 items-center gap-2 rounded-full px-3 text-ink-2 transition-colors hover:text-ink [html:not(.js)_&]:hidden"
+            className="flex h-9 items-center gap-2 rounded-full px-3 uppercase text-ink-2 transition-colors hover:text-ink [html:not(.js)_&]:hidden"
           >
             <span aria-hidden="true" className="relative block size-3 overflow-hidden rounded-full border border-current">
               <span
@@ -130,7 +132,8 @@ export function Header() {
             </span>
             {/* one cell for both labels: a stored Night theme is applied after
                 hydration, and a width change here would shift the whole bar */}
-            <span className="hidden sm:inline-grid">
+            {/* between lg and xl the full nav needs the room: the dot alone */}
+            <span className="hidden sm:inline-grid lg:hidden xl:inline-grid">
               <span className={`col-start-1 row-start-1 ${t === "day" ? "" : "invisible"}`}>Day</span>
               <span aria-hidden="true" className={`col-start-1 row-start-1 ${t === "day" ? "invisible" : ""}`}>
                 Night
@@ -151,13 +154,13 @@ export function Header() {
             // the summary is the home page printed: elsewhere the button goes
             // there and asks it to print (?print), never prints this page
             home ? (
-              <PrintButton className="hidden h-9 items-center rounded-full border border-(--rule-strong) px-4 text-ink transition-colors hover:bg-ink hover:text-paper lg:flex">
+              <PrintButton className="hidden h-9 items-center rounded-full border border-(--rule-strong) whitespace-nowrap px-4 uppercase text-ink transition-colors hover:bg-ink hover:text-paper lg:flex">
                 Print résumé
               </PrintButton>
             ) : (
               <Link
                 href="/?print"
-                className="hidden h-9 [html:not(.js)_&]:hidden items-center rounded-full border border-(--rule-strong) px-4 text-ink transition-colors hover:bg-ink hover:text-paper lg:flex"
+                className="hidden h-9 [html:not(.js)_&]:hidden items-center rounded-full border border-(--rule-strong) whitespace-nowrap px-4 uppercase text-ink transition-colors hover:bg-ink hover:text-paper lg:flex"
               >
                 Print résumé
               </Link>
@@ -167,7 +170,7 @@ export function Header() {
           <button
             type="button"
             ref={menuButton}
-            className="flex h-9 items-center px-2 text-ink md:hidden"
+            className="flex h-9 items-center px-2 uppercase text-ink md:hidden"
             aria-expanded={open}
             aria-controls="menu"
             onClick={() => setOpen((o) => !o)}

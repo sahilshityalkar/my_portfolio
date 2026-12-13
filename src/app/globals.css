@@ -175,6 +175,11 @@ body {
   html.ruler::-webkit-scrollbar {
     display: none;
   }
+  /* the ruler and its labels sit in the right gutter: keep right-aligned
+     content clear of them where the page meets the window's edge */
+  html.ruler .wrap {
+    padding-right: max(var(--gutter), calc(3.5rem - (100vw - var(--max)) / 2));
+  }
 }
 
 ::selection {
@@ -551,9 +556,10 @@ body::before {
   background: var(--paper-2);
 }
 /* by night the real screenshot stays untinted, only a touch less bright, so
-   it reads as a lit sheet on the table rather than a white slab */
+   it reads as a lit sheet on the table rather than a white slab (0.8 went
+   muddy grey against the warm paper) */
 :root[data-theme="night"] .asbuilt-shot img {
-  filter: brightness(0.8);
+  filter: brightness(0.9);
 }
 /* by night the brass row of Plate III must stay the brightest thing on it */
 :root[data-theme="night"] .slip {
