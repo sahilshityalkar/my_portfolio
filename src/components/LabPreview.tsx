@@ -156,7 +156,7 @@ function Combobox() {
       <rect x="40" y="34" width="220" height="30" fill="none" stroke={INK} />
       <g style={{ ...MONO, fontSize: 16 }}>
         <text x="50" y="54" fill={INK}>bord</text>
-        <line x1="93" y1="41" x2="93" y2="58" stroke={MARK} strokeWidth="1.25" className="animate-pulse motion-reduce:animate-none" />
+        <line x1="93" y1="41" x2="93" y2="58" stroke={MARK} strokeWidth="1.25" className="animate-pulse [animation-iteration-count:3] motion-reduce:animate-none" />
       </g>
       <rect x="40" y="68" width="220" height="118" fill="none" stroke={RULE} />
       {options.map((o, i) => (

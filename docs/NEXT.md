@@ -148,9 +148,11 @@ reviews are queued here, highest impact first.
   mobile menu numbers hidden from screen readers, case caption wrapping, ReplyAI
   alt text, keyboard scroller for the decisions drawing on phones, lab cards named
   by title and described by summary, domain line breaks, footer year hydration.
-- [ ] A11y follow ups: highlight linked across the decisions list and drawing can sit
-  off screen at 1440x900; a way to switch off the L shortcut; check slider outputs
-  are not announced twice; caret pulse.
+- [x] A11y follow ups: the decisions drawing now sits on the text column right
+  under its list (three of four rows share the screen with the whole drawing at
+  1440x900); an "L key" on/off switch in the title block (aria-pressed, kept on
+  the device; hints and aria-keyshortcuts follow it); slider outputs no longer a
+  second live region; the home caret pulses three times, then rests.
 - [x] R1. Bug: the ruler clearance subtracted a negative number below
   1440 px, ballooning the right gutter (264 px at 1024). Fixed.
 - [x] R2. Night: the case page's product screenshot is dimmed like As built.
@@ -161,8 +163,10 @@ reviews are queued here, highest impact first.
 - [x] R4. /lab: the sticky subject bar should show the current subject (and
   scroll it into view on phones).
 - [x] R5. Title block: "Transfer 0 KB" on a cached visit.
-- [ ] R6. Case pages: Year, Role and Stack beside the title (the top right
-  is empty). Clyra decisions as rows only if the text supports it.
+- [x] R6. Case pages: Year, Role and Stack beside a one word title at lg and
+  up, as a ruled column (longer titles keep the facts under the lede). Clyra
+  decisions stay as prose: they are unverified demo() copy, and decision rows
+  take plain strings that cannot carry the unverified mark.
 - [x] R8. One name for the print action everywhere, no down arrows.
 - [x] R9. Writing at xl: a sticky contents list in the empty right margin;
   note numbers on the /writing index.

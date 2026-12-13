@@ -46,7 +46,9 @@ export function Slider({
         <label htmlFor={id} className="text-ink-3">
           {label}
         </label>
-        <output htmlFor={id} className="tabular-nums text-mark">
+        {/* an output is a live region by default; the slider already speaks
+            its own value (aria-valuetext), so this one stays quiet */}
+        <output htmlFor={id} aria-live="off" className="tabular-nums text-mark">
           {format(value)}
         </output>
       </div>

@@ -53,6 +53,9 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
   const sections = c.sections.filter((s) => !isDraft(s.body));
   // ReplyAI's decisions have their own drawing, keyed to the list by number
   const decisionsDrawn = c.plate === "replies";
+  // a one-word title leaves the top right empty on a wide screen: the facts
+  // move up beside it there, set as a column of rows
+  const shortTitle = plain(c.title, "").length <= 10;
   const external = c.links.filter((l): l is { label: string; href: string } => !!l.href);
 
   return (
@@ -88,7 +91,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
           <span aria-hidden="true">/</span>
           <span className="text-mark">Case {c.index}</span>
         </nav>
-        <h1 className="t-display col-span-12 text-balance lg:col-span-10" data-spec-type="Newsreader">
+        <h1 className={`t-display col-span-12 text-balance ${shortTitle ? "lg:col-span-8" : "lg:col-span-10"}`} data-spec-type="Newsreader">
           <span className="mask-line">
             <span>
               <T v={c.title} />
@@ -113,7 +116,9 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
         </div>
         <dl
           data-spec="Facts"
-          className="t-meta col-span-12 grid grid-cols-1 gap-4 border-t border-rule pt-4 min-[400px]:grid-cols-3 md:col-span-5 md:col-start-8 fade-in"
+          className={`t-meta col-span-12 grid grid-cols-1 gap-4 border-t border-rule pt-4 min-[400px]:grid-cols-3 md:col-span-5 md:col-start-8 fade-in ${
+            shortTitle ? "lg:col-span-4 lg:col-start-9 lg:row-start-2 lg:mb-6 lg:grid-cols-1 lg:gap-0 lg:self-end lg:pt-0" : ""
+          }`}
         >
           {(
             [
@@ -122,9 +127,12 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
               ["Stack", c.stack],
             ] as const
           ).map(([k, v]) => (
-            <div key={k}>
+            <div
+              key={k}
+              className={shortTitle ? "lg:grid lg:grid-cols-[4.5rem_minmax(0,1fr)] lg:gap-4 lg:border-b lg:border-rule lg:py-2.5" : undefined}
+            >
               <dt className="text-ink-3">{k}</dt>
-              <T as="dd" v={v} className="mt-1 [overflow-wrap:anywhere]" />
+              <T as="dd" v={v} className={`mt-1 [overflow-wrap:anywhere] ${shortTitle ? "lg:mt-0" : ""}`} />
             </div>
           ))}
         </dl>
@@ -197,7 +205,12 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
             </section>
             {/* the drawing of the idea, right after the decisions that shaped it */}
             {s.heading === "Decisions" && c.image ? (
-              <div className="col-span-12 lg:col-span-10 lg:col-start-2" data-reveal>
+              // the drawing sits right under the list it is keyed to, on the same
+              // column, so a hovered row and its part of the drawing share a screen
+              <div
+                className={decisionsDrawn ? "col-span-12 md:col-span-8 md:col-start-4 sm:-mt-8" : "col-span-12 lg:col-span-10 lg:col-start-2"}
+                data-reveal
+              >
                 {decisionsDrawn ? <DecisionsPlate caption={`Plate ${c.index}, the decisions: numbered as listed above`} /> : <CaseVisual c={c} seed={i + 3} />}
               </div>
             ) : null}

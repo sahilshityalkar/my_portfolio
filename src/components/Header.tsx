@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { profile, links } from "@/content/profile";
-import { inspect, openGlass, section, theme, useStore } from "@/lib/store";
+import { inspect, letterKey, openGlass, section, theme, useStore } from "@/lib/store";
 import { readTheme, setTheme } from "@/lib/theme";
 import { usePathname } from "next/navigation";
 import { PrintButton } from "@/components/PrintButton";
@@ -13,6 +13,7 @@ export const nav = sections.filter((s) => s.id !== "intro").map((s) => ({ href: 
 
 export function Header() {
   const mode = useStore(inspect, "off");
+  const keyOn = useStore(letterKey, true);
   const t = useStore(theme, "day");
   const here = useStore(section, null);
   const home = usePathname() === "/";
@@ -83,7 +84,7 @@ export function Header() {
             type="button"
             data-on={inspecting || undefined}
             aria-label={inspecting ? "Close the glass" : "Inspect the page"}
-            aria-keyshortcuts="L"
+            aria-keyshortcuts={keyOn ? "L" : undefined}
             onClick={() => (inspecting ? inspect.set("off") : openGlass())}
             className="group flex h-9 items-center gap-1.5 rounded-full px-2 uppercase sm:gap-2 text-ink-2 [html:not(.js)_&]:hidden sm:px-3 transition-colors hover:text-ink data-[on]:text-mark"
           >
@@ -114,7 +115,7 @@ export function Header() {
             <kbd
               aria-hidden="true"
               data-key="L"
-              className="hidden rounded border border-(--rule-strong) px-1 font-[inherit] text-[0.625rem] text-ink-3 after:content-[attr(data-key)] xl:inline"
+              className={`hidden rounded border border-(--rule-strong) px-1 font-[inherit] text-[0.625rem] text-ink-3 after:content-[attr(data-key)] ${keyOn ? "xl:inline" : ""}`}
             />
           </button>
 

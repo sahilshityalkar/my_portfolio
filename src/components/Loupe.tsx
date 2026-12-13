@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Spring, springs } from "@/lib/spring";
-import { inspect, useStore, type InspectMode } from "@/lib/store";
+import { inspect, letterKey, useStore, type InspectMode } from "@/lib/store";
 import { EMPTY, measure, type Model } from "./glass/model";
 import { draw, drawLens, hatch, readMono, readPalette, type Frame, type Palette } from "./glass/draw";
 
@@ -332,7 +332,7 @@ export function Loupe() {
       const plain = !isTyping(e.target) && !e.metaKey && !e.ctrlKey && !e.altKey;
       if (demo) {
         const from = demo.from;
-        const tryIt = plain && e.key.toLowerCase() === "l";
+        const tryIt = plain && letterKey.get() && e.key.toLowerCase() === "l";
         endDemo(!tryIt && e.key !== "Escape");
         // "Press L" while the demo runs means "let me try": the open lens is
         // handed to the visitor's pointer, not toggled shut
@@ -346,7 +346,7 @@ export function Loupe() {
       }
       if (!plain) return;
       if (e.key === "Escape" && current !== "off") inspect.set("off");
-      else if (e.key.toLowerCase() === "l") inspect.set(current === "off" ? "lens" : "off");
+      else if (letterKey.get() && e.key.toLowerCase() === "l") inspect.set(current === "off" ? "lens" : "off");
     };
 
     const onClick = (e: MouseEvent) => {

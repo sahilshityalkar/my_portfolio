@@ -1,10 +1,11 @@
 "use client";
 
-import { inspect, openGlass, useStore } from "@/lib/store";
+import { inspect, letterKey, openGlass, useStore } from "@/lib/store";
 
 /** The invitation. Never required, always one keypress away. */
 export function InspectHint() {
   const mode = useStore(inspect, "off");
+  const keyOn = useStore(letterKey, true);
   return (
     <button
       type="button"
@@ -22,7 +23,13 @@ export function InspectHint() {
       <span className="grid">
         <span className={`col-start-1 row-start-1 ${mode === "off" ? "" : "invisible"}`}>
           <span className="hidden [@media(pointer:fine)]:inline">
-            Press <kbd className="font-[inherit] text-ink">L</kbd> to look under the glass:
+            {keyOn ? (
+              <>
+                Press <kbd className="font-[inherit] text-ink">L</kbd> to look under the glass:
+              </>
+            ) : (
+              "Click to look under the glass:"
+            )}
           </span>
           <span className="[@media(pointer:fine)]:hidden">Tap to look under the glass:</span> this page, measured
           live from its own DOM.

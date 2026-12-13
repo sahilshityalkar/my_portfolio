@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { links, profile } from "@/content/profile";
-import { openGlass } from "@/lib/store";
+import { letterKey, openGlass, useStore } from "@/lib/store";
 
 /** undefined: not measured yet · null: this browser does not report it */
 type Reading = number | null | undefined;
@@ -18,6 +18,7 @@ const NOT_REPORTED = "n/a";
  * and again if layout shift changes.
  */
 export function TitleBlock({ sheet }: { sheet?: string } = {}) {
+  const keyOn = useStore(letterKey, true);
   const [lcp, setLcp] = useState<Reading>(undefined);
   const [cls, setCls] = useState<Reading>(undefined);
   const [kb, setKb] = useState<Reading>(undefined);
@@ -184,17 +185,28 @@ export function TitleBlock({ sheet }: { sheet?: string } = {}) {
         ) : null}
       </Cell>
       <Cell label="Inspect" className="[html:not(.js)_&]:hidden">
-        <button
-          type="button"
-          onClick={openGlass}
-          aria-label="Inspect the page"
-          aria-keyshortcuts="L"
-          className="link-draw uppercase text-ink"
-        >
-          {/* same pointer swap as the hero hint: no keyboard on a phone */}
-          <span className="hidden [@media(pointer:fine)]:inline">Press L</span>
-          <span className="[@media(pointer:fine)]:hidden">Tap to inspect</span>
-        </button>
+        <span className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          <button
+            type="button"
+            onClick={openGlass}
+            aria-label="Inspect the page"
+            aria-keyshortcuts={keyOn ? "L" : undefined}
+            className="link-draw uppercase text-ink"
+          >
+            {/* same pointer swap as the hero hint: no keyboard on a phone */}
+            <span className="hidden [@media(pointer:fine)]:inline">{keyOn ? "Press L" : "Open"}</span>
+            <span className="[@media(pointer:fine)]:hidden">Tap to inspect</span>
+          </button>
+          {/* a single letter shortcut has to be possible to turn off */}
+          <button
+            type="button"
+            aria-pressed={keyOn}
+            onClick={() => letterKey.set((v) => !v)}
+            className="link-draw hidden uppercase text-ink-3 hover:text-ink [@media(pointer:fine)]:inline"
+          >
+            L key <span aria-hidden="true">{keyOn ? "on" : "off"}</span>
+          </button>
+        </span>
       </Cell>
     </div>
   );

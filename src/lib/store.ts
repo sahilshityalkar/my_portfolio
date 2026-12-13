@@ -43,3 +43,22 @@ export const theme = createStore<Theme>("day");
 
 /** The home-page section currently in view (for the header and the ruler). */
 export const section = createStore<string | null>(null);
+
+/**
+ * Whether the plain L key opens the glass. A single letter shortcut must be
+ * possible to switch off (WCAG 2.1.4), for speech input users above all; the
+ * choice is kept on this device. Escape and the Inspect buttons always work.
+ */
+const readKey = () => {
+  try {
+    return typeof window === "undefined" || localStorage.getItem("key-l") !== "off";
+  } catch {
+    return true;
+  }
+};
+export const letterKey = createStore<boolean>(readKey());
+letterKey.subscribe(() => {
+  try {
+    localStorage.setItem("key-l", letterKey.get() ? "on" : "off");
+  } catch {}
+});
