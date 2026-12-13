@@ -133,7 +133,24 @@ reviews are queued here, highest impact first.
 - [x] /lab: a factual note on how the experiments were made (AI coding
   agents, a written plan, a second agent and automated tests).
 - [ ] Queue the design/craft review findings (review running).
-- [ ] Queue the hiring panel findings (review running).
+- [x] Queue the hiring panel findings. Panel, 13 December: EM 6, staff
+  7.5, recruiter 5.5 (capped by owner facts, as before). Changes that need
+  no new facts, in order:
+- [x] P1. `profile.updated` says November 2026; the lab landed in December.
+- [x] P2. "Résumé (PDF)" opens a print dialog until `links.resume` exists:
+  label it for what it does (Header, Hero, Contact).
+- [x] P3. Unit tests for the pure lab logic (virtual-list/fenwick,
+  command-palette/fuzzy, optimistic-ui/sim) with node:test.
+- [ ] P4. Home Lab: feature product-frontend patterns (Optimistic UI,
+  Combobox, Virtual list) instead of three graphics pieces about the site.
+- [ ] P5. Print résumé: a short Writing and Lab block if it still fits two
+  pages (was queued item 3).
+- [ ] P6. A quiet linked depth line near the hero counts (notes and lab),
+  only if the first screen still fits at 1366x768 and 390.
+- [ ] P7. Split the largest files (HeroCallouts.tsx 577 lines, Loupe.tsx
+  500, swipe-actions and pan-and-zoom Build.tsx): drawing into draw.ts.
+- Not done, by choice: unlinking Clyra cases II and III (the site is not
+  live; the owner's facts are the fix).
 
 ## Lab review, 4 December (QA and hiring panel)
 

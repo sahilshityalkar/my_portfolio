@@ -21,7 +21,7 @@ export function PrintButton({ className = "", children }: { className?: string; 
 }
 
 /**
- * On the home page: arriving with ?print (the header's "Résumé (PDF)" from
+ * On the home page: arriving with ?print (the header's "Print résumé" from
  * another page) opens the print dialog once the page and its fonts are
  * ready, then drops the parameter so a reload does not print again.
  */

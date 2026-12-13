@@ -152,14 +152,14 @@ export function Header() {
             // there and asks it to print (?print), never prints this page
             home ? (
               <PrintButton className="hidden h-9 items-center rounded-full border border-(--rule-strong) px-4 text-ink transition-colors hover:bg-ink hover:text-paper lg:flex">
-                Résumé (PDF)
+                Print résumé
               </PrintButton>
             ) : (
               <Link
                 href="/?print"
                 className="hidden h-9 [html:not(.js)_&]:hidden items-center rounded-full border border-(--rule-strong) px-4 text-ink transition-colors hover:bg-ink hover:text-paper lg:flex"
               >
-                Résumé (PDF)
+                Print résumé
               </Link>
             )
           )}
