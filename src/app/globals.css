@@ -182,7 +182,7 @@ body {
   }
   /* the ruler and its labels sit in the right gutter: keep right-aligned
      content clear of them where the page meets the window's edge */
-  html.ruler .wrap {
+  html.ruler main .wrap {
     padding-right: max(var(--gutter), calc(3.5rem - max(0px, (100vw - var(--max)) / 2)));
   }
 }
@@ -1097,6 +1097,8 @@ html:not(.js) .asbuilt-toggle {
   /* a link with a short form prints only that: no label, arrow and full URL twice */
   main a[data-print] {
     font-size: 0 !important;
+    letter-spacing: 0 !important;
+    word-spacing: 0 !important;
   }
   main a[data-print] > * {
     display: none;
@@ -1104,6 +1106,7 @@ html:not(.js) .asbuilt-toggle {
   main a[data-print]::after {
     content: attr(data-print) !important;
     font-size: 7.5pt !important;
+    letter-spacing: 0.04em !important;
     color: var(--ink-2) !important;
   }
 
@@ -1402,4 +1405,12 @@ html:not(.js) .asbuilt-toggle {
 .decisions-scope:has([data-callout="4"]:focus-within) [data-callout="4"] .decision-num {
   background-color: var(--mark);
   color: var(--paper);
+}
+
+/* a plate drawn small (a phone, the home page's compact column) sets its
+   mono labels under 7 px: below that the drawing reads better without them */
+@container (max-width: 420px) {
+  .plate svg text:not(.svg-fade) {
+    display: none;
+  }
 }

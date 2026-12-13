@@ -38,7 +38,7 @@ export const loupe: Post = {
     { type: "h", text: "First attempt: draw less" },
     {
       type: "p",
-      text: "The obvious suspect was the drawing itself. `draw()` walked every measured box, word and line box on screen, even though the lens is a circle at most 380 px across. So I culled: in lens mode, anything outside the lens's bounding box is skipped, and the background fields are filled only over that box.",
+      text: "The obvious suspect was the drawing itself. `draw()` walked every measured box, word and line box on screen, even though the lens is a circle at most 380 px across. So I culled: in lens mode, anything outside the lens’s bounding box is skipped, and the background fields are filled only over that box.",
     },
     {
       type: "code",
@@ -62,7 +62,7 @@ const out = (x: number, y: number, w: number, h: number) =>
     { type: "h", text: "The profile pointed at pixels" },
     {
       type: "p",
-      text: "Instead of guessing a second time, I recorded a CPU profile over CDP while the throttled lens moved. Most of the time sat under `(program)`, the profiler's bucket for native work that is not attributed to any JavaScript function. Here that was the browser rasterising the canvas.",
+      text: "Instead of guessing a second time, I recorded a CPU profile over CDP while the throttled lens moved. Most of the time sat under `(program)`, the profiler’s bucket for native work that is not attributed to any JavaScript function. Here that was the browser rasterising the canvas.",
     },
     {
       type: "p",
@@ -96,7 +96,7 @@ if (x1 > x0 && y1 > y0) {
     },
     {
       type: "p",
-      text: "The scene is drawn by the same `draw()` function, called with a radius twice the viewport's diagonal. That switches off both the culling and the rim, so the cache holds the whole drawing and none of the lens's own marks.",
+      text: "The scene is drawn by the same `draw()` function, called with a radius twice the viewport’s diagonal. That switches off both the culling and the rim, so the cache holds the whole drawing and none of the lens’s own marks.",
     },
 
     { type: "h", text: "A canvas the size of the lens" },
@@ -142,7 +142,7 @@ drawLens(frame, scene);`,
     },
     {
       type: "p",
-      text: "The focus counter was not in my first version. The glass redraws the keyboard focus ring on top of the drawing, because the canvas would otherwise hide the ring of the very element it travels to. I had keyed the cache on the focused element's `top`. Reviewing the code turned up two holes: moving focus along a row, where every item shares the same top, left the key unchanged, and moving focus to nothing triggered no redraw at all. Either way a stale ring stayed in the cached scene. Now `focusin` and `focusout` both bump a counter: cheaper than reading a rectangle, and correct.",
+      text: "The focus counter was not in my first version. The glass redraws the keyboard focus ring on top of the drawing, because the canvas would otherwise hide the ring of the very element it travels to. I had keyed the cache on the focused element’s `top`. Reviewing the code turned up two holes: moving focus along a row, where every item shares the same top, left the key unchanged, and moving focus to nothing triggered no redraw at all. Either way a stale ring stayed in the cached scene. Now `focusin` and `focusout` both bump a counter: cheaper than reading a rectangle, and correct.",
     },
 
     { type: "h", text: "A closed glass should cost nothing" },

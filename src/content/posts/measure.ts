@@ -10,7 +10,7 @@ import type { Post } from "../writing";
 export const measure: Post = {
   slug: "drag-the-measure",
   title: "Drag the measure without moving the page",
-  dek: "Dragging the hero's measure re-sets its paragraph live. Drawing it on a canvas kept CLS at 0; matching the browser's line positions took three fixes.",
+  dek: "Dragging the hero’s measure re-sets its paragraph live. Drawing it on a canvas kept CLS at 0; matching the browser’s line positions took three fixes.",
   date: "2026-11-04",
   tags: ["performance", "cls", "canvas", "typography"],
   links: [
@@ -30,7 +30,7 @@ export const measure: Post = {
     { type: "h", text: "Reflowing during a drag counts as layout shift" },
     {
       type: "p",
-      text: "The obvious build sets the paragraph's width on every `pointermove` and lets the browser reflow it. Whenever the line count changes, everything under the paragraph moves.",
+      text: "The obvious build sets the paragraph’s width on every `pointermove` and lets the browser reflow it. Whenever the line count changes, everything under the paragraph moves.",
     },
     {
       type: "p",
@@ -50,7 +50,7 @@ export const measure: Post = {
     { type: "h", text: "Breaking lines like CSS" },
     {
       type: "p",
-      text: "The line breaker, `src/lib/measure.ts`, is small on purpose. Greedy breaking at spaces is what browsers do by default: add words until the next one would not fit. Widths come from canvas `measureText` with the paragraph's computed font, size and tracking, cached per string.",
+      text: "The line breaker, `src/lib/measure.ts`, is small on purpose. Greedy breaking at spaces is what browsers do by default: add words until the next one would not fit. Widths come from canvas `measureText` with the paragraph’s computed font, size and tracking, cached per string.",
     },
     {
       type: "p",
@@ -76,13 +76,13 @@ export function balance(words: string[], width: number, measure: Measure): strin
     },
     {
       type: "p",
-      text: "I don't claim this is the browser's algorithm, only that at rest the canvas and the DOM break this paragraph identically. Unit tests (`node:test`, no new dependencies) cover what I rely on: greedy never splits a word and keeps every word in order, and balance keeps the greedy line count and never widens a line.",
+      text: "I don’t claim this is the browser’s algorithm, only that at rest the canvas and the DOM break this paragraph identically. Unit tests (`node:test`, no new dependencies) cover what I rely on: greedy never splits a word and keeps every word in order, and balance keeps the greedy line count and never widens a line.",
     },
 
     { type: "h", text: "Ask the browser where each line is" },
     {
       type: "p",
-      text: "My first version placed line *i* at `i * lh` from the paragraph's top, plus half the leading and the font's ascent. A second round of QA caught the hand-off moving the text by a pixel. Taking the first baseline from the DOM, snapped to device pixels, fixed the first line. Snapping every baseline in the next round was not enough either: the third line still moved.",
+      text: "My first version placed line *i* at `i * lh` from the paragraph’s top, plus half the leading and the font’s ascent. A second round of QA caught the hand-off moving the text by a pixel. Taking the first baseline from the DOM, snapped to device pixels, fixed the first line. Snapping every baseline in the next round was not enough either: the third line still moved.",
     },
     {
       type: "p",
@@ -90,7 +90,7 @@ export function balance(words: string[], width: number, measure: Measure): strin
     },
     {
       type: "p",
-      text: "The fix was to stop predicting and ask. A `Range` over the paragraph's text returns one client rect per line box, and their tops are the truth:",
+      text: "The fix was to stop predicting and ask. A `Range` over the paragraph’s text returns one client rect per line box, and their tops are the truth:",
     },
     {
       type: "code",
@@ -116,7 +116,7 @@ tops.sort((x, y) => x - y);`,
     { type: "h", text: "Making room by transform" },
     {
       type: "p",
-      text: "A narrower measure adds lines, up to two beyond the paragraph's own. The rows laid out under the paragraph and the Work section carry `data-measure-yield`. While the measure is live those below the paragraph move down with the CSS `translate` property and fade with `filter: opacity(0.12)`, not `opacity`, because those rows own an entrance animation that holds `opacity`. Layout shift is measured on layout positions, which transforms do not change, so the page makes room without the metric noticing.",
+      text: "A narrower measure adds lines, up to two beyond the paragraph’s own. The rows laid out under the paragraph and the Work section carry `data-measure-yield`. While the measure is live those below the paragraph move down with the CSS `translate` property and fade with `filter: opacity(0.12)`, not `opacity`, because those rows own an entrance animation that holds `opacity`. Layout shift is measured on layout positions, which transforms do not change, so the page makes room without the metric noticing.",
     },
 
     { type: "h", text: "The overflow QA found" },
@@ -145,17 +145,17 @@ const cw = Math.min(maxW + padL + PAD, document.documentElement.clientWidth - bo
     { type: "h", text: "A slider for keyboards and screen readers" },
     {
       type: "p",
-      text: "The handle is a focusable `role=\"slider\"`. Arrow keys move the measure by one character (the width of a zero in the paragraph's font), five with Shift. Home and End jump to the narrowest and widest measures. Enter, Esc or moving focus away lets go. `aria-valuetext` reads \"n characters wide, n lines\".",
+      text: "The handle is a focusable `role=\"slider\"`. Arrow keys move the measure by one character (the width of a zero in the paragraph’s font), five with Shift. Home and End jump to the narrowest and widest measures. Enter, Esc or moving focus away lets go. `aria-valuetext` reads \"n characters wide, n lines\".",
     },
     {
       type: "p",
-      text: "Reviewing the code showed that the slider's bounds depend on the layout. They are now read when the handle receives focus, which is when assistive tech announces them. With reduced motion, release snaps back instead of springing. Below 640 px the measure is not shown.",
+      text: "Reviewing the code showed that the slider’s bounds depend on the layout. They are now read when the handle receives focus, which is when assistive tech announces them. With reduced motion, release snaps back instead of springing. Below 640 px the measure is not shown.",
     },
 
     { type: "h", text: "Results" },
     {
       type: "p",
-      text: "Measured in Chromium: CLS 0.00000 over long drags at 1440, 1024 and 768 px wide. The footer's title block, which reports this visit's CLS, stays at 0.000 while you drag.",
+      text: "Measured in Chromium: CLS 0.00000 over long drags at 1440, 1024 and 768 px wide. The footer’s title block, which reports this visit’s CLS, stays at 0.000 while you drag.",
     },
 
     { type: "h", text: "What I would do differently" },
@@ -169,7 +169,7 @@ const cw = Math.min(maxW + padL + PAD, document.documentElement.clientWidth - bo
     },
     {
       type: "p",
-      text: "One trade-off remains. The canvas applies tracking only where canvas `letterSpacing` is supported, so a browser without it sets the canvas a little differently from the DOM. I accepted that because the statement's tracking is small (`-0.01em`).",
+      text: "One trade-off remains. The canvas applies tracking only where canvas `letterSpacing` is supported, so a browser without it sets the canvas a little differently from the DOM. I accepted that because the statement’s tracking is small (`-0.01em`).",
     },
   ],
 };

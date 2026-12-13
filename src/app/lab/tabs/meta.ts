@@ -5,7 +5,7 @@ export const meta: LabMeta = {
   index: "066",
   title: "Tabs",
   summary:
-    "Drive two tab lists side by side, one that selects as focus moves and one that waits for Enter or Space, and watch each tab's tabindex, selection and panel loads as you go.",
+    "Drive two tab lists side by side, one that selects as focus moves and one that waits for Enter or Space, and watch each tab’s tabindex, selection and panel loads as you go.",
   tech: "React · WAI-ARIA tabs · roving tabindex · Web Animations API",
   category: "Interface",
   notes: [

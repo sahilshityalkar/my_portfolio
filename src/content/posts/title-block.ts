@@ -9,18 +9,18 @@ import type { Post } from "../writing";
 export const titleBlock: Post = {
   slug: "a-footer-that-measures-its-own-visit",
   title: "A footer that measures its own visit, honestly",
-  dek: "My footer prints this visit's LCP, CLS and transfer size. The first version summed CLS and let LCP keep growing. What it takes to report your own Web Vitals truthfully.",
+  dek: "My footer prints this visit’s LCP, CLS and transfer size. The first version summed CLS and let LCP keep growing. What it takes to report your own Web Vitals truthfully.",
   date: "2026-11-05",
   tags: ["performance", "web vitals", "observability"],
   links: [{ label: "See it in the footer of the home page", href: "/#contact" }],
   body: [
     {
       type: "p",
-      text: "The footer of my portfolio is a drafting title block, and one of its cells reads like this: `LCP 0.13 S · CLS 0.000 · TRANSFER 391 KB`. Those are not numbers I measured once and typed in. They are this visit, measured by the visitor's own browser while the page loads. If the page is slow for you, the footer says so.",
+      text: "The footer of my portfolio is a drafting title block, and one of its cells reads like this: `LCP 0.13 S · CLS 0.000 · TRANSFER 391 KB`. Those are not numbers I measured once and typed in. They are this visit, measured by the visitor’s own browser while the page loads. If the page is slow for you, the footer says so.",
     },
     {
       type: "p",
-      text: "That is a strong promise to make on a portfolio, so the numbers have to mean what the browser's own tools mean by them. My first version did not quite. Going back over it found two gaps, and both are worth knowing if you ever report Web Vitals from inside a page.",
+      text: "That is a strong promise to make on a portfolio, so the numbers have to mean what the browser’s own tools mean by them. My first version did not quite. Going back over it found two gaps, and both are worth knowing if you ever report Web Vitals from inside a page.",
     },
 
     { type: "h", text: "Three numbers, three observers" },
@@ -105,7 +105,7 @@ o.observe({ type: "largest-contentful-paint", buffered: true });`,
     { type: "h", text: "Transfer, and what it cannot see" },
     {
       type: "p",
-      text: "Transfer is the navigation's `transferSize` plus every resource's, read once after `load`, so it covers what the first view needed. It is an honest number with two known blind spots. A resource served from the cache reports 0 bytes, so a second visit reads lower than the first. And a cross-origin resource without a `Timing-Allow-Origin` header also reports 0. This site loads nothing from other origins, so only the first applies, and a returning visitor seeing a smaller number is seeing something true.",
+      text: "Transfer is the navigation’s `transferSize` plus every resource’s, read once after `load`, so it covers what the first view needed. It is an honest number with two known blind spots. A resource served from the cache reports 0 bytes, so a second visit reads lower than the first. And a cross-origin resource without a `Timing-Allow-Origin` header also reports 0. This site loads nothing from other origins, so only the first applies, and a returning visitor seeing a smaller number is seeing something true.",
     },
 
     { type: "h", text: "The footer must not move the page" },
@@ -125,7 +125,7 @@ o.observe({ type: "largest-contentful-paint", buffered: true });`,
     },
     {
       type: "p",
-      text: "If I built it again, I would start from the definitions in the browser's documentation rather than from the metric's name. Both bugs came from implementing what \"largest paint\" and \"cumulative shift\" sound like instead of what they are.",
+      text: "If I built it again, I would start from the definitions in the browser’s documentation rather than from the metric’s name. Both bugs came from implementing what \"largest paint\" and \"cumulative shift\" sound like instead of what they are.",
     },
   ],
 };

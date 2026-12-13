@@ -20,11 +20,11 @@ export const greenBuild: Post = {
   body: [
     {
       type: "p",
-      text: "By early June 2026 every feature in ReplyAI's plan was marked done, the build was green and the unit suite passed 22 of 22. Then I ran the app against its real services, signed in as a real user, and found it had not been saving a single reply it generated.",
+      text: "By early June 2026 every feature in ReplyAI’s plan was marked done, the build was green and the unit suite passed 22 of 22. Then I ran the app against its real services, signed in as a real user, and found it had not been saving a single reply it generated.",
     },
     {
       type: "p",
-      text: "ReplyAI is a small product I built on my own: paste a customer complaint, get three ready-to-send replies in under five seconds, in a brand's voice, then review and send them. This post covers why nothing caught the bug, how I found it, and the two small changes that make the same class of failure loud.",
+      text: "ReplyAI is a small product I built on my own: paste a customer complaint, get three ready-to-send replies in under five seconds, in a brand’s voice, then review and send them. This post covers why nothing caught the bug, how I found it, and the two small changes that make the same class of failure loud.",
     },
 
     { type: "h", text: "Green meant consistent, not working" },
@@ -67,7 +67,7 @@ alter table reply_history add column if not exists automation_status text not nu
     },
     {
       type: "p",
-      text: "That alone is a quick fix once you see it. The route, though, discarded the insert's error. The user still got their replies, so from the outside the route looked healthy.",
+      text: "That alone is a quick fix once you see it. The route, though, discarded the insert’s error. The user still got their replies, so from the outside the route looked healthy.",
     },
     {
       type: "p",
@@ -147,7 +147,7 @@ const EXPECTED = {
       text: "The full test report, with every check and its result, is in the repository. If I started ReplyAI again, the end-to-end pass against real services would happen in the first week, not after everything was marked done.",
     },
 
-    { type: "h", text: "What I'd take away" },
+    { type: "h", text: "What I’d take away" },
     {
       type: "list",
       items: [

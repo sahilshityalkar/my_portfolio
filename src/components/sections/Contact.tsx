@@ -89,10 +89,11 @@ export function Contact() {
       </div>
 
       <footer className="t-meta mt-12 grid sm:mt-16 gap-5 border-t border-rule pt-5 text-ink-3">
-        <p>
+        <TitleBlock />
+        {/* the same order as every other page's footer: the block, then the line */}
+        <p suppressHydrationWarning>
           © {new Date().getFullYear()} {profile.name} · <T v={profile.location} />
         </p>
-        <TitleBlock />
         {/* paper only: where this came from, what else is there (the notes and
             the lab are left off paper), and what the screen has that paper can't */}
         <p className="print-note hidden">

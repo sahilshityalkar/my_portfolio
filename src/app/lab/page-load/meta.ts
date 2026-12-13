@@ -3,7 +3,7 @@ import type { LabMeta } from "@/lab/types";
 export const meta: LabMeta = {
   slug: "page-load",
   index: "088",
-  title: "This page's load",
+  title: "This page’s load",
   summary:
     "See how this very page loaded: every request it made as a waterfall of queueing, connection, waiting and download, with first and largest contentful paint and layout shift marked.",
   tech: "Navigation Timing · Resource Timing · PerformanceObserver · Paint Timing",

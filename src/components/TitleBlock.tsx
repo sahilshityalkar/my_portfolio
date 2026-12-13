@@ -202,9 +202,15 @@ export function TitleBlock({ sheet }: { sheet?: string } = {}) {
             type="button"
             aria-pressed={keyOn}
             onClick={() => letterKey.set((v) => !v)}
-            className="link-draw hidden uppercase text-ink-3 hover:text-ink [@media(pointer:fine)]:inline"
+            className="hidden uppercase text-ink-3 hover:text-ink [@media(pointer:fine)]:inline"
           >
-            L key <span aria-hidden="true">{keyOn ? "on" : "off"}</span>
+            L shortcut{" "}
+            <span
+              aria-hidden="true"
+              className={`ml-1 inline-block rounded-[2px] border px-1 ${keyOn ? "border-ink bg-ink text-paper" : "border-(--rule-strong) text-ink-3"}`}
+            >
+              {keyOn ? "on" : "off"}
+            </span>
           </button>
         </span>
       </Cell>

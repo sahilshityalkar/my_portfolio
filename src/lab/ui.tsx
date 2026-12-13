@@ -52,17 +52,21 @@ export function Slider({
           {format(value)}
         </output>
       </div>
-      <input
-        id={id}
-        type="range"
-        min={min}
-        max={max}
-        step={step}
-        value={value}
-        aria-valuetext={format(value)}
-        onChange={(e) => onChange(Number(e.target.value))}
-        className="lab-range w-full"
-      />
+      {/* the track sits in a box as tall as a select or a button, so in a row
+          of controls (aligned at the bottom) every label lines up too */}
+      <div className="flex h-9 items-center">
+        <input
+          id={id}
+          type="range"
+          min={min}
+          max={max}
+          step={step}
+          value={value}
+          aria-valuetext={format(value)}
+          onChange={(e) => onChange(Number(e.target.value))}
+          className="lab-range w-full"
+        />
+      </div>
     </div>
   );
 }

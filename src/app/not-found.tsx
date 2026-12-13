@@ -34,7 +34,7 @@ export default function NotFound() {
         <ul className="mt-2 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
           {work.map((c) => (
             <li key={c.slug} className="border-b border-rule">
-              <Link href={`/work/${c.slug}`} className="group flex items-baseline gap-3 py-3">
+              <Link href={`/work/${c.slug}`} className="group grid grid-cols-[3rem_minmax(0,1fr)] items-baseline gap-3 py-3">
                 <span className="t-meta text-mark">{c.index}</span>
                 <span className="font-serif text-[1.25rem] leading-tight transition-colors group-hover:text-mark">
                   <T v={c.title} />
@@ -43,19 +43,19 @@ export default function NotFound() {
             </li>
           ))}
           <li className="border-b border-rule">
-            <Link href={`/writing/${posts[0]!.slug}`} className="group flex items-baseline gap-3 py-3">
+            <Link href={`/writing/${posts[0]!.slug}`} className="group grid grid-cols-[3rem_minmax(0,1fr)] items-baseline gap-3 py-3">
               <span className="t-meta text-mark">Note</span>
               <span className="font-serif text-[1.25rem] leading-tight transition-colors group-hover:text-mark">{posts[0]!.title}</span>
             </Link>
           </li>
           <li className="border-b border-rule">
-            <Link href="/writing" className="group flex items-baseline gap-3 py-3">
+            <Link href="/writing" className="group grid grid-cols-[3rem_minmax(0,1fr)] items-baseline gap-3 py-3">
               <span className="t-meta text-mark">{posts.length}</span>
               <span className="font-serif text-[1.25rem] leading-tight transition-colors group-hover:text-mark">All notes</span>
             </Link>
           </li>
           <li className="border-b border-rule">
-            <Link href="/lab" className="group flex items-baseline gap-3 py-3">
+            <Link href="/lab" className="group grid grid-cols-[3rem_minmax(0,1fr)] items-baseline gap-3 py-3">
               <span className="t-meta text-mark">{builds.length}</span>
               <span className="font-serif text-[1.25rem] leading-tight transition-colors group-hover:text-mark">The lab</span>
             </Link>

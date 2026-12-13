@@ -46,7 +46,7 @@ export function SiteFooter() {
         <ul className="t-meta flex flex-wrap gap-x-6 gap-y-1">
           {elsewhere.map((l) => (
             <li key={l.label}>
-              <a href={l.href} target="_blank" rel="noreferrer" className="link-draw inline-flex min-h-8 items-center text-ink-2 hover:text-ink">
+              <a href={l.href} target="_blank" rel="noreferrer" className="link-draw inline-flex min-h-8 items-end text-ink-2 hover:text-ink">
                 {l.label} ↗
               </a>
             </li>

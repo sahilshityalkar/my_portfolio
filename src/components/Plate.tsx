@@ -240,7 +240,7 @@ export function Plate({
   asBuilt?: AsBuiltImage;
 }) {
   return (
-    <figure className="relative aspect-[4/3] overflow-hidden bg-paper-2">
+    <figure className="plate relative aspect-[4/3] overflow-hidden bg-paper-2 [container-type:inline-size]">
       <svg viewBox="0 0 600 450" className="absolute inset-0 size-full" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
         <Field />
         {kind === "replies" ? <Replies /> : kind === "mastery" ? <Mastery /> : kind === "heatmap" ? <Heatmap /> : <Arcs seed={seed} />}

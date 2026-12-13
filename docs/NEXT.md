@@ -223,6 +223,22 @@ reviews are queued here, highest impact first.
   live; the owner's facts are the fix).
 
 
+### Design review, round 3 (8/10)
+
+- [x] G1. The idle lens demo fires after As built was pressed, and turns it off.
+- [x] G2. Case facts cramped at 768 to 1440 (three narrow columns), off grid on Clyra.
+- [x] G3. Plate II centred on a left aligned grid (Clyra student app).
+- [x] G4. Header moves between / and other pages (ruler gutter applies to it).
+- [x] G5. Drawing labels about 5 px at small plate sizes.
+- [x] G6. Separators hang at line ends (proof line, work aside, Source).
+- [x] G7. Straight apostrophes in notes and lab copy.
+- [x] G8. Footer title block: the L switch reads as a second label; order differs on /.
+- [x] G9. Print: short links indented; Live site in sentence case.
+- [x] G10. Product frame crops mid line: needs a new screenshot from the owner.
+  Night already dims it (brightness 0.9); left there.
+- [x] G11. Lab control labels misaligned (kerning, easing).
+- [x] G12. 404 list column; phone menu Print résumé case; double rules on phones.
+
 ### Hiring panel, round 2 (EM 6.5, staff 8, recruiter 7)
 
 - [x] H1. ReplyAI case: frontend decisions mined from the public repo (server

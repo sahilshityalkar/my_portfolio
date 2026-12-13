@@ -6,26 +6,14 @@ import { CaseVisual } from "@/components/CaseVisual";
 import { SectionHead } from "@/components/SectionHead";
 import { sheet } from "@/content/sections";
 import { ProofLine } from "@/components/ProofLine";
+import { DotList } from "@/components/DotList";
 
 /** "1 independent · 2 at Clyra", counted from work.ts. */
 function Tally() {
   const counts = new Map<string, number>();
   for (const c of work) counts.set(c.at ?? "", (counts.get(c.at ?? "") ?? 0) + 1);
   const parts = [...counts].map(([at, n]) => (at ? `${n} at ${at}` : `${n} independent`));
-  return (
-    <>
-      {/* a separator stays with the part before it, never starting a line */}
-      {parts.map((part, k) => (
-        <span key={part}>
-          {k ? " " : null}
-          <span className="whitespace-nowrap">
-            {part}
-            {k < parts.length - 1 ? " ·" : null}
-          </span>
-        </span>
-      ))}
-    </>
-  );
+  return <DotList items={parts} align="end-md" />;
 }
 
 /**
@@ -151,7 +139,7 @@ export function Work() {
                     <span aria-hidden="true">→</span>
                   </span>
                   {external.map((l) => (
-                    <a key={l.label} href={l.href} data-print={`${l.label}: ${shortUrl(l.href)}`} target="_blank" rel="noreferrer" className="link-draw text-ink-2 hover:text-ink">
+                    <a key={l.label} href={l.href} data-print={`${l.label.toUpperCase()}: ${shortUrl(l.href)}`} target="_blank" rel="noreferrer" className="link-draw text-ink-2 hover:text-ink">
                       {l.label}
                       <span aria-hidden="true" className="ml-1 text-ink-3">
                         ↗

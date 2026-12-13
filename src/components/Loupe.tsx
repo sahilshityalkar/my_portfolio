@@ -386,6 +386,15 @@ export function Loupe() {
       endDemo(true);
     };
 
+    // a visitor who has started doing something (pressed As built, a key,
+    // a link) is never interrupted by the demonstration; a press on a control
+    // while it runs ends it and leaves that control's result alone
+    const onDown = (e: Event) => {
+      clearTimeout(demoTimer);
+      if (demo && isInteractive(e.target)) endDemo(true);
+    };
+    const onAnyKey = () => clearTimeout(demoTimer);
+
     const onScroll = () => {
       if (demo) endDemo(true);
       if (current !== "off") kick();
@@ -436,6 +445,8 @@ export function Loupe() {
     addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("scroll", onInnerScroll, { capture: true, passive: true });
     addEventListener("glass:yield", onYield);
+    addEventListener("pointerdown", onDown, true);
+    addEventListener("keydown", onAnyKey, true);
     addEventListener("keydown", onKey);
     addEventListener("click", onClick);
     addEventListener("focusin", onFocus);
@@ -448,6 +459,8 @@ export function Loupe() {
       clearTimeout(settle);
       endDemo(false);
       removeEventListener("glass:yield", onYield);
+      removeEventListener("pointerdown", onDown, true);
+      removeEventListener("keydown", onAnyKey, true);
       unsub();
       cancelAnimationFrame(raf);
       ro.disconnect();

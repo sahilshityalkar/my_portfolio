@@ -41,7 +41,7 @@ export const fallbacks: Post = {
     { type: "h", text: "How it showed up" },
     {
       type: "p",
-      text: "With one `size-adjust`, the hero statement wrapped onto one more line when Newsreader arrived. On a slow network at 390 px that measured CLS 0.0064. That is under the site's own target of 0.02, but it is not zero, and the content under the statement moved on every slow first visit.",
+      text: "With one `size-adjust`, the hero statement wrapped onto one more line when Newsreader arrived. On a slow network at 390 px that measured CLS 0.0064. That is under the site’s own target of 0.02, but it is not zero, and the content under the statement moved on every slow first visit.",
     },
     {
       type: "p",
@@ -51,7 +51,7 @@ export const fallbacks: Post = {
     { type: "h", text: "Three tiers and an italic" },
     {
       type: "p",
-      text: "The fix is one fallback face per size tier, each with its own `size-adjust`: body at 105.5%, lede at 102.0% and display at 109.0%. The lede and display tiers are custom properties that start with Newsreader's own family name and then name their fallback:",
+      text: "The fix is one fallback face per size tier, each with its own `size-adjust`: body at 105.5%, lede at 102.0% and display at 109.0%. The lede and display tiers are custom properties that start with Newsreader’s own family name and then name their fallback:",
     },
     {
       type: "code",
@@ -68,7 +68,7 @@ export const fallbacks: Post = {
     },
     {
       type: "p",
-      text: "For that body stack I turned off the automatic fallback with `adjustFontFallback: false`. `next/font` derives a single roman fallback, so italics fell back to a synthesized oblique about 4% narrower than Newsreader's italic, and the right-aligned surname moved on swap. Both styles are declared in `globals.css` instead and named in the `fallback` option. Because `next/font` renames the family it generates, the layout reads the real name back and sets it on `<html>` for the other two stacks:",
+      text: "For that body stack I turned off the automatic fallback with `adjustFontFallback: false`. `next/font` derives a single roman fallback, so italics fell back to a synthesized oblique about 4% narrower than Newsreader’s italic, and the right-aligned surname moved on swap. Both styles are declared in `globals.css` instead and named in the `fallback` option. Because `next/font` renames the family it generates, the layout reads the real name back and sets it on `<html>` for the other two stacks:",
     },
     {
       type: "code",
@@ -91,13 +91,13 @@ const newsreaderFace = (newsreader.style.fontFamily.split(",")[0] ?? "").trim();
     },
     {
       type: "p",
-      text: "The italic is its own case. It only appears at display sizes, so the font file is instanced with the italic's optical size pinned, and one value fits everywhere it is used. I matched it to the name as actually set, weight 380 and tracking `-0.035em`, rather than to a neutral sample, which gave `size-adjust: 103.2%`. The same italic face sits under all three tiers.",
+      text: "The italic is its own case. It only appears at display sizes, so the font file is instanced with the italic’s optical size pinned, and one value fits everywhere it is used. I matched it to the name as actually set, weight 380 and tracking `-0.035em`, rather than to a neutral sample, which gave `size-adjust: 103.2%`. The same italic face sits under all three tiers.",
     },
 
     { type: "h", text: "Divide the overrides by size-adjust" },
     {
       type: "p",
-      text: "Width is half the match. The vertical metrics decide where the baseline sits in the line box, and if they differ the text moves vertically on swap even when no line breaks change. Newsreader's ascent is 1470 and its descent 530, in a 2000-unit em. `size-adjust` scales the overrides along with the glyphs, so each override is divided by the face's `size-adjust` to land back on Newsreader's own metrics:",
+      text: "Width is half the match. The vertical metrics decide where the baseline sits in the line box, and if they differ the text moves vertically on swap even when no line breaks change. Newsreader’s ascent is 1470 and its descent 530, in a 2000-unit em. `size-adjust` scales the overrides along with the glyphs, so each override is divided by the face’s `size-adjust` to land back on Newsreader’s own metrics:",
     },
     {
       type: "code",
@@ -127,7 +127,7 @@ italic   0.735 / 1.032 = 71.22%    0.265 / 1.032 = 25.68%`,
     },
     {
       type: "p",
-      text: "Liberation Serif and Tinos are metric clones of Times New Roman, so the same overrides hold on Linux and ChromeOS. They follow the Times names in every `src`. IBM Plex Mono gets the same treatment from Courier New, whose advance already matches Plex Mono's 0.6 em, so only its vertical metrics are overridden.",
+      text: "Liberation Serif and Tinos are metric clones of Times New Roman, so the same overrides hold on Linux and ChromeOS. They follow the Times names in every `src`. IBM Plex Mono gets the same treatment from Courier New, whose advance already matches Plex Mono’s 0.6 em, so only its vertical metrics are overridden.",
     },
 
     { type: "h", text: "A generator bug that looked like font loading" },
@@ -137,7 +137,7 @@ italic   0.735 / 1.032 = 71.22%    0.265 / 1.032 = 25.68%`,
     },
     {
       type: "p",
-      text: "With an ascent that large, the fallback's baseline sits far below where it belongs, so the text is drawn out of sight until Newsreader arrives. That looks like the browser blocking text while the font loads, the very thing `swap` exists to prevent. The cause was in the generated CSS, not the browser. With the extra multiplication gone, the values were right.",
+      text: "With an ascent that large, the fallback’s baseline sits far below where it belongs, so the text is drawn out of sight until Newsreader arrives. That looks like the browser blocking text while the font loads, the very thing `swap` exists to prevent. The cause was in the generated CSS, not the browser. With the extra multiplication gone, the values were right.",
     },
 
     { type: "h", text: "Results" },
@@ -146,7 +146,7 @@ italic   0.735 / 1.032 = 71.22%    0.265 / 1.032 = 25.68%`,
       text: "With the font files delayed, CLS measured 0.00000 at every width from 320 to 1920 px. The hero statement now breaks the same way before and after the swap.",
     },
 
-    { type: "h", text: "Trade-offs, and what I'd change" },
+    { type: "h", text: "Trade-offs, and what I’d change" },
     {
       type: "p",
       text: "Three tiers is a compromise. The type sizes are fluid, set with `clamp()`, so a tier is matched at the sizes it was measured for and close at the rest. That was enough for this page. With more distinct sizes I would measure more tiers rather than stretch these.",

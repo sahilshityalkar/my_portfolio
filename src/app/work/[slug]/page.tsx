@@ -116,8 +116,10 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
         </div>
         <dl
           data-spec="Facts"
-          className={`t-meta col-span-12 grid grid-cols-1 gap-4 border-t border-rule pt-4 min-[400px]:grid-cols-3 md:col-span-5 md:col-start-8 fade-in ${
-            shortTitle ? "lg:col-span-4 lg:col-start-9 lg:row-start-2 lg:mb-6 lg:grid-cols-1 lg:gap-0 lg:self-end lg:pt-0" : ""
+          // a phone sets the facts side by side; from md they are a ruled column
+          // of label and value, so a long role or stack never wraps to nine lines
+          className={`t-meta col-span-12 grid grid-cols-1 gap-4 border-t border-rule pt-4 min-[400px]:grid-cols-3 md:col-span-5 md:col-start-8 md:grid-cols-1 md:gap-0 md:pt-0 lg:col-span-4 lg:col-start-9 fade-in ${
+            shortTitle ? "lg:row-start-2 lg:mb-6 lg:self-end" : ""
           }`}
         >
           {(
@@ -129,10 +131,10 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
           ).map(([k, v]) => (
             <div
               key={k}
-              className={shortTitle ? "lg:grid lg:grid-cols-[4.5rem_minmax(0,1fr)] lg:gap-4 lg:border-b lg:border-rule lg:py-2.5" : undefined}
+              className="md:grid md:grid-cols-[4.5rem_minmax(0,1fr)] md:gap-4 md:border-b md:border-rule md:py-2.5"
             >
               <dt className="text-ink-3">{k}</dt>
-              <T as="dd" v={v} className={`mt-1 [overflow-wrap:anywhere] ${shortTitle ? "lg:mt-0" : ""}`} />
+              <T as="dd" v={v} className="mt-1 [overflow-wrap:anywhere] md:mt-0" />
             </div>
           ))}
         </dl>
@@ -148,7 +150,8 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
         </div>
       ) : (
         <div className="wrap grid-12 mt-16" data-reveal>
-          <div className="col-span-12 lg:col-span-8 lg:col-start-3">
+          {/* on the text column, like every other plate */}
+          <div className="col-span-12 lg:col-span-8 lg:col-start-4">
             <CaseVisual c={c} seed={i + 3} />
           </div>
         </div>
@@ -170,7 +173,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
                     <div
                       key={pt.lead}
                       data-callout={decisionsDrawn && s.heading === "Decisions" ? k + 1 : undefined}
-                      className="decision-row grid gap-x-6 gap-y-1 border-b border-rule py-3 sm:grid-cols-[11rem_minmax(0,1fr)]"
+                      className="decision-row grid gap-x-6 gap-y-1 border-b border-rule py-3 last:border-b-0 sm:grid-cols-[11rem_minmax(0,1fr)]"
                     >
                       <dt className="t-meta flex gap-2 pt-1 text-mark">
                         {/* keyed to the numbers on the drawing below */}
@@ -208,7 +211,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
               // the drawing sits right under the list it is keyed to, on the same
               // column, so a hovered row and its part of the drawing share a screen
               <div
-                className={decisionsDrawn ? "col-span-12 md:col-span-8 md:col-start-4 sm:-mt-8" : "col-span-12 lg:col-span-10 lg:col-start-2"}
+                className={decisionsDrawn ? "col-span-12 md:col-span-8 md:col-start-4 sm:-mt-8" : "col-span-12 lg:col-span-8 lg:col-start-4"}
                 data-reveal
               >
                 {decisionsDrawn ? <DecisionsPlate caption={`Plate ${c.index}, the decisions: numbered as listed above`} /> : <CaseVisual c={c} seed={i + 3} />}

@@ -281,14 +281,14 @@ export function Header() {
                 <div className="t-meta mt-4 flex flex-wrap items-center gap-3">
                   <CopyEmail email={links.email} />
                   {home ? (
-                    <PrintButton className="inline-flex h-9 items-center rounded-[2px] border border-(--rule-strong) px-4 text-ink">
+                    <PrintButton className="inline-flex h-9 items-center rounded-[2px] border border-(--rule-strong) px-4 uppercase text-ink">
                       Print résumé
                     </PrintButton>
                   ) : (
                     <Link
                       href="/?print"
                       onClick={() => setOpen(false)}
-                      className="inline-flex h-9 items-center rounded-[2px] border border-(--rule-strong) px-4 text-ink [html:not(.js)_&]:hidden"
+                      className="inline-flex h-9 items-center rounded-[2px] border border-(--rule-strong) px-4 uppercase text-ink [html:not(.js)_&]:hidden"
                     >
                       Print résumé
                     </Link>
