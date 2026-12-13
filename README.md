@@ -170,9 +170,17 @@ reduced motion) against a running server:
 node docs/tools/labcheck.cjs --base http://localhost:3000 halftone cron
 ```
 
+The /lab index shows a still of each experiment, captured from its own stage
+in both themes into `public/lab/thumbs/` (480x360 WebP, about 11 KB each).
+After changing an experiment, capture it again against a production server:
+
+```bash
+node docs/tools/lab-thumbs.cjs --base http://localhost:3100 halftone
+```
+
 The home page features three experiments, set in `src/content/lab.ts`
-(title, summary, tech, `slug`, and a `preview` drawing: `glass`, `spring`
-or `blueprint`). While `labLive` there is `false`, the Lab section is left
+(title, summary, tech, `slug`, and a `preview` drawing: `optimistic`,
+`combobox`, `virtual`, `glass`, `spring` or `blueprint`). While `labLive` there is `false`, the Lab section is left
 off the home page and the nav, the ruler and the sheet numbers close up
 around it (`src/content/sections.ts`).
 

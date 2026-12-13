@@ -56,12 +56,20 @@ export default function LabIndex() {
       </p>
 
       {groups.length > 1 ? (
-        <nav aria-label="Subjects" className="t-meta mt-10 flex flex-wrap gap-x-5 gap-y-2 text-ink-3">
-          {groups.map((g) => (
-            <a key={g.category} href={`#${anchor(g.category)}`} className="link-draw hover:text-ink">
-              {g.category} <span className="text-ink-3">{g.items.length}</span>
-            </a>
-          ))}
+        // stays under the header while you browse; on phones it scrolls sideways
+        <nav
+          aria-label="Subjects"
+          className="t-meta sticky top-(--header-h) z-20 -mx-(--gutter) mt-10 overflow-x-auto border-b border-rule bg-paper px-(--gutter) [scrollbar-width:none]"
+        >
+          <ul className="flex gap-x-5 whitespace-nowrap py-3 text-ink-3">
+            {groups.map((g) => (
+              <li key={g.category}>
+                <a href={`#${anchor(g.category)}`} className="link-draw hover:text-ink">
+                  {g.category} <span className="text-ink-3">{g.items.length}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </nav>
       ) : null}
 
@@ -74,6 +82,7 @@ export default function LabIndex() {
             {picks.map((b) => (
               <li key={b.slug} className="bg-paper">
                 <Link href={`/lab/${b.slug}`} className="group flex h-full flex-col gap-2 py-5 sm:px-5">
+                  <Thumb slug={b.slug} className="mb-2" />
                   <span className="t-meta text-ink-3">
                     <span className="text-mark">{b.index}</span> · {b.category}
                   </span>
@@ -88,27 +97,27 @@ export default function LabIndex() {
         </section>
       ) : null}
 
-      <div className="mt-14 space-y-14">
+      <div className="mt-10 space-y-14">
         {groups.map((g) => (
           <section key={g.category} id={anchor(g.category)} aria-labelledby={`${anchor(g.category)}-title`} className="scroll-mt-[calc(var(--header-h)+1.5rem)]">
             <h2 id={`${anchor(g.category)}-title`} className="t-meta border-b border-(--rule-strong) pb-3 text-ink">
               {g.category}
             </h2>
-            <ol>
+            <ol className="grid gap-x-6 sm:grid-cols-2 sm:gap-y-10 sm:pt-6 lg:grid-cols-3 xl:grid-cols-4">
               {g.items.map((b) => (
-                <li key={b.slug} className="border-b border-rule">
+                <li key={b.slug} className="border-b border-rule sm:border-0">
                   <Link
                     href={`/lab/${b.slug}`}
-                    className="group grid grid-cols-[3rem_minmax(0,1fr)] gap-x-4 py-4 sm:grid-cols-[4rem_minmax(0,1fr)_minmax(0,16rem)] sm:gap-x-6"
+                    className="group grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-4 py-4 sm:block sm:py-0"
                   >
-                    <span className="t-meta pt-1.5 text-mark">{b.index}</span>
-                    <span>
-                      <span className="block font-serif text-[1.35rem] leading-tight tracking-[-0.01em] text-ink transition-colors group-hover:text-mark">
+                    <Thumb slug={b.slug} />
+                    <span className="block sm:mt-3">
+                      <span className="t-meta block text-mark">{b.index}</span>
+                      <span className="mt-1 block font-serif text-[1.3rem] leading-tight tracking-[-0.01em] text-ink transition-colors group-hover:text-mark">
                         {b.title}
                       </span>
-                      <span className="mt-1 line-clamp-2 max-w-[60ch] text-pretty text-ink-2 sm:line-clamp-none">{b.summary}</span>
+                      <span className="mt-1 line-clamp-2 text-pretty text-ink-2 sm:line-clamp-3">{b.summary}</span>
                     </span>
-                    <span className="t-meta col-start-2 mt-2 hidden text-ink-3 sm:col-start-3 sm:mt-1.5 sm:block sm:text-right">{b.tech}</span>
                   </Link>
                 </li>
               ))}
@@ -131,3 +140,32 @@ export default function LabIndex() {
   );
 }
 
+
+/**
+ * A still of the experiment, captured from its own stage in both themes
+ * (docs/tools/lab-thumbs.cjs). Only the current theme's image is shown, and
+ * a hidden lazy image is never fetched. The title beside it names the link,
+ * so the image is decorative.
+ */
+function Thumb({ slug, className = "" }: { slug: string; className?: string }) {
+  return (
+    <span
+      className={`lab-thumb relative block aspect-[4/3] overflow-hidden border border-rule bg-paper-2 transition-colors duration-500 group-hover:border-(--rule-strong) ${className}`}
+    >
+      {(["day", "night"] as const).map((t) => (
+        // eslint-disable-next-line @next/next/no-img-element -- fixed-size stills, already sized and compressed
+        <img
+          key={t}
+          src={`/lab/thumbs/${slug}-${t}.webp`}
+          alt=""
+          width={480}
+          height={360}
+          loading="lazy"
+          decoding="async"
+          data-theme-img={t}
+          className="size-full object-cover"
+        />
+      ))}
+    </span>
+  );
+}

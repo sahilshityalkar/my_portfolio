@@ -17,7 +17,7 @@ const NOT_REPORTED = "n/a";
  * middle-dot placeholders in fixed-width slots; values arrive once after load
  * and again if layout shift changes.
  */
-export function TitleBlock() {
+export function TitleBlock({ sheet }: { sheet?: string } = {}) {
   const [lcp, setLcp] = useState<Reading>(undefined);
   const [cls, setCls] = useState<Reading>(undefined);
   const [kb, setKb] = useState<Reading>(undefined);
@@ -124,7 +124,20 @@ export function TitleBlock() {
   return (
     <div className="titleblock t-meta grid grid-flow-dense grid-cols-2 gap-px border border-(--rule-strong) bg-(--rule-strong) lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)_minmax(0,1.3fr)_auto]">
       <Cell label="Sheet">
-        <span className="normal-case tracking-normal">{profile.siteUrl.replace(/^https?:\/\//, "")}</span>
+        <span className="normal-case tracking-normal [overflow-wrap:anywhere]">
+          {profile.siteUrl.replace(/^https?:\/\//, "")}
+          {/* on a narrow cell the route breaks at its slashes, not mid-word */}
+          {sheet && sheet !== "/"
+            ? sheet
+                .split("/")
+                .slice(1)
+                .map((part, k) => (
+                  <span key={k}>
+                    <wbr />/{part}
+                  </span>
+                ))
+            : null}
+        </span>
       </Cell>
       {/* measured by script, so without it the cell is not offered at all */}
       <Cell label="This visit" className="col-span-2 lg:col-span-1 [html:not(.js)_&]:hidden">

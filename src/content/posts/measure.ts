@@ -13,7 +13,10 @@ export const measure: Post = {
   dek: "Dragging the hero's measure re-sets its paragraph live. Drawing it on a canvas kept CLS at 0; matching the browser's line positions took three fixes.",
   date: "2026-11-04",
   tags: ["performance", "cls", "canvas", "typography"],
-  links: [{ label: "See it on the home page", href: "/" }],
+  links: [
+    { label: "See it on the home page", href: "/" },
+    { label: "Count the characters per line in the lab", href: "/lab/measure" },
+  ],
   body: [
     {
       type: "p",

@@ -33,7 +33,8 @@ function Tally() {
  * the title is the accessible link, and the AS BUILT toggle sits above both.
  *
  * A case with a shipped product gets the full plate and leads. A case without
- * one is a compact row: its drawing at index-card size (large screens only),
+ * one is a compact row: its drawing at index-card size (beside it on large
+ * screens, small above it on phones),
  * the story on the left, the facts on the right. The children keep one order,
  * so the print layout (globals.css) treats both the same.
  */
@@ -67,7 +68,7 @@ export function Work() {
               <div
                 data-plate-col
                 className={
-                  compact ? "hidden lg:col-span-3 lg:block [&_figcaption]:hidden" /* at card size the numeral names it */ : `col-span-12 md:col-span-7 ${i % 2 ? "md:order-2 md:col-start-6" : ""}`
+                  compact ? "col-span-12 max-w-[13rem] sm:max-w-[15rem] lg:col-span-3 lg:max-w-none [&_figcaption]:hidden" /* at card size the numeral names it; on phones a small drawing above the row */ : `col-span-12 md:col-span-7 ${i % 2 ? "md:order-2 md:col-start-6" : ""}`
                 }
               >
                 <div className="relative">

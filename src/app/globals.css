@@ -199,7 +199,7 @@ body {
 /* in the base layer too, so a rounded-full control keeps its shape on focus */
 @layer base {
   :focus-visible {
-    outline: 1.5px solid var(--mark);
+    outline: 2px solid var(--mark);
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -277,6 +277,18 @@ body::before {
     font-size: 1.125rem;
     line-height: 1.68;
     color: var(--ink);
+  }
+  /* On wide screens the text keeps its measure while code and figures take
+     the column's full width (eight of twelve), so fewer code lines scroll
+     and the right of the page is not left empty */
+  @media (min-width: 1024px) {
+    .prose {
+      max-width: none;
+      font-size: 1.1875rem;
+    }
+    .prose > :not(.prose-code, .prose-figure) {
+      max-width: 41rem;
+    }
   }
   .prose > * + * {
     margin-top: 1.25em;
@@ -414,7 +426,22 @@ body::before {
   background-size: 0% 1px;
   background-position: 0 100%;
   background-repeat: no-repeat;
+  /* the underline sits under the text, whatever padding a touch screen adds */
+  background-origin: content-box;
+  background-clip: content-box;
   transition: background-size 0.5s var(--ease-out);
+}
+/* On touch screens a small mono link is hard to hit: grow its hit area by
+   half a rem above and below without moving anything (the margin takes back
+   the padding; on an inline link padding never moved the line anyway). In
+   the components layer, so a spacing utility on the element still wins. */
+@layer components {
+  @media (pointer: coarse) {
+    .link-draw {
+      padding-block: 0.5rem;
+      margin-block: -0.5rem;
+    }
+  }
 }
 .link-draw:hover,
 .link-draw:focus-visible,
@@ -1243,4 +1270,88 @@ html:not(.js) .asbuilt-toggle {
   accent-color: var(--mark);
   height: 1.25rem;
   cursor: pointer;
+}
+
+/* Lab index stills: one image per theme, only the current one shown (a
+   hidden lazy image is never fetched) */
+.lab-thumb [data-theme-img="night"],
+:root[data-theme="night"] .lab-thumb [data-theme-img="day"] {
+  display: none;
+}
+:root[data-theme="night"] .lab-thumb [data-theme-img="night"] {
+  display: block;
+}
+
+/* ReplyAI's decisions drawing (DecisionsPlate.tsx): each numbered part and
+   its row in the list mark each other on hover */
+.decision-callout circle {
+  fill: var(--paper);
+  stroke: var(--mark);
+  stroke-width: 1.5;
+  transition: fill 0.3s var(--ease-out);
+}
+.decision-callout text {
+  fill: var(--mark);
+  transition: fill 0.3s var(--ease-out);
+}
+.decision-num {
+  display: inline-grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: -0.125rem;
+  border: 1.5px solid var(--mark);
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  letter-spacing: 0;
+  transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out);
+}
+.decision-part {
+  transition: opacity 0.3s var(--ease-out);
+}
+.decision-row {
+  transition: background-color 0.3s var(--ease-out);
+}
+.decisions-scope:has([data-callout="1"]:hover) .decision-callout[data-callout-target="1"] circle,
+.decisions-scope:has([data-callout-target="1"]:hover) .decision-callout[data-callout-target="1"] circle,
+.decisions-scope:has([data-callout="2"]:hover) .decision-callout[data-callout-target="2"] circle,
+.decisions-scope:has([data-callout-target="2"]:hover) .decision-callout[data-callout-target="2"] circle,
+.decisions-scope:has([data-callout="3"]:hover) .decision-callout[data-callout-target="3"] circle,
+.decisions-scope:has([data-callout-target="3"]:hover) .decision-callout[data-callout-target="3"] circle,
+.decisions-scope:has([data-callout="4"]:hover) .decision-callout[data-callout-target="4"] circle,
+.decisions-scope:has([data-callout-target="4"]:hover) .decision-callout[data-callout-target="4"] circle {
+  fill: var(--mark);
+}
+.decisions-scope:has([data-callout="1"]:hover) .decision-callout[data-callout-target="1"] text,
+.decisions-scope:has([data-callout-target="1"]:hover) .decision-callout[data-callout-target="1"] text,
+.decisions-scope:has([data-callout="2"]:hover) .decision-callout[data-callout-target="2"] text,
+.decisions-scope:has([data-callout-target="2"]:hover) .decision-callout[data-callout-target="2"] text,
+.decisions-scope:has([data-callout="3"]:hover) .decision-callout[data-callout-target="3"] text,
+.decisions-scope:has([data-callout-target="3"]:hover) .decision-callout[data-callout-target="3"] text,
+.decisions-scope:has([data-callout="4"]:hover) .decision-callout[data-callout-target="4"] text,
+.decisions-scope:has([data-callout-target="4"]:hover) .decision-callout[data-callout-target="4"] text {
+  fill: var(--paper);
+}
+.decisions-scope:has([data-callout="1"]:hover) .decision-part:not([data-callout-target="1"]),
+.decisions-scope:has([data-callout="2"]:hover) .decision-part:not([data-callout-target="2"]),
+.decisions-scope:has([data-callout="3"]:hover) .decision-part:not([data-callout-target="3"]),
+.decisions-scope:has([data-callout="4"]:hover) .decision-part:not([data-callout-target="4"]) {
+  opacity: 0.35;
+}
+.decisions-scope:has([data-callout-target="1"]:hover) [data-callout="1"],
+.decisions-scope:has([data-callout-target="2"]:hover) [data-callout="2"],
+.decisions-scope:has([data-callout-target="3"]:hover) [data-callout="3"],
+.decisions-scope:has([data-callout-target="4"]:hover) [data-callout="4"] {
+  background-color: var(--mark-soft);
+}
+.decisions-scope:has([data-callout-target="1"]:hover) [data-callout="1"] .decision-num,
+.decisions-scope:has([data-callout="1"]:hover) [data-callout="1"] .decision-num,
+.decisions-scope:has([data-callout-target="2"]:hover) [data-callout="2"] .decision-num,
+.decisions-scope:has([data-callout="2"]:hover) [data-callout="2"] .decision-num,
+.decisions-scope:has([data-callout-target="3"]:hover) [data-callout="3"] .decision-num,
+.decisions-scope:has([data-callout="3"]:hover) [data-callout="3"] .decision-num,
+.decisions-scope:has([data-callout-target="4"]:hover) [data-callout="4"] .decision-num,
+.decisions-scope:has([data-callout="4"]:hover) [data-callout="4"] .decision-num {
+  background-color: var(--mark);
+  color: var(--paper);
 }

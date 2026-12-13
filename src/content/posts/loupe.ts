@@ -15,7 +15,10 @@ export const loupe: Post = {
   dek: "Culling draw calls barely helped. A CPU profile showed the browser rasterising the whole viewport on every pointer move; caching the scene and shrinking the canvas to the lens fixed it.",
   date: "2026-11-03",
   tags: ["performance", "canvas", "profiling"],
-  links: [{ label: "See the glass on the home page", href: "/" }],
+  links: [
+    { label: "See the glass on the home page", href: "/" },
+    { label: "A WebGL lens in the lab", href: "/lab/glass" },
+  ],
   body: [
     {
       type: "p",

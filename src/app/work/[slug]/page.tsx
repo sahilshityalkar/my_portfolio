@@ -9,6 +9,7 @@ import { profile } from "@/content/profile";
 import { JsonLd, personId } from "@/lib/jsonld";
 import { getPost } from "@/content/writing";
 import { CaseScreenshot, CaseVisual } from "@/components/CaseVisual";
+import { DecisionsPlate } from "@/components/DecisionsPlate";
 import { ProofLine } from "@/components/ProofLine";
 
 export const dynamicParams = false;
@@ -50,6 +51,8 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
   // a section not written yet is left out, not shown as a placeholder; it
   // appears (and the numbering follows) once its text is in work.ts
   const sections = c.sections.filter((s) => !isDraft(s.body));
+  // ReplyAI's decisions have their own drawing, keyed to the list by number
+  const decisionsDrawn = c.plate === "replies";
   const external = c.links.filter((l): l is { label: string; href: string } => !!l.href);
 
   return (
@@ -85,7 +88,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
           <span aria-hidden="true">/</span>
           <span className="text-mark">Case {c.index}</span>
         </nav>
-        <h1 className="t-display col-span-12 lg:col-span-10" data-spec-type="Newsreader">
+        <h1 className="t-display col-span-12 text-balance lg:col-span-10" data-spec-type="Newsreader">
           <span className="mask-line">
             <span>
               <T v={c.title} />
@@ -143,7 +146,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
         </div>
       )}
 
-      <div className="wrap grid-12 mt-20 gap-y-16 sm:mt-28">
+      <div className="decisions-scope wrap grid-12 mt-20 gap-y-16 sm:mt-28">
         <T as="p" v={c.summary} className="t-lede col-span-12 md:col-span-8 md:col-start-4" />
         {sections.map((s, n) => (
           <Fragment key={s.heading}>
@@ -155,9 +158,21 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
               <T as="p" v={s.body} className="col-span-12 max-w-[62ch] text-[1.15rem] text-ink-2 md:col-span-8 md:col-start-4" />
               {s.points?.length ? (
                 <dl className="col-span-12 max-w-[62ch] border-t border-rule text-[1.15rem] md:col-span-8 md:col-start-4">
-                  {s.points.map((pt) => (
-                    <div key={pt.lead} className="grid gap-x-6 gap-y-1 border-b border-rule py-3 sm:grid-cols-[11rem_minmax(0,1fr)]">
-                      <dt className="t-meta pt-1 text-mark">{pt.lead}</dt>
+                  {s.points.map((pt, k) => (
+                    <div
+                      key={pt.lead}
+                      data-callout={decisionsDrawn && s.heading === "Decisions" ? k + 1 : undefined}
+                      className="decision-row grid gap-x-6 gap-y-1 border-b border-rule py-3 sm:grid-cols-[11rem_minmax(0,1fr)]"
+                    >
+                      <dt className="t-meta flex gap-2 pt-1 text-mark">
+                        {/* keyed to the numbers on the drawing below */}
+                        {decisionsDrawn && s.heading === "Decisions" ? (
+                          <span aria-hidden="true" className="decision-num">
+                            {k + 1}
+                          </span>
+                        ) : null}
+                        {pt.lead}
+                      </dt>
                       <dd className="text-pretty text-ink-2">
                         {pt.text}
                         {pt.href ? (
@@ -182,8 +197,8 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
             </section>
             {/* the drawing of the idea, right after the decisions that shaped it */}
             {s.heading === "Decisions" && c.image ? (
-              <div className="col-span-12 lg:col-span-8 lg:col-start-3" data-reveal>
-                <CaseVisual c={c} seed={i + 3} />
+              <div className="col-span-12 lg:col-span-10 lg:col-start-2" data-reveal>
+                {decisionsDrawn ? <DecisionsPlate caption={`Plate ${c.index}, the decisions: numbered as listed above`} /> : <CaseVisual c={c} seed={i + 3} />}
               </div>
             ) : null}
           </Fragment>
@@ -216,7 +231,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
         ) : null}
       </div>
 
-      <footer className="wrap mt-32 pb-16">
+      <footer className="wrap mt-32">
         <Link href={`/work/${next.slug}`} className="group block border-t border-(--rule-strong) pt-5">
           <span className="t-meta text-ink-3">Next · Case {next.index}</span>
           <span className="t-title mt-3 block transition-transform duration-700 ease-(--ease-out) group-hover:translate-x-2">

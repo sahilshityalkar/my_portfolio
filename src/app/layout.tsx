@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { SiteFooter } from "@/components/SiteFooter";
 import { Header } from "@/components/Header";
 import { Loupe } from "@/components/Loupe";
 import { RevealObserver } from "@/components/Reveal";
@@ -90,6 +91,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Header />
         <main id="main" className="relative z-10">
           {children}
+          <SiteFooter />
         </main>
         <Loupe />
         <RevealObserver />

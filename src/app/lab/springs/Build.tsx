@@ -5,7 +5,10 @@ import { Spring, springs, type SpringConfig } from "@/lib/spring";
 import { useCanvasSize, useFrame, useReducedMotion, useTokens } from "@/lab/kit";
 import { Button, Controls, Readout, Select, Slider } from "@/lab/ui";
 
-const DURATION = 1.6; // seconds plotted
+const DURATION = 1.6; // seconds stepped for the per-frame drift readout
+
+/** The plotted span: half as long again as the spring takes to rest, in 0.2 s steps, 0.6 to 3.2 s. */
+const spanFor = (settle: number) => Math.min(3.2, Math.max(0.6, Math.ceil((settle * 1.5) / 0.2) * 0.2));
 const RATES = [30, 60, 144] as const;
 
 /** Not used on the site: stiff enough that stepping once per frame visibly drifts. */
@@ -20,12 +23,12 @@ const presetOptions = [
   { value: "custom", label: "Custom" },
 ] as const satisfies readonly { value: Preset; label: string }[];
 
-/** The engine: a fresh Spring from 0 to 1, stepped at `hz` for DURATION. */
-function engineTrace(cfg: SpringConfig, hz: number) {
+/** The engine: a fresh Spring from 0 to 1, stepped at `hz` for `span` seconds. */
+function engineTrace(cfg: SpringConfig, hz: number, span = DURATION) {
   const s = new Spring(0, cfg);
   s.target = 1;
   const pts: number[] = [0];
-  for (let i = 1; i <= Math.round(DURATION * hz); i++) {
+  for (let i = 1; i <= Math.round(span * hz); i++) {
     s.step(1 / hz);
     pts.push(s.value);
   }
@@ -33,13 +36,13 @@ function engineTrace(cfg: SpringConfig, hz: number) {
 }
 
 /** The same spring advanced once per frame (no fixed sub-steps): what most hand-rolled loops do. */
-function frameTrace(cfg: SpringConfig, hz: number) {
+function frameTrace(cfg: SpringConfig, hz: number, span = DURATION) {
   const { stiffness: k, damping: c, mass: m = 1 } = cfg;
   const dt = 1 / hz;
   let x = 0;
   let v = 0;
   const pts: number[] = [0];
-  for (let i = 1; i <= Math.round(DURATION * hz); i++) {
+  for (let i = 1; i <= Math.round(span * hz); i++) {
     v += ((-k * (x - 1) - c * v) / m) * dt;
     x += v * dt;
     pts.push(x);
@@ -79,6 +82,7 @@ export default function Build() {
 
   const zeta = cfg.damping / (2 * Math.sqrt(cfg.stiffness * cfg.mass));
   const { overshoot, settle } = useMemo(() => character(cfg), [cfg]);
+  const span = spanFor(settle);
   // the overshoot a once-per-frame loop gets at each rate: the drift, as numbers
   const perFrame = useMemo(
     () => RATES.map((hz) => Math.max(0, Math.max(...frameTrace(cfg, hz)) - 1)),
@@ -102,16 +106,17 @@ export default function Build() {
     // y from -0.1 to 1.6 covers a lively overshoot
     const lo = -0.1;
     const hi = 1.6;
-    const X = (t: number) => pad.l + (t / DURATION) * pw;
+    const X = (t: number) => pad.l + (t / span) * pw;
     const Y = (v: number) => pad.t + (1 - (v - lo) / (hi - lo)) * ph;
 
     ctx.font = `10px ${tokens.mono}`;
     ctx.lineWidth = 1;
-    // time ticks every 0.2 s
+    // time ticks every 0.2 s, or 0.4 s on a long span
     ctx.strokeStyle = tokens.rule;
     ctx.fillStyle = tokens.ink3;
     ctx.textAlign = "center";
-    for (let t = 0; t <= DURATION + 1e-9; t += 0.2) {
+    const tick = span > 1.6 ? 0.4 : 0.2;
+    for (let t = 0; t <= span + 1e-9; t += tick) {
       const x = Math.round(X(t)) + 0.5;
       ctx.beginPath();
       ctx.moveTo(x, pad.t);
@@ -156,13 +161,13 @@ export default function Build() {
       ctx.lineWidth = 1.25;
       RATES.forEach((hz, i) => {
         ctx.setLineDash([[2, 3], [6, 3], [12, 4]][i]!);
-        plot(frameTrace(cfg, hz), hz);
+        plot(frameTrace(cfg, hz, span), hz);
       });
       ctx.setLineDash([]);
     }
     ctx.strokeStyle = tokens.ink;
     ctx.lineWidth = 1.75;
-    for (const hz of RATES) plot(engineTrace(cfg, hz), hz);
+    for (const hz of RATES) plot(engineTrace(cfg, hz, span), hz);
     ctx.restore();
 
     // legend
@@ -189,7 +194,7 @@ export default function Build() {
       });
       ctx.setLineDash([]);
     }
-  }, [size, tokens, cfg, compare]);
+  }, [size, tokens, cfg, compare, span]);
 
   // the plate: one spring driving a real element
   const track = useRef<HTMLDivElement>(null);
@@ -243,10 +248,10 @@ export default function Build() {
           ref={canvas}
           className="block h-[clamp(15rem,42vw,26rem)] w-full"
           role="img"
-          aria-label={`Spring position over ${DURATION} seconds, stiffness ${cfg.stiffness}, damping ${cfg.damping}, mass ${cfg.mass}. Damping ratio ${zeta.toFixed(2)}, overshoot ${Math.round(overshoot * 100)} percent, at rest after ${settle.toFixed(2)} seconds.`}
+          aria-label={`Spring position over ${span.toFixed(1)} seconds, stiffness ${cfg.stiffness}, damping ${cfg.damping}, mass ${cfg.mass}. Damping ratio ${zeta.toFixed(2)}, overshoot ${Math.round(overshoot * 100)} percent, at rest after ${settle.toFixed(2)} seconds.`}
         />
         <figcaption className="t-meta border-t border-rule px-4 py-3 text-ink-3">
-          Position from 0 to the target 1, over {DURATION} seconds
+          Position from 0 to the target 1, over {span.toFixed(1)} seconds
         </figcaption>
       </figure>
 
