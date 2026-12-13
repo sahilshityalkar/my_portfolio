@@ -34,7 +34,10 @@ npm run dev        # http://localhost:3000
 
 Every push to `main` runs the same checks in GitHub Actions
 (`.github/workflows/ci.yml`): typecheck, lint, unit tests and a production
-build.
+build, and in a second job the production build is served and checked in
+Chromium with `docs/tools/verify-site.cjs` (overflow at seven widths in Day
+and Night, route status, CLS, console errors, the glass and As built, and the
+page without JavaScript). Playwright is installed for that job only.
 
 ```bash
 npm run build      # static production build
