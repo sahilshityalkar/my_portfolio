@@ -19,7 +19,7 @@ export function CaseScreenshot({ c }: { c: CaseStudy }) {
       <figcaption className="t-meta flex justify-between gap-4 border-b border-(--rule-strong) px-4 py-2.5 text-ink-2">
         {/* on a phone the address alone, so it is not cut short */}
         <span className={c.image.url ? "hidden sm:inline" : ""}>The shipped product</span>
-        {c.image.url ? <span className="truncate">{c.image.url}</span> : null}
+        {c.image.url ? <span className="min-w-0 [overflow-wrap:anywhere]">{c.image.url}</span> : null}
       </figcaption>
       <div className="relative aspect-[1780/1080]">
         <Image src={c.image.src} alt={c.image.alt} fill loading="eager" fetchPriority="high" sizes="(min-width: 1440px) 1344px, calc(100vw - 2 * clamp(1rem, 4vw, 3rem))" className="object-cover object-top" />

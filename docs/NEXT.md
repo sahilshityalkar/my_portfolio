@@ -141,7 +141,16 @@ Two days of autonomous work, asked for on 13 December. A scheduled task
 picks one or two items per run; findings from fresh design and hiring-panel
 reviews are queued here, highest impact first.
 
-- [ ] Round 2 reviews: design done (7.5/10), accessibility and QA running.
+- [x] Round 2 reviews: design done (7.5/10), accessibility and QA done (8.5/10, no blockers).
+  Fixed: lab anchor offsets under the sticky subject bar, footer moved out of main
+  (contentinfo landmark, h2), TitleBlock Inspect button name and shortcut, L key
+  skipped inside listbox/grid/tree/menu widgets, tabs experiment heading level,
+  mobile menu numbers hidden from screen readers, case caption wrapping, ReplyAI
+  alt text, keyboard scroller for the decisions drawing on phones, lab cards named
+  by title and described by summary, domain line breaks, footer year hydration.
+- [ ] A11y follow ups: highlight linked across the decisions list and drawing can sit
+  off screen at 1440x900; a way to switch off the L shortcut; check slider outputs
+  are not announced twice; caret pulse.
 - [x] R1. Bug: the ruler clearance subtracted a negative number below
   1440 px, ballooning the right gutter (264 px at 1024). Fixed.
 - [x] R2. Night: the case page's product screenshot is dimmed like As built.

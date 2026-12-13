@@ -188,7 +188,9 @@ export function Header() {
                 <li key={n.href} className="rule fade-in" style={{ ["--i" as string]: i - 3 }}>
                   <a href={n.href} onClick={() => setOpen(false)} className="flex items-baseline justify-between py-4">
                     <span className="t-title">{n.label}</span>
-                    <span className="t-meta text-ink-3">{n.n}</span>
+                    <span aria-hidden="true" className="t-meta text-ink-3">
+                      {n.n}
+                    </span>
                   </a>
                 </li>
               ))}

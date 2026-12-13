@@ -26,10 +26,10 @@ export function SiteFooter() {
   ].filter((l): l is { label: string; href: string } => Boolean(l.href));
 
   return (
-    <footer aria-label="Contact" data-spec="Footer" className="wrap pb-10 pt-20 print:hidden">
+    <footer data-spec="Footer" className="wrap relative z-10 pb-10 pt-20 print:hidden">
       <div className="grid gap-6 border-t border-(--rule-strong) pt-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
         <div>
-          <p className="t-meta text-ink-3">Get in touch</p>
+          <h2 className="t-meta text-ink-3">Get in touch</h2>
           {links.email ? (
             <a
               href={`mailto:${links.email}`}
@@ -56,7 +56,8 @@ export function SiteFooter() {
       <div className="mt-8">
         <TitleBlock sheet={sheet ?? undefined} />
       </div>
-      <p className="t-meta mt-5 text-ink-3">
+      {/* pre-rendered pages can hydrate in a later year than they were built */}
+      <p className="t-meta mt-5 text-ink-3" suppressHydrationWarning>
         © {new Date().getFullYear()} {profile.name}
       </p>
     </footer>

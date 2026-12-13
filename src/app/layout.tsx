@@ -91,8 +91,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Header />
         <main id="main" className="relative z-10">
           {children}
-          <SiteFooter />
         </main>
+        <SiteFooter />
         <Loupe />
         <RevealObserver />
         <SmoothAnchors />

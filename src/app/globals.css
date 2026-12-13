@@ -156,6 +156,11 @@ html {
   -moz-osx-font-smoothing: grayscale;
   scroll-padding-top: calc(var(--header-h) + 1.5rem);
 }
+/* the lab index's subject bar sticks under the header: a jump or a focused
+   card must land below both */
+html:has(nav[aria-label="Subjects"]) {
+  scroll-padding-top: calc(var(--header-h) + 4.5rem);
+}
 
 body {
   background: var(--paper);

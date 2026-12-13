@@ -68,15 +68,20 @@ export default function LabIndex() {
           <ol className="grid gap-px border-b border-rule bg-rule sm:grid-cols-2 lg:grid-cols-3">
             {picks.map((b) => (
               <li key={b.slug} className="bg-paper">
-                <Link href={`/lab/${b.slug}`} className="group flex h-full flex-col gap-2 py-5 sm:px-5">
+                <Link
+                  href={`/lab/${b.slug}`}
+                  aria-labelledby={`start-${b.slug}-t`}
+                  aria-describedby={`start-${b.slug}-s`}
+                  className="group flex h-full flex-col gap-2 py-5 sm:px-5"
+                >
                   <Thumb slug={b.slug} className="mb-2" />
                   <span className="t-meta text-ink-3">
                     <span className="text-mark">{b.index}</span> · {b.category}
                   </span>
-                  <span className="font-serif text-[1.5rem] leading-tight tracking-[-0.01em] text-ink transition-colors group-hover:text-mark">
+                  <span id={`start-${b.slug}-t`} className="font-serif text-[1.5rem] leading-tight tracking-[-0.01em] text-ink transition-colors group-hover:text-mark">
                     {b.title}
                   </span>
-                  <span className="text-pretty text-ink-2">{b.summary}</span>
+                  <span id={`start-${b.slug}-s`} className="text-pretty text-ink-2">{b.summary}</span>
                 </Link>
               </li>
             ))}
@@ -86,7 +91,7 @@ export default function LabIndex() {
 
       <div className="mt-10 space-y-14">
         {groups.map((g) => (
-          <section key={g.category} id={anchor(g.category)} aria-labelledby={`${anchor(g.category)}-title`} className="scroll-mt-[calc(var(--header-h)+1.5rem)]">
+          <section key={g.category} id={anchor(g.category)} aria-labelledby={`${anchor(g.category)}-title`} className="scroll-mt-[calc(var(--header-h)+4.5rem)]">
             <h2 id={`${anchor(g.category)}-title`} className="t-meta border-b border-(--rule-strong) pb-3 text-ink">
               {g.category}
             </h2>
@@ -95,15 +100,19 @@ export default function LabIndex() {
                 <li key={b.slug} className="border-b border-rule sm:border-0">
                   <Link
                     href={`/lab/${b.slug}`}
+                    aria-labelledby={`${b.slug}-t`}
+                    aria-describedby={`${b.slug}-s`}
                     className="group grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-4 py-4 sm:block sm:py-0"
                   >
                     <Thumb slug={b.slug} />
                     <span className="block sm:mt-3">
                       <span className="t-meta block text-mark">{b.index}</span>
-                      <span className="mt-1 block font-serif text-[1.3rem] leading-tight tracking-[-0.01em] text-ink transition-colors group-hover:text-mark">
+                      <span id={`${b.slug}-t`} className="mt-1 block font-serif text-[1.3rem] leading-tight tracking-[-0.01em] text-ink transition-colors group-hover:text-mark">
                         {b.title}
                       </span>
-                      <span className="mt-1 line-clamp-2 text-pretty text-ink-2 sm:line-clamp-3">{b.summary}</span>
+                      <span id={`${b.slug}-s`} className="mt-1 line-clamp-2 text-pretty text-ink-2 sm:line-clamp-3">
+                        {b.summary}
+                      </span>
                     </span>
                   </Link>
                 </li>

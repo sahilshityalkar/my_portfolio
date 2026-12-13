@@ -171,9 +171,9 @@ function Card({
 
   return (
     <section aria-labelledby={`${base}-h`} className="min-w-0 p-4 sm:p-6">
-      <h3 id={`${base}-h`} className="t-meta text-ink">
+      <h2 id={`${base}-h`} className="t-meta text-ink">
         {auto ? "Automatic activation" : "Manual activation"}
-      </h3>
+      </h2>
       <p className="t-meta mt-1 text-ink-3">{auto ? "Selection follows focus" : "Arrows move focus · Enter or Space selects"}</p>
 
       <div

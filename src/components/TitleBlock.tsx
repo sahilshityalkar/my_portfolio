@@ -132,7 +132,19 @@ export function TitleBlock({ sheet }: { sheet?: string } = {}) {
     <div className="titleblock t-meta grid grid-flow-dense grid-cols-2 gap-px border border-(--rule-strong) bg-(--rule-strong) lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)_minmax(0,1.3fr)_auto]">
       <Cell label="Sheet">
         <span className="normal-case tracking-normal [overflow-wrap:anywhere]">
-          {profile.siteUrl.replace(/^https?:\/\//, "")}
+          {profile.siteUrl
+            .replace(/^https?:\/\//, "")
+            .split(".")
+            .map((part, k) => (
+              <span key={k}>
+                {k ? (
+                  <>
+                    <wbr />.
+                  </>
+                ) : null}
+                {part}
+              </span>
+            ))}
           {/* on a narrow cell the route breaks at its slashes, not mid-word */}
           {sheet && sheet !== "/"
             ? sheet
@@ -175,6 +187,8 @@ export function TitleBlock({ sheet }: { sheet?: string } = {}) {
         <button
           type="button"
           onClick={openGlass}
+          aria-label="Inspect the page"
+          aria-keyshortcuts="L"
           className="link-draw uppercase text-ink"
         >
           {/* same pointer swap as the hero hint: no keyboard on a phone */}
