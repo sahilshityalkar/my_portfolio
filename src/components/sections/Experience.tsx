@@ -1,3 +1,4 @@
+import { shortUrl } from "@/lib/url";
 import { education, experience } from "@/content/experience";
 import { profile } from "@/content/profile";
 import { T } from "@/components/Draftable";
@@ -16,7 +17,7 @@ export function Experience() {
                 <p className="font-serif text-[clamp(2.4rem,5vw,4rem)] italic leading-[0.9] tracking-[-0.03em]">{r.company}</p>
                 <p className="t-meta mt-5 text-ink-2">{r.title}</p>
                 {r.company === profile.company && profile.companyUrl ? (
-                  <a href={profile.companyUrl} target="_blank" rel="noreferrer" className="t-meta link-draw mt-1.5 inline-block text-ink-3">
+                  <a href={profile.companyUrl} data-print={shortUrl(profile.companyUrl)} target="_blank" rel="noreferrer" className="t-meta link-draw mt-1.5 inline-block text-ink-3">
                     {profile.companyUrl.replace(/^https?:\/\//, "")} ↗
                   </a>
                 ) : null}

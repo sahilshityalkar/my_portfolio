@@ -1094,6 +1094,19 @@ html:not(.js) .asbuilt-toggle {
   main a[href^="mailto:"] {
     color: var(--ink);
   }
+  /* a link with a short form prints only that: no label, arrow and full URL twice */
+  main a[data-print] {
+    font-size: 0 !important;
+  }
+  main a[data-print] > * {
+    display: none;
+  }
+  main a[data-print]::after {
+    content: attr(data-print) !important;
+    font-size: 7.5pt !important;
+    color: var(--ink-2) !important;
+  }
+
   /* each case as one row: what it is on the left, the facts on the right */
   #work ol {
     margin-top: 3mm !important;
@@ -1104,7 +1117,9 @@ html:not(.js) .asbuilt-toggle {
     margin-bottom: 0 !important;
     row-gap: 0 !important;
   }
-  /* page two starts with Experience; a head never ends a page */
+  /* page two starts with Experience (the work, with its proof, fills page
+     one exactly; Experience first left half a page empty); a head never
+     ends a page */
   #experience {
     break-before: page;
   }
@@ -1183,11 +1198,21 @@ html:not(.js) .asbuilt-toggle {
   #contact,
   #contact footer {
     margin: 0 !important;
-    padding-top: 2mm !important;
+    padding-top: 0 !important;
     break-inside: avoid;
+  }
+  #contact footer {
+    padding-top: 2mm !important;
+  }
+  #about {
+    margin-bottom: 3mm !important;
   }
   .print-note {
     display: block !important;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 7.5pt;
+    line-height: 1.4;
   }
   /* case pages: a figure is never split across two sheets */
   article figure {

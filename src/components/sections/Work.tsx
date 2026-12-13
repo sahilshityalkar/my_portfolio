@@ -1,3 +1,4 @@
+import { shortUrl } from "@/lib/url";
 import Link from "next/link";
 import { work } from "@/content/work";
 import { T, plain } from "@/components/Draftable";
@@ -150,7 +151,7 @@ export function Work() {
                     <span aria-hidden="true">→</span>
                   </span>
                   {external.map((l) => (
-                    <a key={l.label} href={l.href} target="_blank" rel="noreferrer" className="link-draw text-ink-2 hover:text-ink">
+                    <a key={l.label} href={l.href} data-print={`${l.label}: ${shortUrl(l.href)}`} target="_blank" rel="noreferrer" className="link-draw text-ink-2 hover:text-ink">
                       {l.label}
                       <span aria-hidden="true" className="ml-1 text-ink-3">
                         ↗

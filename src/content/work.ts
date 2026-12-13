@@ -63,6 +63,33 @@ export const work: CaseStudy[] = [
         ],
       },
       {
+        heading: "The interface",
+        body: "The frontend follows the App Router’s grain: the server reads, the browser handles only what needs a hand on it.",
+        // checked against the public repo at 209c9de, like the decisions above
+        points: [
+          {
+            lead: "Server pages, small client parts",
+            text: "The history dashboard and the inbox are server components: they check the Clerk session and query Supabase before any HTML is sent. Only the parts you touch (search, pagination, the inbox actions) ship as client components.",
+            href: "https://github.com/sahilshityalkar/complaint-reply-generator/blob/main/src/app/dashboard/page.tsx",
+          },
+          {
+            lead: "Filters live in the URL",
+            text: "Search, tone, business type and page number are query parameters. Changing one pushes a new URL and the server page queries again, so a filtered view can be shared and Back works.",
+            href: "https://github.com/sahilshityalkar/complaint-reply-generator/blob/main/src/components/SearchBar.tsx",
+          },
+          {
+            lead: "The server stays the truth",
+            text: "The inbox keeps only the edited drafts and which card is busy. After approve, reject or regenerate it refreshes the server read instead of patching a local copy, and only that card’s buttons wait.",
+            href: "https://github.com/sahilshityalkar/complaint-reply-generator/blob/main/src/components/ApprovalInbox.tsx",
+          },
+          {
+            lead: "Signed out never renders",
+            text: "The proxy (Next.js 16’s middleware) requires a session for the app and the dashboard before a page starts rendering.",
+            href: "https://github.com/sahilshityalkar/complaint-reply-generator/blob/main/src/proxy.ts",
+          },
+        ],
+      },
+      {
         heading: "Outcome",
         body: "The core flow (generate, apply brand voice, persist, history, safety) works end to end against a real auth session, a real Supabase database and live model calls, with 22 of 22 unit tests passing (test report, June 2026). Testing the running app also caught a high-severity bug a green build had missed: a missing migration made reply-history inserts fail silently. The fix was the migration, plus making the API log insert errors instead of swallowing them.",
       },
@@ -112,7 +139,13 @@ export const work: CaseStudy[] = [
       },
       {
         heading: "Decisions",
-        body: demo("Made the mastery map the home screen, so progress is the first thing a student sees. Streamed AI-generated content into stable skeleton layouts so nothing jumps as it arrives. Kept quiz interactions optimistic and local-first, so answering never waits on the network."),
+        body: demo("Three choices shaped the app."),
+        // the same three sentences as before, one row each; all still demo()
+        points: [
+          { lead: demo("Progress first"), text: demo("Made the mastery map the home screen, so progress is the first thing a student sees.") },
+          { lead: demo("Nothing jumps"), text: demo("Streamed AI-generated content into stable skeleton layouts so nothing jumps as it arrives.") },
+          { lead: demo("Answers never wait"), text: demo("Kept quiz interactions optimistic and local-first, so answering never waits on the network.") },
+        ],
       },
       { heading: "Outcome", body: draft("Outcome to be published once results can be shared publicly") },
       { heading: "In hindsight", body: draft("Reflection in preparation") },
@@ -148,7 +181,13 @@ export const work: CaseStudy[] = [
       },
       {
         heading: "Decisions",
-        body: demo("Built the cohort heatmap as the anchor view, with drill-down from cohort to class to student to concept. Made every AI grade reviewable and overridable inline, so teachers stay in control. Virtualised large tables and charts so they stay smooth with whole year groups."),
+        body: demo("Three choices shaped the workspace."),
+        // the same three sentences as before, one row each; all still demo()
+        points: [
+          { lead: demo("One anchor view"), text: demo("Built the cohort heatmap as the anchor view, with drill-down from cohort to class to student to concept.") },
+          { lead: demo("Teachers decide"), text: demo("Made every AI grade reviewable and overridable inline, so teachers stay in control.") },
+          { lead: demo("Smooth at scale"), text: demo("Virtualised large tables and charts so they stay smooth with whole year groups.") },
+        ],
       },
       { heading: "Outcome", body: draft("Outcome to be published once results can be shared publicly") },
       { heading: "In hindsight", body: draft("Reflection in preparation") },

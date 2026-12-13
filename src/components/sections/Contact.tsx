@@ -96,8 +96,8 @@ export function Contact() {
         {/* paper only: where this came from, what else is there (the notes and
             the lab are left off paper), and what the screen has that paper can't */}
         <p className="print-note hidden">
-          Printed from sahilshityalkar.com, which also has {posts.length} technical notes and {builds.length} interactive
-          experiments. On screen, press L to look under the glass.
+          Printed from sahilshityalkar.com, which also has {builds.length} interactive experiments and {posts.length} technical
+          notes: {posts.map((p) => p.title).join(" · ")}.
         </p>
       </footer>
     </section>

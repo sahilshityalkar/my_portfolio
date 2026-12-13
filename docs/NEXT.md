@@ -165,8 +165,7 @@ reviews are queued here, highest impact first.
 - [x] R5. Title block: "Transfer 0 KB" on a cached visit.
 - [x] R6. Case pages: Year, Role and Stack beside a one word title at lg and
   up, as a ruled column (longer titles keep the facts under the lede). Clyra
-  decisions stay as prose: they are unverified demo() copy, and decision rows
-  take plain strings that cannot carry the unverified mark.
+  decisions became rows in H9 (demo() is a plain string, so rows keep it).
 - [x] R8. One name for the print action everywhere, no down arrows.
 - [x] R9. Writing at xl: a sticky contents list in the empty right margin;
   note numbers on the /writing index.
@@ -226,7 +225,7 @@ reviews are queued here, highest impact first.
 
 ### Hiring panel, round 2 (EM 6.5, staff 8, recruiter 7)
 
-- [ ] H1. ReplyAI case: frontend decisions mined from the public repo (server
+- [x] H1. ReplyAI case: frontend decisions mined from the public repo (server
   and client split, streaming drafts, approval inbox state), with Code links.
 - [x] H2. ReplyAI proof line leads with "caught a bug 22 tests missed", which
   reads as a testing failure. Reword truthfully, per the green build note.
@@ -238,10 +237,12 @@ reviews are queued here, highest impact first.
   and name, role, company, city and contact are all on the first screen.
 - [x] H6. Home ReplyAI card opens on the wireframe. Declined: drawing first,
   product on hover or As built is the signature; the caption says so.
-- [ ] H7. Printed résumé: drop the eyebrow, section numbers and arrows, short
-  link text, Experience before Work, list the note titles.
+- [x] H7. Printed résumé: eyebrow and section numbers dropped, links print one
+  short address each, the note titles are listed, still two pages. Experience
+  stays on page two: first, it left half of page one empty (the ReplyAI entry
+  cannot split) and ran to three pages.
 - [x] H8. Loupe note: put the average and the headless caveat in the dek.
-- [ ] H9. Clyra decisions as rows, keeping the demo() mark on each row.
+- [x] H9. Clyra decisions as rows, keeping the demo() mark on each row.
 - [x] H10. Home Writing list: out of order note numbers; show topics only.
 - [x] H11. Command palette lab on touch: touch wording; breakdown row wraps.
 - [x] H12. Note dates: month and year only. Declined: the dates are true, and
