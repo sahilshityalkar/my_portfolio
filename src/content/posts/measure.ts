@@ -106,7 +106,7 @@ for (const n of p.childNodes) {
   }
 }
 tops.sort((x, y) => x - y);`,
-      caption: "src/components/HeroCallouts.tsx: every resting line where the DOM laid it out",
+      caption: "src/components/hero/MeasureCallout.tsx: every resting line where the DOM laid it out",
     },
     {
       type: "p",
@@ -135,7 +135,7 @@ tops.sort((x, y) => x - y);`,
 // edges: a canvas wider than the page scrolls it sideways on a phone
 padL = Math.min(PAD, box.left);
 const cw = Math.min(maxW + padL + PAD, document.documentElement.clientWidth - box.left + padL);`,
-      caption: "src/components/HeroCallouts.tsx",
+      caption: "src/components/hero/MeasureCallout.tsx",
     },
     {
       type: "p",

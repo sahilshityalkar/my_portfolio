@@ -36,16 +36,16 @@ export function Header() {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     // the page behind the full-screen menu is out of reach: no focus, no clicks
-    const main = document.getElementById("main");
-    const skip = document.getElementById("skip");
+    // (the page, the skip link and the footer, which sits after <main>)
+    const behind = [document.getElementById("main"), document.getElementById("skip"), document.querySelector<HTMLElement>('body > footer[data-spec="Footer"]')].filter(
+      (el): el is HTMLElement => Boolean(el),
+    );
     const opener = menuButton.current;
-    if (main) main.inert = true;
-    if (skip) skip.inert = true;
+    behind.forEach((el) => (el.inert = true));
     document.documentElement.style.overflow = "hidden";
     addEventListener("keydown", onKey);
     return () => {
-      if (main) main.inert = false;
-      if (skip) skip.inert = false;
+      behind.forEach((el) => (el.inert = false));
       document.documentElement.style.overflow = "";
       removeEventListener("keydown", onKey);
       // back to where the visitor was: the button that opened the menu

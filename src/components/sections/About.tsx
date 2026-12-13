@@ -37,7 +37,7 @@ export function About() {
               {/* a proof that runs to two lines hangs under itself, not under the label */}
               <p className="t-meta mt-3 flex items-baseline gap-x-[1em] text-ink-3 lg:mt-0 lg:pt-4">
                 <span className="shrink-0 text-mark">Proof</span>
-                {c.printProof ? <span className="hidden print:inline">{c.printProof}</span> : null}
+                {c.printProof ? <span className="hidden min-w-0 [overflow-wrap:anywhere] print:inline">{c.printProof}</span> : null}
                 {c.href?.startsWith("#") ? (
                   <a href={c.href} className={`link-draw text-ink ${c.printProof ? "print:hidden" : ""}`}>
                     {c.proof}

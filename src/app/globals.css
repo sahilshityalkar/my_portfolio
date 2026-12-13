@@ -1189,8 +1189,17 @@ html:not(.js) .asbuilt-toggle {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     column-gap: 6mm;
   }
+  /* the cards share rows on paper as on a wide screen: proofs line up */
   #about ul > li {
     padding-bottom: 0 !important;
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+  #about ul > li > p:last-child {
+    margin-top: 0;
+    padding-top: 0.75rem;
   }
   #about dl {
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;

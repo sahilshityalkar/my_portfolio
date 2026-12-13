@@ -1,11 +1,22 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
 import { links, profile } from "@/content/profile";
 import { letterKey, openGlass, useStore } from "@/lib/store";
 
 /** undefined: not measured yet · null: this browser does not report it */
 type Reading = number | null | undefined;
+
+/*
+ * The browser measures one load: the page the visitor arrived on. A later
+ * page reached by a link reuses what that load fetched, so the numbers stay
+ * the first page's, labelled as such, and stop at the first route change.
+ */
+let landed: string | null = null;
+let leftAt = Infinity;
+const startPath = () => (landed ??= location.pathname);
+const noop = () => () => {};
 
 /** Fits every slot; the full wording is in the title attribute. */
 const NOT_REPORTED = "n/a";
@@ -22,6 +33,13 @@ export function TitleBlock({ sheet }: { sheet?: string } = {}) {
   const [lcp, setLcp] = useState<Reading>(undefined);
   const [cls, setCls] = useState<Reading>(undefined);
   const [kb, setKb] = useState<Reading>(undefined);
+  const path = usePathname();
+  // read after hydration: the server does not know where the visit began
+  const start = useSyncExternalStore(noop, startPath, () => null);
+  const first = start && path !== start ? start : null;
+  useEffect(() => {
+    if (first) leftAt = Math.min(leftAt, performance.now());
+  }, [first]);
 
   useEffect(() => {
     const types = (typeof PerformanceObserver !== "undefined" && PerformanceObserver.supportedEntryTypes) || [];
@@ -38,7 +56,10 @@ export function TitleBlock({ sheet }: { sheet?: string } = {}) {
       if (!nav || typeof nav.transferSize !== "number") return null;
       let bytes = nav.transferSize;
       let body = nav.encodedBodySize || 0;
+      // what the first page needed: requests started before it finished loading
+      const end = nav.loadEventEnd || performance.now();
       for (const r of performance.getEntriesByType("resource") as PerformanceResourceTiming[]) {
+        if (r.startTime > end) continue;
         bytes += r.transferSize || 0;
         body += r.encodedBodySize || 0;
       }
@@ -73,7 +94,7 @@ export function TitleBlock({ sheet }: { sheet?: string } = {}) {
     if (lcpMs !== null) {
       const o = new PerformanceObserver((list) => {
         // buffered entries painted before the first input still count
-        const last = list.getEntries().filter((e) => e.startTime < lcpUntil).at(-1);
+        const last = list.getEntries().filter((e) => e.startTime < Math.min(lcpUntil, leftAt)).at(-1);
         if (last) lcpMs = last.startTime;
         publish();
       });
@@ -88,7 +109,7 @@ export function TitleBlock({ sheet }: { sheet?: string } = {}) {
       let windowLast = 0;
       const o = new PerformanceObserver((list) => {
         for (const e of list.getEntries() as (PerformanceEntry & { value: number; hadRecentInput: boolean })[]) {
-          if (e.hadRecentInput) continue;
+          if (e.hadRecentInput || e.startTime > leftAt) continue;
           if (windowValue && e.startTime - windowLast < 1000 && e.startTime - windowStart < 5000) {
             windowValue += e.value;
           } else {
@@ -160,8 +181,11 @@ export function TitleBlock({ sheet }: { sheet?: string } = {}) {
         </span>
       </Cell>
       {/* measured by script, so without it the cell is not offered at all */}
-      <Cell label="This visit" className="col-span-2 lg:col-span-1 [html:not(.js)_&]:hidden">
-        <span className="flex flex-wrap gap-x-4 gap-y-1 tabular-nums">
+      <Cell
+        label={first ? "First page of this visit" : "This visit"}
+        className="col-span-2 lg:col-span-1 [html:not(.js)_&]:hidden"
+      >
+        <span className="flex flex-wrap gap-x-4 gap-y-1 tabular-nums" title={first ? `Measured on ${first}, where this visit began` : undefined}>
           <span>
             LCP <Slot w="6ch" title={why(lcp)}>{value(lcp, (n) => `${n.toFixed(2)} S`, "···· S")}</Slot>
           </span>

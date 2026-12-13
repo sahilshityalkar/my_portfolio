@@ -308,6 +308,30 @@ axe-core: 0 violations on 15 pages in both themes at 1280 and 390.
 - [x] H12. Note dates: month and year only. Declined: the dates are true, and
   hiding them to look less batched would be the wrong kind of polish.
 
+## Hiring panel round 5, 13 December (design-led HM 7, interviewer 6, founder 7)
+
+New panel: a design-led hiring manager, the technical interviewer (checked claims against the ReplyAI repo at 209c9de),
+a non-technical founder on a phone. 111 pages: no dashes, no contrast failures, no overflow, print fits 2 pages.
+
+- [x] P5-1 "This visit" in the title block keeps the hard load's LCP and adds every later transfer after a client-side
+  navigation. Label it as the first load, or measure only the route.
+- [x] P5-2 Printed résumé clips "sahilshityalkar.com/writi"; the three printed proofs are set three ways.
+- [x] P5-3 The open mobile menu lets Tab reach the footer (it moved outside <main>). Make it inert too.
+- [x] P5-4 Interface quality claims accessibility and full keyboard support with ReplyAI as proof; ReplyAI's own inputs
+  are unlabelled. Make the body say what the proof shows.
+- [x] P5-5 The loupe note quotes lines that moved to glass/plan.ts. Update the snippets; test that every captioned
+  snippet exists in the file it names.
+  Done: tests/notes-code.test.ts found drift in three notes (loupe, measure, title block); all three now match.
+- [x] P5-6 Print says "This page shows its own construction". Give paper its own sentence.
+- [x] P5-7 The page ignores the OS dark setting while the favicon follows it. Start from prefers-color-scheme when
+  nothing is saved.
+- [x] P5-8 The ReplyAI screenshot shows the product's own em dash. Declined in code: it is the product's copy, the
+  in-app screen needs the owner's login, and cropping above the buttons leaves a hero with nothing to show.
+
+Interview probes for the owner (ReplyAI repo, not this one): ApprovalInbox drafts are seeded once from props, so a
+regenerate shows the old draft; three update calls in api/replies/[id]/route.ts ignore `error`; safety rules are
+English substrings ("sue" matches "issue"); one workingId re-enables a busy card's buttons.
+
 ## Design round 5, 13 December (craft 8/10)
 
 Read-only design review at 320 to 1920, both themes, reduced motion, keyboard, 112 routes, print. axe: 0 violations

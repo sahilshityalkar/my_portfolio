@@ -109,15 +109,14 @@ if (x1 > x0 && y1 > y0) {
       lang: "ts",
       caption: "Loupe.tsx: the window follows the lens",
       code: `const place = (cx: number, cy: number) => {
-  const bx = Math.round(cx - box / 2);
-  const by = Math.round(cy - box / 2 + 16);
+  const { x: bx, y: by } = windowOrigin(cx, cy, box);
   canvas.style.transform = \`translate3d(\${bx}px, \${by}px, 0)\`;
   ctx.setTransform(dpr, 0, 0, dpr, -bx * dpr, -by * dpr);
 };`,
     },
     {
       type: "p",
-      text: "The window is 2.3 times the resting lens radius plus 64 px, because the aperture spring overshoots and the readout hangs below the circle. Once the radius passes 1.12 times its resting size the lens is flooding, and the canvas goes back to covering the viewport and drawing directly, as it does for the scan on touch screens.",
+      text: "`windowOrigin` and the other sizing rules live in `glass/plan.ts` as pure functions with their own tests. The window is 2.3 times the resting lens radius plus 64 px, because the aperture spring overshoots and the readout hangs below the circle. Once the radius passes 1.12 times its resting size the lens is flooding, and the canvas goes back to covering the viewport and drawing directly, as it does for the scan on touch screens.",
     },
 
     { type: "h", text: "A cache key is a list of inputs" },
@@ -129,7 +128,7 @@ if (x1 > x0 && y1 > y0) {
       type: "code",
       lang: "ts",
       caption: "Loupe.tsx: when the scene is rendered again",
-      code: `const key = \`\${scrollX},\${scrollY},\${W},\${H},\${dpr},\${focusGen}\`;
+      code: `const key = keyFor({ scrollX, scrollY, w: W, h: H, dpr, focusGen });
 if (key !== sceneKey || model !== sceneModel || palette !== scenePalette) {
   /* ... resize the scene canvas if the viewport changed ... */
   // a lens wider than the viewport: the whole scene, no culling, no rim

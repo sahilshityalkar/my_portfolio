@@ -61,7 +61,7 @@ addEventListener("keydown", freeze, { once: true });
 
 const o = new PerformanceObserver((list) => {
   // buffered entries painted before the first input still count
-  const last = list.getEntries().filter((e) => e.startTime < lcpUntil).at(-1);
+  const last = list.getEntries().filter((e) => e.startTime < Math.min(lcpUntil, leftAt)).at(-1);
   if (last) lcpMs = last.startTime;
   publish();
 });
@@ -85,8 +85,8 @@ o.observe({ type: "largest-contentful-paint", buffered: true });`,
       type: "code",
       lang: "ts",
       caption: "src/components/TitleBlock.tsx",
-      code: `for (const e of list.getEntries()) {
-  if (e.hadRecentInput) continue;
+      code: `for (const e of list.getEntries() as (PerformanceEntry & { value: number; hadRecentInput: boolean })[]) {
+  if (e.hadRecentInput || e.startTime > leftAt) continue;
   if (windowValue && e.startTime - windowLast < 1000 && e.startTime - windowStart < 5000) {
     windowValue += e.value;
   } else {
@@ -100,6 +100,10 @@ o.observe({ type: "largest-contentful-paint", buffered: true });`,
     {
       type: "p",
       text: "Shifts within 500 ms of a click, tap or key press carry `hadRecentInput` and are skipped, exactly as the browser skips them. That is also why the rest of the site is careful to move things with transforms during long gestures like a drag: a drag is not a discrete input, and anything that reflows during one would count.",
+    },
+    {
+      type: "p",
+      text: "A link inside the site is not a new load. The browser keeps the first page’s paint and network entries, so after a click the block once showed the home page’s LCP beside a transfer total that kept growing. Now the numbers belong to the page the visit began on and say so: the cell reads “First page of this visit”, `leftAt` stops the readings at the first route change, and the transfer counts only requests made before that page finished loading.",
     },
 
     { type: "h", text: "Transfer, and what it cannot see" },
