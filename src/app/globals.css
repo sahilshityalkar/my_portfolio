@@ -1283,7 +1283,8 @@ html:not(.js) .asbuilt-toggle {
 }
 
 /* ReplyAI's decisions drawing (DecisionsPlate.tsx): each numbered part and
-   its row in the list mark each other on hover */
+   its row in the list mark each other on hover, and a row's Code link marks
+   its part when focused */
 .decision-callout circle {
   fill: var(--paper);
   stroke: var(--mark);
@@ -1313,29 +1314,41 @@ html:not(.js) .asbuilt-toggle {
   transition: background-color 0.3s var(--ease-out);
 }
 .decisions-scope:has([data-callout="1"]:hover) .decision-callout[data-callout-target="1"] circle,
+.decisions-scope:has([data-callout="1"]:focus-within) .decision-callout[data-callout-target="1"] circle,
 .decisions-scope:has([data-callout-target="1"]:hover) .decision-callout[data-callout-target="1"] circle,
 .decisions-scope:has([data-callout="2"]:hover) .decision-callout[data-callout-target="2"] circle,
+.decisions-scope:has([data-callout="2"]:focus-within) .decision-callout[data-callout-target="2"] circle,
 .decisions-scope:has([data-callout-target="2"]:hover) .decision-callout[data-callout-target="2"] circle,
 .decisions-scope:has([data-callout="3"]:hover) .decision-callout[data-callout-target="3"] circle,
+.decisions-scope:has([data-callout="3"]:focus-within) .decision-callout[data-callout-target="3"] circle,
 .decisions-scope:has([data-callout-target="3"]:hover) .decision-callout[data-callout-target="3"] circle,
 .decisions-scope:has([data-callout="4"]:hover) .decision-callout[data-callout-target="4"] circle,
+.decisions-scope:has([data-callout="4"]:focus-within) .decision-callout[data-callout-target="4"] circle,
 .decisions-scope:has([data-callout-target="4"]:hover) .decision-callout[data-callout-target="4"] circle {
   fill: var(--mark);
 }
 .decisions-scope:has([data-callout="1"]:hover) .decision-callout[data-callout-target="1"] text,
+.decisions-scope:has([data-callout="1"]:focus-within) .decision-callout[data-callout-target="1"] text,
 .decisions-scope:has([data-callout-target="1"]:hover) .decision-callout[data-callout-target="1"] text,
 .decisions-scope:has([data-callout="2"]:hover) .decision-callout[data-callout-target="2"] text,
+.decisions-scope:has([data-callout="2"]:focus-within) .decision-callout[data-callout-target="2"] text,
 .decisions-scope:has([data-callout-target="2"]:hover) .decision-callout[data-callout-target="2"] text,
 .decisions-scope:has([data-callout="3"]:hover) .decision-callout[data-callout-target="3"] text,
+.decisions-scope:has([data-callout="3"]:focus-within) .decision-callout[data-callout-target="3"] text,
 .decisions-scope:has([data-callout-target="3"]:hover) .decision-callout[data-callout-target="3"] text,
 .decisions-scope:has([data-callout="4"]:hover) .decision-callout[data-callout-target="4"] text,
+.decisions-scope:has([data-callout="4"]:focus-within) .decision-callout[data-callout-target="4"] text,
 .decisions-scope:has([data-callout-target="4"]:hover) .decision-callout[data-callout-target="4"] text {
   fill: var(--paper);
 }
 .decisions-scope:has([data-callout="1"]:hover) .decision-part:not([data-callout-target="1"]),
+.decisions-scope:has([data-callout="1"]:focus-within) .decision-part:not([data-callout-target="1"]),
 .decisions-scope:has([data-callout="2"]:hover) .decision-part:not([data-callout-target="2"]),
+.decisions-scope:has([data-callout="2"]:focus-within) .decision-part:not([data-callout-target="2"]),
 .decisions-scope:has([data-callout="3"]:hover) .decision-part:not([data-callout-target="3"]),
-.decisions-scope:has([data-callout="4"]:hover) .decision-part:not([data-callout-target="4"]) {
+.decisions-scope:has([data-callout="3"]:focus-within) .decision-part:not([data-callout-target="3"]),
+.decisions-scope:has([data-callout="4"]:hover) .decision-part:not([data-callout-target="4"]) ,
+.decisions-scope:has([data-callout="4"]:focus-within) .decision-part:not([data-callout-target="4"]) {
   opacity: 0.35;
 }
 .decisions-scope:has([data-callout-target="1"]:hover) [data-callout="1"],
@@ -1346,12 +1359,16 @@ html:not(.js) .asbuilt-toggle {
 }
 .decisions-scope:has([data-callout-target="1"]:hover) [data-callout="1"] .decision-num,
 .decisions-scope:has([data-callout="1"]:hover) [data-callout="1"] .decision-num,
+.decisions-scope:has([data-callout="1"]:focus-within) [data-callout="1"] .decision-num,
 .decisions-scope:has([data-callout-target="2"]:hover) [data-callout="2"] .decision-num,
 .decisions-scope:has([data-callout="2"]:hover) [data-callout="2"] .decision-num,
+.decisions-scope:has([data-callout="2"]:focus-within) [data-callout="2"] .decision-num,
 .decisions-scope:has([data-callout-target="3"]:hover) [data-callout="3"] .decision-num,
 .decisions-scope:has([data-callout="3"]:hover) [data-callout="3"] .decision-num,
+.decisions-scope:has([data-callout="3"]:focus-within) [data-callout="3"] .decision-num,
 .decisions-scope:has([data-callout-target="4"]:hover) [data-callout="4"] .decision-num,
-.decisions-scope:has([data-callout="4"]:hover) [data-callout="4"] .decision-num {
+.decisions-scope:has([data-callout="4"]:hover) [data-callout="4"] .decision-num ,
+.decisions-scope:has([data-callout="4"]:focus-within) [data-callout="4"] .decision-num {
   background-color: var(--mark);
   color: var(--paper);
 }
