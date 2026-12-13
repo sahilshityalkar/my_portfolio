@@ -3,22 +3,36 @@
 import { useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { links, profile } from "@/content/profile";
-import { T } from "@/components/Draftable";
+import { T, plain } from "@/components/Draftable";
+import { DotList } from "@/components/DotList";
 import { TitleBlock } from "@/components/TitleBlock";
 
 /**
- * The foot of every page but the home page, which ends in its own Contact
- * section: the way to get in touch, then the title block, with this route as
- * the sheet. A case, a note or an experiment no longer just stops.
+ * The foot of every page: the way to get in touch, then the title block, with
+ * this route as the sheet. A case, a note or an experiment no longer just
+ * stops. The home page ends in its own Contact section, so its foot is only
+ * the title block and the line, and on paper only the note.
  */
 const noop = () => () => {};
 
-export function SiteFooter() {
+export function SiteFooter({ printNote }: { printNote: string }) {
   const path = usePathname();
   // the sheet's route comes from the address bar once hydrated: a 404 is
   // rendered ahead of time, so its server route is not the one visited
   const sheet = useSyncExternalStore(noop, () => location.pathname, () => null);
-  if (path === "/") return null;
+  if (path === "/")
+    return (
+      <footer data-spec="Footer" className="home-foot wrap relative z-10 pb-8 sm:pb-12">
+        <div className="t-meta mt-12 grid gap-5 border-t border-rule pt-5 text-ink-3 sm:mt-16">
+          <TitleBlock />
+          {/* pre-rendered pages can hydrate in a later year than they were built */}
+          <p suppressHydrationWarning>
+            © {new Date().getFullYear()} {profile.name} · <T v={profile.location} />
+          </p>
+          <p className="print-note hidden">{printNote}</p>
+        </div>
+      </footer>
+    );
   const elsewhere = [
     { label: "LinkedIn", href: links.linkedin },
     { label: "GitHub", href: links.github },
@@ -40,7 +54,7 @@ export function SiteFooter() {
             </a>
           ) : null}
           <p className="t-meta mt-3 text-ink-3">
-            {profile.name} · {profile.role}, {profile.company} · <T v={profile.location} />
+            <DotList items={[profile.name, `${profile.role}, ${profile.company}`, plain(profile.location)]} />
           </p>
         </div>
         <ul className="t-meta flex flex-wrap gap-x-6 gap-y-1">

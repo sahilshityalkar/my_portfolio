@@ -28,7 +28,7 @@ export function PostList({
     <ol className="border-t border-rule">
       {posts.map((p, i) => (
         <li key={p.slug} className="border-b border-rule" data-reveal={reveal || undefined} style={{ ["--i" as string]: i }}>
-          <Link href={`/writing/${p.slug}`} aria-labelledby={`${idPrefix}${p.slug}-t`} aria-describedby={`${idPrefix}${p.slug}-s`} className="group grid gap-x-6 gap-y-2 py-5 sm:grid-cols-[9rem_minmax(0,1fr)_auto]">
+          <Link href={`/writing/${p.slug}`} aria-labelledby={`${idPrefix}${p.slug}-t`} aria-describedby={`${idPrefix}${p.slug}-s`} className="group grid gap-x-6 gap-y-2 py-5 sm:grid-cols-[8rem_minmax(0,1fr)_auto]">
             {/* the archive numbers its notes; a curated pick shows topics only,
                 since a few numbers out of order read as notes gone missing */}
             {lead === "date" ? (

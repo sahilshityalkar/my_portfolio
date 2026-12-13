@@ -7,6 +7,8 @@ import { Loupe } from "@/components/Loupe";
 import { RevealObserver } from "@/components/Reveal";
 import { SmoothAnchors } from "@/components/SmoothAnchors";
 import { profile } from "@/content/profile";
+import { posts } from "@/content/writing";
+import { builds } from "@/lab/registry";
 import { PAPER, themeBootScript } from "@/lib/theme-boot";
 import "./globals.css";
 
@@ -94,7 +96,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main id="main" className="relative z-10">
           {children}
         </main>
-        <SiteFooter />
+        {/* paper only, under the home page's résumé: where it came from and what
+            else is there (the notes and the lab are left off paper) */}
+        <SiteFooter
+          printNote={`Printed from sahilshityalkar.com, which also has ${builds.length} interactive experiments and ${posts.length} technical notes: ${posts.map((p) => p.title).join(" · ")}.`}
+        />
         <Loupe />
         <RevealObserver />
         <SmoothAnchors />

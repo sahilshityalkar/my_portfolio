@@ -2,12 +2,9 @@ import { links, profile } from "@/content/profile";
 import { T } from "@/components/Draftable";
 import { draft } from "@/content/types";
 import { CopyEmail } from "@/components/CopyEmail";
-import { TitleBlock } from "@/components/TitleBlock";
 import { SectionHead } from "@/components/SectionHead";
 import { sheet } from "@/content/sections";
 import { PrintButton } from "@/components/PrintButton";
-import { posts } from "@/content/writing";
-import { builds } from "@/lab/registry";
 
 export function Contact() {
   const rows = [
@@ -18,7 +15,7 @@ export function Contact() {
   ].filter((r) => r.label !== "Résumé" || r.href);
 
   return (
-    <section id="contact" aria-labelledby="contact-title" data-spec="Contact" className="wrap pb-8 pt-12 sm:pb-12 sm:pt-16">
+    <section id="contact" aria-labelledby="contact-title" data-spec="Contact" className="wrap pt-12 sm:pt-16">
       <SectionHead n={sheet("contact")} id="contact-title" title="Contact" />
       <div className="grid-12 mt-6 gap-y-10 sm:mt-10 sm:gap-y-12">
         <div className="col-span-12" data-reveal>
@@ -87,21 +84,6 @@ export function Contact() {
           ))}
         </ul>
       </div>
-
-      {/* the home page has no site footer, so this is its contentinfo */}
-      <footer role="contentinfo" className="t-meta mt-12 grid gap-5 sm:mt-16 border-t border-rule pt-5 text-ink-3">
-        <TitleBlock />
-        {/* the same order as every other page's footer: the block, then the line */}
-        <p suppressHydrationWarning>
-          © {new Date().getFullYear()} {profile.name} · <T v={profile.location} />
-        </p>
-        {/* paper only: where this came from, what else is there (the notes and
-            the lab are left off paper), and what the screen has that paper can't */}
-        <p className="print-note hidden">
-          Printed from sahilshityalkar.com, which also has {builds.length} interactive experiments and {posts.length} technical
-          notes: {posts.map((p) => p.title).join(" · ")}.
-        </p>
-      </footer>
     </section>
   );
 }

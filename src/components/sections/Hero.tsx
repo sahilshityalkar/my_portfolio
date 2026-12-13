@@ -1,3 +1,4 @@
+import { DotList } from "@/components/DotList";
 import { shortUrl } from "@/lib/url";
 import { profile, links } from "@/content/profile";
 import { T, plain } from "@/components/Draftable";
@@ -87,20 +88,9 @@ export function Hero() {
             <p className="t-meta mt-2 text-ink-2">
               Since {profile.since} · <T v={profile.location} />
             </p>
-            {/* the stack: a line breaks between items, and a separator stays
-                with the item before it */}
+            {/* the stack: a line breaks between items, never beside a dot */}
             <p className="t-meta mt-1 text-ink-3">
-              {plain(profile.focus)
-                .split(" · ")
-                .map((item, k, all) => (
-                  <span key={item}>
-                    {k ? " " : null}
-                    <span className="whitespace-nowrap">
-                      {item}
-                      {k < all.length - 1 ? " ·" : null}
-                    </span>
-                  </span>
-                ))}
+              <DotList items={plain(profile.focus).split(" · ")} />
             </p>
             <T as="p" v={profile.availabilityShort} className="t-meta mt-3 text-balance text-mark" />
           </div>

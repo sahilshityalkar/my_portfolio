@@ -308,6 +308,30 @@ axe-core: 0 violations on 15 pages in both themes at 1280 and 390.
 - [x] H12. Note dates: month and year only. Declined: the dates are true, and
   hiding them to look less batched would be the wrong kind of polish.
 
+## Design round 5, 13 December (craft 8/10)
+
+Read-only design review at 320 to 1920, both themes, reduced motion, keyboard, 112 routes, print. axe: 0 violations
+apart from the nested footer landmark on /.
+
+- [x] D5-0 The home footer's role="contentinfo" sits inside <main> (axe: landmark-contentinfo-is-top-level). Render it
+  outside <main>.
+- [x] D5-1 DotList clips an item wider than its column (proof line at 768 to 783) and the headline proof orphans "live" at
+  1440. Let an item wrap when it can't fit; check the work column.
+  Done: an over-long fact wraps inside its own box (balanced); the ReplyAI proof now lists the two short facts first.
+- [x] D5-2 Long-form measure runs 80 to 90 characters (62ch and 41rem in Newsreader). Cap in rem for about 66.
+  Done: measured medians now 65 (notes), 65 (case bodies), 66 (lab bodies).
+- [ ] D5-3 ReplyAI screenshot: soft at 2x, unreadable on phones, cropped mid-card, and carries the product's own em dash.
+  Needs a recapture from the live app (owner screenshot is already listed); meanwhile check what can be done in code.
+- [x] D5-4 Decisions plate on phones hides step 3 off-screen with no scroll cue. Add a cue or stack it under sm.
+- [x] D5-5 Hero stack line and SiteFooter meta line end lines with a dot. Use DotList.
+- [ ] D5-6 Lab thumbnails are 480x360 (0.59x on retina in Start here) and many crops cut words. Shoot at 2x, frame
+  whole elements.
+- [x] D5-7 Home Writing and Lab lists use 9rem and 8rem lead columns; neither lands on the grid. Share one width.
+- [x] D5-8 "What I bring" proof labels sit at different heights. Top-align them across the cards.
+- [x] D5-9 Inline code chips' side padding reads as a space before punctuation. Trim it.
+- [x] D5-10 Add text-wrap: pretty to prose, case bodies, Experience bullets, toolkit values, the case kicker.
+- [x] D5-11 Plate II "NEXT" label touches its ring (Plate.tsx:137). Move it out.
+
 ## Hiring panel round 4, 13 December (EM 6, staff 7, recruiter 7)
 
 Read-only panel against the production build, 111 routes crawled: 0 console errors, 0 overflow, 0 contrast failures,

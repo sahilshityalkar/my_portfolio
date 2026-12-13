@@ -100,7 +100,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
           </span>
         </h1>
         <div className="col-span-12 md:col-span-7 fade-in">
-          <T as="p" v={c.kicker} className="t-lede max-w-[40ch]" />
+          <T as="p" v={c.kicker} className="t-lede max-w-[40ch] text-pretty" />
           {c.proof ? <ProofLine proof={c.proof} className="mt-5" /> : null}
           {external.length ? (
             <p className="t-meta mt-4 flex flex-wrap gap-x-5 gap-y-2">
@@ -167,9 +167,9 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
                 <span className="text-mark">{String(n + 1).padStart(2, "0")}</span>
                 {s.heading}
               </h2>
-              <T as="p" v={s.body} className="col-span-12 max-w-[62ch] text-[1.15rem] text-ink-2 md:col-span-8 md:col-start-4" />
+              <T as="p" v={s.body} className="col-span-12 max-w-[31rem] text-pretty text-[1.15rem] text-ink-2 md:col-span-8 md:col-start-4" />
               {s.points?.length ? (
-                <dl className="col-span-12 max-w-[62ch] border-t border-rule text-[1.15rem] md:col-span-8 md:col-start-4">
+                <dl className="col-span-12 max-w-[31rem] border-t border-rule text-[1.15rem] md:col-span-8 md:col-start-4">
                   {s.points.map((pt, k) => (
                     <div
                       key={pt.lead}

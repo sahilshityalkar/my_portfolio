@@ -134,7 +134,7 @@ function Mastery() {
         ),
       )}
       <g style={{ ...MONO, ...d(18) }} className="svg-fade">
-        <text x="436" y="216" fill={MARK}>NEXT</text>
+        <text x="446" y="216" fill={MARK}>NEXT</text>
         <text x="48" y="408" fill={INK} opacity="0.7">● MASTERED</text>
         <text x="160" y="408" fill={INK} opacity="0.7">◌ GAP</text>
       </g>

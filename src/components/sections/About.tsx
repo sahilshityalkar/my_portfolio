@@ -29,11 +29,14 @@ export function About() {
         <h3 className="t-meta text-ink-3">What I bring</h3>
         <ul className="mt-4 grid gap-x-[clamp(0.75rem,1.6vw,1.5rem)] lg:grid-cols-3">
           {about.capabilities.map((c) => (
-            <li key={c.title} data-spec="Capability" className="flex flex-col border-t border-rule pb-6 pt-4 lg:pb-0">
+            // three rows shared across the cards (subgrid): titles, bodies and
+            // proofs each line up, however long a body runs
+            <li key={c.title} data-spec="Capability" className="flex flex-col border-t border-rule pb-6 pt-4 lg:row-span-3 lg:grid lg:grid-rows-subgrid lg:gap-y-0 lg:pb-0">
               <h4 className="text-[1.2rem] leading-snug text-ink">{c.title}</h4>
               <T as="p" v={c.body} className="mt-1.5 max-w-[44ch] text-ink-2" />
-              <p className="t-meta mt-3 text-ink-3 lg:mt-auto lg:pt-4">
-                <span className="text-mark">Proof</span>&ensp;
+              {/* a proof that runs to two lines hangs under itself, not under the label */}
+              <p className="t-meta mt-3 flex items-baseline gap-x-[1em] text-ink-3 lg:mt-0 lg:pt-4">
+                <span className="shrink-0 text-mark">Proof</span>
                 {c.printProof ? <span className="hidden print:inline">{c.printProof}</span> : null}
                 {c.href?.startsWith("#") ? (
                   <a href={c.href} className={`link-draw text-ink ${c.printProof ? "print:hidden" : ""}`}>
@@ -58,7 +61,7 @@ export function About() {
           {about.toolkit.map((g) => (
             <div key={g.group}>
               <dt className="t-meta text-mark">{g.group}</dt>
-              <dd className="mt-2 text-ink-2">{g.items.join(", ")}</dd>
+              <dd className="mt-2 text-pretty text-ink-2">{g.items.join(", ")}</dd>
             </div>
           ))}
         </dl>

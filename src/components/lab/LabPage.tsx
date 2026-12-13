@@ -80,7 +80,7 @@ export function LabPage({ meta, children }: { meta: LabMeta; children: ReactNode
           <h2 id="how" className="t-meta text-ink-3">
             How it works
           </h2>
-          <div className="mt-4 max-w-[62ch] space-y-4 text-[1.0625rem] leading-relaxed text-ink-2">
+          <div className="mt-4 max-w-[29rem] space-y-4 text-pretty text-[1.0625rem] leading-relaxed text-ink-2">
             {meta.notes.map((n) => (
               <p key={n} className="text-pretty">
                 {n}

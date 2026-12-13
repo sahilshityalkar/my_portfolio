@@ -90,8 +90,13 @@ export function DecisionsPlate({ caption }: { caption: string }) {
   return (
     <>
       <figure className="relative border border-rule bg-paper-2">
-        <figcaption className="t-meta border-b border-rule px-3 py-2 text-ink-2 sm:absolute sm:left-3 sm:top-3 sm:border-0 sm:p-0">
-          {caption}
+        <figcaption className="t-meta flex flex-wrap justify-between gap-x-4 border-b border-rule px-3 py-2 text-ink-2 sm:absolute sm:left-3 sm:top-3 sm:border-0 sm:p-0">
+          <span>{caption}</span>
+          {/* below 700px the drawing is wider than the screen: say so, since
+              steps 3 and the send arrow start off to the right */}
+          <span aria-hidden="true" className="text-ink-3 min-[700px]:hidden">
+            Scroll →
+          </span>
         </figcaption>
         {/* on a phone the drawing keeps a readable size and scrolls sideways */}
         <div

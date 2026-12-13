@@ -187,7 +187,7 @@ body {
   }
   /* the ruler and its labels sit in the right gutter: keep right-aligned
      content clear of them where the page meets the window's edge */
-  html.ruler main .wrap {
+  html.ruler :is(main .wrap, .home-foot.wrap) {
     padding-right: max(var(--gutter), calc(3.5rem - max(0px, (100vw - var(--max)) / 2)));
   }
 }
@@ -282,8 +282,9 @@ body::before {
    like the site's specimens. A long code line scrolls inside its block,
    never the page. */
 @layer components {
+  /* about 66 characters a line: Newsreader's 0 is wide, so ch would overshoot */
   .prose {
-    max-width: 40rem;
+    max-width: 34rem;
     font-size: 1.125rem;
     line-height: 1.68;
     color: var(--ink);
@@ -297,8 +298,11 @@ body::before {
       font-size: 1.1875rem;
     }
     .prose > :not(.prose-code, .prose-figure) {
-      max-width: 41rem;
+      max-width: 35rem;
     }
+  }
+  .prose :is(p, li) {
+    text-wrap: pretty;
   }
   .prose > * + * {
     margin-top: 1.25em;
@@ -346,7 +350,10 @@ body::before {
   .prose :not(pre) > code {
     font-family: var(--mono);
     font-size: 0.82em;
-    padding: 0.08em 0.3em;
+    /* the tint reaches past the word, the spacing does not: a chip before a
+       comma reads as a word before a comma, not a space */
+    padding: 0.08em 0.25em;
+    margin-inline: -0.13em;
     border-radius: 2px;
     background: var(--paper-2);
     overflow-wrap: anywhere;
@@ -1009,7 +1016,6 @@ html:not(.js) .asbuilt-toggle {
   body::before,
   #skip,
   header[data-spec="Header"],
-  nav[aria-label="Page ruler"],
   body > canvas,
   body > [data-loupe-skip],
   main button,
@@ -1017,8 +1023,8 @@ html:not(.js) .asbuilt-toggle {
   #intro div[data-measure-yield],
   #lab,
   #writing,
-  #contact > :not(footer),
-  #contact footer > :not(.print-note),
+  #contact,
+  .home-foot > div > :not(.print-note),
   .measure-handle,
   .measure-cue,
   .measure-live {
@@ -1203,13 +1209,14 @@ html:not(.js) .asbuilt-toggle {
   #about dl > div {
     break-inside: avoid;
   }
-  #contact,
-  #contact footer {
+  .home-foot,
+  .home-foot > div {
     margin: 0 !important;
     padding-top: 0 !important;
+    padding-bottom: 0 !important;
     break-inside: avoid;
   }
-  #contact footer {
+  .home-foot > div {
     padding-top: 2mm !important;
   }
   #about {

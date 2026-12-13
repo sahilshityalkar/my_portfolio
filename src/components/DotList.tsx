@@ -4,21 +4,22 @@
  * fact carries a dot on its aligned side (before it when the list is set
  * left, after it when set right); the list is pulled past that edge by one
  * dot's width and clipped, so the dot at the edge of every line falls outside
- * the box. Plain text only: the clip would cut a focus ring. The dots have
+ * the box. A fact longer than the line wraps inside its own box, clear of
+ * the clip. Plain text only: the clip would cut a focus ring. The dots have
  * empty alternative text, so a screen reader reads the facts alone.
  */
 const START = {
   row: "-ml-[1.4em]",
-  item: "before:inline-block before:w-[1.4em] before:text-center before:content-['·'_/_'']",
+  item: "before:w-[1.4em] before:shrink-0 before:text-center before:content-['·'_/_'']",
 };
 const END = {
   row: "-mr-[1.4em] justify-end",
-  item: "after:inline-block after:w-[1.4em] after:text-center after:content-['·'_/_'']",
+  item: "after:w-[1.4em] after:shrink-0 after:text-center after:content-['·'_/_'']",
 };
 // set left on a phone, right from md (a section head's aside)
 const END_MD = {
   row: "-ml-[1.4em] md:ml-0 md:-mr-[1.4em] md:justify-end",
-  item: `${START.item} md:before:hidden md:after:inline-block md:after:w-[1.4em] md:after:text-center md:after:content-['·'_/_'']`,
+  item: `${START.item} md:before:hidden md:after:block md:after:w-[1.4em] md:after:shrink-0 md:after:text-center md:after:content-['·'_/_'']`,
 };
 
 export function DotList({
@@ -35,7 +36,7 @@ export function DotList({
     <span className={`block overflow-hidden ${className}`}>
       <span className={`flex flex-wrap ${a.row}`}>
         {items.map((item) => (
-          <span key={item} className={`whitespace-nowrap ${a.item}`}>
+          <span key={item} className={`flex max-w-full text-balance ${a.item}`}>
             {item}
           </span>
         ))}
