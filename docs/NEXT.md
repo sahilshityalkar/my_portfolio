@@ -244,6 +244,9 @@ axe-core: 0 violations on 15 pages in both themes at 1280 and 390.
 - [x] P3-9. Theme toggle shows the current theme. Kept: it reads as a state,
   and its accessible name says what it does.
 - [x] P3-10. Straight apostrophe in the print proof: that text is gone.
+- [x] P3-11. No browser automation in the repo: CI now serves the production
+  build and runs docs/tools/verify-site.cjs in Chromium on every push; actions
+  moved to v6 (Node 24). Green on 6408da2.
 
 ### Design review, round 3 (8/10)
 
