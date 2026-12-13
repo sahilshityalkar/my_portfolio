@@ -223,6 +223,28 @@ reviews are queued here, highest impact first.
   live; the owner's facts are the fix).
 
 
+### Hiring panel, round 3 (tech lead 7, design EM 8, recruiter 8)
+
+axe-core: 0 violations on 15 pages in both themes at 1280 and 390.
+
+- [x] P3-1. Every lab page reads "Added 3 Dec 2026". Declined: the date is
+  true, and /lab says plainly how the experiments were made.
+- [x] P3-2. About, Interface quality: the proof pointed at the footer's web
+  vitals, which prove nothing about keyboard use. Now /lab/combobox; the body
+  says "a measured frame budget" (the loupe note) instead of "budgets".
+- [x] P3-3. Home Writing intro: "behind ReplyAI and this site".
+- [x] P3-4. Hover and L copy on touch. Not reproduced: the panel browsed with a
+  fine pointer at 390; on a touch device the caption says Tap and the L switch
+  is hidden.
+- [x] P3-5. Hero readouts. Declined again (signature).
+- [x] P3-6. Résumé: Experience first. Declined again (three pages).
+- [x] P3-7. Nav numbers start at 02. Kept: they are the sheet numbers.
+- [x] P3-8. Home cards had two links to the same case: Read the case study is
+  now pointer only (tabIndex -1, aria-hidden); the title is the one stop.
+- [x] P3-9. Theme toggle shows the current theme. Kept: it reads as a state,
+  and its accessible name says what it does.
+- [x] P3-10. Straight apostrophe in the print proof: that text is gone.
+
 ### Design review, round 3 (8/10)
 
 - [x] G1. The idle lens demo fires after As built was pressed, and turns it off.

@@ -20,7 +20,7 @@ export function Writing() {
       />
       <div className="grid-12 mt-6 gap-y-6 sm:mt-10">
         <p className="col-span-12 max-w-[46ch] text-ink-2 lg:col-span-3" data-reveal>
-          Notes on the engineering behind the work above: what broke, what I measured, and what I changed.
+          Notes on the engineering behind ReplyAI and this site: what broke, what I measured, and what I changed.
         </p>
         <div className="col-span-12 lg:col-span-9">
           <PostList posts={featured} lead="topic" />

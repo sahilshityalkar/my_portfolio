@@ -37,10 +37,10 @@ export const about: {
     },
     {
       title: "Interface quality",
-      body: "Accessible, responsive and fast by default: semantic HTML, full keyboard support, reduced-motion care and performance budgets.",
-      proof: "Measured in the footer of this page",
-      href: "#contact",
-      printProof: "Measured live in every visitor's browser at sahilshityalkar.com",
+      body: "Accessible, responsive and fast by default: semantic HTML, full keyboard support, reduced-motion care and a measured frame budget.",
+      proof: "The combobox in the lab, built to the ARIA pattern",
+      href: "/lab/combobox",
+      printProof: "Keyboard and screen reader patterns at sahilshityalkar.com/lab",
     },
     {
       title: "Full-stack product work",
