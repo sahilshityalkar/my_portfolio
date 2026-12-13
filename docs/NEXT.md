@@ -124,6 +124,17 @@ Known, deliberately left: 320x568 phones do not show the Work rule on the
 first screen. Case pages print on their own (two to three A4 pages, plates
 drawn, draft sections left out), but the résumé is the home page.
 
+## Round, 13 December (queue)
+
+Two days of autonomous work, asked for on 13 December. A scheduled task
+picks one or two items per run; findings from fresh design and hiring-panel
+reviews are queued here, highest impact first.
+
+- [x] /lab: a factual note on how the experiments were made (AI coding
+  agents, a written plan, a second agent and automated tests).
+- [ ] Queue the design/craft review findings (review running).
+- [ ] Queue the hiring panel findings (review running).
+
 ## Lab review, 4 December (QA and hiring panel)
 
 Fixed: a hidden stage no longer crashes four canvases or floods five SVG
