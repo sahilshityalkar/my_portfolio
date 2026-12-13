@@ -238,7 +238,8 @@ reviews are queued here, highest impact first.
 - [x] L8. Page entrances inconsistent between templates.
 - [x] L9. 404: counts read as index numbers.
 - [x] L10. Lab index at 768: two columns of large thumbnails, very long.
-- [ ] L11. Thumbnails at different scales.
+- [x] L11. Thumbnails at different scales: all 200 retaken through one 600x450
+  window (2.2 MB, as before).
 - [x] L12. Phone lab list clamps summaries to two lines.
 
 ### Hiring panel, round 3 (tech lead 7, design EM 8, recruiter 8)
