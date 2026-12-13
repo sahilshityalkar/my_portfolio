@@ -328,7 +328,10 @@ Read-only panel against the production build, 111 routes crawled: 0 console erro
   Done: tests/lab-logic-2.test.ts, 36 cases (the lens maths is in glass/optics.ts; model.ts only reads the DOM). They
   found two bugs, both fixed: cron runs came out of time order in the repeated hour of a clock going back, and a lone
   surrogate half was counted as four bytes.
-- [ ] P4-10 Loupe.tsx is one 400-line effect. Extract pure pieces (sizing, cache key, demo scheduling) and test them.
+- [x] P4-10 Loupe.tsx is one 400-line effect. Extract pure pieces (sizing, cache key, demo scheduling) and test them.
+  Done: the decisions (lens size, window, small or full, scene key, aperture target and spring, adaptive quality,
+  whether the demo may run) live in src/components/glass/plan.ts with tests/glass-plan.test.ts. The effect still owns
+  the springs, listeners and canvas; splitting those further would trade clarity for indirection.
 - [x] P4-11 The first-visit lens demo still fires after a scroll down and back. Clear the timer on scroll.
 - [x] P4-12 DotList separators are read aloud. Use content: "·" / "".
 

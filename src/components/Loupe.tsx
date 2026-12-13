@@ -5,6 +5,7 @@ import { Spring, springs } from "@/lib/spring";
 import { inspect, letterKey, useStore, type InspectMode } from "@/lib/store";
 import { EMPTY, measure, type Model } from "./glass/model";
 import { draw, drawLens, hatch, readMono, readPalette, type Frame, type Palette } from "./glass/draw";
+import { aperture, demoMayRun, lensRadius as radiusFor, quality, sceneKey as keyFor, wantsSmall, windowOrigin, windowSide } from "./glass/plan";
 
 /**
  * The Loupe: the site's signature.
@@ -60,7 +61,7 @@ export function Loupe() {
 
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const coarse = matchMedia("(pointer: coarse)");
-    const lensRadius = () => Math.round(Math.min(190, Math.max(120, Math.min(innerWidth, innerHeight) * 0.2)));
+    const lensRadius = () => radiusFor(innerWidth, innerHeight);
 
     let dpr = Math.min(devicePixelRatio || 1, 2);
     // clientWidth excludes the scrollbar, so labels never tuck under it
@@ -101,11 +102,7 @@ export function Loupe() {
     let sceneKey = "";
     let sceneModel: Model | null = null;
     let scenePalette: Palette | null = null;
-    const windowFor = () => {
-      const r = lensRadius();
-      // the aperture spring overshoots a little; the readout hangs below
-      return Math.ceil(r * 2.3 + 64);
-    };
+    const windowFor = () => windowSide(lensRadius());
     const size = (w: number, h: number) => {
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
@@ -125,8 +122,7 @@ export function Loupe() {
     };
     // place the small window around the lens; returns the drawing offset
     const place = (cx: number, cy: number) => {
-      const bx = Math.round(cx - box / 2);
-      const by = Math.round(cy - box / 2 + 16);
+      const { x: bx, y: by } = windowOrigin(cx, cy, box);
       canvas.style.transform = `translate3d(${bx}px, ${by}px, 0)`;
       ctx.setTransform(dpr, 0, 0, dpr, -bx * dpr, -by * dpr);
     };
@@ -160,13 +156,12 @@ export function Loupe() {
       fpsRef.current = Math.round(1000 / frameAvg);
 
       // adaptive quality: sustained slow frames drop resolution and hatching
-      if (frameAvg > 24 && dpr > 1) {
-        if (++slowFrames > 40) {
-          dpr = 1;
-          slowFrames = 0;
-          resize();
-        }
-      } else slowFrames = 0;
+      const q = quality(frameAvg, dpr, slowFrames);
+      slowFrames = q.slowFrames;
+      if (q.drop) {
+        dpr = 1;
+        resize();
+      }
 
       if (!laidOut) {
         layout(small);
@@ -184,7 +179,7 @@ export function Loupe() {
 
       // lens or full window: a lens that has opened past its own size is
       // flooding, so it needs the whole viewport
-      const wantSmall = !coarse.matches && current !== "full" && radius.value <= lensRadius() * 1.12;
+      const wantSmall = wantsSmall(coarse.matches, current, radius.value, lensRadius());
       if (wantSmall !== small) layout(wantSmall);
       if (small) place(px.value, py.value);
 
@@ -204,7 +199,7 @@ export function Loupe() {
       };
       if (small && sctx) {
         // re-render the scene only when what it shows has changed
-        const key = `${scrollX},${scrollY},${W},${H},${dpr},${focusGen}`;
+        const key = keyFor({ scrollX, scrollY, w: W, h: H, dpr, focusGen });
         if (key !== sceneKey || model !== sceneModel || palette !== scenePalette) {
           if (scene.width !== Math.round(W * dpr) || scene.height !== Math.round(H * dpr)) {
             scene.width = Math.round(W * dpr);
@@ -240,7 +235,6 @@ export function Loupe() {
     const apply = (m: InspectMode) => {
       const prev = current;
       current = m;
-      const full = Math.hypot(W, H) + 40;
       if (m !== "off") {
         setVisible(true);
         // everything waiting to be revealed is revealed, so the drawing matches the page
@@ -249,20 +243,15 @@ export function Loupe() {
       }
       if (coarse.matches) {
         scan.target = m === "off" ? 0 : 1;
-      } else if (m === "lens") {
-        if (prev === "off") {
+      } else {
+        if (m === "lens" && prev === "off") {
           const at = pointer.seen ? pointer : { x: W * 0.62, y: H * 0.5 };
           px.snap(at.x);
           py.snap(at.y);
         }
-        radius.config = prev === "full" ? springs.flood : springs.aperture;
-        radius.target = lensRadius();
-      } else if (m === "full") {
-        radius.config = springs.flood;
-        radius.target = full;
-      } else {
-        radius.config = springs.aperture;
-        radius.target = 0;
+        const a = aperture(m, prev, W, H);
+        radius.config = springs[a.spring];
+        radius.target = a.target;
       }
       kick();
     };
@@ -279,15 +268,21 @@ export function Loupe() {
       if (close && current === "lens") inspect.set("off");
     };
     const demoTimer = window.setTimeout(() => {
-      if (!matchMedia("(pointer: fine)").matches || reduced.matches || current !== "off" || window.scrollY > 40) return;
       // only on the home page, with the surname on screen; the once-per-session
       // flag is spent only when the demonstration actually runs
       const word = document.querySelector<HTMLElement>("#intro-title .mask-line:nth-child(2) > span")?.firstChild;
-      if (!word) return;
       const r = document.createRange();
-      r.selectNodeContents(word);
+      if (word) r.selectNodeContents(word);
       const b = r.getBoundingClientRect();
-      if (b.width < 50 || b.bottom < 0 || b.top > H) return;
+      const ok = demoMayRun({
+        fine: matchMedia("(pointer: fine)").matches,
+        reduced: reduced.matches,
+        mode: current,
+        scrollY: window.scrollY,
+        word: word ? b : null,
+        viewportH: H,
+      });
+      if (!ok) return;
       try {
         if (sessionStorage.getItem("glass-demo")) return;
         sessionStorage.setItem("glass-demo", "1");
