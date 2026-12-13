@@ -3,7 +3,18 @@
 Read README.md, docs/DECISIONS.md (especially "Fourth pass") and
 PLACEHOLDERS.md first. Everything is committed on `main`.
 
-## Where things stand (5 November 2026)
+## Latest (13 December 2026)
+
+A round of autonomous work from fresh design (8/10) and hiring panel
+(6 / 7.5 / 5.5) reviews; see "Round, 13 December" below. The /lab index
+shows a real still of every experiment (`docs/tools/lab-thumbs.cjs`), every
+page ends in a contact footer and title block, ReplyAI's decisions have
+their own linked drawing, the home Lab features three interface patterns,
+the hero callouts and pan-and-zoom math are split out, the pure lab logic
+has tests (37 in all), the résumé button says Print résumé, and a note at
+the foot of /lab says the experiments were made with AI coding agents.
+
+## Where things stood (5 November 2026)
 
 Everything is committed on `main`. Two sessions of autonomous work with
 independent reviewers (QA and performance, a hiring panel, a senior code
@@ -130,6 +141,7 @@ Two days of autonomous work, asked for on 13 December. A scheduled task
 picks one or two items per run; findings from fresh design and hiring-panel
 reviews are queued here, highest impact first.
 
+- [ ] Round 2 reviews running (design, accessibility and QA).
 - [x] /lab: a factual note on how the experiments were made (AI coding
   agents, a written plan, a second agent and automated tests).
 - [x] Queue the design/craft review findings. Design review, 13 December:
