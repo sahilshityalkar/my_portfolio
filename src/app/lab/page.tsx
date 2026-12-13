@@ -116,6 +116,17 @@ export default function LabIndex() {
           </section>
         ))}
       </div>
+
+      <section aria-labelledby="lab-made" className="mt-20 border-t border-(--rule-strong) pt-6 sm:grid sm:grid-cols-[4rem_minmax(0,1fr)] sm:gap-x-6">
+        <h2 id="lab-made" className="t-meta text-ink-3 sm:col-span-2">
+          How these were made
+        </h2>
+        <p className="mt-3 max-w-[60ch] text-pretty text-ink-2 sm:col-start-2">
+          With AI coding agents, working from a written plan and a small shared kit. Each experiment was checked by a second
+          agent and by automated tests (keyboard use, both themes, phone widths, no console errors) and corrected before it
+          went up.
+        </p>
+      </section>
     </div>
   );
 }
