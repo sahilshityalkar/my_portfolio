@@ -6,7 +6,8 @@
 // /lab/<slug> at 1280 wide, lets the experiment settle, picks the largest
 // canvas, svg or [data-thumb] element inside the stage (falling back to the
 // stage itself), and writes public/lab/thumbs/<slug>-<day|night>.webp at
-// 480x360, cropped to 4:3 around that element's centre.
+// 480x360 from a fixed 600x450 CSS px window centred on that element (kept
+// inside the stage), so every thumbnail has the same scale and type size.
 const { chromium } = require("playwright");
 const sharp = require("sharp");
 const path = require("path");
@@ -48,6 +49,9 @@ const OVERRIDES = {
 };
 const W = 480;
 const H = 360;
+// the window every thumbnail is taken through, in CSS px
+const WIN_W = 600;
+const WIN_H = 450;
 
 (async () => {
   const browser = await chromium.launch();
@@ -67,9 +71,7 @@ const H = 360;
         let best = null;
         let area = 0;
         if (mode === "top" || mode === "right") {
-          const w = Math.min(sr.width, 720);
-          const x = mode === "right" ? sr.right - w : sr.x;
-          return { x: x + scrollX, y: sr.y + scrollY, width: w, height: Math.min(sr.height, (w * 3) / 4), fallback: true };
+          return { cx: mode === "right" ? sr.right - 300 : sr.x + 300, cy: sr.y + 225, stage: sr, sx: scrollX, sy: scrollY };
         }
         for (const el of mode === "stage" ? [] : s.querySelectorAll(mode || "[data-thumb], canvas, svg")) {
           if (el.closest("button, label")) continue;
@@ -80,25 +82,24 @@ const H = 360;
             best = r;
           }
         }
+        // a picture: its centre; none: the top of the stage
         const r = best ?? sr;
-        return { x: r.x + scrollX, y: r.y + scrollY, width: r.width, height: r.height, fallback: !best };
+        return { cx: r.x + r.width / 2, cy: best ? r.y + r.height / 2 : sr.y + 225, stage: sr, sx: scrollX, sy: scrollY };
       }, [STAGE, OVERRIDES[slug] ?? null]);
       if (!box) {
         console.log(slug, theme, "no stage");
         continue;
       }
-      // a 4:3 window around the picture's centre, as large as fits inside it
-      let w = box.width;
-      let h = (w * 3) / 4;
-      if (h > box.height) {
-        h = box.height;
-        w = (h * 4) / 3;
-      }
-      const clip = { x: box.x + (box.width - w) / 2, y: box.y + (box.height - h) / 2, width: w, height: h };
-      if (box.fallback) clip.y = box.y;
+      // the fixed window around that centre, slid back inside the stage
+      const { cx, cy, stage: st, sx, sy } = box;
+      const w = Math.min(WIN_W, st.width);
+      const h = Math.min(WIN_H, st.height, (w * 3) / 4);
+      const x = Math.min(Math.max(cx - w / 2, st.x), st.x + st.width - w);
+      const y = Math.min(Math.max(cy - h / 2, st.y), st.y + st.height - h);
+      const clip = { x: x + sx, y: y + sy, width: w, height: h };
       const png = await page.screenshot({ clip, fullPage: true });
       await sharp(png).resize(W, H, { fit: "cover" }).webp({ quality: 74 }).toFile(path.join(out, `${slug}-${theme}.webp`));
-      console.log(slug, theme, box.fallback ? "stage" : "picture", Math.round(w), "x", Math.round(h));
+      console.log(slug, theme, Math.round(w), "x", Math.round(h));
     }
     await page.close();
   }
