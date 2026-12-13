@@ -6,7 +6,7 @@
 // /lab/<slug> at 1280 wide, lets the experiment settle, picks the largest
 // canvas, svg or [data-thumb] element inside the stage (falling back to the
 // stage itself), and writes public/lab/thumbs/<slug>-<day|night>.webp at
-// 480x360 from a fixed 600x450 CSS px window centred on that element (kept
+// 480x360 (and 960x720 as <slug>-<theme>@2x.webp) from a fixed 600x450 CSS px window centred on that element (kept
 // inside the stage), so every thumbnail has the same scale and type size.
 const { chromium } = require("playwright");
 const sharp = require("sharp");
@@ -99,6 +99,8 @@ const WIN_H = 450;
       const clip = { x: x + sx, y: y + sy, width: w, height: h };
       const png = await page.screenshot({ clip, fullPage: true });
       await sharp(png).resize(W, H, { fit: "cover" }).webp({ quality: 74 }).toFile(path.join(out, `${slug}-${theme}.webp`));
+      // and twice the size for high-density screens (the window is shot at 2x)
+      await sharp(png).resize(W * 2, H * 2, { fit: "cover" }).webp({ quality: 66 }).toFile(path.join(out, `${slug}-${theme}@2x.webp`));
       console.log(slug, theme, Math.round(w), "x", Math.round(h));
     }
     await page.close();

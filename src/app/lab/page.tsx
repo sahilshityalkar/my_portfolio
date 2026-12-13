@@ -156,6 +156,7 @@ function Thumb({ slug, className = "" }: { slug: string; className?: string }) {
         <img
           key={t}
           src={`/lab/thumbs/${slug}-${t}.webp`}
+          srcSet={`/lab/thumbs/${slug}-${t}.webp 1x, /lab/thumbs/${slug}-${t}@2x.webp 2x`}
           alt=""
           width={480}
           height={360}

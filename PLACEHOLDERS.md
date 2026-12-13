@@ -110,7 +110,7 @@ would rather not stand behind (remove it from `src/content/writing.ts`).
       appear automatically.
 - [ ] Check what you're allowed to say publicly about Clyra's internals
 - [ ] Imagery: ReplyAI's case page shows a screenshot of the live site
-      (`public/work/replyai.png`), and the same screenshot is what the AS BUILT
+      (`public/work/replyai-home.png`), and the same screenshot is what the AS BUILT
       lens reveals on Plate I. For the Clyra cases, add screenshots to
       `public/work/` and set `image: { src, alt, url }` on each case; they
       show on the case page after "Decisions", and the index then gives that
@@ -118,7 +118,7 @@ would rather not stand behind (remove it from `src/content/writing.ts`).
 - [ ] **A better ReplyAI screenshot.** The current one is the product's
       marketing page. An engineering manager wants the product itself: the
       inbox, the three replies, the approval step. Replace
-      `public/work/replyai.png` with a real in-app screen (same 4:3-ish crop,
+      `public/work/replyai-home.png` with a real in-app screen (same 4:3-ish crop,
       top-aligned). Note: the current screenshot's own button text, "Try it
       free — no card needed", contains an em dash (it is in the image, so the
       page's HTML stays dash-free, but it is visible inside the lens).

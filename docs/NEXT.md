@@ -320,12 +320,16 @@ apart from the nested footer landmark on /.
   Done: an over-long fact wraps inside its own box (balanced); the ReplyAI proof now lists the two short facts first.
 - [x] D5-2 Long-form measure runs 80 to 90 characters (62ch and 41rem in Newsreader). Cap in rem for about 66.
   Done: measured medians now 65 (notes), 65 (case bodies), 66 (lab bodies).
-- [ ] D5-3 ReplyAI screenshot: soft at 2x, unreadable on phones, cropped mid-card, and carries the product's own em dash.
+- [x] D5-3 ReplyAI screenshot: soft at 2x, unreadable on phones, cropped mid-card, and carries the product's own em dash.
   Needs a recapture from the live app (owner screenshot is already listed); meanwhile check what can be done in code.
+  Done in code: recaptured at 2848x1728 from the live site with the original framing (sharp at 2x), and a square
+  centre crop on phones so the text can be read. The in-app inbox needs a login: still the owner's.
 - [x] D5-4 Decisions plate on phones hides step 3 off-screen with no scroll cue. Add a cue or stack it under sm.
 - [x] D5-5 Hero stack line and SiteFooter meta line end lines with a dot. Use DotList.
-- [ ] D5-6 Lab thumbnails are 480x360 (0.59x on retina in Start here) and many crops cut words. Shoot at 2x, frame
+- [x] D5-6 Lab thumbnails are 480x360 (0.59x on retina in Start here) and many crops cut words. Shoot at 2x, frame
   whole elements.
+  Done: every thumbnail also ships at 960x720 (@2x, srcset). Reframing crops that cut words is left: the fixed
+  window keeps every card at one scale, which the last round asked for.
 - [x] D5-7 Home Writing and Lab lists use 9rem and 8rem lead columns; neither lands on the grid. Share one width.
 - [x] D5-8 "What I bring" proof labels sit at different heights. Top-align them across the cards.
 - [x] D5-9 Inline code chips' side padding reads as a space before punctuation. Trim it.

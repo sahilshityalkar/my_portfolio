@@ -21,8 +21,10 @@ export function CaseScreenshot({ c }: { c: CaseStudy }) {
         <span className={c.image.url ? "hidden sm:inline" : ""}>The shipped product</span>
         {c.image.url ? <span className="min-w-0 [overflow-wrap:anywhere]">{c.image.url}</span> : null}
       </figcaption>
-      <div className="relative aspect-[1780/1080]">
-        <Image src={c.image.src} alt={c.image.alt} fill loading="eager" fetchPriority="high" sizes="(min-width: 1440px) 1344px, calc(100vw - 2 * clamp(1rem, 4vw, 3rem))" className="object-cover object-top" />
+      {/* on a phone, the middle of the screen at a size that can be read: the
+          product centres its content, so the cropped sides are margin */}
+      <div className="relative aspect-square sm:aspect-[1780/1080]">
+        <Image src={c.image.src} alt={c.image.alt} fill loading="eager" fetchPriority="high" sizes="(min-width: 1440px) 1344px, (min-width: 640px) calc(100vw - 2 * clamp(1rem, 4vw, 3rem)), calc((100vw - 2 * clamp(1rem, 4vw, 3rem)) * 1.65)" className="object-cover object-top" />
       </div>
     </figure>
   );
