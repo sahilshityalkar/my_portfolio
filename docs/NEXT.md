@@ -223,6 +223,30 @@ reviews are queued here, highest impact first.
 - Not done, by choice: unlinking Clyra cases II and III (the site is not
   live; the owner's facts are the fix).
 
+
+### Hiring panel, round 2 (EM 6.5, staff 8, recruiter 7)
+
+- [ ] H1. ReplyAI case: frontend decisions mined from the public repo (server
+  and client split, streaming drafts, approval inbox state), with Code links.
+- [x] H2. ReplyAI proof line leads with "caught a bug 22 tests missed", which
+  reads as a testing failure. Reword truthfully, per the green build note.
+- [x] H3. Mobile menu: email, copy and Print résumé in place of the Inspect tip.
+- [x] H4. Hero facts (since, city, stack, open to) are 11 px grey caps.
+  Declined: the role and company are already in the serif reading size, the
+  details are the drafting hand by design and pass contrast (5.5 to 5.9:1).
+- [x] H5. Hero instrumentation crowds the skim. Declined: it is the signature,
+  and name, role, company, city and contact are all on the first screen.
+- [x] H6. Home ReplyAI card opens on the wireframe. Declined: drawing first,
+  product on hover or As built is the signature; the caption says so.
+- [ ] H7. Printed résumé: drop the eyebrow, section numbers and arrows, short
+  link text, Experience before Work, list the note titles.
+- [x] H8. Loupe note: put the average and the headless caveat in the dek.
+- [ ] H9. Clyra decisions as rows, keeping the demo() mark on each row.
+- [x] H10. Home Writing list: out of order note numbers; show topics only.
+- [x] H11. Command palette lab on touch: touch wording; breakdown row wraps.
+- [x] H12. Note dates: month and year only. Declined: the dates are true, and
+  hiding them to look less batched would be the wrong kind of polish.
+
 ## Lab review, 4 December (QA and hiring panel)
 
 Fixed: a hidden stage no longer crashes four canvases or floods five SVG

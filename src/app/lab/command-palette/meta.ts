@@ -5,7 +5,7 @@ export const meta: LabMeta = {
   index: "062",
   title: "Command palette",
   summary:
-    "Press Ctrl K or Cmd K to open a command palette over this site, type a few letters in any order they appear, and see each result's fuzzy score taken apart letter by letter.",
+    "Open a command palette over this site (Ctrl K or Cmd K, or the button), type a few letters in any order they appear, and see each result's fuzzy score taken apart letter by letter.",
   tech: "React · dynamic programming · ARIA combobox and listbox · aria-activedescendant · KeyboardEvent",
   category: "Interface",
   notes: [

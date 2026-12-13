@@ -1,5 +1,5 @@
 /**
- * A case's verified proof ("3 replies in under 5 s · caught a bug 22 tests missed ·
+ * A case's verified proof ("3 replies in under 5 s · found and fixed a silent save bug ·
  * live"): a line breaks between claims, and inside one only when the claim is
  * wider than the column (each is an inline block); the separator
  * ends the claim before it, so no line starts with a dot, and a one-word last claim stays with

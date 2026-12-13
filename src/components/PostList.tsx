@@ -26,16 +26,22 @@ export function PostList({
       {posts.map((p, i) => (
         <li key={p.slug} className="border-b border-rule" data-reveal={reveal || undefined} style={{ ["--i" as string]: i }}>
           <Link href={`/writing/${p.slug}`} className="group grid gap-x-6 gap-y-2 py-5 sm:grid-cols-[9rem_minmax(0,1fr)_auto]">
-            <span className="t-meta pt-1.5 text-ink-3">
-              <span className="text-mark">Note {noteNumber(p)}</span>
-              {/* one line on a phone, two in the narrow column beside the title */}
-              <span aria-hidden="true" className="sm:hidden">
-                {" · "}
+            {/* the archive numbers its notes; a curated pick shows topics only,
+                since a few numbers out of order read as notes gone missing */}
+            {lead === "date" ? (
+              <span className="t-meta pt-1.5 text-ink-3">
+                <span className="text-mark">Note {noteNumber(p)}</span>
+                {/* one line on a phone, two in the narrow column beside the title */}
+                <span aria-hidden="true" className="sm:hidden">
+                  {" · "}
+                </span>
+                <span className="sm:block">
+                  <time dateTime={p.date}>{formatDate(p.date)}</time>
+                </span>
               </span>
-              <span className="sm:block">
-                {lead === "date" ? <time dateTime={p.date}>{formatDate(p.date)}</time> : p.tags.slice(0, 2).join(" · ")}
-              </span>
-            </span>
+            ) : (
+              <span className="t-meta pt-1.5 text-mark">{p.tags.slice(0, 2).join(" · ")}</span>
+            )}
             <span>
               <H className="text-balance font-serif text-[clamp(1.35rem,2.2vw,1.75rem)] leading-tight tracking-[-0.015em] text-ink transition-transform duration-700 ease-(--ease-out) group-hover:translate-x-1.5">
                 {p.title}

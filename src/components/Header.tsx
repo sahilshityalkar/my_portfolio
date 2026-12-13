@@ -3,13 +3,23 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { profile, links } from "@/content/profile";
-import { inspect, letterKey, openGlass, section, theme, useStore } from "@/lib/store";
+import {
+  inspect,
+  letterKey,
+  openGlass,
+  section,
+  theme,
+  useStore,
+} from "@/lib/store";
 import { readTheme, setTheme } from "@/lib/theme";
 import { usePathname } from "next/navigation";
 import { PrintButton } from "@/components/PrintButton";
+import { CopyEmail } from "@/components/CopyEmail";
 import { sections } from "@/content/sections";
 
-export const nav = sections.filter((s) => s.id !== "intro").map((s) => ({ href: `/#${s.id}`, label: s.label, n: s.n }));
+export const nav = sections
+  .filter((s) => s.id !== "intro")
+  .map((s) => ({ href: `/#${s.id}`, label: s.label, n: s.n }));
 
 export function Header() {
   const mode = useStore(inspect, "off");
@@ -40,7 +50,8 @@ export function Header() {
       removeEventListener("keydown", onKey);
       // back to where the visitor was: the button that opened the menu
       // (unless a menu link moved focus on purpose)
-      if (!document.activeElement || document.activeElement === document.body) opener?.focus();
+      if (!document.activeElement || document.activeElement === document.body)
+        opener?.focus();
     };
   }, [open]);
 
@@ -53,9 +64,16 @@ export function Header() {
     >
       {/* The blur lives on its own layer: backdrop-filter on the header itself would
           become the containing block for the fixed full-screen menu below. */}
-      <div aria-hidden="true" className="absolute inset-0 bg-[color-mix(in_srgb,var(--paper)_86%,transparent)] backdrop-blur-md" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[color-mix(in_srgb,var(--paper)_86%,transparent)] backdrop-blur-md"
+      />
       <div className="wrap relative flex h-full items-center justify-between gap-4 sm:gap-6">
-        <Link href="/" className="t-meta flex items-baseline gap-3 whitespace-nowrap" aria-label={`${profile.name}, home`}>
+        <Link
+          href="/"
+          className="t-meta flex items-baseline gap-3 whitespace-nowrap"
+          aria-label={`${profile.name}, home`}
+        >
           <span className="text-ink">{profile.name}</span>
         </Link>
 
@@ -70,7 +88,10 @@ export function Header() {
                 >
                   {n.label}
                   {/* the sheet number, as on the ruler and the section heads */}
-                  <span aria-hidden="true" className="ml-1.5 hidden w-[2ch] text-ink-3 tabular-nums lg:inline-block">
+                  <span
+                    aria-hidden="true"
+                    className="ml-1.5 hidden w-[2ch] text-ink-3 tabular-nums lg:inline-block"
+                  >
                     {n.n}
                   </span>
                 </a>
@@ -88,8 +109,20 @@ export function Header() {
             onClick={() => (inspecting ? inspect.set("off") : openGlass())}
             className="group flex h-9 items-center gap-1.5 rounded-full px-2 uppercase sm:gap-2 text-ink-2 [html:not(.js)_&]:hidden sm:px-3 transition-colors hover:text-ink data-[on]:text-mark"
           >
-            <svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true" className="overflow-visible">
-              <circle cx="5.5" cy="5.5" r="4.75" fill="none" stroke="currentColor" />
+            <svg
+              width="13"
+              height="13"
+              viewBox="0 0 13 13"
+              aria-hidden="true"
+              className="overflow-visible"
+            >
+              <circle
+                cx="5.5"
+                cy="5.5"
+                r="4.75"
+                fill="none"
+                stroke="currentColor"
+              />
               <path d="M9 9l3.25 3.25" stroke="currentColor" />
               <circle
                 cx="5.5"
@@ -104,8 +137,15 @@ export function Header() {
             {/* on phones the label shows wherever it fits: a bare magnifier
                 reads as Search */}
             <span className="hidden min-[370px]:inline-grid">
-              <span className={`col-start-1 row-start-1 ${inspecting ? "invisible" : ""}`}>Inspect</span>
-              <span aria-hidden="true" className={`col-start-1 row-start-1 ${inspecting ? "" : "invisible"}`}>
+              <span
+                className={`col-start-1 row-start-1 ${inspecting ? "invisible" : ""}`}
+              >
+                Inspect
+              </span>
+              <span
+                aria-hidden="true"
+                className={`col-start-1 row-start-1 ${inspecting ? "" : "invisible"}`}
+              >
                 Close
               </span>
             </span>
@@ -122,21 +162,38 @@ export function Header() {
           <button
             type="button"
             onClick={() => setTheme(t === "day" ? "night" : "day")}
-            aria-label={t === "day" ? "Day theme, switch to night" : "Night theme, switch to day"}
+            aria-label={
+              t === "day"
+                ? "Day theme, switch to night"
+                : "Night theme, switch to day"
+            }
             className="flex h-9 items-center gap-2 rounded-full px-3 uppercase text-ink-2 transition-colors hover:text-ink [html:not(.js)_&]:hidden"
           >
-            <span aria-hidden="true" className="relative block size-3 overflow-hidden rounded-full border border-current">
+            <span
+              aria-hidden="true"
+              className="relative block size-3 overflow-hidden rounded-full border border-current"
+            >
               <span
                 className="absolute inset-0 rounded-full bg-current transition-transform duration-700 ease-(--ease-out)"
-                style={{ transform: t === "night" ? "translateX(0)" : "translateX(60%)" }}
+                style={{
+                  transform:
+                    t === "night" ? "translateX(0)" : "translateX(60%)",
+                }}
               />
             </span>
             {/* one cell for both labels: a stored Night theme is applied after
                 hydration, and a width change here would shift the whole bar */}
             {/* between lg and xl the full nav needs the room: the dot alone */}
             <span className="hidden sm:inline-grid lg:hidden xl:inline-grid">
-              <span className={`col-start-1 row-start-1 ${t === "day" ? "" : "invisible"}`}>Day</span>
-              <span aria-hidden="true" className={`col-start-1 row-start-1 ${t === "day" ? "invisible" : ""}`}>
+              <span
+                className={`col-start-1 row-start-1 ${t === "day" ? "" : "invisible"}`}
+              >
+                Day
+              </span>
+              <span
+                aria-hidden="true"
+                className={`col-start-1 row-start-1 ${t === "day" ? "invisible" : ""}`}
+              >
                 Night
               </span>
             </span>
@@ -151,21 +208,19 @@ export function Header() {
             >
               Résumé
             </a>
+          ) : // the summary is the home page printed: elsewhere the button goes
+          // there and asks it to print (?print), never prints this page
+          home ? (
+            <PrintButton className="hidden h-9 items-center rounded-full border border-(--rule-strong) whitespace-nowrap px-4 uppercase text-ink transition-colors hover:bg-ink hover:text-paper lg:flex">
+              Print résumé
+            </PrintButton>
           ) : (
-            // the summary is the home page printed: elsewhere the button goes
-            // there and asks it to print (?print), never prints this page
-            home ? (
-              <PrintButton className="hidden h-9 items-center rounded-full border border-(--rule-strong) whitespace-nowrap px-4 uppercase text-ink transition-colors hover:bg-ink hover:text-paper lg:flex">
-                Print résumé
-              </PrintButton>
-            ) : (
-              <Link
-                href="/?print"
-                className="hidden h-9 [html:not(.js)_&]:hidden items-center rounded-full border border-(--rule-strong) whitespace-nowrap px-4 uppercase text-ink transition-colors hover:bg-ink hover:text-paper lg:flex"
-              >
-                Print résumé
-              </Link>
-            )
+            <Link
+              href="/?print"
+              className="hidden h-9 [html:not(.js)_&]:hidden items-center rounded-full border border-(--rule-strong) whitespace-nowrap px-4 uppercase text-ink transition-colors hover:bg-ink hover:text-paper lg:flex"
+            >
+              Print résumé
+            </Link>
           )}
 
           <button
@@ -182,12 +237,26 @@ export function Header() {
       </div>
 
       {open ? (
-        <div id="menu" className="fixed inset-x-0 top-(--header-h) bottom-0 z-50 bg-paper md:hidden">
-          <nav aria-label="Site" className="wrap flex h-full flex-col justify-between pb-10 pt-6">
+        <div
+          id="menu"
+          className="fixed inset-x-0 top-(--header-h) bottom-0 z-50 bg-paper md:hidden"
+        >
+          <nav
+            aria-label="Site"
+            className="wrap flex h-full flex-col justify-between pb-10 pt-6"
+          >
             <ul>
               {nav.map((n, i) => (
-                <li key={n.href} className="rule fade-in" style={{ ["--i" as string]: i - 3 }}>
-                  <a href={n.href} onClick={() => setOpen(false)} className="flex items-baseline justify-between py-4">
+                <li
+                  key={n.href}
+                  className="rule fade-in"
+                  style={{ ["--i" as string]: i - 3 }}
+                >
+                  <a
+                    href={n.href}
+                    onClick={() => setOpen(false)}
+                    className="flex items-baseline justify-between py-4"
+                  >
                     <span className="t-title">{n.label}</span>
                     <span aria-hidden="true" className="t-meta text-ink-3">
                       {n.n}
@@ -196,7 +265,37 @@ export function Header() {
                 </li>
               ))}
             </ul>
-            <p className="t-meta text-ink-3">Tip: tap Inspect to see how this page is built.</p>
+            {/* a recruiter halfway down the page reaches the address in one tap */}
+            {links.email ? (
+              <div
+                className="fade-in border-t border-rule pt-5"
+                style={{ ["--i" as string]: nav.length - 3 }}
+              >
+                <p className="t-meta text-ink-3">Get in touch</p>
+                <a
+                  href={`mailto:${links.email}`}
+                  className="mt-2 block break-all font-serif text-[1.375rem] leading-snug text-ink"
+                >
+                  {links.email}
+                </a>
+                <div className="t-meta mt-4 flex flex-wrap items-center gap-3">
+                  <CopyEmail email={links.email} />
+                  {home ? (
+                    <PrintButton className="inline-flex h-9 items-center rounded-[2px] border border-(--rule-strong) px-4 text-ink">
+                      Print résumé
+                    </PrintButton>
+                  ) : (
+                    <Link
+                      href="/?print"
+                      onClick={() => setOpen(false)}
+                      className="inline-flex h-9 items-center rounded-[2px] border border-(--rule-strong) px-4 text-ink [html:not(.js)_&]:hidden"
+                    >
+                      Print résumé
+                    </Link>
+                  )}
+                </div>
+              </div>
+            ) : null}
           </nav>
         </div>
       ) : null}

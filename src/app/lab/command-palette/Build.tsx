@@ -230,13 +230,18 @@ export default function Build() {
                   {!results.length ? <li className="t-meta px-3 py-2 text-ink-3">No command has these letters in this order.</li> : null}
                 </ul>
                 <p className="t-meta border-t border-rule px-3 py-2 text-ink-3">
-                  {results.length} of {commands.length} match · Up and Down move · Enter runs
+                  {results.length} of {commands.length} match
+                  <span className="hidden [@media(pointer:fine)]:inline"> · Up and Down move · Enter runs</span>
+                  <span className="[@media(pointer:fine)]:hidden"> · Tap one to run it</span>
                 </p>
               </div>
             ) : (
               <div className="grid h-[22.25rem] place-content-center gap-2 border border-dashed border-(--rule-strong) p-6 text-center">
                 <p className="t-meta text-ink-2">Palette closed</p>
-                <p className="t-meta text-ink-3">Press {shortcut} anywhere on this page</p>
+                <p className="t-meta text-ink-3">
+                  <span className="hidden [@media(pointer:fine)]:inline">Press {shortcut} anywhere on this page</span>
+                  <span className="[@media(pointer:fine)]:hidden">Tap Open palette below</span>
+                </p>
               </div>
             )}
             <p className="sr-only" aria-live="polite" aria-atomic="true">
@@ -296,7 +301,13 @@ export default function Build() {
 
       <div ref={opener}>
         <Controls label="Palette">
-          <Button onClick={() => (open ? hide() : show(true))}>{open ? "Close palette" : `Open palette · ${shortcut}`}</Button>
+          <Button onClick={() => (open ? hide() : show(true))}>{open ? (
+              "Close palette"
+            ) : (
+              <>
+                Open palette<span className="hidden [@media(pointer:fine)]:inline"> · {shortcut}</span>
+              </>
+            )}</Button>
           <Button
             onClick={() => {
               type(FIRST_QUERY);
@@ -361,9 +372,17 @@ function Alignment({ title, label, cells, total, muted }: { title: string; label
       <div className="mt-2 flex flex-wrap gap-y-2" role="img" aria-label={`${title}: ${describe(label, cells, total)}`}>
         {words(label).map(([from, to]) => (
           // a word and the space after it never break apart
+          // a word with no points under any letter keeps no room for them, so a
+          // wrapped line of plain letters leaves no empty band on a phone
           <span key={from} className="flex">
             {[...label.slice(from, to)].map((ch, k) => (
-              <CellView key={from + k} ch={ch} cell={cells[from + k]!} muted={muted} />
+              <CellView
+                key={from + k}
+                ch={ch}
+                cell={cells[from + k]!}
+                muted={muted}
+                bare={cells.slice(from, to).every((c) => c.kind !== "match" && c.kind !== "gap")}
+              />
             ))}
           </span>
         ))}
@@ -381,7 +400,7 @@ function words(label: string) {
 }
 
 /** One character of the label with the points it earned or cost written under it. */
-function CellView({ ch, cell, muted }: { ch: string; cell: Cell; muted?: boolean }) {
+function CellView({ ch, cell, muted, bare }: { ch: string; cell: Cell; muted?: boolean; bare?: boolean }) {
   const space = ch === " ";
   const lines: string[] =
     cell.kind === "match"
@@ -398,7 +417,7 @@ function CellView({ ch, cell, muted }: { ch: string; cell: Cell; muted?: boolean
       >
         {space ? "·" : ch}
       </span>
-      <span className="mt-1 flex min-h-[1.9rem] flex-col items-center font-mono text-[0.625rem] leading-[0.95rem] tabular-nums">
+      <span className={`mt-1 flex flex-col items-center font-mono ${bare ? "" : "min-h-[1.9rem]"} text-[0.625rem] leading-[0.95rem] tabular-nums`}>
         {lines.map((l, i) => (
           <span key={i} className={cell.kind === "match" ? (i ? "text-ink-2" : "text-ink") : "text-ink-3"}>
             {l}

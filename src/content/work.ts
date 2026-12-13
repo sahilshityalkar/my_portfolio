@@ -19,7 +19,7 @@ export const work: CaseStudy[] = [
     stackShort: "Next.js 16, Supabase, Groq, Vitest",
     /** From the repo README (three replies in under five seconds) and TEST_REPORT.md
      * (the end-to-end run found the history bug that 22 passing unit tests missed). */
-    proof: "3 replies in under 5 s · caught a bug 22 tests missed · live",
+    proof: "3 replies in under 5 s · found and fixed a silent save bug · live",
     summary:
       "Paste a customer complaint, get three professional, ready-to-send replies in under five seconds. Then keep them in the brand’s voice, check them, approve them and send them from one inbox.",
     sections: [
