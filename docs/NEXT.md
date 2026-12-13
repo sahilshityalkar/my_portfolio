@@ -132,7 +132,29 @@ reviews are queued here, highest impact first.
 
 - [x] /lab: a factual note on how the experiments were made (AI coding
   agents, a written plan, a second agent and automated tests).
-- [ ] Queue the design/craft review findings (review running).
+- [x] Queue the design/craft review findings. Design review, 13 December:
+  8/10 ("inner pages lose the visual standard the home page sets").
+- [ ] D1. /lab index: a real thumbnail per experiment (captured from each
+  stage, Day and Night, lazy), a denser grid at lg, the tech line cut down,
+  a sticky subject nav.
+- [ ] D2. Every page ends in the title block with contact (move TitleBlock
+  into the layout, sheet named for the route).
+- [ ] D3. Case pages: numbered callouts on the plate, one per decision,
+  linked both ways; text-balance on the h1.
+- [ ] D4. Header résumé button: never wraps, same case on every route.
+- [ ] D5. The fixed ruler's labels touch right-aligned content at lg.
+- [ ] D6. Touch: the Inspect control is a bare magnifier read as Search;
+  show its label from about 360 px.
+- [ ] D7. Springs: the time axis is three quarters flat; scale it to the
+  settle time. Check other charts.
+- [ ] D8. Writing: wider code and figures at lg, body 18 to 19 px, a figure
+  or lab link in the measure note.
+- [ ] D9. Home Work: compact Clyra rows show no plate below lg; dead half at
+  1440; a 130 px gap before Experience.
+- [ ] D10. Tap targets under 32 px on phones (mono links), 2 px focus ring.
+- [ ] D11. Separators: no line starting with a dot (ProofLine); names do
+  not break at hyphens in the lab tech column.
+- [ ] D12. As built at Night: brightness(0.8) muddies the product white.
 - [x] Queue the hiring panel findings. Panel, 13 December: EM 6, staff
   7.5, recruiter 5.5 (capped by owner facts, as before). Changes that need
   no new facts, in order:
@@ -141,7 +163,7 @@ reviews are queued here, highest impact first.
   label it for what it does (Header, Hero, Contact).
 - [x] P3. Unit tests for the pure lab logic (virtual-list/fenwick,
   command-palette/fuzzy, optimistic-ui/sim) with node:test.
-- [ ] P4. Home Lab: feature product-frontend patterns (Optimistic UI,
+- [x] P4. Home Lab: feature product-frontend patterns (Optimistic UI,
   Combobox, Virtual list) instead of three graphics pieces about the site.
 - [ ] P5. Print résumé: a short Writing and Lab block if it still fits two
   pages (was queued item 3).

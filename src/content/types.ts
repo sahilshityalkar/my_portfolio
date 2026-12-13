@@ -73,5 +73,5 @@ export type Experiment = {
   summary: string;
   tech: string;
   /** Which drawing to show on the card (a still sketch of the experiment). */
-  preview: "glass" | "spring" | "blueprint";
+  preview: "glass" | "spring" | "blueprint" | "optimistic" | "combobox" | "virtual";
 };
