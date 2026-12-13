@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { Fenwick } from "../src/app/lab/virtual-list/fenwick.ts";
 import { greedy, score, SCORE } from "../src/app/lab/command-palette/fuzzy.ts";
 import { initial, inFlight, optimistic, pending, sample, send, tick } from "../src/app/lab/optimistic-ui/sim.ts";
+import { fit, KMAX, lostSquare, SQUARES, toWorld, zoomAt, type View } from "../src/app/lab/pan-and-zoom/view.ts";
 
 // a small seeded generator, so a failure always reproduces
 function rng(seed: number) {
@@ -134,4 +135,39 @@ test("optimistic ui: one long step handles every arrival and answer in time orde
   assert.deepEqual(a.server, b.server);
   assert.deepEqual(a.confirmed, b.confirmed);
   assert.deepEqual(a.snapshot, b.snapshot);
+});
+
+test("pan and zoom: zooming about a point keeps the world point under it", () => {
+  let v: View = fit({ w: 800, h: 600 });
+  const p = { x: 613, y: 141 };
+  const before = toWorld(v, p);
+  for (const f of [1.25, 1.25, 10, 0.5, 1 / 3, 40]) {
+    v = zoomAt(v, p, f);
+    const after = toWorld(v, p);
+    assert.ok(Math.abs(after.x - before.x) < 1e-9 * Math.max(1, Math.abs(before.x)));
+    assert.ok(Math.abs(after.y - before.y) < 1e-9 * Math.max(1, Math.abs(before.y)));
+  }
+});
+
+test("pan and zoom: scale stops at its limit, and the point still holds", () => {
+  let v: View = fit({ w: 800, h: 600 });
+  const p = { x: 400, y: 300 };
+  const before = toWorld(v, p);
+  for (let i = 0; i < 40; i++) v = zoomAt(v, p, 10);
+  assert.equal(v.k, KMAX);
+  const after = toWorld(v, p);
+  assert.ok(Math.abs(after.x - before.x) < 1e-6);
+});
+
+test("pan and zoom: the fitted view centres the largest square, and losing it says which way", () => {
+  const v = fit({ w: 800, h: 600 });
+  const centre = toWorld(v, { x: 400, y: 300 });
+  assert.ok(Math.abs(centre.x - 500) < 1e-9 && Math.abs(centre.y - 500) < 1e-9);
+  assert.equal(lostSquare(v, 800, 600), null);
+  // pan the drawing far off to the left: the way back is to the left
+  const away = { ...v, tx: v.tx - 5000 };
+  const lost = lostSquare(away, 800, 600);
+  assert.ok(lost);
+  assert.equal(lost.q, SQUARES[0]);
+  assert.equal(lost.dir, "left");
 });

@@ -170,8 +170,10 @@ reviews are queued here, highest impact first.
   pages (was queued item 3).
 - [x] P6. Not done, by choice: the header nav already shows Writing 05 and
   Lab 06 on the first screen, and the hero is tuned to fit 1366x768.
-- [ ] P7. Split the largest files (HeroCallouts.tsx 577 lines, Loupe.tsx
-  500, swipe-actions and pan-and-zoom Build.tsx): drawing into draw.ts.
+- [x] P7. Split the largest files: HeroCallouts.tsx (577 lines) is now 99,
+  with hero/MeasureCallout.tsx and hero/layout.ts; pan-and-zoom's view
+  arithmetic is in view.ts with tests. Loupe.tsx and swipe-actions are
+  left whole: one component each, and the Loupe is the signature.
 - Not done, by choice: unlinking Clyra cases II and III (the site is not
   live; the owner's facts are the fix).
 
