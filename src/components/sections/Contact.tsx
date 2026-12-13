@@ -6,6 +6,8 @@ import { TitleBlock } from "@/components/TitleBlock";
 import { SectionHead } from "@/components/SectionHead";
 import { sheet } from "@/content/sections";
 import { PrintButton } from "@/components/PrintButton";
+import { posts } from "@/content/writing";
+import { builds } from "@/lab/registry";
 
 export function Contact() {
   const rows = [
@@ -91,9 +93,11 @@ export function Contact() {
           © {new Date().getFullYear()} {profile.name} · <T v={profile.location} />
         </p>
         <TitleBlock />
-        {/* paper only: where this came from, and what the screen has that paper can't */}
+        {/* paper only: where this came from, what else is there (the notes and
+            the lab are left off paper), and what the screen has that paper can't */}
         <p className="print-note hidden">
-          Printed from sahilshityalkar.com. On screen the page measures itself: press L to look under the glass.
+          Printed from sahilshityalkar.com, which also has {posts.length} technical notes and {builds.length} interactive
+          experiments. On screen, press L to look under the glass.
         </p>
       </footer>
     </section>

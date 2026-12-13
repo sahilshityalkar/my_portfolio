@@ -166,10 +166,10 @@ reviews are queued here, highest impact first.
   command-palette/fuzzy, optimistic-ui/sim) with node:test.
 - [x] P4. Home Lab: feature product-frontend patterns (Optimistic UI,
   Combobox, Virtual list) instead of three graphics pieces about the site.
-- [ ] P5. Print résumé: a short Writing and Lab block if it still fits two
+- [x] P5. Print résumé: a short Writing and Lab block if it still fits two
   pages (was queued item 3).
-- [ ] P6. A quiet linked depth line near the hero counts (notes and lab),
-  only if the first screen still fits at 1366x768 and 390.
+- [x] P6. Not done, by choice: the header nav already shows Writing 05 and
+  Lab 06 on the first screen, and the hero is tuned to fit 1366x768.
 - [ ] P7. Split the largest files (HeroCallouts.tsx 577 lines, Loupe.tsx
   500, swipe-actions and pan-and-zoom Build.tsx): drawing into draw.ts.
 - Not done, by choice: unlinking Clyra cases II and III (the site is not
