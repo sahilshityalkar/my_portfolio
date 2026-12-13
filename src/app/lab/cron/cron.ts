@@ -336,9 +336,12 @@ export function nextRuns(c: Cron, tz: string, now: number, count = 10, years = Y
     if (!month.values.includes(mo)) continue;
     const why = dayMatch(c, d, date.getUTCDay());
     if (!why.ok) continue;
+    // a day's runs are gathered, then put in time order: when the clock goes
+    // back, a later wall time's first pass comes before an earlier one's second
+    const today: Run[] = [];
+    const gaps: Skip["wall"][] = [];
     for (const h of hour.values) {
       for (const mi of minute.values) {
-        if (runs.length >= count) break;
         const wall = { y, mo, d, h, mi };
         // on the first day, a wall time at or before the clock now is past, except
         // near a clock going back, where it can come round again: the instants decide
@@ -346,15 +349,31 @@ export function nextRuns(c: Cron, tz: string, now: number, count = 10, years = Y
         if (past && (start.h - h) * 60 + start.mi - mi > 180) continue;
         const all = instantsOf(wall, tz);
         if (!all.length) {
-          if (!past) skips.push({ wall, after: runs.length });
+          if (!past) gaps.push(wall);
           continue;
         }
         all.forEach((t, i) => {
-          if (t > now && runs.length < count)
-            runs.push({ t, wall, offset: offsetAt(t, tz), why: { dom: why.dom, dow: why.dow }, repeat: all.length > 1 ? ((i + 1) as 1 | 2) : undefined });
+          if (t > now) today.push({ t, wall, offset: offsetAt(t, tz), why: { dom: why.dom, dow: why.dow }, repeat: all.length > 1 ? ((i + 1) as 1 | 2) : undefined });
         });
       }
+      // enough runs, and two clear hours past the last one needed: nothing
+      // later in the day can come before it
+      const need = count - runs.length;
+      if (today.length >= need) {
+        today.sort((a, b) => a.t - b.t);
+        if (h >= today[need - 1]!.wall.h + 2) break;
+      }
     }
+    today.sort((a, b) => a.t - b.t);
+    const before = runs.length;
+    // a skipped time sits among the day's runs by wall clock (a day with a gap
+    // has no repeats, so wall order is time order there)
+    const mins = (w: Skip["wall"]) => w.h * 60 + w.mi;
+    for (const wall of gaps) {
+      const after = before + today.filter((r) => mins(r.wall) < mins(wall)).length;
+      if (after < count) skips.push({ wall, after });
+    }
+    runs.push(...today.slice(0, count - before));
   }
   return { runs, skips };
 }

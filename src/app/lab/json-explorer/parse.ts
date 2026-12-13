@@ -44,7 +44,9 @@ export function utf8(s: string, a = 0, b = s.length) {
     const c = s.charCodeAt(i);
     if (c < 0x80) n += 1;
     else if (c < 0x800) n += 2;
-    else if (c >= 0xd800 && c <= 0xdbff && i + 1 < b) {
+    else if (c >= 0xd800 && c <= 0xdbff && i + 1 < b && (s.charCodeAt(i + 1) & 0xfc00) === 0xdc00) {
+      // a surrogate pair is one character of four bytes; a lone half is
+      // written as U+FFFD, three bytes, like any other BMP character
       n += 4;
       i++;
     } else n += 3;
