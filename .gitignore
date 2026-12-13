@@ -16,3 +16,6 @@ next-env.d.ts
 /.playwright-mcp
 /lighthouse*
 docs/video/
+
+# review crawl output
+/dash.json
