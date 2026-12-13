@@ -308,6 +308,27 @@ axe-core: 0 violations on 15 pages in both themes at 1280 and 390.
 - [x] H12. Note dates: month and year only. Declined: the dates are true, and
   hiding them to look less batched would be the wrong kind of polish.
 
+## Hiring panel round 4, 13 December (EM 6, staff 7, recruiter 7)
+
+Read-only panel against the production build, 111 routes crawled: 0 console errors, 0 overflow, 0 contrast failures,
+0 dashes, CLS 0, LCP 0.12 s, résumé prints on 2 pages.
+
+- [x] P4-1 The lab's AI-agent disclosure sits only at the foot of /lab while the home page and the About proof use the lab
+  as evidence of skill. Say it where the lab is introduced (home intro, /lab header) and point the Interface quality proof
+  at the owner's own ReplyAI interface code instead.
+- [x] P4-2 All 100 experiments show "Added 3 Dec 2026" (and dateCreated). Drop the visible row and the JSON-LD field.
+- [x] P4-3 Experience: the Clyra role is a <p>; make it an h3 like Education.
+- [x] P4-4 Card links (PostList, home Lab rows) take the whole card text as their name. Name them by the title.
+- [x] P4-5 "Read the case study" is aria-hidden (voice control can't reach it). Keep tabIndex -1, drop aria-hidden.
+- [x] P4-6 The ruler repeats the 7 header nav links as tab stops. Take it out of the tab order and the tree.
+- [x] P4-7 Home has no contentinfo landmark. Move the title block and © into a <footer> outside <main>.
+- [x] P4-8 README says Node 20.9+, but the tests need native type stripping (22.18+). Add engines and .nvmrc; quiet
+  MODULE_TYPELESS warnings.
+- [ ] P4-9 Unit tests cover 4 logic modules. Add table tests for cron, undo history, rate limiting, JSON parse, glass model.
+- [ ] P4-10 Loupe.tsx is one 400-line effect. Extract pure pieces (sizing, cache key, demo scheduling) and test them.
+- [x] P4-11 The first-visit lens demo still fires after a scroll down and back. Clear the timer on scroll.
+- [x] P4-12 DotList separators are read aloud. Use content: "·" / "".
+
 ## Lab review, 4 December (QA and hiring panel)
 
 Fixed: a hidden stage no longer crashes four canvases or floods five SVG

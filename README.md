@@ -23,7 +23,8 @@ is in [docs/demo.webm](docs/demo.webm).
 
 ## Run
 
-Requires Node 20.9+ (developed on Node 22).
+Requires Node 22.18 or later (see `.nvmrc`): the unit tests run TypeScript directly with
+Node's built-in type stripping.
 
 ```bash
 npm install

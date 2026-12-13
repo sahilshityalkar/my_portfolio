@@ -7,6 +7,7 @@ import { T, plain } from "@/components/Draftable";
 import { isDraft } from "@/content/types";
 import { profile } from "@/content/profile";
 import { JsonLd, personId } from "@/lib/jsonld";
+import { anchor } from "@/lib/reading";
 import { getPost } from "@/content/writing";
 import { CaseScreenshot, CaseVisual } from "@/components/CaseVisual";
 import { DecisionsPlate } from "@/components/DecisionsPlate";
@@ -161,7 +162,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
         <T as="p" v={c.summary} className="t-lede col-span-12 md:col-span-8 md:col-start-4" />
         {sections.map((s, n) => (
           <Fragment key={s.heading}>
-            <section className="col-span-12 grid grid-cols-subgrid gap-y-4 border-t border-rule pt-5" data-reveal>
+            <section id={anchor(s.heading)} className="col-span-12 grid grid-cols-subgrid gap-y-4 border-t border-rule pt-5" data-reveal>
               <h2 className="t-meta col-span-12 flex gap-3 md:col-span-3">
                 <span className="text-mark">{String(n + 1).padStart(2, "0")}</span>
                 {s.heading}

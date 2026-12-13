@@ -136,8 +136,10 @@ export function Ruler() {
   }, []);
 
   return (
-    <nav
-      aria-label="Page ruler"
+    // a pointer aid: the header nav already offers every section to the
+    // keyboard and to assistive tech, so this stays out of both
+    <div
+      aria-hidden="true"
       data-loupe-skip
       className="pointer-events-none fixed bottom-6 right-1 top-[calc(var(--header-h)+1.5rem)] z-30 hidden w-7 lg:block print:hidden [html:not(.js)_&]:hidden"
     >
@@ -180,6 +182,7 @@ export function Ruler() {
               <li key={m.id} className="absolute right-0 flex -translate-y-1/2 items-center" style={{ top: `${m.at * 100}%` }}>
                 <a
                   href={`#${m.id}`}
+                  tabIndex={-1}
                   aria-current={here ? "location" : undefined}
                   className="t-meta relative flex items-center gap-1 py-1 text-[0.625rem] text-ink-3 transition-colors hover:text-ink aria-[current=location]:text-mark"
                 >
@@ -216,6 +219,6 @@ export function Ruler() {
           })}
         </ol>
       </div>
-    </nav>
+    </div>
   );
 }

@@ -31,7 +31,11 @@ export function Lab() {
       <div className="grid-12 mt-6 gap-y-6 sm:mt-10">
         <p className="col-span-12 max-w-[46ch] text-ink-2 lg:col-span-3" data-reveal>
           A hundred small experiments, each about a single idea, from interface patterns and browser APIs to type, motion
-          and rendering. Each page explains how it works. Three of them:
+          and rendering. Each page explains how it works.{" "}
+          <Link href="/lab#lab-made" className="link-draw">
+            Built with AI coding agents
+          </Link>{" "}
+          and checked by tests. Three of them:
         </p>
 
         <ol className="col-span-12 border-t border-rule lg:col-span-9">
@@ -43,7 +47,7 @@ export function Lab() {
               className="border-b border-rule py-4"
               style={{ ["--i" as string]: i }}
             >
-              <Link href={labHref(e.slug)} className="group block" aria-label={`${e.title}: ${e.summary}`}>
+              <Link href={labHref(e.slug)} className="group block" aria-labelledby={`lab-${e.slug}-t`} aria-describedby={`lab-${e.slug}-s`}>
                 <Entry e={e} />
               </Link>
             </li>
@@ -63,8 +67,8 @@ function Entry({ e }: { e: Experiment }) {
         <figcaption className="t-meta absolute left-1 top-1 bg-paper-2 px-1 text-[10px] text-mark">{e.index}</figcaption>
       </figure>
       <div>
-        <h3 className="font-serif text-[1.45rem] leading-tight tracking-[-0.015em] text-ink">{e.title}</h3>
-        <p className="mt-1 max-w-[52ch] text-ink-2">{e.summary}</p>
+        <h3 id={`lab-${e.slug}-t`} className="font-serif text-[1.45rem] leading-tight tracking-[-0.015em] text-ink">{e.title}</h3>
+        <p id={`lab-${e.slug}-s`} className="mt-1 max-w-[52ch] text-ink-2">{e.summary}</p>
         <p className="t-meta mt-2 text-ink-3">{e.tech}</p>
       </div>
       <div className="t-meta col-start-2 mt-3 sm:col-start-3 sm:mt-1.5 sm:text-right">

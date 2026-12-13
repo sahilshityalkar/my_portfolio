@@ -14,7 +14,7 @@ export function Experience() {
           <li key={r.company} className="grid-12 gap-y-8" data-reveal>
             <div className="col-span-12 md:col-span-5 lg:col-span-4">
               <div className="md:sticky md:top-[calc(var(--header-h)+2rem)]">
-                <p className="font-serif text-[clamp(2.4rem,5vw,4rem)] italic leading-[0.9] tracking-[-0.03em]">{r.company}</p>
+                <h3 className="font-serif text-[clamp(2.4rem,5vw,4rem)] font-normal italic leading-[0.9] tracking-[-0.03em]">{r.company}</h3>
                 <p className="t-meta mt-5 text-ink-2">{r.title}</p>
                 {r.company === profile.company && profile.companyUrl ? (
                   <a href={profile.companyUrl} data-print={shortUrl(profile.companyUrl)} target="_blank" rel="noreferrer" className="t-meta link-draw mt-1.5 inline-block text-ink-3">

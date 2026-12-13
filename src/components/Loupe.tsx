@@ -396,6 +396,8 @@ export function Loupe() {
     const onAnyKey = () => clearTimeout(demoTimer);
 
     const onScroll = () => {
+      // a visitor who has scrolled away is reading: no demo when they come back
+      if (window.scrollY > 40) clearTimeout(demoTimer);
       if (demo) endDemo(true);
       if (current !== "off") kick();
     };

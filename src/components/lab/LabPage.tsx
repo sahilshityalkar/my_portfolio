@@ -43,7 +43,6 @@ export function LabPage({ meta, children }: { meta: LabMeta; children: ReactNode
           name: meta.title,
           description: meta.summary,
           url: `${profile.siteUrl}/lab/${meta.slug}`,
-          dateCreated: meta.added,
           // no author: who made the lab is the owner's to state (PLACEHOLDERS.md)
           isPartOf: { "@type": "WebSite", name: profile.name, url: profile.siteUrl },
         }}
@@ -94,6 +93,11 @@ export function LabPage({ meta, children }: { meta: LabMeta; children: ReactNode
           <div>
             <dt className="t-meta text-ink-3">Made with</dt>
             <dd className="t-mono mt-1.5 text-ink">{meta.tech}</dd>
+            <dd className="t-meta mt-1.5 text-ink-3">
+              <Link href="/lab#lab-made" className="link-draw hover:text-ink">
+                Built with AI coding agents, then reviewed
+              </Link>
+            </dd>
           </div>
           {meta.controls?.length ? (
             <div>
@@ -107,12 +111,6 @@ export function LabPage({ meta, children }: { meta: LabMeta; children: ReactNode
               </dd>
             </div>
           ) : null}
-          <div>
-            <dt className="t-meta text-ink-3">Added</dt>
-            <dd className="t-mono mt-1.5 text-ink">
-              <time dateTime={meta.added}>{formatAdded(meta.added)}</time>
-            </dd>
-          </div>
           {source ? (
             <div>
               <dt className="t-meta text-ink-3">Source</dt>
@@ -146,8 +144,4 @@ export function LabPage({ meta, children }: { meta: LabMeta; children: ReactNode
       </nav>
     </article>
   );
-}
-
-export function formatAdded(iso: string) {
-  return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 }

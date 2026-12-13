@@ -133,9 +133,9 @@ export function Work() {
                 </dl>
                 <p className={`t-meta mt-6 flex flex-wrap gap-x-5 gap-y-2 text-ink ${compact ? `${facts} md:row-start-3 md:mt-4` : ""}`}>
                   <span>
-                    {/* the title above is this card's one link for keyboard and
-                        screen reader; this is the same page, for the pointer */}
-                    <Link href={href} aria-hidden="true" tabIndex={-1} className="link-draw">
+                    {/* the title above is this card's one keyboard stop; this
+                        is the same page, for the pointer and for voice control */}
+                    <Link href={href} tabIndex={-1} className="link-draw">
                       Read the case study
                     </Link>{" "}
                     <span aria-hidden="true">→</span>

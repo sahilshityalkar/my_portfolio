@@ -38,9 +38,9 @@ export const about: {
     {
       title: "Interface quality",
       body: "Accessible, responsive and fast by default: semantic HTML, full keyboard support, reduced-motion care and a measured frame budget.",
-      proof: "The combobox in the lab, built to the ARIA pattern",
-      href: "/lab/combobox",
-      printProof: "Keyboard and screen reader patterns at sahilshityalkar.com/lab",
+      proof: "ReplyAI: server pages, filters in the URL, an inbox that keeps the server as the truth",
+      href: "/work/replyai#the-interface",
+      printProof: "ReplyAI interface decisions at sahilshityalkar.com/work/replyai",
     },
     {
       title: "Full-stack product work",

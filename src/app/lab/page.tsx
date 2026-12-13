@@ -53,7 +53,10 @@ export default function LabIndex() {
       </h1>
       <p className="t-lede mt-6 max-w-[42ch] text-pretty text-ink-2">{labLede}</p>
       <p className="t-meta mt-4 text-ink-3">
-        {builds.length} experiments · {groups.length} subjects
+        {builds.length} experiments · {groups.length} subjects ·{" "}
+        <a href="#lab-made" className="link-draw hover:text-ink">
+          How these were made
+        </a>
       </p>
 
       {groups.length > 1 ? (

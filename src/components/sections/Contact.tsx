@@ -88,7 +88,8 @@ export function Contact() {
         </ul>
       </div>
 
-      <footer className="t-meta mt-12 grid sm:mt-16 gap-5 border-t border-rule pt-5 text-ink-3">
+      {/* the home page has no site footer, so this is its contentinfo */}
+      <footer role="contentinfo" className="t-meta mt-12 grid gap-5 sm:mt-16 border-t border-rule pt-5 text-ink-3">
         <TitleBlock />
         {/* the same order as every other page's footer: the block, then the line */}
         <p suppressHydrationWarning>

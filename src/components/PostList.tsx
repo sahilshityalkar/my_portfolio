@@ -21,11 +21,14 @@ export function PostList({
   reveal?: boolean;
 }) {
   const H = headingLevel;
+  // each row's link is named by its title and described by its dek, not by
+  // every word in the row
+  const idPrefix = "note-";
   return (
     <ol className="border-t border-rule">
       {posts.map((p, i) => (
         <li key={p.slug} className="border-b border-rule" data-reveal={reveal || undefined} style={{ ["--i" as string]: i }}>
-          <Link href={`/writing/${p.slug}`} className="group grid gap-x-6 gap-y-2 py-5 sm:grid-cols-[9rem_minmax(0,1fr)_auto]">
+          <Link href={`/writing/${p.slug}`} aria-labelledby={`${idPrefix}${p.slug}-t`} aria-describedby={`${idPrefix}${p.slug}-s`} className="group grid gap-x-6 gap-y-2 py-5 sm:grid-cols-[9rem_minmax(0,1fr)_auto]">
             {/* the archive numbers its notes; a curated pick shows topics only,
                 since a few numbers out of order read as notes gone missing */}
             {lead === "date" ? (
@@ -43,10 +46,10 @@ export function PostList({
               <span className="t-meta pt-1.5 text-mark">{p.tags.slice(0, 2).join(" · ")}</span>
             )}
             <span>
-              <H className="text-balance font-serif text-[clamp(1.35rem,2.2vw,1.75rem)] leading-tight tracking-[-0.015em] text-ink transition-transform duration-700 ease-(--ease-out) group-hover:translate-x-1.5">
+              <H id={`${idPrefix}${p.slug}-t`} className="text-balance font-serif text-[clamp(1.35rem,2.2vw,1.75rem)] leading-tight tracking-[-0.015em] text-ink transition-transform duration-700 ease-(--ease-out) group-hover:translate-x-1.5">
                 {p.title}
               </H>
-              <span className="mt-1.5 block max-w-[62ch] text-ink-2">{p.dek}</span>
+              <span id={`${idPrefix}${p.slug}-s`} className="mt-1.5 block max-w-[62ch] text-ink-2">{p.dek}</span>
             </span>
             <span className="t-meta pt-1.5 text-ink-3 sm:text-right">{minutes(p)} min read</span>
           </Link>
