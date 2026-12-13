@@ -44,20 +44,24 @@ export default function NotFound() {
           ))}
           <li className="border-b border-rule">
             <Link href={`/writing/${posts[0]!.slug}`} className="group grid grid-cols-[3rem_minmax(0,1fr)] items-baseline gap-3 py-3">
-              <span className="t-meta text-mark">Note</span>
+              <span className="t-meta text-ink-3">Latest</span>
               <span className="font-serif text-[1.25rem] leading-tight transition-colors group-hover:text-mark">{posts[0]!.title}</span>
             </Link>
           </li>
           <li className="border-b border-rule">
             <Link href="/writing" className="group grid grid-cols-[3rem_minmax(0,1fr)] items-baseline gap-3 py-3">
-              <span className="t-meta text-mark">{posts.length}</span>
-              <span className="font-serif text-[1.25rem] leading-tight transition-colors group-hover:text-mark">All notes</span>
+              <span aria-hidden="true" />
+              <span className="font-serif text-[1.25rem] leading-tight transition-colors group-hover:text-mark">
+                All notes <span className="t-meta text-ink-3">{posts.length}</span>
+              </span>
             </Link>
           </li>
           <li className="border-b border-rule">
             <Link href="/lab" className="group grid grid-cols-[3rem_minmax(0,1fr)] items-baseline gap-3 py-3">
-              <span className="t-meta text-mark">{builds.length}</span>
-              <span className="font-serif text-[1.25rem] leading-tight transition-colors group-hover:text-mark">The lab</span>
+              <span aria-hidden="true" />
+              <span className="font-serif text-[1.25rem] leading-tight transition-colors group-hover:text-mark">
+                The lab <span className="t-meta text-ink-3">{builds.length} experiments</span>
+              </span>
             </Link>
           </li>
         </ul>

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { formatDate, getPost, minutes, posts } from "@/content/writing";
 import { links, profile } from "@/content/profile";
 import { Prose } from "@/components/Prose";
+import { NoteContents } from "@/components/NoteContents";
 import { anchor } from "@/lib/reading";
 import { JsonLd, personId } from "@/lib/jsonld";
 
@@ -61,7 +62,7 @@ export default async function PostPage({ params }: PageProps<"/writing/[slug]">)
         }}
       />
       <header className="wrap grid-12 gap-y-6" data-spec-grid>
-        <nav aria-label="Breadcrumb" className="t-meta col-span-12 flex gap-3 text-ink-3 fade-in">
+        <nav aria-label="Breadcrumb" className="t-meta col-span-12 flex gap-3 text-ink-3">
           <Link href="/writing" className="link-draw hover:text-ink">
             ← Writing
           </Link>
@@ -96,22 +97,7 @@ export default async function PostPage({ params }: PageProps<"/writing/[slug]">)
       <div className="wrap grid-12 mt-12 sm:mt-16">
         {/* on wide screens the empty right margin carries the note's sections */}
         {headings.length > 1 ? (
-          <nav
-            aria-label="In this note"
-            className="sticky top-[calc(var(--header-h)+2rem)] col-span-2 col-start-11 row-start-1 hidden self-start xl:block"
-          >
-            <p className="t-meta text-ink-3">In this note</p>
-            <ol className="mt-3 border-t border-rule">
-              {headings.map((h, k) => (
-                <li key={h} className="border-b border-rule">
-                  <a href={`#${anchor(h)}`} className="group flex gap-2 py-2 text-[0.9rem] leading-snug text-ink-2 hover:text-ink">
-                    <span className="t-meta pt-0.5 text-mark">{String(k + 1).padStart(2, "0")}</span>
-                    <span className="text-pretty">{h}</span>
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </nav>
+          <NoteContents headings={headings.map((h) => ({ text: h, id: anchor(h) }))} />
         ) : null}
         <div className="col-span-12 row-start-1 lg:col-span-8 lg:col-start-3">
           <Prose body={post.body} />

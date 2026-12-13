@@ -223,6 +223,24 @@ reviews are queued here, highest impact first.
   live; the owner's facts are the fix).
 
 
+### Design review, round 4 (8/10): the lab, the notes, motion
+
+- [x] L1. Lab sliders are the browser default and 20 px tall: hairline track,
+  diamond thumb like the hero measure, 36 px hit area.
+- [x] L2. Hover timing has no system: one default duration and curve.
+- [x] L3. No feedback while a page loads: a thin line under the header.
+- [x] L4. Lab subject bar: stays scrolled after return to top; no sign it scrolls.
+- [x] L5. Lab captions: long sentences in tracked caps.
+- [x] L6. Note contents list never shows the current section.
+- [x] L7. Print: a lead-in sentence stays with its code; lab pages print without
+  their controls or the next and previous links. (Kerning's 220 px word is still
+  cropped on paper: it is HTML text, not a scalable drawing.)
+- [x] L8. Page entrances inconsistent between templates.
+- [x] L9. 404: counts read as index numbers.
+- [x] L10. Lab index at 768: two columns of large thumbnails, very long.
+- [ ] L11. Thumbnails at different scales.
+- [x] L12. Phone lab list clamps summaries to two lines.
+
 ### Hiring panel, round 3 (tech lead 7, design EM 8, recruiter 8)
 
 axe-core: 0 violations on 15 pages in both themes at 1280 and 390.

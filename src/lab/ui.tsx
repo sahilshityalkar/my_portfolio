@@ -14,7 +14,7 @@ const FOCUSABLE = 'button, input, select, textarea, a[href], [tabindex]:not([tab
 
 export function Controls({ children, label = "Controls" }: { children: ReactNode; label?: string }) {
   return (
-    <div role="group" aria-label={label} className="flex flex-wrap items-end gap-x-6 gap-y-4">
+    <div role="group" aria-label={label} className="lab-controls flex flex-wrap items-end gap-x-6 gap-y-4">
       {children}
     </div>
   );

@@ -1,60 +1,55 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useScrollSpy } from "@/lib/useScrollSpy";
 
 type Subject = { anchor: string; label: string; count: number };
 
 /**
  * The lab index's subject bar: it sticks under the header, marks the subject
  * you are reading (aria-current, the same drawn underline as a hover) and,
- * on a phone where it scrolls sideways, keeps that subject in view.
+ * on a phone where it scrolls sideways, keeps that subject in view, goes back
+ * to the start above the first subject, and fades at an edge with more beyond.
  */
 export function SubjectNav({ subjects }: { subjects: Subject[] }) {
   const nav = useRef<HTMLElement>(null);
-  const [current, setCurrent] = useState<string | null>(null);
+  const current = useScrollSpy(
+    subjects.map((s) => s.anchor),
+    () => (nav.current?.getBoundingClientRect().bottom ?? 0) + 8,
+  );
+  const [edges, setEdges] = useState({ start: false, end: false });
 
+  // which ends have more subjects past them
   useEffect(() => {
-    let frame = 0;
-    const measure = () => {
-      frame = 0;
-      const bar = nav.current;
-      if (!bar) return;
-      // a subject is current once its heading has passed under the bar
-      const line = bar.getBoundingClientRect().bottom + 8;
-      let at: string | null = null;
-      for (const s of subjects) {
-        const el = document.getElementById(s.anchor);
-        if (el && el.getBoundingClientRect().top <= line) at = s.anchor;
-      }
-      setCurrent(at);
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(measure);
-    };
-    measure();
-    addEventListener("scroll", onScroll, { passive: true });
-    addEventListener("resize", onScroll);
+    const bar = nav.current;
+    if (!bar) return;
+    const read = () =>
+      setEdges({ start: bar.scrollLeft > 2, end: bar.scrollLeft + bar.clientWidth < bar.scrollWidth - 2 });
+    read();
+    bar.addEventListener("scroll", read, { passive: true });
+    addEventListener("resize", read);
     return () => {
-      cancelAnimationFrame(frame);
-      removeEventListener("scroll", onScroll);
-      removeEventListener("resize", onScroll);
+      bar.removeEventListener("scroll", read);
+      removeEventListener("resize", read);
     };
-  }, [subjects]);
+  }, []);
 
   useEffect(() => {
     const bar = nav.current;
-    if (!bar || !current || bar.scrollWidth <= bar.clientWidth) return;
-    const link = bar.querySelector<HTMLElement>(`a[href="#${current}"]`);
-    if (!link) return;
+    if (!bar || bar.scrollWidth <= bar.clientWidth) return;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    bar.scrollTo({ left: link.offsetLeft - 16, behavior: reduce ? "auto" : "smooth" });
+    const link = current ? bar.querySelector<HTMLElement>(`a[href="#${current}"]`) : null;
+    bar.scrollTo({ left: link ? link.offsetLeft - 16 : 0, behavior: reduce ? "auto" : "smooth" });
   }, [current]);
+
+  const fade = `${edges.start ? "transparent, #000 1.5rem" : "#000"}, ${edges.end ? "#000 calc(100% - 2.5rem), transparent" : "#000"}`;
 
   return (
     <nav
       ref={nav}
       aria-label="Subjects"
-      className="t-meta sticky top-(--header-h) z-20 -mx-(--gutter) mt-10 overflow-x-auto border-b border-rule bg-paper px-(--gutter) [scrollbar-width:none]"
+      style={edges.start || edges.end ? { maskImage: `linear-gradient(90deg, ${fade})` } : undefined}
+      className="t-meta sticky top-(--header-h) z-20 -mx-(--gutter) mt-10 overflow-x-auto border-b border-rule bg-paper px-(--gutter) [scrollbar-width:none] lg:mx-0 lg:px-0"
     >
       <ul className="flex gap-x-5 whitespace-nowrap py-3 text-ink-3">
         {subjects.map((s) => (

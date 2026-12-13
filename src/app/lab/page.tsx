@@ -95,14 +95,14 @@ export default function LabIndex() {
             <h2 id={`${anchor(g.category)}-title`} className="t-meta border-b border-(--rule-strong) pb-3 text-ink">
               {g.category}
             </h2>
-            <ol className="grid gap-x-6 sm:grid-cols-2 sm:gap-y-10 sm:pt-6 lg:grid-cols-3 xl:grid-cols-4">
+            <ol className="grid gap-x-6 sm:grid-cols-2 sm:gap-y-10 sm:pt-6 md:grid-cols-3 xl:grid-cols-4">
               {g.items.map((b) => (
                 <li key={b.slug} className="border-b border-rule sm:border-0">
                   <Link
                     href={`/lab/${b.slug}`}
                     aria-labelledby={`${b.slug}-t`}
                     aria-describedby={`${b.slug}-s`}
-                    className="group grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-4 py-4 sm:block sm:py-0"
+                    className="group grid grid-cols-[5.5rem_minmax(0,1fr)] gap-x-4 py-4 sm:block sm:py-0"
                   >
                     <Thumb slug={b.slug} />
                     <span className="block sm:mt-3">
@@ -110,7 +110,7 @@ export default function LabIndex() {
                       <span id={`${b.slug}-t`} className="mt-1 block font-serif text-[1.3rem] leading-tight tracking-[-0.01em] text-ink transition-colors group-hover:text-mark">
                         {b.title}
                       </span>
-                      <span id={`${b.slug}-s`} className="mt-1 line-clamp-2 text-pretty text-ink-2 sm:line-clamp-3">
+                      <span id={`${b.slug}-s`} className="mt-1 line-clamp-3 text-pretty text-ink-2">
                         {b.summary}
                       </span>
                     </span>
@@ -146,7 +146,7 @@ export default function LabIndex() {
 function Thumb({ slug, className = "" }: { slug: string; className?: string }) {
   return (
     <span
-      className={`lab-thumb relative block aspect-[4/3] overflow-hidden border border-rule bg-paper-2 transition-colors duration-500 group-hover:border-(--rule-strong) ${className}`}
+      className={`lab-thumb relative block aspect-[4/3] overflow-hidden border border-rule bg-paper-2 transition-colors group-hover:border-(--rule-strong) ${className}`}
     >
       {(["day", "night"] as const).map((t) => (
         // eslint-disable-next-line @next/next/no-img-element -- fixed-size stills, already sized and compressed

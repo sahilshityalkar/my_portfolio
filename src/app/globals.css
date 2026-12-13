@@ -143,6 +143,11 @@
   --color-ink-3: var(--ink-3);
   --color-mark: var(--mark);
   --color-rule: var(--rule);
+  /* one hover timing for every transition-colors and friends: the drawn
+     underline's curve at a hover's pace (interface moves take 0.5s, entrances
+     0.7 to 0.9s, all on the same curve) */
+  --default-transition-duration: 300ms;
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* ------------------------------------------------------------------ base */
@@ -1298,12 +1303,63 @@ html:not(.js) .asbuilt-toggle {
 }
 
 /* ------------------------------------------------------------------ lab
-   The lab's range inputs (src/lab/ui.tsx): a hairline track and a square
-   thumb in the drafting pencil's colour. */
+   The lab's range inputs (src/lab/ui.tsx): a hairline track and a diamond
+   thumb in the drafting pencil's colour, like the hero's measure. */
 .lab-range {
-  accent-color: var(--mark);
-  height: 1.25rem;
+  appearance: none;
+  -webkit-appearance: none;
+  background: none;
+  /* the whole box is the hit area; the mark itself stays a hairline */
+  height: 2.25rem;
+  margin: 0;
   cursor: pointer;
+  touch-action: pan-y;
+}
+.lab-range::-webkit-slider-runnable-track {
+  height: 1px;
+  background: var(--rule-strong);
+}
+.lab-range::-moz-range-track {
+  height: 1px;
+  background: var(--rule-strong);
+}
+/* the hero measure's handle: a diamond, filled while held or focused */
+.lab-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  margin-top: -5px;
+  border: 1px solid var(--mark);
+  border-radius: 0;
+  background: var(--paper);
+  transform: rotate(45deg);
+  transition:
+    background-color 0.3s var(--ease-out),
+    transform 0.3s var(--ease-out);
+}
+.lab-range::-moz-range-thumb {
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--mark);
+  border-radius: 0;
+  background: var(--paper);
+  transform: rotate(45deg);
+  transition:
+    background-color 0.3s var(--ease-out),
+    transform 0.3s var(--ease-out);
+}
+.lab-range:is(:hover, :active, :focus-visible)::-webkit-slider-thumb {
+  background: var(--mark);
+  transform: rotate(45deg) scale(1.25);
+}
+.lab-range:is(:hover, :active, :focus-visible)::-moz-range-thumb {
+  background: var(--mark);
+  transform: rotate(45deg) scale(1.25);
+}
+.lab-range:disabled {
+  cursor: default;
+  opacity: 0.5;
 }
 
 /* Lab index stills: one image per theme, only the current one shown (a
@@ -1411,6 +1467,77 @@ html:not(.js) .asbuilt-toggle {
    mono labels under 7 px: below that the drawing reads better without them */
 @container (max-width: 420px) {
   .plate svg text:not(.svg-fade) {
+    display: none;
+  }
+}
+
+/* A lab stage's caption is usually a sentence or two: set in mono sentence
+   case, like a note's code caption, not tracked capitals. Captions laid out
+   as rows of short readouts (flex or grid) keep the capitals. */
+[aria-label$="the experiment"] figcaption.t-meta:not(.flex, .grid) {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+@media print {
+  /* a sentence that introduces a code block stays on its page */
+  .prose p:has(+ .prose-code),
+  .prose h2 {
+    break-after: avoid;
+  }
+  /* a lab page on paper: the drawing and its notes, not the controls that
+     only work on screen; a stage wider than the sheet is scaled to it */
+  .lab-controls,
+  nav[aria-label="More experiments"] {
+    display: none !important;
+  }
+  [aria-label$="the experiment"] :is(canvas, img) {
+    max-width: 100% !important;
+    height: auto;
+  }
+  [aria-label$="the experiment"] svg {
+    max-width: 100% !important;
+  }
+  [aria-label$="the experiment"] figure {
+    break-inside: avoid;
+    overflow: hidden;
+  }
+}
+
+/* NavProgress: a vermilion hairline that draws across under the header while
+   a page is on its way, and is gone when it arrives */
+.nav-progress {
+  position: fixed;
+  inset-inline: 0;
+  top: var(--header-h);
+  z-index: 60;
+  height: 1px;
+  background: var(--mark);
+  transform: scaleX(0);
+  transform-origin: left;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s var(--ease-out);
+}
+.nav-progress.is-on {
+  opacity: 1;
+  animation: nav-progress 8s cubic-bezier(0.1, 0.6, 0.2, 1) forwards;
+}
+@keyframes nav-progress {
+  to {
+    transform: scaleX(0.92);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-progress.is-on {
+    animation: none;
+    transform: scaleX(1);
+  }
+}
+@media print {
+  .nav-progress {
     display: none;
   }
 }
