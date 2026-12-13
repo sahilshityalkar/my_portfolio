@@ -16,7 +16,7 @@ from the DOM. Three smaller moments carry the same idea without a keypress:
 - **The title block:** the footer prints this visit's measured LCP, CLS and
   transfer size.
 
-Print the home page (or use **PDF summary**) and it sets itself as a
+Print the home page (or use **Print résumé**) and it sets itself as a
 two-page A4 summary. The concept and every trade-off are in
 [docs/DECISIONS.md](docs/DECISIONS.md), and a recording of the signature flow
 is in [docs/demo.webm](docs/demo.webm).
@@ -99,7 +99,7 @@ show a real screenshot of the shipped product on its case page.
 
 **Résumé.** Drop the PDF into `public/` (e.g. `public/resume.pdf`) and set
 `links.resume = "/resume.pdf"`. A Résumé button appears in the header, the
-hero and Contact. Until then the hero offers **PDF summary**, which prints
+hero and Contact. Until then the hero offers **Print résumé**, which prints
 the page as a two-page summary (the print rules are at the end of
 `src/app/globals.css`).
 

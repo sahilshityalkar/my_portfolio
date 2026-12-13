@@ -24,11 +24,12 @@ export function SectionHead({
 }) {
   return (
     <div data-section-head className={`grid-12 gap-y-3 border-t border-(--rule-strong) pt-4 ${size === "primary" ? "items-end gap-y-4" : "items-baseline"}`}>
-      {/* the sheet number sits in the corner under the rule, like a drawing's */}
-      <p className="t-meta col-span-2 self-start text-mark md:col-span-3">{n}</p>
+      {/* the sheet number sits in the corner under the rule, like a drawing's;
+          on a phone it stands above the title, so both share the left edge */}
+      <p className="t-meta col-span-12 self-start text-mark sm:col-span-2 md:col-span-3">{n}</p>
       <h2
         id={id}
-        className={`t-title col-span-10 md:col-span-6 ${size === "compact" ? "text-[clamp(1.8rem,3vw,2.6rem)]" : ""}`}
+        className={`t-title col-span-12 sm:col-span-10 md:col-span-6 ${size === "compact" ? "text-[clamp(1.8rem,3vw,2.6rem)]" : ""}`}
         data-spec-type="Newsreader"
         {...(size === "primary" ? {} : { "data-reveal": "" })}
       >

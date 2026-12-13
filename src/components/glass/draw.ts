@@ -364,6 +364,9 @@ export function draw(f: Frame) {
     return true;
   };
   const byGroup = new Map<Element, Box[]>();
+  // labels go on after every box is drawn: an outer box's padding hatch
+  // painted later used to cover the labels of the boxes inside it
+  const labels: (() => void)[] = [];
   for (const b of model.boxes) {
     const x = b.x - (b.fixed ? 0 : sx);
     const y = b.y - (b.fixed ? 0 : sy);
@@ -389,19 +392,22 @@ export function draw(f: Frame) {
     // tags pinned there (or any two labels) never print over one another
     const headerH = b.fixed ? 15 : 78;
     const ty = Math.min(Math.max(Math.round(y), headerH), Math.round(y + b.h));
-    ctx.font = MONO;
-    if (free(Math.round(x), ty - 15, ctx.measureText(b.label).width + 10, 15)) tag(ctx, b.label, Math.round(x), ty, p);
-    ctx.font = MONO;
-    const dims = `${Math.round(b.w)} × ${Math.round(b.h)}`;
-    // just under the box's bottom-right corner: inside it, the label sat on
-    // the last line box of short components
-    const dw = ctx.measureText(dims).width;
-    const dx = Math.min(x + b.w - dw, W - dw - 6);
-    if (free(dx, y + b.h + 2, dw, 12)) {
-      ctx.fillStyle = p.mark;
-      ctx.fillText(dims, dx, y + b.h + 12);
-    }
+    labels.push(() => {
+      ctx.font = MONO;
+      if (free(Math.round(x), ty - 15, ctx.measureText(b.label).width + 10, 15)) tag(ctx, b.label, Math.round(x), ty, p);
+      ctx.font = MONO;
+      const dims = `${Math.round(b.w)} × ${Math.round(b.h)}`;
+      // just under the box's bottom-right corner: inside it, the label sat on
+      // the last line box of short components
+      const dw = ctx.measureText(dims).width;
+      const dx = Math.min(x + b.w - dw, W - dw - 6);
+      if (free(dx, y + b.h + 2, dw, 12)) {
+        ctx.fillStyle = p.mark;
+        ctx.fillText(dims, dx, y + b.h + 12);
+      }
+    });
   }
+  labels.forEach((draw) => draw());
   for (const group of byGroup.values()) {
     const sorted = group.filter((b) => !b.fixed).sort((a, b) => a.y - b.y);
     for (let i = 1; i < sorted.length; i++) {

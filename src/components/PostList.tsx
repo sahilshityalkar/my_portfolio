@@ -1,9 +1,12 @@
 import Link from "next/link";
-import { formatDate, minutes, type Post } from "@/content/writing";
+import { formatDate, minutes, posts as all, type Post } from "@/content/writing";
+
+/** A note's number, as its page shows it: the oldest is Note 01. */
+const noteNumber = (p: Post) => String(all.length - all.indexOf(p)).padStart(2, "0");
 
 /**
- * Posts as a ruled list: date (or, for a curated pick, the topic), title, dek,
- * reading time.
+ * Posts as a ruled list: the note's number and date (or, for a curated pick,
+ * the topic), title, dek, reading time.
  */
 export function PostList({
   posts,
@@ -24,7 +27,14 @@ export function PostList({
         <li key={p.slug} className="border-b border-rule" data-reveal={reveal || undefined} style={{ ["--i" as string]: i }}>
           <Link href={`/writing/${p.slug}`} className="group grid gap-x-6 gap-y-2 py-5 sm:grid-cols-[9rem_minmax(0,1fr)_auto]">
             <span className="t-meta pt-1.5 text-ink-3">
-              {lead === "date" ? <time dateTime={p.date}>{formatDate(p.date)}</time> : p.tags.slice(0, 2).join(" · ")}
+              <span className="text-mark">Note {noteNumber(p)}</span>
+              {/* one line on a phone, two in the narrow column beside the title */}
+              <span aria-hidden="true" className="sm:hidden">
+                {" · "}
+              </span>
+              <span className="sm:block">
+                {lead === "date" ? <time dateTime={p.date}>{formatDate(p.date)}</time> : p.tags.slice(0, 2).join(" · ")}
+              </span>
             </span>
             <span>
               <H className="text-balance font-serif text-[clamp(1.35rem,2.2vw,1.75rem)] leading-tight tracking-[-0.015em] text-ink transition-transform duration-700 ease-(--ease-out) group-hover:translate-x-1.5">

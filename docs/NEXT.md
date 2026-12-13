@@ -141,7 +141,28 @@ Two days of autonomous work, asked for on 13 December. A scheduled task
 picks one or two items per run; findings from fresh design and hiring-panel
 reviews are queued here, highest impact first.
 
-- [ ] Round 2 reviews running (design, accessibility and QA).
+- [ ] Round 2 reviews: design done (7.5/10), accessibility and QA running.
+- [x] R1. Bug: the ruler clearance subtracted a negative number below
+  1440 px, ballooning the right gutter (264 px at 1024). Fixed.
+- [x] R2. Night: the case page's product screenshot is dimmed like As built.
+  The crop is in the image itself; a better screenshot is the owner's.
+- [x] R3. Not done, by choice: at 390 the surname spans about 70% of the
+  width and the first screen holds name, role, company, city, contact and
+  the Work cue; a larger name pushes the cue off.
+- [x] R4. /lab: the sticky subject bar should show the current subject (and
+  scroll it into view on phones).
+- [x] R5. Title block: "Transfer 0 KB" on a cached visit.
+- [ ] R6. Case pages: Year, Role and Stack beside the title (the top right
+  is empty). Clyra decisions as rows only if the text supports it.
+- [x] R8. One name for the print action everywhere, no down arrows.
+- [x] R9. Writing at xl: a sticky contents list in the empty right margin;
+  note numbers on the /writing index.
+- [x] R10. 404: a way on (the cases, the latest note) and the footer.
+- [x] R11. Blueprint labels were painted over by an outer box's padding
+  hatch drawn after them: labels now go on after every box. (The Night
+  header band is left: it is the paper colour, as by day.)
+- [x] R12. Phones: section numerals and titles share no edge; the case
+  screenshot caption truncates the URL.
 - [x] /lab: a factual note on how the experiments were made (AI coding
   agents, a written plan, a second agent and automated tests).
 - [x] Queue the design/craft review findings. Design review, 13 December:

@@ -15,9 +15,10 @@ export function CaseVisual({ c, seed, asBuilt }: { c: CaseStudy; seed: number; a
 export function CaseScreenshot({ c }: { c: CaseStudy }) {
   if (!c.image) return null;
   return (
-    <figure className="border border-(--rule-strong) bg-paper-2">
+    <figure className="case-shot border border-(--rule-strong) bg-paper-2">
       <figcaption className="t-meta flex justify-between gap-4 border-b border-(--rule-strong) px-4 py-2.5 text-ink-2">
-        <span>The shipped product</span>
+        {/* on a phone the address alone, so it is not cut short */}
+        <span className={c.image.url ? "hidden sm:inline" : ""}>The shipped product</span>
         {c.image.url ? <span className="truncate">{c.image.url}</span> : null}
       </figcaption>
       <div className="relative aspect-[1780/1080]">

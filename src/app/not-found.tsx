@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { T } from "@/components/Draftable";
+import { work } from "@/content/work";
+import { posts } from "@/content/writing";
+import { builds } from "@/lab/registry";
 
 // Next marks a 404 noindex itself; this page only needs its own words and no
 // canonical (it would otherwise inherit the home page's)
@@ -13,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div className="wrap flex min-h-[100svh] flex-col justify-end pb-12 pt-[calc(var(--header-h)+2rem)]">
+    <div className="wrap flex min-h-[85svh] flex-col justify-end pb-4 pt-[calc(var(--header-h)+2rem)]">
       <p className="t-meta text-mark">404</p>
       <h1 className="t-display mt-6 hyphens-manual" data-spec-type="Newsreader">
         Not in the <span className="italic">collection.</span>
@@ -24,6 +28,40 @@ export default function NotFound() {
           ← Back to the index
         </Link>
       </p>
+      {/* a way on, for whoever followed an old link here */}
+      <nav aria-label="Elsewhere on the site" className="mt-12 border-t border-rule pt-4">
+        <p className="t-meta text-ink-3">Or one of these</p>
+        <ul className="mt-2 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+          {work.map((c) => (
+            <li key={c.slug} className="border-b border-rule">
+              <Link href={`/work/${c.slug}`} className="group flex items-baseline gap-3 py-3">
+                <span className="t-meta text-mark">{c.index}</span>
+                <span className="font-serif text-[1.25rem] leading-tight transition-colors group-hover:text-mark">
+                  <T v={c.title} />
+                </span>
+              </Link>
+            </li>
+          ))}
+          <li className="border-b border-rule">
+            <Link href={`/writing/${posts[0]!.slug}`} className="group flex items-baseline gap-3 py-3">
+              <span className="t-meta text-mark">Note</span>
+              <span className="font-serif text-[1.25rem] leading-tight transition-colors group-hover:text-mark">{posts[0]!.title}</span>
+            </Link>
+          </li>
+          <li className="border-b border-rule">
+            <Link href="/writing" className="group flex items-baseline gap-3 py-3">
+              <span className="t-meta text-mark">{posts.length}</span>
+              <span className="font-serif text-[1.25rem] leading-tight transition-colors group-hover:text-mark">All notes</span>
+            </Link>
+          </li>
+          <li className="border-b border-rule">
+            <Link href="/lab" className="group flex items-baseline gap-3 py-3">
+              <span className="t-meta text-mark">{builds.length}</span>
+              <span className="font-serif text-[1.25rem] leading-tight transition-colors group-hover:text-mark">The lab</span>
+            </Link>
+          </li>
+        </ul>
+      </nav>
     </div>
   );
 }

@@ -30,11 +30,18 @@ export function TitleBlock({ sheet }: { sheet?: string } = {}) {
     let loaded = false;
     let frame = 0;
 
+    // kilobytes over the network; -1 when everything came from the cache
+    // (a reload or a return visit transfers nothing, which is not "0 KB")
     const transfer = (): number | null => {
       const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
       if (!nav || typeof nav.transferSize !== "number") return null;
       let bytes = nav.transferSize;
-      for (const r of performance.getEntriesByType("resource") as PerformanceResourceTiming[]) bytes += r.transferSize || 0;
+      let body = nav.encodedBodySize || 0;
+      for (const r of performance.getEntriesByType("resource") as PerformanceResourceTiming[]) {
+        bytes += r.transferSize || 0;
+        body += r.encodedBodySize || 0;
+      }
+      if (bytes < 1024 && body > 0) return -1;
       return Math.round(bytes / 1024);
     };
 
@@ -149,7 +156,7 @@ export function TitleBlock({ sheet }: { sheet?: string } = {}) {
             CLS <Slot w="5ch" title={why(cls)}>{value(cls, (n) => n.toFixed(3), "·····")}</Slot>
           </span>
           <span>
-            Transfer <Slot w="7ch" title={why(kb)}>{value(kb, (n) => `${n} KB`, "··· KB")}</Slot>
+            Transfer <Slot w="7ch" title={why(kb)}>{value(kb, (n) => (n < 0 ? "Cached" : `${n} KB`), "··· KB")}</Slot>
           </span>
         </span>
       </Cell>

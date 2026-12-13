@@ -157,9 +157,6 @@ export function Hero() {
               <li className="lg:hidden">
                 <PrintButton className="link-draw uppercase text-ink">
                   Print résumé
-                  <span aria-hidden="true" className="ml-1 text-ink-3">
-                    ↓
-                  </span>
                 </PrintButton>
               </li>
             )}

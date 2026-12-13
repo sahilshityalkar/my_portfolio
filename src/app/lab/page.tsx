@@ -5,6 +5,7 @@ import { categories, labAnchor as anchor } from "@/lab/types";
 import { profile } from "@/content/profile";
 import { JsonLd } from "@/lib/jsonld";
 import { labLede } from "./lede";
+import { SubjectNav } from "@/components/lab/SubjectNav";
 
 const description =
   "A hundred small interactive experiments in interfaces, browser APIs, type and layout, motion, graphics, data and sound, each about a single idea and each explained.";
@@ -56,21 +57,7 @@ export default function LabIndex() {
       </p>
 
       {groups.length > 1 ? (
-        // stays under the header while you browse; on phones it scrolls sideways
-        <nav
-          aria-label="Subjects"
-          className="t-meta sticky top-(--header-h) z-20 -mx-(--gutter) mt-10 overflow-x-auto border-b border-rule bg-paper px-(--gutter) [scrollbar-width:none]"
-        >
-          <ul className="flex gap-x-5 whitespace-nowrap py-3 text-ink-3">
-            {groups.map((g) => (
-              <li key={g.category}>
-                <a href={`#${anchor(g.category)}`} className="link-draw hover:text-ink">
-                  {g.category} <span className="text-ink-3">{g.items.length}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <SubjectNav subjects={groups.map((g) => ({ anchor: anchor(g.category), label: g.category, count: g.items.length }))} />
       ) : null}
 
       {picks.length ? (
