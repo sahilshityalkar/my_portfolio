@@ -186,8 +186,9 @@ body {
     display: none;
   }
   /* the ruler and its labels sit in the right gutter: keep right-aligned
-     content clear of them where the page meets the window's edge */
-  html.ruler :is(main .wrap, .home-foot.wrap, body > header .wrap) {
+     content clear of them where the page meets the window's edge (the
+     header is above the ruler, so it keeps the same padding on every page) */
+  html.ruler :is(main .wrap, .home-foot.wrap) {
     padding-right: max(var(--gutter), calc(3.5rem - max(0px, (100vw - var(--max)) / 2)));
   }
 }
@@ -228,6 +229,14 @@ body::before {
   pointer-events: none;
   z-index: 0;
   background: radial-gradient(60rem 38rem at 28% -6rem, var(--glow), transparent 70%);
+}
+
+/* The header's band: opaque paper carrying the same light, fixed to the
+   window like the light itself, so the two meet without a seam */
+.header-band {
+  background:
+    radial-gradient(60rem 38rem at 28% -6rem, var(--glow), transparent 70%) fixed,
+    var(--paper);
 }
 
 /* ------------------------------------------------------------------ type */

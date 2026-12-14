@@ -137,8 +137,11 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
           the text within reach. */}
       {c.image ? (
         // no reveal: it is the largest paint on a phone, so it arrives with the page
-        <div className="wrap mt-16">
-          <CaseScreenshot c={c} />
+        <div className="wrap grid-12 mt-16">
+          {/* on the text column, like the plates and the decisions */}
+          <div className="col-span-12 lg:col-span-8 lg:col-start-4">
+            <CaseScreenshot c={c} />
+          </div>
         </div>
       ) : (
         <div className="wrap grid-12 mt-16" data-reveal>

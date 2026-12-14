@@ -100,7 +100,7 @@ export function Work() {
                 </p>
                 <h3
                   className={`t-title mt-3 text-balance transition-transform duration-700 ease-(--ease-out) group-hover:translate-x-2 ${story} ${
-                    compact ? "text-[clamp(1.85rem,3.2vw,2.75rem)]" : ""
+                    compact ? "text-[clamp(1.85rem,3.2vw,2.75rem)]" : "text-[clamp(2.2rem,4.2vw,3.25rem)]"
                   }`}
                   data-spec-type="Newsreader"
                 >

@@ -7,6 +7,8 @@ import { InspectHint } from "@/components/InspectHint";
 import { CopyEmail } from "@/components/CopyEmail";
 import { CapCallout, MeasureCallout, SheetCallout } from "@/components/HeroCallouts";
 import { PrintButton } from "@/components/PrintButton";
+import Link from "next/link";
+import { work } from "@/content/work";
 
 export function Hero() {
   const [first, ...rest] = profile.name.split(" ");
@@ -53,14 +55,34 @@ export function Hero() {
             ) : null}
           </h1>
           {/* Wide screens: the field left of the surname is where a drawing
-              keeps its notes, so the invitation and the sheet size live there */}
+              keeps its schedule, so the work is listed there, one line and
+              one link per case, on the first screen at every desktop size.
+              (The header's Inspect button, with its key, is the invitation.) */}
           <div
             data-measure-yield
-            className="absolute bottom-[0.4rem] left-0 hidden max-w-[min(23rem,34%)] flex-col items-start gap-5 lg:flex fade-in"
+            className="absolute bottom-[0.4rem] left-0 hidden w-[min(19rem,34%)] lg:block fade-in"
             style={{ ["--i" as string]: 4 }}
           >
-            <InspectHint />
-            <SheetCallout className="pl-11" />
+            {/* on a short screen the name is smaller and the label gives way
+                (it still names the list for a screen reader) */}
+            <p id="hero-work" className="t-meta mb-2.5 hidden text-ink-3 [@media(min-height:860px)_and_(min-width:1400px)]:block">
+              Selected work
+            </p>
+            <ol aria-labelledby="hero-work" className="border-t border-rule">
+              {work.map((c) => (
+                <li key={c.slug} className="border-b border-rule">
+                  <Link href={`/work/${c.slug}`} className="group grid grid-cols-[2.25rem_1fr_auto] items-baseline gap-x-3 py-0.5 [@media(min-height:860px)]:py-1.5">
+                    <span className="t-meta text-mark">{c.index}</span>
+                    <span className="link-draw justify-self-start text-[1.0625rem] leading-snug text-ink">
+                      <T v={c.title} />
+                    </span>
+                    <span className="t-meta text-ink-3">
+                      <T v={c.year} />
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
 
@@ -92,7 +114,7 @@ export function Hero() {
             <p className="t-meta mt-1 text-ink-3">
               <DotList items={plain(profile.focus).split(" · ")} />
             </p>
-            <T as="p" v={profile.availabilityShort} className="t-meta mt-3 text-balance text-mark" />
+            <T as="p" v={profile.availabilityShort} className="mt-3 text-balance text-[1.0625rem] leading-snug text-mark" />
           </div>
 
           <p

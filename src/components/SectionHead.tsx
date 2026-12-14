@@ -1,8 +1,9 @@
 /**
  * One heading system for every section: a printed rule, the sheet number in
- * the corner under it, and the title. Work is the page's primary section and
- * keeps the large title; every other section uses the compact size, so the
- * hierarchy reads at a glance and no two big serif lines stack up.
+ * the corner under it, and the title, at one size for every section, so the
+ * sections read as equals and the items inside them (a case, an employer)
+ * step down from it. Work is the page's primary section: its head aligns to
+ * the bottom and is printed rather than revealed.
  *
  * The rule and number are printed, not revealed: they are on the page from
  * the first frame, so the next section's rule can peek above the fold. Work's
@@ -29,7 +30,7 @@ export function SectionHead({
       <p className="t-meta col-span-12 self-start text-mark sm:col-span-2 md:col-span-3 print:hidden">{n}</p>
       <h2
         id={id}
-        className={`t-title col-span-12 sm:col-span-10 md:col-span-6 ${size === "compact" ? "text-[clamp(1.8rem,3vw,2.6rem)]" : ""}`}
+        className="t-title col-span-12 text-[clamp(1.8rem,3vw,2.6rem)] sm:col-span-10 md:col-span-6"
         data-spec-type="Newsreader"
         {...(size === "primary" ? {} : { "data-reveal": "" })}
       >

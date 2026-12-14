@@ -29,6 +29,16 @@ export function Header() {
   const home = usePathname() === "/";
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
+  const band = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = band.current;
+    if (!el) return;
+    const on = () => el.toggleAttribute("data-scrolled", scrollY > 4);
+    on();
+    addEventListener("scroll", on, { passive: true });
+    return () => removeEventListener("scroll", on);
+  }, []);
 
   useEffect(() => theme.set(readTheme()), []);
 
@@ -62,11 +72,13 @@ export function Header() {
       data-spec="Header"
       className="fixed inset-x-0 top-0 z-50 h-(--header-h)"
     >
-      {/* The blur lives on its own layer: backdrop-filter on the header itself would
-          become the containing block for the fixed full-screen menu below. */}
+      {/* Opaque paper, like a sheet's border strip; a hairline below it once
+          the page has scrolled under it (set on this layer, not the header,
+          so nothing re-renders on scroll) */}
       <div
+        ref={band}
         aria-hidden="true"
-        className="absolute inset-0 bg-[color-mix(in_srgb,var(--paper)_86%,transparent)] backdrop-blur-md"
+        className="header-band absolute inset-0 border-b border-transparent transition-[border-color] duration-200 data-[scrolled]:border-(--rule)"
       />
       <div className="wrap relative flex h-full items-center justify-between gap-4 sm:gap-6">
         <Link
@@ -107,7 +119,7 @@ export function Header() {
             aria-label={inspecting ? "Close the glass" : "Inspect the page"}
             aria-keyshortcuts={keyOn ? "L" : undefined}
             onClick={() => (inspecting ? inspect.set("off") : openGlass())}
-            className="group flex h-9 items-center gap-1.5 rounded-full px-2 uppercase sm:gap-2 text-ink-2 [html:not(.js)_&]:hidden sm:px-3 transition-colors hover:text-ink data-[on]:text-mark"
+            className="group flex h-9 items-center gap-1.5 px-2 uppercase sm:gap-2 text-ink-2 [html:not(.js)_&]:hidden sm:px-3 transition-colors hover:text-ink data-[on]:text-mark"
           >
             <svg
               width="13"
@@ -167,7 +179,7 @@ export function Header() {
                 ? "Day theme, switch to night"
                 : "Night theme, switch to day"
             }
-            className="flex h-9 items-center gap-2 rounded-full px-3 uppercase text-ink-2 transition-colors hover:text-ink [html:not(.js)_&]:hidden"
+            className="flex h-9 items-center gap-2 px-3 uppercase text-ink-2 transition-colors hover:text-ink [html:not(.js)_&]:hidden"
           >
             <span
               aria-hidden="true"
@@ -205,20 +217,20 @@ export function Header() {
             <a
               href={links.resume}
               // not from md to 860px: the full nav takes that room
-              className="hidden h-9 items-center whitespace-nowrap rounded-full border border-(--rule-strong) px-4 uppercase text-ink transition-colors hover:bg-ink hover:text-paper sm:flex md:max-[859.98px]:hidden"
+              className="hidden h-9 items-center whitespace-nowrap rounded-[2px] border border-(--rule-strong) px-4 uppercase text-ink transition-colors hover:bg-ink hover:text-paper sm:flex md:max-[859.98px]:hidden"
             >
               Résumé
             </a>
           ) : // the summary is the home page printed: elsewhere the button goes
           // there and asks it to print (?print), never prints this page
           home ? (
-            <PrintButton className="hidden h-9 items-center rounded-full border border-(--rule-strong) whitespace-nowrap px-4 uppercase text-ink transition-colors hover:bg-ink hover:text-paper lg:flex">
+            <PrintButton className="hidden h-9 items-center rounded-[2px] border border-(--rule-strong) whitespace-nowrap px-4 uppercase text-ink transition-colors hover:bg-ink hover:text-paper lg:flex">
               Print résumé
             </PrintButton>
           ) : (
             <Link
               href="/?print"
-              className="hidden h-9 [html:not(.js)_&]:hidden items-center rounded-full border border-(--rule-strong) whitespace-nowrap px-4 uppercase text-ink transition-colors hover:bg-ink hover:text-paper lg:flex"
+              className="hidden h-9 [html:not(.js)_&]:hidden items-center rounded-[2px] border border-(--rule-strong) whitespace-nowrap px-4 uppercase text-ink transition-colors hover:bg-ink hover:text-paper lg:flex"
             >
               Print résumé
             </Link>

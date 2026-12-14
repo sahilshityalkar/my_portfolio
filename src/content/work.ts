@@ -21,8 +21,9 @@ export const work: CaseStudy[] = [
     /** From the repo README (three replies in under five seconds) and
      * src/lib/safety.ts at 209c9de (risky complaints go to a person, never an
      * automatic reply). The save bug the tests missed is the note's story. */
-    // the two short facts first: the long one wraps whole onto a line of its own
-    proof: "3 replies in under five seconds · live · risky complaints go to a person",
+    // "live" first: a line break after it would read "live risky complaints";
+    // the long fact last, so it wraps whole onto a line of its own
+    proof: "live · 3 replies in under five seconds · risky complaints go to a person",
     description:
       "Designed and built alone by Sahil Shityalkar: a Next.js 16 and Supabase workspace that drafts three on-brand replies to a complaint in under five seconds.",
     summary:
@@ -127,6 +128,13 @@ export const work: CaseStudy[] = [
       src: "/work/replyai-generates.png",
       alt: "ReplyAI’s “See what it generates” section: two customer complaints, each answered by a generated reply, one in an empathetic tone and one in an apologetic tone.",
       url: "complaint-reply-generator.vercel.app",
+      // the two reply cards alone, cut from the same screen
+      detail: {
+        src: "/work/replyai-replies.png",
+        width: 1842,
+        height: 1270,
+        alt: "Two customer complaints from ReplyAI’s public page, each answered by a generated reply: one in an empathetic tone, one in an apologetic tone.",
+      },
     },
     links: [
       { label: "Live site", href: "https://complaint-reply-generator.vercel.app" },

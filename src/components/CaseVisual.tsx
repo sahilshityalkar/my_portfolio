@@ -27,13 +27,24 @@ export function CaseScreenshot({ c }: { c: CaseStudy }) {
           </a>
         ) : null}
       </figcaption>
-      {/* on a phone, the middle of the screen at a size that can be read: the
-          product centres its content, so the cropped sides are margin. On a
-          wide screen it stops at 60% of the window height, cropped from the
-          bottom, so the case's own words follow within the next screen */}
-      <div className="relative aspect-square sm:aspect-[1780/1080] sm:max-h-[60svh] sm:w-full">
-        <Image src={c.image.src} alt={c.image.alt} fill loading="eager" fetchPriority="high" sizes="(min-width: 1440px) 1344px, (min-width: 640px) calc(100vw - 2 * clamp(1rem, 4vw, 3rem)), calc((100vw - 2 * clamp(1rem, 4vw, 3rem)) * 1.65)" className="object-cover object-top" />
-      </div>
+      {/* the reply cards at their own shape: nothing cropped, and on the
+          text column their words are set near body size */}
+      {c.image.detail ? (
+        <Image
+          src={c.image.detail.src}
+          alt={c.image.detail.alt}
+          width={c.image.detail.width}
+          height={c.image.detail.height}
+          loading="eager"
+          fetchPriority="high"
+          sizes="(min-width: 1024px) 60vw, calc(100vw - 2 * clamp(1rem, 4vw, 3rem))"
+          className="block h-auto w-full"
+        />
+      ) : (
+        <div className="relative aspect-[1780/1080]">
+          <Image src={c.image.src} alt={c.image.alt} fill loading="eager" fetchPriority="high" sizes="(min-width: 1440px) 1344px, calc(100vw - 2 * clamp(1rem, 4vw, 3rem))" className="object-cover object-top" />
+        </div>
+      )}
     </figure>
   );
 }

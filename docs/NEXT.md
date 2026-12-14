@@ -567,3 +567,19 @@ Interview probes: what did you decide and what did agents write (show a rejected
 - [~] H9-9 768 to 859 has no header Résumé. Kept: decided in H8-10; the hero links it on the first screen.
 - [x] H9-10 "L KEY [ON]" reads as a status light; theme toggle shows the current theme.
   Done: the footer switch reads "Shortcut L [on]". The theme button keeps showing the current theme with its half-moon icon, the usual pattern.
+
+## Design round 10 (14 December, 8.5/10)
+
+- [x] D10-1 First screen gives its best spot to the Inspect hint; put the three-case index there, availability in serif.
+- [x] D10-2 ReplyAI screenshot cropped mid-line at 1024+, unreadable square on phones.
+- [x] D10-3 Proof line wraps into "live risky complaints go to a person"; separators lost at the break.
+- [x] D10-4 Home heading sizes inverted (Selected work 64px vs 41.6px; item h3 as large as section h2).
+- [x] D10-5 Header is frosted glass (backdrop blur); make it opaque with a rule once scrolled.
+- [ ] D10-6 Lab index thumbnails uneven, small type, Start here inset 20px.
+- [ ] D10-7 About 94 lab cards end in an ellipsis.
+- [ ] D10-8 Work row I cramped at 768; stack below lg.
+- [ ] D10-9 Lab notes set identifiers in serif; render backticks as code.
+- [ ] D10-10 Compact work plates capped at 13rem on phones leave a hole.
+- [x] D10-11 Résumé is a pill and Inspect/theme rings are round; everything else is square.
+- [x] D10-12 Header padding differs on home (ruler) vs inner pages; nav shifts on navigation.
+- [ ] D10-13 "How these were made" on /lab sits on a private 4rem grid.

@@ -56,7 +56,10 @@ export type CaseStudy = {
   sections: { heading: string; body: Text; points?: { lead: string; text: string; href?: string }[] }[];
   links: Link[];
   /** A real screenshot of the shipped product (file in /public), shown on the case page. */
-  image?: { src: string; alt: string; url?: string };
+  /** The shipped product: `src` is the whole screen (the home page's As built
+   * lens); `detail`, when given, is the crop the case page shows, so its words
+   * can be read at the text column's width. */
+  image?: { src: string; alt: string; url?: string; detail?: { src: string; width: number; height: number; alt: string } };
   /** Slugs of notes in Writing about this work. */
   notes?: string[];
   /** Where the work was done; absent for independent work. */
