@@ -490,7 +490,7 @@ first-person notes on the Start here six, in your own words.
 - [ ] P7-4 OWNER: first-person notes describe work the history attributes to agents. Redo and rewrite, or disclose.
 - [x] P7-5 The printed lab line drops the AI disclosure the web page carries.
 - [x] P7-6 No résumé file to forward (links.resume is null).
-- [ ] P7-7 ReplyAI's proof line leads with a bug; its Outcome is about tests, not users.
+- [x] P7-7 ReplyAI's proof line leads with a bug (now the safety decision); its Outcome about users waits on the owner.
 - [ ] P7-8 OWNER: Clyra decisions show no constraint, alternative or result.
 - [x] P7-9 The lab is 87% of the code; point reviewers at the core.
 - [x] P7-10 Seven review screenshots in the repo root (removed); six @media print blocks in globals.css.

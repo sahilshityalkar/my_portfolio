@@ -18,10 +18,11 @@ export const work: CaseStudy[] = [
     role: "Independent project: product, interface and engineering",
     stack: "Next.js 16, React 19, TypeScript, Tailwind 4, Clerk, Supabase, Groq, Resend, Vitest",
     stackShort: "Next.js 16, Supabase, Groq, Vitest",
-    /** From the repo README (three replies in under five seconds) and TEST_REPORT.md
-     * (the end-to-end run found the history bug that 22 passing unit tests missed). */
+    /** From the repo README (three replies in under five seconds) and
+     * src/lib/safety.ts at 209c9de (risky complaints go to a person, never an
+     * automatic reply). The save bug the tests missed is the note's story. */
     // the two short facts first: the long one wraps whole onto a line of its own
-    proof: "3 replies in under 5 s · live · found and fixed a silent save bug",
+    proof: "3 replies in under 5 s · live · risky complaints go to a person",
     description:
       "Designed and built alone by Sahil Shityalkar: a Next.js 16 and Supabase workspace that drafts three on-brand replies to a complaint in under five seconds.",
     summary:
