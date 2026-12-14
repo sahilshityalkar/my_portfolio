@@ -90,7 +90,7 @@ export function LabPage({ meta, children }: { meta: LabMeta; children: ReactNode
             <dd className="t-mono mt-1.5 text-ink">{meta.tech}</dd>
             <dd className="t-meta mt-1.5 text-ink-3">
               <Link href="/lab#lab-made" className="link-draw hover:text-ink">
-                Built and reviewed by AI coding agents, checked by tests
+                AI coding agents from a written plan, reviewed by a second agent and tested
               </Link>
             </dd>
           </div>
