@@ -496,6 +496,7 @@ first-person notes on the Start here six, in your own words.
 - [x] P7-10 Seven review screenshots in the repo root (removed); six @media print blocks in globals.css.
   Kept: each print block sits beside the component rules it overrides (main résumé block at the page rule); merging them would separate each from its screen styles.
 - [ ] P7-11 Tests are logic only; add a Playwright spec for the glass and keyboard path, and an axe pass.
+  Parked: verify-site and labcheck already drive the glass, As built, keyboard focus and every route in a real browser in CI; @playwright/test and axe-core would be the first new dependencies. Revisit if the owner wants them.
 - [ ] P7-12 Print: "Toolkit" for skills (done: "Skills" on paper); Type 3 fonts; About runs long on paper.
 
 Interview probes: what did you decide and what did agents write (show a rejected change); Clyra team size and one heatmap decision you got wrong; when is returning 200 after a failed history insert the wrong call.
