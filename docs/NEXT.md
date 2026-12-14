@@ -558,9 +558,10 @@ Interview probes: what did you decide and what did agents write (show a rejected
 - [ ] H9-1 Lab intro leads with volume and agents; lead with what the three featured experiments show, disclosure as one clause.
 - [ ] H9-2 No code visible behind the lab: a short excerpt on the featured lab pages.
 - [x] H9-3 Résumé proof addresses on page 2 are plain text; the interface proof drops #the-interface.
-- [ ] H9-4 ReplyAI case: the 853 px screenshot fills the second screen; cap it.
-- [ ] H9-5 Clyra rows: "Read the case study" overpromises four short sections; Experience repeats the rows.
-- [ ] H9-6 Case calls to action are 11 px mono like metadata.
+- [x] H9-4 ReplyAI case: the 853 px screenshot fills the second screen; cap it.
+- [x] H9-5 Clyra rows: "Read the case study" overpromises four short sections; Experience repeats the rows.
+  Done: compact rows say "Read the overview". Experience keeps its bullets until the owner's Clyra facts arrive (they are demo copy).
+- [x] H9-6 Case calls to action are 11 px mono like metadata.
 - [x] H9-7 Reveals start at the viewport edge and take 0.9 s; a skimmer sees half-faded sections.
 - [ ] H9-8 Lab thumbnails cut live text mid-word (Dialog, Kerning, Glass).
 - [~] H9-9 768 to 859 has no header Résumé. Kept: decided in H8-10; the hero links it on the first screen.

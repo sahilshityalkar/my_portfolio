@@ -132,12 +132,16 @@ export function Work() {
                   <dt className="text-ink-3">Stack</dt>
                   <T as="dd" v={c.stackShort ?? c.stack} />
                 </dl>
-                <p className={`t-meta mt-6 flex flex-wrap gap-x-5 gap-y-2 text-ink ${compact ? `${facts} md:row-start-3 md:mt-4` : ""}`}>
-                  <span>
+                <p className={`t-meta mt-6 flex flex-wrap items-baseline gap-x-5 gap-y-2 text-ink ${compact ? `${facts} md:row-start-3 md:mt-4` : ""}`}>
+                  {/* the row's call to action, in the reading face at reading
+                      size: the links beside it are references, set as metadata */}
+                  <span className="case-cta font-serif text-[1.0625rem] normal-case tracking-normal">
                     {/* the title above is this card's one keyboard stop; this
                         is the same page, for the pointer and for voice control */}
+                    {/* a compact row's page is a short overview until its facts
+                        arrive: the link says so rather than promising a study */}
                     <Link href={href} tabIndex={-1} className="link-draw">
-                      Read the case study
+                      {compact ? "Read the overview" : "Read the case study"}
                     </Link>{" "}
                     <span aria-hidden="true">→</span>
                   </span>

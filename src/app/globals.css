@@ -1112,6 +1112,13 @@ html:not(.js) .asbuilt-toggle {
   .t-meta {
     font-size: 8pt;
   }
+  /* on paper the call to action is a label like the rest of the row */
+  #work .case-cta {
+    font-family: var(--mono) !important;
+    font-size: inherit !important;
+    text-transform: uppercase !important;
+    letter-spacing: inherit !important;
+  }
   /* where a link goes, printed after it */
   main a[href^="http"]:not([data-proof])::after {
     content: " " attr(href);
