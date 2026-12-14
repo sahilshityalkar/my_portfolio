@@ -4,6 +4,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { links, profile } from "@/content/profile";
 import { letterKey, openGlass, useStore } from "@/lib/store";
+import { firstPageKb, lastPaint, sessionCls, type Shift } from "@/lib/vitals";
 
 /** undefined: not measured yet · null: this browser does not report it */
 type Reading = number | null | undefined;
@@ -51,20 +52,9 @@ export function TitleBlock({ sheet }: { sheet?: string } = {}) {
 
     // kilobytes over the network; -1 when everything came from the cache
     // (a reload or a return visit transfers nothing, which is not "0 KB")
-    const transfer = (): number | null => {
+    const transfer = () => {
       const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
-      if (!nav || typeof nav.transferSize !== "number") return null;
-      let bytes = nav.transferSize;
-      let body = nav.encodedBodySize || 0;
-      // what the first page needed: requests started before it finished loading
-      const end = nav.loadEventEnd || performance.now();
-      for (const r of performance.getEntriesByType("resource") as PerformanceResourceTiming[]) {
-        if (r.startTime > end) continue;
-        bytes += r.transferSize || 0;
-        body += r.encodedBodySize || 0;
-      }
-      if (bytes < 1024 && body > 0) return -1;
-      return Math.round(bytes / 1024);
+      return firstPageKb(nav, performance.getEntriesByType("resource"), nav?.loadEventEnd || performance.now());
     };
 
     const publish = () => {
@@ -94,31 +84,19 @@ export function TitleBlock({ sheet }: { sheet?: string } = {}) {
     if (lcpMs !== null) {
       const o = new PerformanceObserver((list) => {
         // buffered entries painted before the first input still count
-        const last = list.getEntries().filter((e) => e.startTime < Math.min(lcpUntil, leftAt)).at(-1);
-        if (last) lcpMs = last.startTime;
+        const last = lastPaint(list.getEntries(), Math.min(lcpUntil, leftAt));
+        if (last !== null) lcpMs = last;
         publish();
       });
       o.observe({ type: "largest-contentful-paint", buffered: true });
       observers.push(o);
     }
     if (shift !== null) {
-      // CLS as the browsers define it: the largest session window, where a
-      // window collects shifts less than 1 s apart and spans at most 5 s
-      let windowValue = 0;
-      let windowStart = 0;
-      let windowLast = 0;
+      // every shift so far, scored as the largest session window (lib/vitals)
+      const shifts: Shift[] = [];
       const o = new PerformanceObserver((list) => {
-        for (const e of list.getEntries() as (PerformanceEntry & { value: number; hadRecentInput: boolean })[]) {
-          if (e.hadRecentInput || e.startTime > leftAt) continue;
-          if (windowValue && e.startTime - windowLast < 1000 && e.startTime - windowStart < 5000) {
-            windowValue += e.value;
-          } else {
-            windowValue = e.value;
-            windowStart = e.startTime;
-          }
-          windowLast = e.startTime;
-          shift = Math.max(shift ?? 0, windowValue);
-        }
+        shifts.push(...(list.getEntries() as unknown as Shift[]));
+        shift = sessionCls(shifts, leftAt);
         publish();
       });
       o.observe({ type: "layout-shift", buffered: true });

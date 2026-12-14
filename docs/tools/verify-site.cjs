@@ -1,10 +1,11 @@
 // Whole-site check against a running server (uses the machine's Playwright).
 // Usage: node docs/tools/verify-site.cjs [base=http://localhost:3100] [--out DIR]
-// Checks: horizontal overflow on / at 320 to 1920 in Day and Night; status
-// and en/em dashes on every top-level route; console errors; CLS and LCP on
-// / at desktop and phone sizes; the glass (L) and As built toggles; the page
-// still showing the name and email without JavaScript. Prints JSON; exits 1
-// on any failure.
+// Checks: horizontal overflow on / at 320 to 1920 in Day and Night; status,
+// en/em dashes, console errors and a weight budget (JS and total bytes) on
+// every route in the sitemap and the 404; CLS (largest session window, by
+// src/lib/vitals.ts) and LCP on / at desktop and phone sizes, against a budget;
+// the glass (L) and As built toggles; the page still showing the name and
+// email without JavaScript. Prints JSON; exits 1 on any failure.
 const { chromium } = require("playwright");
 const path = require("path");
 const fs = require("fs");
@@ -17,7 +18,26 @@ const base = args[0] || "http://localhost:3100";
 fs.mkdirSync(out, { recursive: true });
 
 const WIDTHS = [320, 375, 390, 768, 1024, 1440, 1920];
-const ROUTES = ["/", "/work/replyai", "/work/clyra-student-app", "/work/clyra-institutions", "/writing", "/lab", "/lab/springs", "/nope-404"];
+
+// Budgets, compressed bytes as served: about 15% over the heaviest route when
+// they were set (December 2026: 164 KB of JS on /, 512 KB in all on /lab with
+// its thumbnails), so a real regression fails and noise does not. LCP is
+// generous for a shared CI machine.
+const BUDGET = { jsKb: 190, totalKb: 600, lcpMs: 2500 };
+
+// the title block's CLS, loaded into the page from its one definition
+const { stripTypeScriptTypes } = require("node:module");
+const quiet = process.emitWarning;
+process.emitWarning = () => {}; // "experimental" notice, once per run
+const vitals = stripTypeScriptTypes(fs.readFileSync(path.join(__dirname, "../../src/lib/vitals.ts"), "utf8")).replace(/^export /gm, "");
+process.emitWarning = quiet;
+
+async function sitemapRoutes() {
+  const xml = await (await fetch(base + "/sitemap.xml")).text();
+  const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+  if (paths.length < 10) throw new Error(`sitemap.xml lists only ${paths.length} URLs`);
+  return [...paths, "/nope-404"];
+}
 
 (async () => {
   const browser = await chromium.launch();
@@ -50,6 +70,8 @@ const ROUTES = ["/", "/work/replyai", "/work/clyra-student-app", "/work/clyra-in
     }
   }
 
+  const ROUTES = await sitemapRoutes();
+  r.weight = {};
   for (const route of ROUTES) {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const page = await ctx.newPage();
@@ -65,6 +87,22 @@ const ROUTES = ["/", "/work/replyai", "/work/clyra-student-app", "/work/clyra-in
     const meta = await page.evaluate(() => [...document.querySelectorAll("title, meta[content]")].map((m) => m.textContent || m.getAttribute("content")).join(" "));
     const dashes = (text + meta).match(/[–—]/g)?.length ?? 0;
     r.routes[route] = { status, dashes };
+    // what the first view weighs: the document and everything requested by load
+    const kb = await page.evaluate(() => {
+      const nav = performance.getEntriesByType("navigation")[0];
+      const end = nav.loadEventEnd || performance.now();
+      let js = 0;
+      let total = nav.encodedBodySize || 0;
+      for (const e of performance.getEntriesByType("resource")) {
+        if (e.startTime > end) continue;
+        total += e.encodedBodySize || 0;
+        if (e.initiatorType === "script" || /\.js(\?|$)/.test(e.name)) js += e.encodedBodySize || 0;
+      }
+      return { js: Math.round(js / 1024), total: Math.round(total / 1024) };
+    });
+    r.weight[route] = kb;
+    if (kb.js > BUDGET.jsKb) r.problems.push(`${route} loads ${kb.js} KB of JS (budget ${BUDGET.jsKb})`);
+    if (kb.total > BUDGET.totalKb) r.problems.push(`${route} loads ${kb.total} KB (budget ${BUDGET.totalKb})`);
     const want = route === "/nope-404" ? 404 : 200;
     if (status !== want) r.problems.push(`${route} answered ${status}`);
     if (dashes) r.problems.push(`${route} has ${dashes} en/em dashes`);
@@ -78,12 +116,12 @@ const ROUTES = ["/", "/work/replyai", "/work/clyra-student-app", "/work/clyra-in
   ]) {
     const ctx = await browser.newContext({ viewport: vp });
     const page = await ctx.newPage();
-    await page.addInitScript(() => {
-      window.__cls = 0;
+    await page.addInitScript(`${vitals}
+      window.__shifts = [];
       window.__lcp = 0;
-      new PerformanceObserver((l) => l.getEntries().forEach((e) => !e.hadRecentInput && (window.__cls += e.value))).observe({ type: "layout-shift", buffered: true });
-      new PerformanceObserver((l) => l.getEntries().forEach((e) => (window.__lcp = e.startTime))).observe({ type: "largest-contentful-paint", buffered: true });
-    });
+      window.__cls = () => sessionCls(window.__shifts);
+      new PerformanceObserver((l) => window.__shifts.push(...l.getEntries())).observe({ type: "layout-shift", buffered: true });
+      new PerformanceObserver((l) => l.getEntries().forEach((e) => (window.__lcp = e.startTime))).observe({ type: "largest-contentful-paint", buffered: true });`);
     await page.goto(base + "/", { waitUntil: "networkidle" });
     await page.evaluate(async () => {
       for (let y = 0; y < document.body.scrollHeight; y += 500) {
@@ -92,10 +130,11 @@ const ROUTES = ["/", "/work/replyai", "/work/clyra-student-app", "/work/clyra-in
       }
     });
     await page.waitForTimeout(500);
-    const m = await page.evaluate(() => ({ cls: Math.round(window.__cls * 1000) / 1000, lcp: Math.round(window.__lcp) }));
+    const m = await page.evaluate(() => ({ cls: Math.round(window.__cls() * 1000) / 1000, lcp: Math.round(window.__lcp) }));
     r[`cls_${name}`] = m.cls;
     r[`lcp_${name}_ms`] = m.lcp;
     if (m.cls > 0) r.problems.push(`CLS ${m.cls} on / (${name})`);
+    if (m.lcp > BUDGET.lcpMs) r.problems.push(`LCP ${m.lcp} ms on / (${name}, budget ${BUDGET.lcpMs})`);
     await ctx.close();
   }
 
@@ -139,6 +178,8 @@ const ROUTES = ["/", "/work/replyai", "/work/clyra-student-app", "/work/clyra-in
     await ctx.close();
   }
 
+  const heaviest = Object.entries(r.weight).sort((a, b) => b[1].js - a[1].js)[0];
+  r.heaviestJs = heaviest ? `${heaviest[0]} ${heaviest[1].js} KB` : null;
   if (r.consoleErrors.length) r.problems.push(`${r.consoleErrors.length} console errors`);
   await browser.close();
   console.log(JSON.stringify(r, null, 1));

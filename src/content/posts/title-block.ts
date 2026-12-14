@@ -61,8 +61,8 @@ addEventListener("keydown", freeze, { once: true });
 
 const o = new PerformanceObserver((list) => {
   // buffered entries painted before the first input still count
-  const last = list.getEntries().filter((e) => e.startTime < Math.min(lcpUntil, leftAt)).at(-1);
-  if (last) lcpMs = last.startTime;
+  const last = lastPaint(list.getEntries(), Math.min(lcpUntil, leftAt));
+  if (last !== null) lcpMs = last;
   publish();
 });
 o.observe({ type: "largest-contentful-paint", buffered: true });`,
@@ -84,18 +84,28 @@ o.observe({ type: "largest-contentful-paint", buffered: true });`,
     {
       type: "code",
       lang: "ts",
-      caption: "src/components/TitleBlock.tsx",
-      code: `for (const e of list.getEntries() as (PerformanceEntry & { value: number; hadRecentInput: boolean })[]) {
-  if (e.hadRecentInput || e.startTime > leftAt) continue;
-  if (windowValue && e.startTime - windowLast < 1000 && e.startTime - windowStart < 5000) {
-    windowValue += e.value;
-  } else {
-    windowValue = e.value;
-    windowStart = e.startTime;
+      caption: "src/lib/vitals.ts",
+      code: `export function sessionCls(shifts: readonly Shift[], until = Infinity): number {
+  let best = 0;
+  let value = 0;
+  let start = 0;
+  let last = 0;
+  for (const e of shifts) {
+    if (e.hadRecentInput || e.startTime > until) continue;
+    if (value && e.startTime - last < 1000 && e.startTime - start < 5000) value += e.value;
+    else {
+      value = e.value;
+      start = e.startTime;
+    }
+    last = e.startTime;
+    best = Math.max(best, value);
   }
-  windowLast = e.startTime;
-  shift = Math.max(shift ?? 0, windowValue);
+  return best;
 }`,
+    },
+    {
+      type: "p",
+      text: "It is a plain function with tests of its own, and the site’s browser check in CI loads the same file into the page to score CLS. The footer and the build cannot disagree about what the number means.",
     },
     {
       type: "p",
