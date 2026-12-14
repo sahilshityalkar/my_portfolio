@@ -10,7 +10,7 @@ export function InspectHint() {
     <button
       type="button"
       onClick={() => (mode !== "off" ? inspect.set("off") : openGlass())}
-      className="t-meta group flex max-w-[44ch] items-center gap-3 [html:not(.js)_&]:hidden text-left text-ink-3 transition-colors hover:text-ink"
+      className="t-meta group flex max-w-[44ch] items-center gap-3 normal-case [html:not(.js)_&]:hidden text-left text-ink-3 transition-colors hover:text-ink"
     >
       <span
         aria-hidden="true"

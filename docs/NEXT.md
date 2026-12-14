@@ -596,6 +596,6 @@ Interview probes: what did you decide and what did agents write (show a rejected
 - [ ] H10-7 OWNER: a note in his own words on how he directs agents.
 - [ ] H10-8 OWNER: ReplyAI's speed is the tagline, not a measurement; usage unstated.
 - [ ] H10-9 OWNER: availability copy is demo; remote, relocation, notice missing.
-- [ ] H10-10 Uppercase mono labels are about 30% of home's words; trim to eyebrows and section labels.
+- [x] H10-10 Uppercase mono labels are about 30% of home's words; trim to eyebrows and section labels. Content strings (role, stack, proof, availability, plate captions, the lens hint) are now sentence case; capitals stay on labels and buttons. Uppercase share 26% to 14% (137 of 1011 words). Print keeps capitals; résumé regenerated, 2 pages.
 - [x] H10-11 Loupe.tsx is one 430-line effect; extract a tested controller.
 - [x] H10-12 Every route ships the glass; load it on first use.

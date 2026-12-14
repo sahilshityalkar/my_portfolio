@@ -52,7 +52,7 @@ export function Contact() {
             <T as="p" v={draft("your@email.com")} className="t-title" />
           )}
         </div>
-        <p className="t-meta col-span-12 max-w-[46ch] text-ink-3 md:col-span-5" data-reveal>
+        <p className="t-meta col-span-12 max-w-[46ch] normal-case text-ink-3 md:col-span-5" data-reveal>
           <T v={profile.availability} />
         </p>
         <ul className="col-span-12 md:col-span-6 md:col-start-7" data-reveal>

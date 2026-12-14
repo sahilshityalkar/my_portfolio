@@ -39,8 +39,8 @@ export function About() {
               <h4 className="text-[1.2rem] leading-snug text-ink">{c.title}</h4>
               <T as="p" v={c.body} className="mt-1.5 max-w-[44ch] text-ink-2" />
               {/* a proof that runs to two lines hangs under itself, not under the label */}
-              <p className="t-meta mt-3 flex items-baseline gap-x-[1em] text-ink-3 lg:mt-0 lg:pt-4">
-                <span className="shrink-0 text-mark">Proof</span>
+              <p className="t-meta mt-3 flex items-baseline gap-x-[1em] normal-case text-ink-3 lg:mt-0 lg:pt-4">
+                <span className="shrink-0 uppercase text-mark">Proof</span>
                 {c.printProof ? (
                   // the address breaks only after the domain, never at a hyphen;
                   // a link, so the PDF résumé can open it (data-proof: the print

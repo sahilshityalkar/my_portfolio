@@ -23,7 +23,7 @@ export const work: CaseStudy[] = [
      * automatic reply). The save bug the tests missed is the note's story. */
     // "live" first: a line break after it would read "live risky complaints";
     // the long fact last, so it wraps whole onto a line of its own
-    proof: "live · 3 replies in under five seconds · risky complaints go to a person",
+    proof: "Live · 3 replies in under five seconds · risky complaints go to a person",
     description:
       "Designed and built alone by Sahil Shityalkar: a Next.js 16 and Supabase workspace that drafts three on-brand replies to a complaint in under five seconds.",
     summary:

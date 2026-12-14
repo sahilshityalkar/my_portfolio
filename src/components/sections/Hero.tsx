@@ -88,11 +88,11 @@ export function Hero() {
                 )}
               </span>
             </p>
-            <p className="t-meta mt-2 text-ink-2">
+            <p className="t-meta mt-2 normal-case text-ink-2">
               Since {profile.since} · <T v={profile.location} />
             </p>
             {/* the stack: a line breaks between items, never beside a dot */}
-            <p className="t-meta mt-1 text-ink-3">
+            <p className="t-meta mt-1 normal-case text-ink-3">
               <DotList items={plain(profile.focus).split(" · ")} />
             </p>
             <T as="p" v={profile.availabilityShort} className="mt-3 text-balance text-[1.0625rem] leading-snug text-mark" />

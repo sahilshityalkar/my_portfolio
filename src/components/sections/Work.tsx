@@ -67,7 +67,7 @@ export function Work() {
                   <Link href={href} aria-hidden="true" tabIndex={-1} className="absolute inset-0 z-10" />
                 </div>
                 {c.image ? (
-                  <p className="t-meta mt-3 grid text-ink-3">
+                  <p className="t-meta mt-3 grid normal-case text-ink-3">
                     {/* the caption names what is showing (AsBuilt sets
                         data-asbuilt); both versions share one grid cell, so
                         the swap never changes its height */}
@@ -130,9 +130,9 @@ export function Work() {
                   }`}
                 >
                   <dt className="text-ink-3">Role</dt>
-                  <T as="dd" v={c.role} />
+                  <T as="dd" v={c.role} className="normal-case" />
                   <dt className="text-ink-3">Stack</dt>
-                  <T as="dd" v={c.stackShort ?? c.stack} />
+                  <T as="dd" v={c.stackShort ?? c.stack} className="normal-case" />
                 </dl>
                 <p className={`t-meta mt-6 flex flex-wrap items-baseline gap-x-5 gap-y-2 text-ink ${compact ? `${facts} md:row-start-3 md:mt-4` : ""}`}>
                   {/* the row's call to action, in the reading face at reading
