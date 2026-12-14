@@ -577,9 +577,9 @@ Interview probes: what did you decide and what did agents write (show a rejected
 - [x] D10-5 Header is frosted glass (backdrop blur); make it opaque with a rule once scrolled.
 - [ ] D10-6 Lab index thumbnails uneven, small type, Start here inset 20px.
 - [ ] D10-7 About 94 lab cards end in an ellipsis.
-- [ ] D10-8 Work row I cramped at 768; stack below lg.
+- [x] D10-8 Work row I cramped at 768; stack below lg.
 - [ ] D10-9 Lab notes set identifiers in serif; render backticks as code.
-- [ ] D10-10 Compact work plates capped at 13rem on phones leave a hole.
+- [x] D10-10 Compact work plates capped at 13rem on phones leave a hole.
 - [x] D10-11 Résumé is a pill and Inspect/theme rings are round; everything else is square.
 - [x] D10-12 Header padding differs on home (ruler) vs inner pages; nav shifts on navigation.
 - [ ] D10-13 "How these were made" on /lab sits on a private 4rem grid.

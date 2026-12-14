@@ -57,7 +57,7 @@ export function Work() {
               <div
                 data-plate-col
                 className={
-                  compact ? "col-span-12 max-w-[13rem] sm:max-w-[15rem] lg:col-span-3 lg:max-w-none [&_figcaption]:hidden" /* at card size the numeral names it; on phones a small drawing above the row */ : `col-span-12 md:col-span-7 ${i % 2 ? "md:order-2 md:col-start-6" : ""}`
+                  compact ? "col-span-12 sm:max-w-[15rem] lg:col-span-3 lg:max-w-none [&_figcaption]:hidden" /* at card size the numeral names it; on a phone the drawing spans the column, like case I's */ : `col-span-12 lg:col-span-7 ${i % 2 ? "lg:order-2 lg:col-start-6" : ""}`
                 }
               >
                 <div className="relative">
@@ -91,7 +91,7 @@ export function Work() {
                 className={
                   compact
                     ? "col-span-12 md:grid md:grid-cols-subgrid lg:col-span-9 lg:col-start-4"
-                    : `col-span-12 md:col-span-4 md:pt-2 ${i % 2 ? "md:order-1 md:col-start-1" : "md:col-start-9"}`
+                    : /* beside its plate from lg; on a tablet below it, at a reading width */ `col-span-12 max-w-[40rem] lg:col-span-4 lg:max-w-none lg:pt-2 ${i % 2 ? "lg:order-1 lg:col-start-1" : "lg:col-start-9"}`
                 }
               >
                 <p className={`t-meta flex gap-3 text-ink-3 ${story}`}>
