@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 // @ts-expect-error: a plain .mjs script, no types
-import { experiments, imageTemplate, pageTemplate, renderRegistry } from "../scripts/lab-registry.mjs";
+import { experiments, imageTemplate, pageFor, renderRegistry } from "../scripts/lab-registry.mjs";
 
 const labDir = join(import.meta.dirname, "../src/app/lab");
 const list: { slug: string; index: string }[] = experiments();
@@ -12,7 +12,7 @@ const dashes = /[–—]/;
 test("the registry and every experiment's page and share card are generated and current", () => {
   assert.equal(readFileSync(join(import.meta.dirname, "../src/lab/registry.ts"), "utf8"), renderRegistry(list));
   for (const { slug } of list) {
-    assert.equal(readFileSync(join(labDir, slug, "page.tsx"), "utf8"), pageTemplate, `${slug}/page.tsx`);
+    assert.equal(readFileSync(join(labDir, slug, "page.tsx"), "utf8"), pageFor(slug), `${slug}/page.tsx`);
     assert.equal(readFileSync(join(labDir, slug, "opengraph-image.tsx"), "utf8"), imageTemplate, `${slug}/opengraph-image.tsx`);
   }
 });

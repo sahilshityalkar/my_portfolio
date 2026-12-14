@@ -2,7 +2,6 @@
 
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useRouter } from "next/navigation";
-import { builds } from "@/lab/registry";
 import { Button, Controls, Hint, Readout } from "@/lab/ui";
 import { greedy as firstOccurrence, score, SCORE, type Cell } from "./fuzzy";
 
@@ -15,15 +14,18 @@ const actions: Command[] = [
   { id: "home", label: "Go to the home page", hint: "/", run: "/" },
   { id: "writing", label: "Read the writing", hint: "/writing", run: "/writing" },
 ];
-const commands: Command[] = [
-  ...actions,
-  ...builds.map((b) => ({ id: b.slug, label: b.title, hint: `Lab ${b.index} · ${b.category}`, run: `/lab/${b.slug}` as const })),
-];
+/** What the palette needs of each experiment: the page passes these in, so
+ * the browser never loads the whole lab registry and its notes. */
+export type Entry = { slug: string; title: string; index: string; category: string };
 
 const FIRST_QUERY = "hp";
 const minus = (n: number) => (n < 0 ? `−${-n}` : `+${n}`);
 
-export default function Build() {
+export default function Build({ experiments }: { experiments: Entry[] }) {
+  const commands = useMemo<Command[]>(
+    () => [...actions, ...experiments.map((b) => ({ id: b.slug, label: b.title, hint: `Lab ${b.index} · ${b.category}`, run: `/lab/${b.slug}` as const }))],
+    [experiments],
+  );
   const router = useRouter();
   const [open, setOpen] = useState(true);
   const [query, setQuery] = useState(FIRST_QUERY);
@@ -49,7 +51,7 @@ export default function Build() {
     // best score first; a tie goes to the shorter label
     if (query.trim()) out.sort((a, b) => b.s.score - a.s.score || a.cmd.label.length - b.cmd.label.length);
     return out;
-  }, [query]);
+  }, [commands, query]);
   const current = results[Math.min(active, results.length - 1)];
   const typed = query.replace(/\s+/g, "");
 

@@ -13,27 +13,15 @@ import { builds } from "@/lab/registry";
  * link to the home page.
  */
 
-export type Kind = "home" | "work" | "writing" | "post" | "lab" | "build";
-
-export type Node = { id: string; kind: Kind; title: string };
-/** A directed link; `header` marks the one every page has in its header. */
-export type Link = { from: string; to: string; header: boolean };
-
-export const kindNames: Record<Kind, string> = {
-  home: "Home",
-  work: "Case study",
-  writing: "Writing index",
-  post: "Note",
-  lab: "Lab index",
-  build: "Experiment",
-};
+import type { Graph, Link, Node } from "./kinds";
+export { kindNames, type Graph, type Kind, type Link, type Node } from "./kinds";
 
 const plain = (v: unknown, fallback: string) => (isDraft(v) || typeof v !== "string" ? fallback : v);
 /** Internal targets of [text](/path) links in a note's prose. */
 const prose = (s: string) => [...s.matchAll(/\]\((\/[^)\s]*)\)/g)].map((m) => m[1]!);
 const strip = (href: string) => href.replace(/[#?].*$/, "") || "/";
 
-export function siteGraph() {
+export function siteGraph(): Graph {
   const nodes: Node[] = [
     { id: "/", kind: "home", title: "Home" },
     ...work.map((c) => ({ id: `/work/${c.slug}`, kind: "work" as const, title: plain(c.title, `Case ${c.index}`) })),

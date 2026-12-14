@@ -3,14 +3,10 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent as RPointerEvent } from "react";
 import { clamp, useCanvasSize, useFrame, useReducedMotion, useTokens, type Tokens } from "@/lab/kit";
 import { Button, Controls, Hint, Readout, Select, Slider } from "@/lab/ui";
-import { kindNames, siteGraph, type Kind } from "./graph";
+import { kindNames, type Graph, type Kind } from "./kinds";
 import { ALPHA_MIN, cool, pin, seed, springs, tick, unpin, type Body, type Params } from "./sim";
 
-const graph = siteGraph();
-const N = graph.nodes.length;
 const HERE = "/lab/link-graph";
-const at = new Map(graph.nodes.map((n, i) => [n.id, i]));
-const pageOptions = graph.nodes.map((n) => ({ value: n.id, label: n.id === HERE ? `${n.id} (this page)` : n.id }));
 const HUB: Kind[] = ["home", "writing", "lab"];
 const PAD = 30;
 const GRAVITY = 0.04;
@@ -19,8 +15,8 @@ type View = { s: number; ox: number; oy: number };
 
 /** Breadth-first search over directed links: clicks from `src` to every page (-1 when unreachable), and the previous page on a shortest path. */
 function bfs(adj: number[][], src: number) {
-  const dist = new Array<number>(N).fill(-1);
-  const prev = new Array<number>(N).fill(-1);
+  const dist = new Array<number>(adj.length).fill(-1);
+  const prev = new Array<number>(adj.length).fill(-1);
   dist[src] = 0;
   const q = [src];
   for (let k = 0; k < q.length; k++) {
@@ -35,7 +31,9 @@ function bfs(adj: number[][], src: number) {
   return { dist, prev };
 }
 
-function analyse(header: boolean) {
+function analyse(graph: Graph, header: boolean) {
+  const N = graph.nodes.length;
+  const at = new Map(graph.nodes.map((n, i) => [n.id, i]));
   const links = graph.links.filter((l) => header || !l.header).map((l) => [at.get(l.from)!, at.get(l.to)!] as const);
   const out: number[][] = Array.from({ length: N }, () => []);
   const inn: number[][] = Array.from({ length: N }, () => []);
@@ -77,7 +75,14 @@ function analyse(header: boolean) {
 
 const short = (id: string, max = 26) => (id.length > max ? `${id.slice(0, max - 1)}…` : id);
 
-export default function Build() {
+/** The graph is built on the server (page.tsx) and arrives as data. */
+export default function Build({ graph }: { graph: Graph }) {
+  const N = graph.nodes.length;
+  const at = useMemo(() => new Map(graph.nodes.map((n, i) => [n.id, i])), [graph]);
+  const pageOptions = useMemo(
+    () => graph.nodes.map((n) => ({ value: n.id, label: n.id === HERE ? `${n.id} (this page)` : n.id })),
+    [graph],
+  );
   const [header, setHeader] = useState(false);
   const [selected, setSelected] = useState(HERE);
   const [distance, setDistance] = useState(30);
@@ -87,7 +92,7 @@ export default function Build() {
   const [running, setRunning] = useState(false);
   const tokens = useTokens();
   const reduced = useReducedMotion();
-  const g = useMemo(() => analyse(header), [header]);
+  const g = useMemo(() => analyse(graph, header), [graph, header]);
   const sel = at.get(selected)!;
 
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -102,7 +107,7 @@ export default function Build() {
   // the canvas's shape, in quarter steps, sets how hard each axis pulls in
   const aspect = size ? Math.round((size.w / size.h) * 4) / 4 : 1;
   const params: Params = { distance, charge: -repel, gx: GRAVITY / Math.sqrt(aspect), gy: GRAVITY * Math.sqrt(aspect) };
-  const wires = useMemo(() => springs(N, g.pairs.map((p) => [p.a, p.b])), [g]);
+  const wires = useMemo(() => springs(N, g.pairs.map((p) => [p.a, p.b])), [g, N]);
 
   /** The view that fits every page in the canvas. */
   const fit = (w: number, h: number): View => {

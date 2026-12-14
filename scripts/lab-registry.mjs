@@ -24,6 +24,15 @@ export default function Page() {
 }
 `;
 
+// An experiment with a props.ts builds its data on the server and hands the
+// browser only what Build renders, instead of bundling the source content.
+export const propsPageTemplate = pageTemplate
+  .replace(`import { meta } from "./meta";`, `import { meta } from "./meta";\nimport { props } from "./props";`)
+  .replace("<Build />", "<Build {...props()} />");
+
+export const pageFor = (slug) =>
+  existsSync(join(labDir, slug, "props.ts")) ? propsPageTemplate : pageTemplate;
+
 export const imageTemplate = `import { labCard } from "@/lib/lab-card";
 import { cardSize } from "@/lib/note-card";
 import { meta } from "./meta";
@@ -73,7 +82,7 @@ function main() {
   };
   const list = experiments();
   for (const e of list) {
-    write(join(labDir, e.slug, "page.tsx"), pageTemplate);
+    write(join(labDir, e.slug, "page.tsx"), pageFor(e.slug));
     write(join(labDir, e.slug, "opengraph-image.tsx"), imageTemplate);
   }
   write(join(root, "src/lab/registry.ts"), renderRegistry(list));

@@ -308,6 +308,27 @@ axe-core: 0 violations on 15 pages in both themes at 1280 and 390.
 - [x] H12. Note dates: month and year only. Declined: the dates are true, and
   hiding them to look less batched would be the wrong kind of polish.
 
+## Hiring panel round 6, 14 December (director 5, staff code review 7, search recruiter 7)
+
+111 URLs: no errors, no console errors, no dashes, unique titles and descriptions; tsc, eslint, 93 tests pass.
+
+- [x] P6-1 command-palette and link-graph ship the whole lab registry (75 KB gzip) and link-graph every post body.
+  Done: an optional props.ts per experiment builds data on the server; the generator emits a page that spreads props() into Build. About 75 KB less JS on each page.
+  Emit a slim lab index for client code; build the graph on the server.
+- [ ] P6-2 CI has no performance budget. Fail verify-site on JS and transfer per route, and on LCP.
+- [ ] P6-3 The browser check covers 8 of 111 URLs. Read routes from the sitemap; run labcheck in CI.
+- [ ] P6-4 74 of 111 descriptions run past 160 characters; case descriptions sell the product, not the engineer.
+  Keep to 155, test it; case descriptions say what Sahil did.
+- [ ] P6-5 Printed proof pointers are relative paths; the print note hardcodes the domain and lists titles only.
+- [ ] P6-6 Printed résumé text extracts out of order (Experience columns, What I bring); a URL breaks at its hyphen.
+- [ ] P6-7 "Built with AI coding agents, then reviewed" reads as human review. Match the /lab wording.
+- [ ] P6-8 Home share card: the lens splits the surname so "Shit" reads alone at thumbnail size. Note and lab cards
+  print "/writing" or "/lab", not the page's path.
+- [ ] P6-9 The web-vitals logic in TitleBlock is untested; verify-site sums every shift instead of session windows.
+- [ ] P6-10 The X handle is hardcoded in 6 files; share metadata rebuilt by hand per route; shortUrl not reused.
+- [ ] P6-11 Dead code (InspectButton.tsx, kit lerp), a doubled doc comment, a stale date in PLACEHOLDERS.md.
+- [ ] P6-12 ReplyAI code links use /blob/main/ though the claims were checked at 209c9de. Pin them.
+
 ## Design round 6, 14 December (interaction and motion, 8/10)
 
 All 100 experiments at 1440 and 390 at 2x: no console errors, no overflow, 2x canvases, p95 16.7 ms on autoplay,
