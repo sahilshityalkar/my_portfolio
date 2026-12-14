@@ -489,7 +489,7 @@ first-person notes on the Start here six, in your own words.
 - [ ] P7-3 OWNER: 36 demo() strings carry the whole Clyra story. Answer PLACEHOLDERS.md 1 to 3, or cut cases II and III to a paragraph.
 - [ ] P7-4 OWNER: first-person notes describe work the history attributes to agents. Redo and rewrite, or disclose.
 - [x] P7-5 The printed lab line drops the AI disclosure the web page carries.
-- [ ] P7-6 No résumé file to forward (links.resume is null).
+- [x] P7-6 No résumé file to forward (links.resume is null).
 - [ ] P7-7 ReplyAI's proof line leads with a bug; its Outcome is about tests, not users.
 - [ ] P7-8 OWNER: Clyra decisions show no constraint, alternative or result.
 - [x] P7-9 The lab is 87% of the code; point reviewers at the core.

@@ -124,7 +124,8 @@ export function Hero() {
             )}
             {contact.map((c) =>
               c.href ? (
-                <li key={c.label}>
+                // on paper the résumé link would point at the page it is printed on
+                <li key={c.label} className={c.href === links.resume ? "print:hidden" : undefined}>
                   <a
                     href={c.href}
                     data-print={c.href.startsWith("http") ? shortUrl(c.href) : undefined}

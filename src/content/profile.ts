@@ -36,7 +36,8 @@ export const profile = {
 
 export const links = {
   email: "sahilshityalkar05@gmail.com" as string | null, // published on the GitHub profile README
-  resume: null as string | null, // e.g. "/resume.pdf" (put the file in /public); hidden while null
+  // the print view saved as A4 (npm run resume:pdf; CI fails if it goes stale)
+  resume: "/resume.pdf" as string | null,
   github: "https://github.com/sahilshityalkar" as string | null,
   linkedin: "https://www.linkedin.com/in/sahilshityalkar/" as string | null,
   x: "https://x.com/SK_sahil05" as string | null,

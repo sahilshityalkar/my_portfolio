@@ -127,11 +127,17 @@ numbering follows.
 "replies" | "mastery" | "heatmap"`). Add `image: { src, alt, url }` to also
 show a real screenshot of the shipped product on its case page.
 
-**Résumé.** Drop the PDF into `public/` (e.g. `public/resume.pdf`) and set
-`links.resume = "/resume.pdf"`. A Résumé button appears in the header, the
-hero and Contact. Until then the hero offers **Print résumé**, which prints
-the page as a two-page summary (the print rules are at the end of
-`src/app/globals.css`).
+**Résumé.** `public/resume.pdf` is the home page's print view saved as A4
+(the print rules are at the end of `src/app/globals.css`), linked from the
+header, the hero and Contact through `links.resume`. After changing content,
+regenerate it against a production build; CI fails if it no longer matches:
+
+```bash
+npm run build && npx next start -p 3100 &
+npm run resume:pdf
+```
+
+To use a résumé of your own instead, replace the file and drop the CI step.
 
 ## Writing
 

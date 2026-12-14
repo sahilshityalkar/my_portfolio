@@ -64,6 +64,10 @@ jobs:
         run: node docs/tools/verify-site.cjs http://localhost:3100 --out "$RUNNER_TEMP/siteshots"
       - name: Check lab experiments (the start row and any this push changed)
         run: node docs/tools/labcheck.cjs --base http://localhost:3100 --out "$RUNNER_TEMP/siteshots/lab" $(node docs/tools/lab-slugs.cjs "${{ github.event.before }}")
+      - name: The résumé PDF matches the print view
+        run: |
+          sudo apt-get install -y -q poppler-utils > /dev/null
+          node docs/tools/resume-pdf.cjs http://localhost:3100 --check
       - name: Keep the screenshots
         if: always()
         uses: actions/upload-artifact@v6
