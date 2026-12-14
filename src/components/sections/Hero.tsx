@@ -185,7 +185,7 @@ function WorkIndex({ id, labelClassName = "", rowClassName }: { id: string; labe
   return (
     <>
       <p id={id} className={`t-meta mb-2.5 text-ink-3 ${labelClassName}`}>
-        Selected work
+        Index
       </p>
       <ol aria-labelledby={id} className="border-t border-rule">
         {work.map((c) => (

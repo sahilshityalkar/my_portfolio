@@ -641,10 +641,14 @@ body::before {
 }
 /* by night the As built screenshot stays untinted, only a touch less bright,
    so it reads as a lit sheet on the table rather than a white slab (0.8 went
-   muddy grey against the warm paper). The case page's screenshot is not
-   dimmed: it sits on a paper mat, like a print mounted on the sheet. */
+   muddy grey against the warm paper). The case page's screenshot, mounted
+   on its mat, is dimmed a little less, so it is a lit print on the sheet,
+   not the brightest thing on the page. */
 :root[data-theme="night"] .asbuilt-shot img {
   filter: brightness(0.86);
+}
+:root[data-theme="night"] .case-shot img {
+  filter: brightness(0.9);
 }
 /* by night the brass row of Plate III must stay the brightest thing on it */
 :root[data-theme="night"] .slip {
@@ -866,12 +870,17 @@ html:not(.js) .asbuilt-toggle {
 /* At rest the callouts step back, so the first read is name, role,
    statement and contact rather than the readings. Pointing at the name or
    the statement, focusing the handle or dragging it brings the redline up. */
-.callout[data-ready] {
+.callout-cap[data-ready],
+.callout-measure[data-ready] .callout-label,
+.callout-measure[data-ready]::before {
   opacity: 0.4;
+  transition: opacity 0.4s var(--ease-out);
 }
+/* the measure's handle and its Drag cue stay at full strength: they are the
+   invitation, and quieted with the reading nobody found them */
 #intro-title:hover .callout-cap,
-[data-spec="Statement"]:is(:hover, :focus-within) .callout-measure,
-.callout-measure.is-live {
+[data-spec="Statement"]:is(:hover, :focus-within) .callout-measure .callout-label,
+[data-spec="Statement"]:is(:hover, :focus-within) .callout-measure::before {
   opacity: 1;
 }
 @media (max-width: 639.98px) {

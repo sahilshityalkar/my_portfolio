@@ -64,7 +64,7 @@ log("E");`,
       log("E");
     },
     lesson:
-      "The script runs to its end first. Then the microtask queue is drained in order, then and queueMicrotask alike, and only after that can the loop take the next task: the timeout, even at 0 ms.",
+      "The script runs to its end first. Then the microtask queue is drained in order, .then callbacks and queueMicrotask callbacks alike, and only after that can the loop take the next task: the timeout, even at 0 ms.",
   },
   {
     id: "chains",

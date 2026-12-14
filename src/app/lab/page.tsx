@@ -64,15 +64,20 @@ export default function LabIndex() {
           <h2 id="start-title" className="t-meta border-b border-(--rule-strong) pb-3 text-ink">
             Start here
           </h2>
-          <ol className="grid gap-px border-b border-rule bg-rule sm:grid-cols-2 lg:grid-cols-3">
+          <ol className="grid sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-3">
             {picks.map((b) => (
-              // the left column's cards start on the page's edge, like the text above them
-              <li key={b.slug} className="bg-paper sm:max-lg:[&:nth-child(odd)>a]:pl-0 lg:[&:nth-child(3n+1)>a]:pl-0">
+              // equal cells, edge to edge: the outer columns meet the page's
+              // edges like the text above, and each column rule is drawn in the
+              // middle of its gap rather than as padding inside a card
+              <li
+                key={b.slug}
+                className="relative border-b border-rule before:absolute before:inset-y-0 before:-left-5 before:hidden before:w-px before:bg-rule sm:max-lg:[&:nth-child(even)]:before:block lg:[&:not(:nth-child(3n+1))]:before:block"
+              >
                 <Link
                   href={`/lab/${b.slug}`}
                   aria-labelledby={`start-${b.slug}-t`}
                   aria-describedby={`start-${b.slug}-s`}
-                  className="group flex h-full flex-col gap-2 py-5 sm:px-5"
+                  className="group flex h-full flex-col gap-2 py-5"
                 >
                   <Thumb slug={b.slug} className="mb-2" />
                   <span className="t-meta text-ink-3">

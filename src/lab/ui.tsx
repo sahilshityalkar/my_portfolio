@@ -132,15 +132,16 @@ export function Select<T extends string>({
 }) {
   const id = useId();
   return (
-    <div className="flex flex-col gap-1.5">
+    <div className="flex min-w-0 flex-col gap-1.5">
       <label htmlFor={id} className="t-meta text-ink-3">
         {label}
       </label>
+      {/* never wider than its column: a long option must not size the select past a phone's width */}
       <select
         id={id}
         value={value}
         onChange={(e) => onChange(e.target.value as T)}
-        className="t-meta h-9 border border-(--rule-strong) bg-paper px-2 text-ink"
+        className="t-meta h-9 min-w-0 max-w-full border border-(--rule-strong) bg-paper px-2 text-ink"
       >
         {options.map((o) => (
           <option key={o.value} value={o.value}>
