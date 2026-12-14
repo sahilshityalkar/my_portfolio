@@ -92,7 +92,8 @@ export default async function PostPage({ params }: PageProps<"/writing/[slug]">)
         {headings.length > 1 ? (
           <NoteContents headings={headings.map((h) => ({ text: h, id: anchor(h) }))} />
         ) : null}
-        <div className="col-span-12 row-start-1 lg:col-span-8 lg:col-start-3">
+        {/* from lg the reading column starts on column 4, the edge every section body on the home page keeps */}
+        <div className="col-span-12 row-start-1 lg:col-span-8 lg:col-start-4 xl:col-span-7 xl:col-start-4">
           {headings.length > 1 ? <NoteContentsInline headings={headings.map((h) => ({ text: h, id: anchor(h) }))} /> : null}
           <Prose body={post.body} />
 
