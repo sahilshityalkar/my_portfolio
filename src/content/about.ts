@@ -6,7 +6,6 @@ export type Capability = {
   /** The evidence a reviewer can check: a project, a measured result, this site. */
   proof: string;
   href?: string;
-  /** On paper, when the proof points at something only the screen has. */
   /** On paper: a short pointer, a path on the site the print note names. */
   printProof?: string;
 };

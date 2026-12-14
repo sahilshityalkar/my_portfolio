@@ -214,4 +214,3 @@ export function rng(seed: number) {
 }
 
 export const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
-export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;

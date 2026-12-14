@@ -92,7 +92,7 @@ would rather not stand behind (remove it from `src/content/writing.ts`).
 7. [ ] **Source repo visibility**: if this site's repo is made public, set
    `links.source` in `profile.ts` to its GitHub URL. The footer title block
    then shows "Source ↗". It stays hidden while `null`.
-8. [ ] **Freshness date**: bump `profile.updated` ("November 2026") whenever
+8. [ ] **Freshness date**: bump `profile.updated` ("December 2026") whenever
    you change content. It shows in the hero eyebrow.
 
 ## Also demo or draft

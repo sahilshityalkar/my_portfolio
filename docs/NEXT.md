@@ -321,12 +321,12 @@ axe-core: 0 violations on 15 pages in both themes at 1280 and 390.
   Keep to 155, test it; case descriptions say what Sahil did.
 - [ ] P6-5 Printed proof pointers are relative paths; the print note hardcodes the domain and lists titles only.
 - [ ] P6-6 Printed résumé text extracts out of order (Experience columns, What I bring); a URL breaks at its hyphen.
-- [ ] P6-7 "Built with AI coding agents, then reviewed" reads as human review. Match the /lab wording.
+- [x] P6-7 "Built with AI coding agents, then reviewed" reads as human review. Match the /lab wording.
 - [ ] P6-8 Home share card: the lens splits the surname so "Shit" reads alone at thumbnail size. Note and lab cards
   print "/writing" or "/lab", not the page's path.
 - [ ] P6-9 The web-vitals logic in TitleBlock is untested; verify-site sums every shift instead of session windows.
 - [ ] P6-10 The X handle is hardcoded in 6 files; share metadata rebuilt by hand per route; shortUrl not reused.
-- [ ] P6-11 Dead code (InspectButton.tsx, kit lerp), a doubled doc comment, a stale date in PLACEHOLDERS.md.
+- [x] P6-11 Dead code (InspectButton.tsx, kit lerp), a doubled doc comment, a stale date in PLACEHOLDERS.md.
 - [ ] P6-12 ReplyAI code links use /blob/main/ though the claims were checked at 209c9de. Pin them.
 
 ## Design round 6, 14 December (interaction and motion, 8/10)
