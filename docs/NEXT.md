@@ -550,5 +550,5 @@ Interview probes: what did you decide and what did agents write (show a rejected
 - [x] D9-8 "a data-loss bug 22 passing tests missed" misreads.
 - [x] D9-9 Case facts table starts on different rows across the three case pages.
 - [ ] D9-10 Footer sheet cell breaks the domain at 320 and 390.
-- [ ] D9-11 /lab Start here repeats the Interface cards right below. One pick per subject.
+- [x] D9-11 /lab Start here repeats the Interface cards right below. One pick per subject.
 - [x] D9-12 Glass bar says "flood".

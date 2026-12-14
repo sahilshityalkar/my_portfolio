@@ -13,9 +13,11 @@ import { SubjectNav } from "@/components/lab/SubjectNav";
 
 /**
  * A first look for someone with five minutes: the interface work a frontend
- * team does every day, then layout and rendering. Every slug must exist.
+ * team does every day, the browser, then layout and rendering. None opens its
+ * subject's list, so no card repeats on the screen under this one. Every slug
+ * must exist.
  */
-const startHere = ["optimistic-ui", "combobox", "command-palette", "blueprint", "kerning", "glass"];
+const startHere = ["optimistic-ui", "dialog", "event-loop", "blueprint", "kerning", "glass"];
 
 const shareTitle = `Lab · ${profile.name}`;
 
