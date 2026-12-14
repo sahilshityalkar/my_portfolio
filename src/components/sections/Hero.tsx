@@ -156,11 +156,12 @@ export function Hero() {
           </ul>
         </div>
 
-        <div data-measure-yield className="col-span-12 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 fade-in lg:hidden" style={{ ["--i" as string]: 5 }}>
+        {/* one row, centred: the hint is a tall circle, so its words sit at its middle, and the callout and the link sit there too */}
+        <div data-measure-yield className="col-span-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 fade-in lg:hidden" style={{ ["--i" as string]: 5 }}>
           <div className="lg:hidden">
             <InspectHint />
           </div>
-          <SheetCallout className="hidden pb-[0.6875rem] sm:mr-auto sm:inline lg:hidden" />
+          <SheetCallout className="hidden sm:mr-auto sm:inline lg:hidden" />
           <a href="#work" className="tap t-meta shrink-0 text-ink-3 hover:text-ink lg:ml-auto">
             Selected work ↓
           </a>

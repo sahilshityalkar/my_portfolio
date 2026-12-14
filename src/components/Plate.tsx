@@ -91,7 +91,7 @@ function Replies() {
         <line x1="344" y1="410" x2="344" y2="422" {...draw} style={d(15)} />
       </g>
       <g className="svg-fade" style={d(16)}>
-        <text x="285" y="406" textAnchor="middle" fill={MARK} style={MONO}>{"< 5 s"}</text>
+        <text data-keep x="285" y="404" textAnchor="middle" fill={MARK} style={MONO}>{"< 5 s"}</text>
       </g>
     </g>
   );

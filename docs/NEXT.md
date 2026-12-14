@@ -541,13 +541,14 @@ Interview probes: what did you decide and what did agents write (show a rejected
 
 - [x] D9-1 Lab stages grow after hydration: kerning (CLS 0.06), split-pane (0.059), line-breaking (0.021). Reserve the stage height.
 - [x] D9-2 Home header right edge 8 to 15 px past the content when the ruler shows (1024+).
-- [ ] D9-3 Plate I hides its "< 5 s" label on phones, leaving a bare dimension line.
+- [x] D9-3 Plate I hides its "< 5 s" label on phones, leaving a bare dimension line.
 - [ ] D9-4 plucked-string labels overprint the plot at 320 and 390.
-- [ ] D9-5 As built toggle inset 0 on phones vs 8 to 12 px elsewhere; 28 px tall at 320.
-- [ ] D9-6 Hero bottom row on three baselines from 640 to 1023 (callout pb-[0.6875rem]).
+- [~] D9-5 As built toggle inset 0 on phones vs 8 to 12 px elsewhere; 28 px tall at 320.
+  Kept: on a phone the toggle is a tab cut into the plate corner (border on two sides), which is why it has no inset; with one it would sit on the top card.
+- [x] D9-6 Hero bottom row on three baselines from 640 to 1023 (callout pb-[0.6875rem]).
 - [x] D9-7 "UNDER 5 S" in tracked capitals.
 - [x] D9-8 "a data-loss bug 22 passing tests missed" misreads.
-- [ ] D9-9 Case facts table starts on different rows across the three case pages.
+- [x] D9-9 Case facts table starts on different rows across the three case pages.
 - [ ] D9-10 Footer sheet cell breaks the domain at 320 and 390.
 - [ ] D9-11 /lab Start here repeats the Interface cards right below. One pick per subject.
 - [x] D9-12 Glass bar says "flood".

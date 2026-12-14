@@ -110,10 +110,9 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
         <dl
           data-spec="Facts"
           // a phone sets the facts side by side; from md they are a ruled column
-          // of label and value, so a long role or stack never wraps to nine lines
-          className={`t-meta col-span-12 grid grid-cols-1 gap-4 border-t border-rule pt-4 min-[400px]:grid-cols-3 md:col-span-5 md:col-start-8 md:grid-cols-1 md:gap-0 md:ml-6 md:pt-0 lg:col-span-4 lg:ml-0 lg:col-start-9 fade-in ${
-            shortTitle ? "lg:row-start-2 lg:mb-6 lg:self-end" : ""
-          }`}
+          // of label and value, so a long role or stack never wraps to nine lines.
+          // Every case sheet sets them on the same row, level with the lede
+          className={`t-meta col-span-12 grid grid-cols-1 gap-4 border-t border-rule pt-4 min-[400px]:grid-cols-3 md:col-span-5 md:col-start-8 md:grid-cols-1 md:gap-0 md:ml-6 md:pt-0 lg:col-span-4 lg:ml-0 lg:col-start-9 fade-in`}
         >
           {(
             [

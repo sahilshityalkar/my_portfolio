@@ -1589,8 +1589,13 @@ html:not(.js) .asbuilt-toggle {
 /* a plate drawn small (a phone, the home page's compact column) sets its
    mono labels under 7 px: below that the drawing reads better without them */
 @container (max-width: 420px) {
-  .plate svg text:not(.svg-fade) {
+  .plate svg text:not(.svg-fade, [data-keep]) {
     display: none;
+  }
+  /* except a figure the drawing is about (Plate I's "< 5 s"): drawn larger,
+     so its dimension line never stands without it */
+  .plate svg text[data-keep] {
+    font-size: 20px !important;
   }
 }
 
