@@ -473,6 +473,7 @@ first-person notes on the Start here six, in your own words.
 - [x] D7-3 About a quarter of the lab thumbnails crop to fragments (regex, cron, contrast, layered shadows, pan and zoom, virtual list, swipe actions, toasts...). Override crops and regenerate.
 - [x] D7-4 Lab cards clamp descriptions mid-word ("a scre…"). Clamp at a sentence or clause.
 - [ ] D7-5 Clyra case pages are text only next to ReplyAI. A small drawn plate per decision until the owner's facts arrive.
+  Parked: those decisions are demo copy, and a drawing of them would dress placeholder claims as evidence. Draw them once the owner confirms the facts (PLACEHOLDERS.md).
 - [x] D7-6 Decisions get about 290 px at 1440 with 500 px empty beside them. Widen .decision-row at lg.
 - [x] D7-7 Home Writing tags wrap as "PERFORMANCE ·" / "CANVAS". No break inside a tag; the dot travels with the next tag.
 - [x] D7-8 Five notes dated 3 to 5 November read as a batch. Month and year on the index and cards.
