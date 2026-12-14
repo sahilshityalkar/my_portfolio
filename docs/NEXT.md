@@ -511,7 +511,7 @@ Interview probes: what did you decide and what did agents write (show a rejected
 - [x] D8-5 404 copy is museum language; its footer shifts (CLS 0.001) when the sheet path fills in.
   Done: plain copy, sheet path drawn by the server (no hydration mismatch). What is left (0.002 at 1440) is fonts swapping in: Next does not preload fonts on an unknown route.
 - [ ] D8-6 Experience body starts on column 6, two columns off its heading; note and lab-note edges drift.
-- [ ] D8-7 Next links, breadcrumbs and numbering differ by template; lab sequence reads 060 · 027.
+- [x] D8-7 Next links, breadcrumbs and numbering differ by template; lab sequence reads 060 · 027.
 - [x] D8-8 Home Writing tags start a line with a middle dot. Use DotList.
 - [x] D8-9 Home Lab rows on phones: 88 px thumbnails and 7-line summaries.
 - [x] D8-10 As built shows "AS BUILT" twice (button and stamp; stamp clipped at 390).

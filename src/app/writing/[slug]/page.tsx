@@ -137,7 +137,11 @@ export default async function PostPage({ params }: PageProps<"/writing/[slug]">)
       {next.slug !== post.slug ? (
         <footer className="wrap mt-24">
           <Link href={`/writing/${next.slug}`} className="group block border-t border-(--rule-strong) pt-5">
-            <span className="t-meta text-ink-3">Next note</span>
+            {/* notes run newest first: the next one is earlier, until the
+                oldest, which leads back to the latest */}
+            <span className="t-meta text-ink-3">
+              {i + 1 < posts.length ? "Earlier note" : "Latest note"} · Note {String(posts.length - ((i + 1) % posts.length)).padStart(2, "0")}
+            </span>
             <span className="mt-3 block text-balance font-serif text-[clamp(1.6rem,3.4vw,2.8rem)] leading-tight tracking-[-0.02em] transition-transform duration-700 ease-(--ease-out) group-hover:translate-x-2">
               {next.title} →
             </span>

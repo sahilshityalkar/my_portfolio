@@ -22,7 +22,8 @@ const sourceHref = (slug: string) => (links.source ? `${links.source}/tree/main/
  * can do with it, the stage, then how it works and what it is made of.
  */
 export function LabPage({ meta, children }: { meta: LabMeta; children: ReactNode }) {
-  // prev and next walk the lab in the order the index lists it
+  // prev and next walk the lab in the order the index lists it, by subject,
+  // so the numbers jump where a subject ends: the label then names the next one
   const order = inReadingOrder(builds);
   const i = order.findIndex((b) => b.slug === meta.slug);
   const prev = i > 0 ? order[i - 1] : undefined;
@@ -122,7 +123,9 @@ export function LabPage({ meta, children }: { meta: LabMeta; children: ReactNode
         <div>
           {prev ? (
             <Link href={`/lab/${prev.slug}`} className="group block">
-              <span className="t-meta text-ink-3">← {prev.index}</span>
+              <span className="t-meta text-ink-3">
+                ← Previous{prev.category !== meta.category ? ` in ${prev.category}` : ""} · No. {prev.index}
+              </span>
               <span className="mt-1 block font-serif text-xl leading-tight text-ink group-hover:text-mark">{prev.title}</span>
             </Link>
           ) : null}
@@ -130,7 +133,9 @@ export function LabPage({ meta, children }: { meta: LabMeta; children: ReactNode
         <div className="text-right">
           {next ? (
             <Link href={`/lab/${next.slug}`} className="group block">
-              <span className="t-meta text-ink-3">{next.index} →</span>
+              <span className="t-meta text-ink-3">
+                Next{next.category !== meta.category ? ` in ${next.category}` : ""} · No. {next.index} →
+              </span>
               <span className="mt-1 block font-serif text-xl leading-tight text-ink group-hover:text-mark">{next.title}</span>
             </Link>
           ) : null}
