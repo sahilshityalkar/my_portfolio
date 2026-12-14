@@ -988,16 +988,42 @@ html:not(.js) .asbuilt-toggle {
    rises into the field beside the first name instead of starting a full
    line below it; the hero gives the first screen back to the work. */
 @media (min-width: 1024px) {
+  #intro {
+    /* on short, wide screens the name gives up a little size so the Work
+       section's rule still peeks above the fold */
+    --name-fs: clamp(3.4rem, min(12.2vw, 19.5svh), 12.5rem);
+  }
+  #intro-title {
+    font-size: var(--name-fs);
+  }
   #intro-title .mask-line + .mask-line {
     margin-top: calc(-0.2em - var(--rise, 0.34em));
+  }
+  /* the work list beside the surname: pulled up into the field under
+     "Sahil" so its label starts 1.5rem below that baseline. The first
+     baseline sits 0.685em into the name (ascent 0.735em less half of the
+     0.1em of negative leading); the name block, with the mask padding on
+     each line, ends 1.81em down, so the field under the baseline is 1.125em
+     (measured in Chromium at 122, 168, 175 and 200px). */
+  #intro .hero-index {
+    margin-top: calc(var(--name-fs) * -1.125 + 1.5rem);
   }
 }
 
 /* Short laptop screens (1366x768, 1280x800): the name gives up a little
    more height so the Work title is whole on the first screen. */
 @media (min-width: 1024px) and (max-height: 820px) {
+  #intro {
+    --name-fs: clamp(3.4rem, min(12.2vw, 16svh), 12.5rem);
+  }
+}
+
+/* Phones: the name is the page's one display moment, so the surname (set
+   in from the left by 12%) runs to about nine tenths of the column instead
+   of stopping at heading size. */
+@media (max-width: 639.98px) {
   #intro-title {
-    font-size: clamp(3.4rem, min(12.2vw, 16svh), 12.5rem);
+    font-size: clamp(3.4rem, 19.5vw, 7.5rem);
   }
 }
 

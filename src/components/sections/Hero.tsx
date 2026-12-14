@@ -37,7 +37,7 @@ export function Hero() {
         <div className="relative col-span-12">
           <h1
             id="intro-title"
-            className="t-display lg:text-[clamp(3.4rem,min(12.2vw,19.5svh),12.5rem)]"
+            className="t-display"
             data-spec-type="Newsreader"
           >
             <span className="mask-line" style={{ ["--i" as string]: 0 }}>
@@ -57,13 +57,16 @@ export function Hero() {
           {/* Wide screens: the field left of the surname is where a drawing
               keeps its schedule, so the work is listed there, one line and
               one link per case, on the first screen at every desktop size.
-              (The header's Inspect button, with its key, is the invitation.) */}
+              It hangs a fixed distance under the first name's baseline and
+              stays in the flow, so on a short screen it pushes the next row
+              down rather than climbing into the name. (The header's Inspect
+              button, with its key, is the invitation.) */}
           <div
             data-measure-yield
-            className="absolute bottom-[0.4rem] left-0 hidden w-[min(19rem,34%)] lg:block fade-in"
+            className="hero-index relative hidden w-[min(19rem,34%)] lg:block fade-in"
             style={{ ["--i" as string]: 4 }}
           >
-            <WorkIndex id="hero-work" labelClassName="hidden [@media(min-height:860px)_and_(min-width:1400px)]:block" rowClassName="py-0.5 [@media(min-height:860px)]:py-1.5" />
+            <WorkIndex id="hero-work" rowClassName="py-1 [@media(min-height:860px)]:py-1.5" />
           </div>
         </div>
 
@@ -176,8 +179,7 @@ export function Hero() {
 }
 
 /** The cases, one line and one link each: numeral, title, year. On a short
- * desktop screen the label gives way (it still names the list for a screen
- * reader) and the rows close up. */
+ * desktop screen the rows close up a little. */
 function WorkIndex({ id, labelClassName = "", rowClassName }: { id: string; labelClassName?: string; rowClassName: string }) {
   return (
     <>

@@ -605,8 +605,8 @@ Interview probes: what did you decide and what did agents write (show a rejected
 - [ ] D11-1 OWNER: Clyra cases are thinner than the side project. Needs real facts (Interface, Outcome, Trade-off) or a redrawn to-scale wireframe; see P7-3, H10-1.
 - [ ] D11-2 OWNER: the home Lab intro and print footer lead with "built by AI coding agents". Needs the owner's decision on authorship wording (P7-4, H10-2); no first-person claims can be written for them.
 - [x] D11-3 Section titles sit in column 4 below lg while intro text starts in column 1 (768, 1024); About lede and Contact email start in column 1 at 1440. Fixed: below lg the number stands above the title and both share the text's left edge; from lg the About lede starts in column 4 under its title. The Contact email stays a full-width display line, like the hero name.
-- [ ] D11-4 Hero work list cramped at 1024 to 1399 on short screens: label hidden, rows py-0.5, top rule on the baseline of "Sahil".
-- [ ] D11-5 The surname loses its scale on phones (213 of 358px at 390).
+- [x] D11-4 Hero work list cramped at 1024 to 1399 on short screens: label hidden, rows py-0.5, top rule on the baseline of "Sahil". Fixed: the list hangs 1.5rem under the first name's baseline and stays in the flow (a --name-fs variable drives both), the label shows at every lg size, rows py-1 on short screens. Label 22 to 24px under "Sahil" from 1024x768 to 1920x1080; the Work rule stays above the fold.
+- [x] D11-5 The surname loses its scale on phones (213 of 358px at 390). Fixed: below sm the name is clamp(3.4rem, 19.5vw, 7.5rem); the surname spans 296 of 358px at 390 and the email still fits on the first screen at 320x568.
 - [ ] D11-6 ReplyAI screenshot unreadable at 390 (needs a mobile crop) and muddy at night (brightness filter; mount on a paper-2 mat instead).
 - [ ] D11-7 Lab thumbnails: labels flush to the crop edge, mixed mats, lone cards at the end of a subject.
 - [x] D11-8 The right edge jumps 8px between header and home content (ruler padding). Fixed: every page reserves the ruler gutter at lg (header, main, footer), so right edges match at 1384 at 1440 on every page.
