@@ -322,7 +322,7 @@ axe-core: 0 violations on 15 pages in both themes at 1280 and 390.
 - [ ] P6-5 Printed proof pointers are relative paths; the print note hardcodes the domain and lists titles only.
 - [ ] P6-6 Printed résumé text extracts out of order (Experience columns, What I bring); a URL breaks at its hyphen.
 - [x] P6-7 "Built with AI coding agents, then reviewed" reads as human review. Match the /lab wording.
-- [ ] P6-8 Home share card: the lens splits the surname so "Shit" reads alone at thumbnail size. Note and lab cards
+- [x] P6-8 Home share card: the lens splits the surname so "Shit" reads alone at thumbnail size. Note and lab cards
   print "/writing" or "/lab", not the page's path.
 - [ ] P6-9 The web-vitals logic in TitleBlock is untested; verify-site sums every shift instead of session windows.
 - [ ] P6-10 The X handle is hardcoded in 6 files; share metadata rebuilt by hand per route; shortUrl not reused.

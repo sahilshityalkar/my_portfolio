@@ -8,5 +8,5 @@ export const alt = `Writing by ${profile.name}: notes on frontend engineering`;
 
 /** The index's share card, in the same set as the notes' own. */
 export default function OG() {
-  return noteCard({ label: "Notes", meta: "Frontend engineering", title: "Writing", kicker: lede });
+  return noteCard({ label: "Notes", meta: "Frontend engineering", title: "Writing", kicker: lede, path: "/writing" });
 }

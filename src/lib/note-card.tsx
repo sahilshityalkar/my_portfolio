@@ -15,7 +15,8 @@ const MARK = "#a8402a";
  * The writing (and lab) share card, set like the pages: a red label and a meta line,
  * the title at a size that fits its length, a dek, and the byline.
  */
-export async function noteCard({ label, meta, title, kicker, path = "/writing" }: { label: string; meta: string; title: string; kicker: string; path?: string }) {
+export async function noteCard({ label, meta, title, kicker, path }: { label: string; meta: string; title: string; kicker: string; path: string }) {
+  const url = profile.siteUrl.replace(/^https?:\/\//, "") + path;
   const dir = join(process.cwd(), "src/assets/og");
   const [serif, mono] = await Promise.all([
     readFile(join(dir, "newsreader-400.woff")),
@@ -41,12 +42,9 @@ export async function noteCard({ label, meta, title, kicker, path = "/writing" }
         </div>
 
         <div style={{ display: "flex", justifyContent: "space-between", paddingTop: 22, borderTop: "1px solid rgba(28,27,25,0.18)", fontFamily: "Plex", fontSize: 20, letterSpacing: 1.2, textTransform: "uppercase" }}>
-          <span>
-            {profile.name} · {profile.role}
-          </span>
-          <span style={{ color: INK3, textTransform: "none", letterSpacing: 0 }}>
-            {profile.siteUrl.replace(/^https?:\/\//, "")}{path}
-          </span>
+          {/* the name is already top right; the page's own address fits beside the role */}
+          <span>{profile.role}</span>
+          <span style={{ color: INK3, textTransform: "none", letterSpacing: 0, fontSize: url.length > 56 ? 16 : 18 }}>{url}</span>
         </div>
       </div>
     ),

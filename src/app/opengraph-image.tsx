@@ -15,9 +15,10 @@ const MARK = "#a8402a";
 // Name block geometry, shared by the real type and its copy under the glass.
 const NAME = { left: 64, top: 128, size: 168, indent: 190 };
 const LINE = NAME.size * 0.9;
-const GLASS = { x: 668, y: 330, r: 148 };
+// Over the first name, clear of the surname so the surname reads whole.
+const GLASS = { x: 300, y: 176, r: 96 };
 
-/** The share card: the hero, with the glass resting over the surname. */
+/** The share card: the hero, with the glass resting on the first name. */
 export default async function OG() {
   const dir = join(process.cwd(), "src/assets/og");
   const [serif, italic, mono] = await Promise.all([
@@ -51,9 +52,9 @@ export default async function OG() {
   const gx = GLASS.x - GLASS.r;
   const gy = GLASS.y - GLASS.r;
   const d = GLASS.r * 2;
-  // baselines of each line inside the glass, in glass coordinates
-  const base2 = NAME.top + LINE + NAME.size * 0.72 - gy;
-  const xh2 = base2 - NAME.size * 0.36;
+  // the first line's baseline and x-height inside the glass, in glass coordinates
+  const base = NAME.top + NAME.size * 0.72 - gy;
+  const xh = base - NAME.size * 0.36;
 
   return new ImageResponse(
     (
@@ -76,12 +77,12 @@ export default async function OG() {
             <div key={`v${i}`} style={{ position: "absolute", top: 0, left: i * 16, height: d, width: 1, background: MARK, opacity: i % 4 === 0 ? 0.22 : 0.08 }} />
           ))}
           {name(MARK, gx, gy)}
-          <div style={{ position: "absolute", left: 0, top: base2, width: d, height: 1.5, background: MARK }} />
-          <div style={{ position: "absolute", left: 0, top: xh2, width: d, borderTop: `1.5px dashed ${MARK}` }} />
+          <div style={{ position: "absolute", left: 0, top: base, width: d, height: 1.5, background: MARK }} />
+          <div style={{ position: "absolute", left: 0, top: xh, width: d, borderTop: `1.5px dashed ${MARK}` }} />
           <div style={{ position: "absolute", left: GLASS.r, top: 0, width: 1, height: d, background: INK, opacity: 0.3 }} />
           <div style={{ position: "absolute", top: GLASS.r, left: 0, height: 1, width: d, background: INK, opacity: 0.3 }} />
         </div>
-        <div style={{ position: "absolute", left: GLASS.x - 200, top: GLASS.y + GLASS.r + 12, width: 400, display: "flex", justifyContent: "center", fontFamily: "Plex", fontSize: 15, color: INK3, letterSpacing: 1 }}>
+        <div style={{ position: "absolute", left: GLASS.x + GLASS.r + 18, top: gy + base - 10, display: "flex", fontFamily: "Plex", fontSize: 15, color: INK3, letterSpacing: 1 }}>
           baseline · x-height 0.50em
         </div>
 

@@ -19,5 +19,6 @@ export default async function OG({ params }: { params: Promise<{ slug: string }>
     meta: post ? formatDate(post.date) : "",
     title: post?.title ?? profile.name,
     kicker: post?.dek ?? "",
+    path: `/writing/${slug}`,
   });
 }
