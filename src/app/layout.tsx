@@ -1,3 +1,5 @@
+import { siteDescription } from "@/content/descriptions";
+import { pageMeta } from "@/lib/social";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { NavProgress } from "@/components/NavProgress";
@@ -47,26 +49,13 @@ const newsreaderFace = (newsreader.style.fontFamily.split(",")[0] ?? "").trim();
 
 const title = `${profile.name} · ${profile.role}`;
 // The hero states the role once, visually; search results still need it in words.
-// Under 160 characters, so search results show it whole, and in the words a
-// recruiter searches for; every claim is on the page (stack, About)
-const description = `${profile.role} at ${profile.company}, Mumbai. TypeScript, React and Next.js, with a focus on performance, accessibility and full-stack product work.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
   title: { default: title, template: `%s · ${profile.name}` },
-  description,
   applicationName: profile.name,
   authors: [{ name: profile.name }],
-  alternates: { canonical: "/", types: { "application/rss+xml": "/feed.xml" } },
-  openGraph: {
-    type: "website",
-    url: "/",
-    siteName: profile.name,
-    title,
-    description,
-    locale: "en_IN",
-  },
-  twitter: { card: "summary_large_image", title, description, creator: "@SK_sahil05" },
+  ...pageMeta({ path: "/", shareTitle: title, description: siteDescription, feed: true }),
 };
 
 // Day is the default whatever the OS prefers; a chosen Night is applied by

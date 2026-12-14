@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/social";
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -10,15 +11,8 @@ import { JsonLd } from "@/lib/jsonld";
 export function labMetadata(m: LabMeta): Metadata {
   const title = `${m.title} · Lab ${m.index}`;
   const path = `/lab/${m.slug}`;
-  // openGraph and twitter replace the root's whole objects (metadata merges
-  // shallowly); the card itself is the folder's opengraph-image.tsx
-  return {
-    title,
-    description: m.summary,
-    alternates: { canonical: path },
-    openGraph: { type: "article", url: path, siteName: profile.name, title: `${title} · ${profile.name}`, description: m.summary, locale: "en_IN" },
-    twitter: { card: "summary_large_image", title: `${title} · ${profile.name}`, description: m.summary, creator: "@SK_sahil05" },
-  };
+  // the card itself is the folder's opengraph-image.tsx
+  return pageMeta({ path, title, shareTitle: `${title} · ${profile.name}`, description: m.summary, article: {} });
 }
 
 const sourceHref = (slug: string) => (links.source ? `${links.source}/tree/main/src/app/lab/${slug}` : null);

@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/social";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -19,23 +20,14 @@ export async function generateMetadata({ params }: PageProps<"/writing/[slug]">)
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) return {};
-  return {
+  return pageMeta({
+    path: `/writing/${post.slug}`,
     title: post.title,
+    shareTitle: post.title,
     description: post.dek,
-    alternates: { canonical: `/writing/${post.slug}`, types: { "application/rss+xml": "/feed.xml" } },
-    openGraph: {
-      type: "article",
-      url: `/writing/${post.slug}`,
-      siteName: profile.name,
-      title: post.title,
-      description: post.dek,
-      locale: "en_IN",
-      publishedTime: post.date,
-      authors: [profile.name],
-      tags: post.tags,
-    },
-    twitter: { card: "summary_large_image", title: post.title, description: post.dek, creator: "@SK_sahil05" },
-  };
+    article: { publishedTime: post.date, tags: post.tags },
+    feed: true,
+  });
 }
 
 export default async function PostPage({ params }: PageProps<"/writing/[slug]">) {

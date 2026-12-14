@@ -1,8 +1,9 @@
+import { pageMeta } from "@/lib/social";
 import type { Metadata } from "next";
 import { Fragment } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getCase, work } from "@/content/work";
+import { caseDescription, getCase, work } from "@/content/work";
 import { T, plain } from "@/components/Draftable";
 import { isDraft } from "@/content/types";
 import { profile } from "@/content/profile";
@@ -24,23 +25,14 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   const c = getCase(slug);
   if (!c) return {};
   const title = plain(c.title, `Case study ${c.index}`);
-  const description = plain(c.summary, `Case study ${c.index}`);
-  // metadata merges shallowly: without these the case pages would share
-  // the home page's social card
-  return {
+  return pageMeta({
+    path: `/work/${c.slug}`,
     title,
-    description,
-    alternates: { canonical: `/work/${c.slug}`, types: { "application/rss+xml": "/feed.xml" } },
-    openGraph: {
-      type: "article",
-      url: `/work/${c.slug}`,
-      siteName: profile.name,
-      title: `${title} · ${profile.name}`,
-      description,
-      locale: "en_IN",
-    },
-    twitter: { card: "summary_large_image", title: `${title} · ${profile.name}`, description, creator: "@SK_sahil05" },
-  };
+    shareTitle: `${title} · ${profile.name}`,
+    description: caseDescription(c),
+    article: {},
+    feed: true,
+  });
 }
 
 export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {

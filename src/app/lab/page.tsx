@@ -1,3 +1,5 @@
+import { labDescription } from "@/content/descriptions";
+import { pageMeta } from "@/lib/social";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { builds } from "@/lab/registry";
@@ -7,8 +9,6 @@ import { JsonLd } from "@/lib/jsonld";
 import { labLede } from "./lede";
 import { SubjectNav } from "@/components/lab/SubjectNav";
 
-const description =
-  "A hundred small interactive experiments in interfaces, browser APIs, type and layout, motion, graphics, data and sound, each about a single idea and each explained.";
 
 /**
  * A first look for someone with five minutes: the interface work a frontend
@@ -18,13 +18,7 @@ const startHere = ["optimistic-ui", "combobox", "command-palette", "blueprint", 
 
 const shareTitle = `Lab · ${profile.name}`;
 
-export const metadata: Metadata = {
-  title: "Lab",
-  description,
-  alternates: { canonical: "/lab" },
-  openGraph: { type: "website", url: "/lab", siteName: profile.name, title: shareTitle, description, locale: "en_IN" },
-  twitter: { card: "summary_large_image", title: shareTitle, description, creator: "@SK_sahil05" },
-};
+export const metadata: Metadata = pageMeta({ path: "/lab", title: "Lab", shareTitle, description: labDescription });
 
 export default function LabIndex() {
   const groups = categories
@@ -38,7 +32,7 @@ export default function LabIndex() {
         data={{
           "@type": "CollectionPage",
           name: shareTitle,
-          description,
+          description: labDescription,
           url: `${profile.siteUrl}/lab`,
           hasPart: builds.map((b) => ({ "@type": "CreativeWork", name: b.title, url: `${profile.siteUrl}/lab/${b.slug}` })),
         }}

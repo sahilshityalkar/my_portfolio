@@ -1,3 +1,5 @@
+import { writingDescription } from "@/content/descriptions";
+import { pageMeta } from "@/lib/social";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { posts } from "@/content/writing";
@@ -6,25 +8,9 @@ import { PostList } from "@/components/PostList";
 import { JsonLd, personId } from "@/lib/jsonld";
 import { lede } from "./lede";
 
-const description = `Notes on frontend engineering by ${profile.name}: performance, layout, typography and shipping products that work.`;
 const shareTitle = `Writing · ${profile.name}`;
 
-// openGraph and twitter replace the root's whole objects (metadata merges
-// shallowly), so without these the index would share as the home page
-export const metadata: Metadata = {
-  title: "Writing",
-  description,
-  alternates: { canonical: "/writing", types: { "application/rss+xml": "/feed.xml" } },
-  openGraph: {
-    type: "website",
-    url: "/writing",
-    siteName: profile.name,
-    title: shareTitle,
-    description,
-    locale: "en_IN",
-  },
-  twitter: { card: "summary_large_image", title: shareTitle, description, creator: "@SK_sahil05" },
-};
+export const metadata: Metadata = pageMeta({ path: "/writing", title: "Writing", shareTitle, description: writingDescription, feed: true });
 
 // the Person node itself is on the home page; here it is named in full, so
 // the reference resolves for a crawler that reads only this page

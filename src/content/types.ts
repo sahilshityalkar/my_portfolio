@@ -46,6 +46,8 @@ export type CaseStudy = {
   /** One verifiable line of evidence, shown on the index under the kicker. Only for facts with a source. */
   proof?: string;
   summary: Text;
+  /** For search results and share previews (at most 155 characters): what Sahil did, not what the product does. */
+  description?: string;
   /** Case-study body. Each section renders with the same editorial template. */
   /**
    * `points`: a section's claims as a short list, each led by what it answers,

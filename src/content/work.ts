@@ -1,4 +1,5 @@
 import { demo, draft, type CaseStudy } from "./types";
+import { profile } from "./profile";
 
 /**
  * Case I is written from the public ReplyAI repository, its test report and the
@@ -21,6 +22,8 @@ export const work: CaseStudy[] = [
      * (the end-to-end run found the history bug that 22 passing unit tests missed). */
     // the two short facts first: the long one wraps whole onto a line of its own
     proof: "3 replies in under 5 s · live · found and fixed a silent save bug",
+    description:
+      "Designed and built alone by Sahil Shityalkar: a Next.js 16 and Supabase workspace that drafts three on-brand replies to a complaint in under five seconds.",
     summary:
       "Paste a customer complaint, get three professional, ready-to-send replies in under five seconds. Then keep them in the brand’s voice, check them, approve them and send them from one inbox.",
     sections: [
@@ -198,3 +201,7 @@ export const work: CaseStudy[] = [
 ];
 
 export const getCase = (slug: string) => work.find((c) => c.slug === slug);
+
+/** A case's search description; a case still in draft says only whose it is. */
+export const caseDescription = (c: CaseStudy) =>
+  c.description ?? `Case study ${c.index} by ${profile.name}, ${profile.role} at ${profile.company}.`;
