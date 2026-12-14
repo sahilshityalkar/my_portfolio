@@ -30,12 +30,12 @@ export function Lab() {
 
       <div className="grid-12 mt-6 gap-y-6 sm:mt-10">
         <p className="col-span-12 max-w-[46ch] text-ink-2 lg:col-span-3" data-reveal>
-          A hundred small experiments, each about a single idea, from interface patterns and browser APIs to type, motion
-          and rendering. Each page explains how it works. They were{" "}
+          Each experiment is one idea, working, with a page on how it works. The three here are the interface a product
+          team ships every day; the other {builds.length - featured.length} cover browser APIs, type, motion and rendering. All were{" "}
           <Link href="/lab#lab-made" className="link-draw">
             built by AI coding agents from a written plan
           </Link>
-          , then checked by a second agent and by tests for keyboard use, both themes and phone widths. Three of them:
+          , then checked by a second agent and by tests.
         </p>
 
         <ol className="col-span-12 border-t border-rule lg:col-span-9">
