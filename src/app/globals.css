@@ -272,7 +272,10 @@ body::before {
 
   .t-meta {
     font-family: var(--mono);
-    font-size: 0.6875rem;
+    /* 12px: the drafting hand carries first-screen facts (start date, city,
+       stack), so it is never the smallest text a reader must read; only
+       decorative marks (ruler numbers, the key cap, drawing labels) go below */
+    font-size: 0.75rem;
     line-height: 1.4;
     /* lightly tracked: a label, not a shouted eyebrow */
     letter-spacing: 0.04em;

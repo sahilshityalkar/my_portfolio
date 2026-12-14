@@ -11,14 +11,14 @@ export function CaseVisual({ c, seed, asBuilt }: { c: CaseStudy; seed: number; a
   return <Plate seed={seed} numeral={c.index} caption={`Plate ${c.index}`} kind={c.plate} asBuilt={asBuilt} />;
 }
 
-/** The shipped product, framed like a specimen: hairline border and its address. */
+/** The live product’s public page, framed like a specimen: hairline border and its address. */
 export function CaseScreenshot({ c }: { c: CaseStudy }) {
   if (!c.image) return null;
   return (
     <figure className="case-shot border border-(--rule-strong) bg-paper-2">
       <figcaption className="t-meta flex justify-between gap-4 border-b border-(--rule-strong) px-4 py-2.5 text-ink-2">
         {/* on a phone the address alone, so it is not cut short */}
-        <span className={c.image.url ? "hidden sm:inline" : ""}>The shipped product</span>
+        <span className={c.image.url ? "hidden sm:inline" : ""}>The live public page</span>
         {/* the address opens the product itself: on a phone the picture is an
             overview, and the live page is where its words can be read */}
         {c.image.url ? (

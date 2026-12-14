@@ -92,7 +92,8 @@ export function Hero() {
               </span>
             </p>
             <p className="t-meta mt-2 normal-case text-ink-2">
-              Since {profile.since} · <T v={profile.location} />
+              <span className="whitespace-nowrap">Since {profile.since}</span> ·{" "}
+              <span className="whitespace-nowrap"><T v={profile.location} /></span>
             </p>
             {/* the stack: a line breaks between items, never beside a dot */}
             <p className="t-meta mt-1 normal-case text-ink-3">

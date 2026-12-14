@@ -333,14 +333,14 @@ export function AsBuilt({ src, alt, url }: AsBuiltImage) {
       <button
         type="button"
         aria-pressed={flooded}
-        title={flooded ? "Back to the drawing" : "Show the shipped product"}
+        title={flooded ? "Back to the drawing" : "Show the live public page"}
         onClick={toggle}
         className="asbuilt-toggle t-meta absolute right-0 top-0 z-40 flex h-8 items-center border-b border-l border-(--rule-strong) bg-paper px-3 text-ink transition-colors hover:border-mark aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper max-[359.98px]:h-7 sm:right-2 sm:top-2 sm:rounded-[2px] sm:border lg:right-3 lg:top-3"
       >
         As built
       </button>
       <span className="sr-only" aria-live="polite">
-        {flooded ? "Showing the shipped product" : announced ? "Showing the drawing" : ""}
+        {flooded ? "Showing the live public page" : announced ? "Showing the drawing" : ""}
       </span>
     </>
   );

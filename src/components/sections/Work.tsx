@@ -79,13 +79,13 @@ export function Work() {
                       <span className="hidden [.js_&]:inline">
                         {" "}
                         <span className="hidden [@media(pointer:fine)]:inline">
-                          Hover it, or press As built, to see the shipped product.
+                          Hover it, or press As built, to see the live product’s public page.
                         </span>
-                        <span className="[@media(pointer:fine)]:hidden">Tap As built to see the shipped product.</span>
+                        <span className="[@media(pointer:fine)]:hidden">Tap As built to see the live product’s public page.</span>
                       </span>
                     </span>
                     <span className="invisible col-start-1 row-start-1 [[data-asbuilt]_&]:visible">
-                      Plate {c.index}, as built: the shipped product.
+                      Plate {c.index}, as built: the live product’s public page.
                     </span>
                   </p>
                 ) : null}

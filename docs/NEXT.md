@@ -614,3 +614,18 @@ Interview probes: what did you decide and what did agents write (show a rejected
 - [x] D11-10 Work row hover nudges the title 8px out of line (group-hover:translate-x-2). Fixed: translate removed; the drawn underline stays.
 - [x] D11-11 Focus ring stays on Inspect after a pointer open and Esc close. Fixed: a pointer click on Inspect blurs the button, so Escape leaves focus on body.
 - [x] D11-12 404 italic "f" hangs into the gutter at 320; /lab subject row cut off at 390 with no sign it scrolls. Fixed: italic inset 0.1em; the subject row end fade widened to 4rem.
+
+## Hiring panel round 11, 14 December (director 6, principal 7, design 7)
+
+- [ ] H11-1 OWNER: confirm or cut every Clyra demo() line (experience.ts, work.ts II and III, about.ts); team size and reporting line only if true.
+- [ ] H11-2 OWNER decision: demo() copy renders like verified text. Hiding it (as draft() is hidden) would empty the Clyra cases and About; the brief says unverified copy goes in demo(), so this waits for the owner.
+- [ ] H11-3 OWNER: say how the site and notes were made (colophon), rewrite or remove notes the owner cannot defend line by line; commit authorship is visible once the repo is public. Joins D11-2, P7-4, H10-2.
+- [ ] H11-4 OWNER: logistics in Contact (remote, relocation, notice); "Replies within two working days" is still demo().
+- [x] H11-5 As built shows ReplyAI's public page, not the inbox, yet is captioned "the shipped product". Re-caption now; OWNER: a real inbox screen later. Re-captioned: "the live product's public page" on the home plate, the As built button title and announcement, and the case page figure ("The live public page"). The OWNER part (a real inbox screen) stays open under H10-6.
+- [ ] H11-6 OWNER: CI on the ReplyAI repo (another repository; out of this site's scope), then update the note's "next step" line.
+- [ ] H11-7 OWNER: 2021 to 2024 history (fills page 2 of the résumé).
+- [ ] H11-8 OWNER: ReplyAI "In hindsight" in the owner's words.
+- [ ] H11-9 Writing leans to the site itself (4 of 5 notes). Home should lead with the ReplyAI note; OWNER: a lead-level Clyra note if true.
+- [x] H11-10 Meta type floor 10 to 11px, including the first-screen "Since Jan 2025 · Mumbai, India"; raise required facts to 12px. Fixed: .t-meta is 12px (was 11px); the date and city each stay whole. Header fits from 768 up, no overflow at any width, the email still on the first screen at 320x568. Sub-12px text left is decorative only (ruler numbers, key cap, drawing labels).
+- [ ] H11-11 Hero callouts (CAP 88 PX, the measure) read as telemetry in the first 30 seconds on a laptop.
+- [ ] H11-12 Promote the CI browser checks for the glass, As built and the phone menu to named specs beside tests/.
