@@ -319,8 +319,8 @@ axe-core: 0 violations on 15 pages in both themes at 1280 and 390.
 - [ ] P6-3 The browser check covers 8 of 111 URLs. Read routes from the sitemap; run labcheck in CI.
 - [x] P6-4 74 of 111 descriptions run past 160 characters; case descriptions sell the product, not the engineer.
   Keep to 155, test it; case descriptions say what Sahil did.
-- [ ] P6-5 Printed proof pointers are relative paths; the print note hardcodes the domain and lists titles only.
-- [ ] P6-6 Printed résumé text extracts out of order (Experience columns, What I bring); a URL breaks at its hyphen.
+- [x] P6-5 Printed proof pointers are relative paths; the print note hardcodes the domain and lists titles only.
+- [x] P6-6 Printed résumé text extracts out of order (Experience columns, What I bring); a URL breaks at its hyphen.
 - [x] P6-7 "Built with AI coding agents, then reviewed" reads as human review. Match the /lab wording.
 - [x] P6-8 Home share card: the lens splits the surname so "Shit" reads alone at thumbnail size. Note and lab cards
   print "/writing" or "/lab", not the page's path.

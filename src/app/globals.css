@@ -1136,6 +1136,8 @@ html:not(.js) .asbuilt-toggle {
   }
   main a[data-print]::after {
     content: attr(data-print) !important;
+    /* a long address carries a line break after its owner (lib/url printUrl) */
+    white-space: pre-line;
     font-size: 7.5pt !important;
     letter-spacing: 0.04em !important;
     color: var(--ink-2) !important;
@@ -1205,24 +1207,74 @@ html:not(.js) .asbuilt-toggle {
   [data-section-head] > div {
     white-space: nowrap;
   }
-  #about ul {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  /* What I bring and the toolkit as rows, a label then its text: side by side
+     columns read across, line by line, when a résumé parser extracts them */
+  #about ul,
+  #about dl {
+    grid-template-columns: minmax(0, 1fr) !important;
+    row-gap: 0 !important;
+  }
+  #about ul > li,
+  #about dl > div {
+    display: grid !important;
+    grid-template-columns: 46mm minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-row: auto;
     column-gap: 6mm;
+    padding: 1.6mm 0 0 !important;
   }
-  /* the cards share rows on paper as on a wide screen: proofs line up */
-  #about ul > li {
-    padding-bottom: 0 !important;
-    display: grid;
-    grid-row: span 3;
-    grid-template-rows: subgrid;
-    row-gap: 0;
+  #about ul > li > h4 {
+    grid-row: 1 / span 2;
   }
+  #about ul > li > p,
+  #about dl dd {
+    grid-column: 2;
+    margin-top: 0 !important;
+    max-width: none !important;
+  }
+  /* one run of text, "Proof" and its pointer, so they extract together */
   #about ul > li > p:last-child {
-    margin-top: 0;
-    padding-top: 0.75rem;
+    display: block !important;
+    padding-top: 0.6mm;
+  }
+  #about ul > li > p:last-child > span:first-child::after {
+    content: " ";
+    white-space: pre;
+  }
+  #about dl > div {
+    border-top: 0;
+    padding-top: 0.8mm !important;
+  }
+  #about dl dt {
+    padding-top: 0.15em;
   }
   #about dl {
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    margin-top: 2mm !important;
+  }
+  /* Experience: the role's facts on one line over its text, not in a column
+     beside it, for the same reason */
+  #experience ol > li > div {
+    grid-column: 1 / -1 !important;
+  }
+  #experience ol > li > div:first-child > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.6em;
+  }
+  #experience ol > li > div:first-child > div > h3 {
+    flex-basis: 100%;
+    margin-bottom: 1.5mm;
+  }
+  #experience ol > li > div:first-child > div > :not(h3) {
+    margin-top: 0 !important;
+  }
+  #experience ol > li > div:first-child > div > :not(h3) ~ :not(h3)::before {
+    content: "· ";
+    font-size: 7.5pt;
+  }
+  #experience ol > li {
+    row-gap: 3mm !important;
   }
   #about > div,
   #experience > div,

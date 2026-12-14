@@ -6,8 +6,10 @@ export type Capability = {
   /** The evidence a reviewer can check: a project, a measured result, this site. */
   proof: string;
   href?: string;
-  /** On paper: a short pointer, a path on the site the print note names. */
+  /** On paper, a short name for the proof; the page's full address follows it. */
   printProof?: string;
+  /** On paper, a shorter path than href's when that would run too long. */
+  printPath?: string;
 };
 
 /**
@@ -34,7 +36,7 @@ export const about: {
       body: demo("Component systems, design tokens and the data layer underneath them. App Router, Server Components and TypeScript, end to end."),
       proof: "ReplyAI: App Router, API routes, schema and migrations",
       href: "/work/replyai",
-      printProof: "the ReplyAI case study, /work/replyai",
+      printProof: "the ReplyAI case study",
     },
     {
       title: "Interface quality",
@@ -42,14 +44,15 @@ export const about: {
       body: "Responsive and fast by default: server-rendered pages, state that lives in the URL, a screen that never runs ahead of the server, and reduced-motion care.",
       proof: "ReplyAI: server pages, filters in the URL, an inbox that keeps the server as the truth",
       href: "/work/replyai#the-interface",
-      printProof: "ReplyAI’s interface, /work/replyai",
+      printProof: "ReplyAI’s interface",
     },
     {
       title: "Full-stack product work",
       body: "Auth, Postgres, webhooks and automated tests when the product needs them, not just the screens.",
       proof: "The note: a data-loss bug 22 passing tests missed",
       href: "/writing/a-green-build-is-not-a-working-product",
-      printProof: "the note, /writing",
+      printProof: "the note",
+      printPath: "/writing",
     },
   ],
 

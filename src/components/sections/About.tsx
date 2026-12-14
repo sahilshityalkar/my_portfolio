@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { profile } from "@/content/profile";
+import { shortUrl } from "@/lib/url";
 import { about } from "@/content/about";
 import { T } from "@/components/Draftable";
 import { SectionHead } from "@/components/SectionHead";
@@ -7,6 +9,8 @@ import { sheet } from "@/content/sections";
 /**
  * The shared compact head, then the lede, then what I bring as one row of three.
  */
+const site = shortUrl(profile.siteUrl);
+
 export function About() {
   const [lede, ...rest] = about.paragraphs;
   return (
@@ -37,7 +41,14 @@ export function About() {
               {/* a proof that runs to two lines hangs under itself, not under the label */}
               <p className="t-meta mt-3 flex items-baseline gap-x-[1em] text-ink-3 lg:mt-0 lg:pt-4">
                 <span className="shrink-0 text-mark">Proof</span>
-                {c.printProof ? <span className="hidden min-w-0 [overflow-wrap:anywhere] print:inline">{c.printProof}</span> : null}
+                {c.printProof ? (
+                  // the address breaks only after the domain, never at a hyphen
+                  <span className="hidden min-w-0 hyphens-none print:inline">
+                    {c.printProof}, {site}
+                    <wbr />
+                    {c.printPath ?? c.href?.split("#")[0]}
+                  </span>
+                ) : null}
                 {c.href?.startsWith("#") ? (
                   <a href={c.href} className={`link-draw text-ink ${c.printProof ? "print:hidden" : ""}`}>
                     {c.proof}

@@ -1,3 +1,4 @@
+import { shortUrl } from "@/lib/url";
 import { siteDescription } from "@/content/descriptions";
 import { pageMeta } from "@/lib/social";
 import type { Metadata, Viewport } from "next";
@@ -88,7 +89,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {/* paper only, under the home page's résumé: where it came from and what
             else is there (the notes and the lab are left off paper) */}
         <SiteFooter
-          printNote={`Printed from sahilshityalkar.com, which also has ${builds.length} interactive experiments and ${posts.length} technical notes: ${posts.map((p) => p.title).join(" · ")}.`}
+          printNote={`Printed from ${shortUrl(profile.siteUrl)}, which also has ${posts.length} technical notes at ${shortUrl(profile.siteUrl)}/writing and ${builds.length} interactive experiments at ${shortUrl(profile.siteUrl)}/lab.`}
         />
         <Loupe />
         <RevealObserver />
