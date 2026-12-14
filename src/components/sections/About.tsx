@@ -67,7 +67,11 @@ export function About() {
       </div>
 
       <div className="mt-12 border-t border-(--rule-strong) pt-5 sm:mt-16" data-reveal>
-        <h3 className="t-meta text-ink-3">Toolkit</h3>
+        {/* "Skills" on paper: the word a résumé parser looks for */}
+        <h3 className="t-meta text-ink-3">
+          <span className="print:hidden">Toolkit</span>
+          <span className="hidden print:inline">Skills</span>
+        </h3>
         <dl className="mt-6 grid gap-x-[clamp(0.75rem,1.6vw,1.5rem)] gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
           {about.toolkit.map((g) => (
             <div key={g.group}>

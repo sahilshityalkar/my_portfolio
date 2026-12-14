@@ -21,6 +21,30 @@ two-page A4 summary. The concept and every trade-off are in
 [docs/DECISIONS.md](docs/DECISIONS.md), and a recording of the signature flow
 is in [docs/demo.webm](docs/demo.webm).
 
+## How this was built
+
+The code in this repository was written by AI coding agents (Claude Code),
+working from Sahil's brief and direction, and every commit is authored as
+such. Each change was checked before it was committed: typecheck, lint, unit
+tests and a production build, then a browser check of every route (see Build
+and check). What the site says about Sahil's work is kept apart from that:
+facts with a source are listed in [PLACEHOLDERS.md](PLACEHOLDERS.md), and
+copy still waiting on him is marked `demo("…")`.
+
+## Where to look
+
+The lab is most of the code (100 self-contained experiments under
+`src/app/lab/`). The site itself is a small core:
+
+| Path | What it is |
+| --- | --- |
+| `src/components/Loupe.tsx`, `src/components/glass/` | The glass: measuring the live DOM and drawing it on a canvas |
+| `src/components/TitleBlock.tsx`, `src/lib/vitals.ts` | The footer's own web vitals, and the CLS that CI uses too |
+| `src/components/hero/` | The hero's draggable measure, set on a canvas with the page's own line breaking |
+| `src/app/work/[slug]/page.tsx`, `src/components/sections/` | Case studies and the home page sections |
+| `src/app/globals.css` | Type, grid, themes and the print résumé |
+| `tests/`, `docs/tools/verify-site.cjs` | Unit tests, and the browser check CI runs |
+
 ## Run
 
 Requires Node 22.18 or later (see `.nvmrc`): the unit tests run TypeScript directly with
@@ -37,8 +61,10 @@ Every push to `main` runs the same checks in GitHub Actions
 (`.github/workflows/ci.yml`): typecheck, lint, unit tests and a production
 build, and in a second job the production build is served and checked in
 Chromium with `docs/tools/verify-site.cjs` (overflow at seven widths in Day
-and Night, route status, CLS, console errors, the glass and As built, and the
-page without JavaScript). Playwright is installed for that job only.
+and Night; status, dashes and a weight budget on every route in the sitemap;
+CLS and LCP on the home page; console errors; the glass and As built; the page
+without JavaScript), then `docs/tools/labcheck.cjs` on the lab's start row
+and any experiment the push changed. Playwright is installed for that job only.
 
 ```bash
 npm run build      # static production build

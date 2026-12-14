@@ -89,7 +89,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {/* paper only, under the home page's résumé: where it came from and what
             else is there (the notes and the lab are left off paper) */}
         <SiteFooter
-          printNote={`Printed from ${shortUrl(profile.siteUrl)}, which also has ${posts.length} technical notes at ${shortUrl(profile.siteUrl)}/writing and ${builds.length} interactive experiments at ${shortUrl(profile.siteUrl)}/lab.`}
+          printNote={`Printed from ${shortUrl(profile.siteUrl)}, which also has ${posts.length} technical notes at ${shortUrl(profile.siteUrl)}/writing and ${builds.length} interactive experiments, built with AI coding agents, at ${shortUrl(profile.siteUrl)}/lab.`}
         />
         <Loupe />
         <RevealObserver />
