@@ -42,12 +42,14 @@ export function About() {
               <p className="t-meta mt-3 flex items-baseline gap-x-[1em] text-ink-3 lg:mt-0 lg:pt-4">
                 <span className="shrink-0 text-mark">Proof</span>
                 {c.printProof ? (
-                  // the address breaks only after the domain, never at a hyphen
-                  <span className="hidden min-w-0 hyphens-none print:inline">
+                  // the address breaks only after the domain, never at a hyphen;
+                  // a link, so the PDF résumé can open it (data-proof: the print
+                  // styles do not write its address out a second time)
+                  <a href={c.href} data-proof className="hidden min-w-0 hyphens-none print:inline">
                     {c.printProof}, {site}
                     <wbr />
                     {c.printPath ?? c.href?.split("#")[0]}
-                  </span>
+                  </a>
                 ) : null}
                 {c.href?.startsWith("#") ? (
                   <a href={c.href} className={`link-draw text-ink ${c.printProof ? "print:hidden" : ""}`}>

@@ -28,7 +28,8 @@ export function RevealObserver() {
           }
         }
       },
-      { rootMargin: "0px", threshold: 0 },
+      // a little ahead of the viewport, so a fast skim finds sections already in
+      { rootMargin: "0px 0px 15% 0px", threshold: 0 },
     );
 
     const pending = () => document.querySelectorAll("[data-reveal]:not([data-in])");

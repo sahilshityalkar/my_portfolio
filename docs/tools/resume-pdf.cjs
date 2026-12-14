@@ -30,7 +30,7 @@ async function print(file) {
     document.querySelectorAll("a[href]").forEach((a, k) => {
       const url = new URL(a.getAttribute("href"), location.href);
       if (url.origin !== location.origin) return;
-      if (getComputedStyle(a, "::after").content.includes("attr(href)") || /^\/(work|writing)\//.test(url.pathname)) {
+      if (!a.hasAttribute("data-proof") && (getComputedStyle(a, "::after").content.includes("attr(href)") || /^\/(work|writing)\//.test(url.pathname))) {
         a.dataset.printed = String(k);
         rules.push(`main a[data-printed="${k}"]::after { content: " ${site.host}${url.pathname}" !important; }`);
       }
