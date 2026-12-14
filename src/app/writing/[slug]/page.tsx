@@ -112,8 +112,9 @@ export default async function PostPage({ params }: PageProps<"/writing/[slug]">)
             </p>
           ) : null}
 
-          {/* who wrote it, and how to reach them: a reader who got here from a
-              search should not have to find the home page first */}
+          {/* who wrote it: a reader who got here from a search should not have
+              to find the home page first. Email and profiles sit in the footer
+              just below, so they are not repeated here */}
           <aside data-spec="Author" className="mt-12 border-t border-(--rule-strong) pt-5">
             <p className="t-meta text-ink-3">Written by</p>
             <p className="mt-2 font-serif text-[1.35rem] leading-snug">
@@ -123,19 +124,9 @@ export default async function PostPage({ params }: PageProps<"/writing/[slug]">)
               <Link href="/" className="link-draw inline-flex min-h-6 items-center text-ink">
                 Portfolio →
               </Link>
-              {links.email ? (
-                <a href={`mailto:${links.email}`} className="link-draw inline-flex min-h-6 items-center text-ink normal-case tracking-normal">
-                  {links.email}
-                </a>
-              ) : null}
-              {links.linkedin ? (
-                <a href={links.linkedin} target="_blank" rel="noreferrer" className="link-draw inline-flex min-h-6 items-center text-ink">
-                  LinkedIn ↗
-                </a>
-              ) : null}
-              {links.github ? (
-                <a href={links.github} target="_blank" rel="noreferrer" className="link-draw inline-flex min-h-6 items-center text-ink">
-                  GitHub ↗
+              {links.resume ? (
+                <a href={links.resume} target="_blank" rel="noreferrer" className="link-draw inline-flex min-h-6 items-center text-ink">
+                  Résumé (PDF)
                 </a>
               ) : null}
             </p>

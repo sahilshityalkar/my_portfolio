@@ -8,7 +8,7 @@ import { builds } from "@/lab/registry";
 // Next marks a 404 noindex itself; this page only needs its own words and no
 // canonical (it would otherwise inherit the home page's)
 export const metadata: Metadata = {
-  title: "Not in the collection",
+  title: "Page not found",
   description: "This page is not part of the portfolio of Sahil Shityalkar.",
   alternates: { canonical: null },
   openGraph: null,
@@ -17,20 +17,21 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div className="wrap flex min-h-[85svh] flex-col justify-end pb-4 pt-[calc(var(--header-h)+2rem)]">
+    <div data-not-found className="wrap min-h-[85svh] pb-4 pt-[calc(var(--header-h)+clamp(2rem,10vh,7rem))]">
       <p className="t-meta text-mark">404</p>
       <h1 className="t-display mt-6 hyphens-manual" data-spec-type="Newsreader">
-        Not in the <span className="italic">collection.</span>
+        Page not <span className="italic">found.</span>
       </h1>
-      <p className="t-lede mt-8 max-w-[34ch] text-ink-2">This page isn’t on display. It may have moved, or never existed.</p>
+      <p className="t-lede mt-8 max-w-[34ch] text-balance text-ink-2">The address may be mistyped, or the page has moved.</p>
       <p className="t-meta mt-10">
         <Link href="/" className="link-draw">
-          ← Back to the index
+          ← Back to the home page
         </Link>
       </p>
-      {/* a way on, for whoever followed an old link here */}
+      {/* a way on, for whoever followed an old link here. The page reads from the
+          top, so the list settling as fonts load moves nothing above it */}
       <nav aria-label="Elsewhere on the site" className="mt-12 border-t border-rule pt-4">
-        <p className="t-meta text-ink-3">Or one of these</p>
+        <p className="t-meta text-ink-3">Where things are</p>
         <ul className="mt-2 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
           {work.map((c) => (
             <li key={c.slug} className="border-b border-rule">

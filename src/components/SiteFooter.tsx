@@ -18,8 +18,14 @@ const noop = () => () => {};
 export function SiteFooter({ printNote }: { printNote: string }) {
   const path = usePathname();
   // the sheet's route comes from the address bar once hydrated: a 404 is
-  // rendered ahead of time, so its server route is not the one visited
-  const sheet = useSyncExternalStore(noop, () => location.pathname, () => null);
+  // rendered ahead of time, so its server route is not the one visited. The
+  // server draws the route it knows, so a real page does not reflow when the
+  // address arrives; the 404 draws a stand-in segment for the same reason
+  // (the client hydrates a 404 under the visited address, so it finds the
+  // page's own marker instead of trusting the route)
+  const sheet = useSyncExternalStore(noop, () => location.pathname, () =>
+    path.startsWith("/_not-found") || (typeof document !== "undefined" && document.querySelector("[data-not-found]")) ? "/page" : path,
+  );
   if (path === "/")
     return (
       <footer data-spec="Footer" className="home-foot wrap relative z-10 pb-8 sm:pb-12">

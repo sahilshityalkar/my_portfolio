@@ -508,11 +508,12 @@ Interview probes: what did you decide and what did agents write (show a rejected
 - [x] D8-2 Header Résumé button clipped at 768 to 818 px (sm:flex while the full nav shows from md).
 - [x] D8-3 Phone menu still says Print résumé; inner-page footer leaves out Résumé.
 - [x] D8-4 /lab scrolls 24 px sideways at 320 ("document.startViewTransition" in a card summary).
-- [ ] D8-5 404 copy is museum language; its footer shifts (CLS 0.001) when the sheet path fills in.
+- [x] D8-5 404 copy is museum language; its footer shifts (CLS 0.001) when the sheet path fills in.
+  Done: plain copy, sheet path drawn by the server (no hydration mismatch). What is left (0.002 at 1440) is fonts swapping in: Next does not preload fonts on an unknown route.
 - [ ] D8-6 Experience body starts on column 6, two columns off its heading; note and lab-note edges drift.
 - [ ] D8-7 Next links, breadcrumbs and numbering differ by template; lab sequence reads 060 · 027.
 - [x] D8-8 Home Writing tags start a line with a middle dot. Use DotList.
 - [ ] D8-9 Home Lab rows on phones: 88 px thumbnails and 7-line summaries.
 - [ ] D8-10 As built shows "AS BUILT" twice (button and stamp; stamp clipped at 390).
-- [ ] D8-11 Note endings: email twice within 500 px. "Written by" to name and role.
+- [x] D8-11 Note endings: email twice within 500 px. "Written by" to name and role.
 - [x] D8-12 Doubled rule in the phone menu above Get in touch.
