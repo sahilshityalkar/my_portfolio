@@ -18,12 +18,12 @@ export function About() {
       <SectionHead n={sheet("about")} id="about-title" title="About" />
       <div className="grid-12 mt-6 gap-y-6 sm:mt-10">
         {lede ? (
-          <div className="col-span-12 md:col-span-8" data-reveal>
+          <div className="col-span-12 md:col-span-8 lg:col-span-6 lg:col-start-4" data-reveal>
             <T as="p" v={lede} className="t-lede text-pretty" />
           </div>
         ) : null}
         {rest.map((p, i) => (
-          <div key={i} className="col-span-12 md:col-span-4 md:self-end" data-reveal style={{ ["--i" as string]: i + 1 }}>
+          <div key={i} className="col-span-12 md:col-span-4 md:self-end lg:col-span-3 lg:col-start-10" data-reveal style={{ ["--i" as string]: i + 1 }}>
             <T as="p" v={p} className="max-w-[46ch] text-ink-2" />
           </div>
         ))}

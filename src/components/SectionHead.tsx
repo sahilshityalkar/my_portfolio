@@ -26,18 +26,20 @@ export function SectionHead({
   return (
     <div data-section-head className={`grid-12 gap-y-3 border-t border-(--rule-strong) pt-4 ${size === "primary" ? "items-end gap-y-4" : "items-baseline"}`}>
       {/* the sheet number sits in the corner under the rule, like a drawing's;
-          on a phone it stands above the title, so both share the left edge */}
-      <p className="t-meta col-span-12 self-start text-mark sm:col-span-2 md:col-span-3 print:hidden">{n}</p>
+          below lg it stands above the title, so both share the left edge with
+          the section's text; from lg the title takes column 4, over the
+          content column, and the number keeps the intro column */}
+      <p className="t-meta col-span-12 self-start text-mark lg:col-span-3 print:hidden">{n}</p>
       <h2
         id={id}
-        className="t-title col-span-12 text-[clamp(1.8rem,3vw,2.6rem)] sm:col-span-10 md:col-span-6"
+        className="t-title col-span-12 text-[clamp(1.8rem,3vw,2.6rem)] lg:col-span-6"
         data-spec-type="Newsreader"
         {...(size === "primary" ? {} : { "data-reveal": "" })}
       >
         {title}
       </h2>
       {aside ? (
-        <div className="t-meta col-span-12 text-balance text-ink-3 md:col-span-3 md:text-right" data-reveal style={{ ["--i" as string]: 1 }}>
+        <div className="t-meta col-span-12 text-balance text-ink-3 lg:col-span-3 lg:text-right" data-reveal style={{ ["--i" as string]: 1 }}>
           {aside}
         </div>
       ) : null}
