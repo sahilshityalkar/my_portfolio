@@ -63,26 +63,7 @@ export function Hero() {
             className="absolute bottom-[0.4rem] left-0 hidden w-[min(19rem,34%)] lg:block fade-in"
             style={{ ["--i" as string]: 4 }}
           >
-            {/* on a short screen the name is smaller and the label gives way
-                (it still names the list for a screen reader) */}
-            <p id="hero-work" className="t-meta mb-2.5 hidden text-ink-3 [@media(min-height:860px)_and_(min-width:1400px)]:block">
-              Selected work
-            </p>
-            <ol aria-labelledby="hero-work" className="border-t border-rule">
-              {work.map((c) => (
-                <li key={c.slug} className="border-b border-rule">
-                  <Link href={`/work/${c.slug}`} className="group grid grid-cols-[2.25rem_1fr_auto] items-baseline gap-x-3 py-0.5 [@media(min-height:860px)]:py-1.5">
-                    <span className="t-meta text-mark">{c.index}</span>
-                    <span className="link-draw justify-self-start text-[1.0625rem] leading-snug text-ink">
-                      <T v={c.title} />
-                    </span>
-                    <span className="t-meta text-ink-3">
-                      <T v={c.year} />
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ol>
+            <WorkIndex id="hero-work" labelClassName="hidden [@media(min-height:860px)_and_(min-width:1400px)]:block" rowClassName="py-0.5 [@media(min-height:860px)]:py-1.5" />
           </div>
         </div>
 
@@ -178,17 +159,46 @@ export function Hero() {
           </ul>
         </div>
 
-        {/* one row, centred: the hint is a tall circle, so its words sit at its middle, and the callout and the link sit there too */}
-        <div data-measure-yield className="col-span-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 fade-in lg:hidden" style={{ ["--i" as string]: 5 }}>
-          <div className="lg:hidden">
-            <InspectHint />
-          </div>
-          <SheetCallout className="hidden sm:mr-auto sm:inline lg:hidden" />
-          <a href="#work" className="tap t-meta shrink-0 text-ink-3 hover:text-ink lg:ml-auto">
-            Selected work ↓
-          </a>
+        {/* below lg the work comes straight after the contact links, so a
+            phone's first screen names it too; each line opens its case */}
+        <div data-measure-yield className="col-span-12 fade-in sm:col-span-8 lg:hidden" style={{ ["--i" as string]: 5 }}>
+          <WorkIndex id="hero-work-narrow" rowClassName="py-2.5" />
+        </div>
+
+        {/* one row, centred: the hint is a tall circle, so its words sit at its middle, and the callout sits there too */}
+        <div data-measure-yield className="col-span-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 fade-in lg:hidden" style={{ ["--i" as string]: 6 }}>
+          <InspectHint />
+          <SheetCallout className="hidden sm:inline" />
         </div>
       </div>
     </section>
+  );
+}
+
+/** The cases, one line and one link each: numeral, title, year. On a short
+ * desktop screen the label gives way (it still names the list for a screen
+ * reader) and the rows close up. */
+function WorkIndex({ id, labelClassName = "", rowClassName }: { id: string; labelClassName?: string; rowClassName: string }) {
+  return (
+    <>
+      <p id={id} className={`t-meta mb-2.5 text-ink-3 ${labelClassName}`}>
+        Selected work
+      </p>
+      <ol aria-labelledby={id} className="border-t border-rule">
+        {work.map((c) => (
+          <li key={c.slug} className="border-b border-rule">
+            <Link href={`/work/${c.slug}`} className={`group grid grid-cols-[2.25rem_1fr_auto] items-baseline gap-x-3 ${rowClassName}`}>
+              <span className="t-meta text-mark">{c.index}</span>
+              <span className="link-draw justify-self-start text-[1.0625rem] leading-snug text-ink">
+                <T v={c.title} />
+              </span>
+              <span className="t-meta text-ink-3">
+                <T v={c.year} />
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ol>
+    </>
   );
 }

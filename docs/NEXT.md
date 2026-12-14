@@ -584,3 +584,18 @@ Interview probes: what did you decide and what did agents write (show a rejected
 - [x] D10-12 Header padding differs on home (ruler) vs inner pages; nav shifts on navigation.
 - [x] D10-13 "How these were made" on /lab sits on a private 4rem grid.
 - Note: /lab weighs 586 KB against the 600 KB budget after the thumbnail re-shoot (lazy images counted). Raise the budget or lower webp quality before adding thumbnails.
+
+## Hiring panel round 10 (14 December: director 5.5, principal 6, design 7.5)
+
+- [ ] H10-1 OWNER: every line about Clyra is demo(); "Lead" has nothing behind it. PLACEHOLDERS.md 1 to 3.
+- [ ] H10-2 OWNER decides: notes signed "Written by" describe work the history credits to agents. Rewrite, disclose, or unlist.
+- [ ] H10-3 OWNER decides (was P7-3): Clyra case pages are full templates around demo text; retire to Experience until facts arrive.
+- [x] H10-4 Phone first screen names no work; render the case index below lg too.
+- [ ] H10-5 Résumé is the home page printed: Clyra cards duplicate Experience, ReplyAI columns interleave in text order, page 2 ends blank.
+- [ ] H10-6 OWNER: no real product screens (needs a login or permission).
+- [ ] H10-7 OWNER: a note in his own words on how he directs agents.
+- [ ] H10-8 OWNER: ReplyAI's speed is the tagline, not a measurement; usage unstated.
+- [ ] H10-9 OWNER: availability copy is demo; remote, relocation, notice missing.
+- [ ] H10-10 Uppercase mono labels are about 30% of home's words; trim to eyebrows and section labels.
+- [ ] H10-11 Loupe.tsx is one 430-line effect; extract a tested controller.
+- [ ] H10-12 Every route ships the glass; load it on first use.
