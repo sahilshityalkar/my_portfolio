@@ -19,7 +19,13 @@ export function CaseScreenshot({ c }: { c: CaseStudy }) {
       <figcaption className="t-meta flex justify-between gap-4 border-b border-(--rule-strong) px-4 py-2.5 text-ink-2">
         {/* on a phone the address alone, so it is not cut short */}
         <span className={c.image.url ? "hidden sm:inline" : ""}>The shipped product</span>
-        {c.image.url ? <span className="min-w-0 [overflow-wrap:anywhere]">{c.image.url}</span> : null}
+        {/* the address opens the product itself: on a phone the picture is an
+            overview, and the live page is where its words can be read */}
+        {c.image.url ? (
+          <a href={`https://${c.image.url}`} target="_blank" rel="noreferrer" className="link-draw min-w-0 text-ink [overflow-wrap:anywhere]">
+            {c.image.url} <span aria-hidden="true">↗</span>
+          </a>
+        ) : null}
       </figcaption>
       {/* on a phone, the middle of the screen at a size that can be read: the
           product centres its content, so the cropped sides are margin */}

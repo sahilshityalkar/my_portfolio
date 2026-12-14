@@ -528,8 +528,10 @@ Interview probes: what did you decide and what did agents write (show a rejected
 - [~] H8-5 Proof undersells: the note measured 2.6 to 2.9 s live. Check the note before changing "under 5 s".
   Parked: the 2.6 to 2.9 s figure is one localhost session in the note. The headline keeps the product promise until the owner confirms a measured number.
 - [x] H8-6 First-visit glass demo covers the statement at 1440; first FPS sample reads 0.
-- [ ] H8-7 ReplyAI on a phone: the screenshot text is about 5 px; the Decisions plate scrolls sideways and hides approval and Send.
-- [ ] H8-8 Product screenshot carries em dashes (ReplyAI's own copy). Crop to a dash-free pair, or owner recaptures.
+- [x] H8-7 ReplyAI on a phone: the screenshot text is about 5 px; the Decisions plate scrolls sideways and hides approval and Send.
+  Done: below 700px the decisions are drawn top to bottom (every step and Send on screen). The screenshot stays an overview on a phone; its address now opens the live page, where the words can be read.
+- [~] H8-8 Product screenshot carries em dashes (ReplyAI's own copy). Crop to a dash-free pair, or owner recaptures.
+  Owner: both reply labels in the live page carry the dash, so no crop avoids it. Remove the dashes in ReplyAI, then recapture.
 - [x] H8-9 axe label-content-name-mismatch: title block "Open the glass" vs aria-label "Inspect the page"; card links named by title only.
   Done: the title block button is named by its visible words. Cards keep the title as their name and the summary as description: the name is the words a speech user would say, and the whole card read as a name is worse for a screen reader.
 - [ ] H8-10 768 header has no Résumé or menu; hero readouts compete with role and statement at 1440.

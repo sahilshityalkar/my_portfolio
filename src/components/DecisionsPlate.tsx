@@ -39,12 +39,15 @@ function Arrow({
   lx,
   ly,
   dashed,
+  head = "decisions-head",
 }: {
   d: string;
   label?: string;
   lx?: number;
   ly?: number;
   dashed?: boolean;
+  /** each drawing carries its own arrowhead: a hidden one's would not draw */
+  head?: string;
 }) {
   return (
     <g>
@@ -53,7 +56,7 @@ function Arrow({
         fill="none"
         stroke={INK}
         strokeWidth="1.25"
-        markerEnd="url(#decisions-head)"
+        markerEnd={`url(#${head})`}
         strokeDasharray={dashed ? "4 4" : undefined}
       />
       {label ? (
@@ -92,15 +95,12 @@ export function DecisionsPlate({ caption }: { caption: string }) {
       <figure className="relative border border-rule bg-paper-2">
         <figcaption className="t-meta flex flex-wrap justify-between gap-x-4 border-b border-rule px-3 py-2 text-ink-2 sm:absolute sm:left-3 sm:top-3 sm:border-0 sm:p-0">
           <span>{caption}</span>
-          {/* below 700px the drawing is wider than the screen: say so, since
-              steps 3 and the send arrow start off to the right */}
-          <span aria-hidden="true" className="text-ink-3 min-[700px]:hidden">
-            Scroll →
-          </span>
         </figcaption>
-        {/* on a phone the drawing keeps a readable size and scrolls sideways */}
+        {/* below 700px the same flow is drawn top to bottom, so every step
+            and the send arrow fit the screen at a readable size */}
+        <Vertical />
         <div
-          className="decisions-scroll overflow-x-auto"
+          className="decisions-scroll hidden overflow-x-auto min-[700px]:block"
           tabIndex={0}
           role="region"
           aria-label="The decisions drawing"
@@ -294,5 +294,111 @@ export function DecisionsPlate({ caption }: { caption: string }) {
       {/* the scroller is a tab stop only while it scrolls */}
       <CodeFocus selector=".decisions-scroll" />
     </>
+  );
+}
+
+const V = "decisions-head-v";
+
+/** The flow top to bottom, for a phone: the same parts, numbers and words. */
+function Vertical() {
+  return (
+    <svg
+      viewBox="0 0 360 600"
+      className="block h-auto w-full min-[700px]:hidden"
+      role="img"
+      aria-label="ReplyAI's flow: email and WhatsApp complaints arrive through authenticated webhooks (4), a safety check sends risky ones to a person (2), the rest get three drafts in the brand's voice, drawing on the business's own data (1), and an approval inbox lets a person send them (3)."
+    >
+      <defs>
+        <marker id={V} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+          <path d="M0 0 L8 4 L0 8 z" fill={INK} />
+        </marker>
+      </defs>
+      <g stroke={RULE} strokeWidth="1" opacity="0.3">
+        {Array.from({ length: 10 }, (_, i) => (
+          <line key={`v${i}`} x1={i * 40} y1="0" x2={i * 40} y2="600" />
+        ))}
+        {Array.from({ length: 16 }, (_, i) => (
+          <line key={`h${i}`} x1="0" y1={i * 40} x2="360" y2={i * 40} />
+        ))}
+      </g>
+
+      {/* 4: where support happens */}
+      <g data-callout-target={4} className="decision-part">
+        <rect x="40" y="40" width="150" height="76" fill="var(--paper)" stroke={INK} />
+        <text x="58" y="34" fill={INK} style={MONO}>
+          CHANNELS
+        </text>
+        <text x="54" y="72" fill={INK} style={MONO}>
+          EMAIL
+        </text>
+        <text x="54" y="100" fill={INK} style={MONO}>
+          WHATSAPP
+        </text>
+        <text x="126" y="144" fill={INK} opacity="0.65" style={{ ...MONO, fontSize: 10 }}>
+          AUTHENTICATED WEBHOOKS
+        </text>
+      </g>
+      <Arrow head={V} d="M115 116 V158" />
+
+      {/* 2: say nothing it shouldn't */}
+      <g data-callout-target={2} className="decision-part">
+        <path d="M115 164 L163 212 L115 260 L67 212 Z" fill="var(--paper)" stroke={INK} />
+        <text x="115" y="216" textAnchor="middle" fill={INK} style={MONO}>
+          SAFETY
+        </text>
+        <rect x="236" y="192" width="104" height="40" fill="none" stroke={MARK} strokeWidth="1.5" />
+        <text x="288" y="216" textAnchor="middle" fill={MARK} style={MONO}>
+          A PERSON
+        </text>
+      </g>
+      <Arrow head={V} d="M163 212 H230" label="RISKY" lx={198} ly={202} />
+      <Arrow head={V} d="M115 260 V306" label="SAFE" lx={142} ly={288} />
+
+      {/* 1: sound like the business */}
+      <g data-callout-target={1} className="decision-part">
+        <rect x="40" y="312" width="168" height="112" fill="var(--paper)" stroke={INK} />
+        <text x="58" y="336" fill={INK} style={MONO}>
+          BRAND VOICE
+        </text>
+        <text x="196" y="336" textAnchor="end" fill={INK} opacity="0.65" style={{ ...MONO, fontSize: 10 }}>
+          × 3
+        </text>
+        {[0, 1, 2].map((k) => (
+          <g key={k}>
+            <rect x="52" y={348 + k * 24} width="144" height="18" fill="none" stroke={RULE} />
+            {bars(58, 355 + k * 24, [k === 1 ? 96 : 120], 0)}
+          </g>
+        ))}
+        <rect x="236" y="344" width="104" height="48" fill="none" stroke={INK} strokeDasharray="4 4" />
+        <text x="288" y="364" textAnchor="middle" fill={INK} style={{ ...MONO, fontSize: 10 }}>
+          BUSINESS
+        </text>
+        <text x="288" y="380" textAnchor="middle" fill={INK} style={{ ...MONO, fontSize: 10 }}>
+          DATA
+        </text>
+      </g>
+      <Arrow head={V} d="M236 368 H214" dashed />
+      <Arrow head={V} d="M124 424 V470" />
+
+      {/* 3: a person approves first */}
+      <g data-callout-target={3} className="decision-part">
+        <rect x="40" y="476" width="168" height="96" fill="var(--paper)" stroke={INK} />
+        <text x="58" y="500" fill={INK} style={MONO}>
+          APPROVAL
+        </text>
+        {[0, 1, 2].map((k) => (
+          <g key={k}>
+            <rect x="52" y={512 + k * 18} width="12" height="12" fill={k === 0 ? MARK : "none"} stroke={k === 0 ? MARK : INK} />
+            {bars(72, 516 + k * 18, [k === 2 ? 70 : 110], 0)}
+          </g>
+        ))}
+      </g>
+      <Arrow head={V} d="M208 524 H264" label="SEND" lx={236} ly={514} />
+
+      <Callout n={4} x={40} y={40} />
+      <Callout n={2} x={67} y={212} />
+      <Callout n={1} x={40} y={312} />
+      <Callout n={3} x={40} y={476} />
+    </svg>
   );
 }
