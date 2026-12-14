@@ -465,3 +465,18 @@ Needs the owner: whether to say the lab was built by AI agents and
 reviewed; a public repo so `links.source` shows each experiment's source;
 first-person notes on the Start here six, in your own words.
 
+
+## Design round 7 (14 December, 8/10)
+
+- [x] D7-1 The As built reveal and the ReplyAI image show the marketing hero ("Try it free — no card needed" puts an em dash on screen). Recapture "See what it generates"; dim in Night.
+- [x] D7-2 Printed résumé: Clyra Experience starts on page 2. Print Experience straight after the header.
+- [ ] D7-3 About a quarter of the lab thumbnails crop to fragments (regex, cron, contrast, layered shadows, pan and zoom, virtual list, swipe actions, toasts...). Override crops and regenerate.
+- [x] D7-4 Lab cards clamp descriptions mid-word ("a scre…"). Clamp at a sentence or clause.
+- [ ] D7-5 Clyra case pages are text only next to ReplyAI. A small drawn plate per decision until the owner's facts arrive.
+- [x] D7-6 Decisions get about 290 px at 1440 with 500 px empty beside them. Widen .decision-row at lg.
+- [x] D7-7 Home Writing tags wrap as "PERFORMANCE ·" / "CANVAS". No break inside a tag; the dot travels with the next tag.
+- [x] D7-8 Five notes dated 3 to 5 November read as a batch. Month and year on the index and cards.
+- [x] D7-9 Loupe note: title says p95 50 to 16.8 ms, summary says average 21.8 to 17.6 ms. Lead with the p95.
+- [x] D7-10 Touch targets under 24 px on phones: header name link, "Selected work ↓", the X link.
+- [x] D7-11 Theme toggle loses its label only at 1024; the case summary nearly touches the meta table at 768.
+- [x] D7-12 Footer Inspect cell reads "PRESS L  L SHORTCUT ON". One label.

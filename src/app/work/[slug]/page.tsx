@@ -111,7 +111,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
           data-spec="Facts"
           // a phone sets the facts side by side; from md they are a ruled column
           // of label and value, so a long role or stack never wraps to nine lines
-          className={`t-meta col-span-12 grid grid-cols-1 gap-4 border-t border-rule pt-4 min-[400px]:grid-cols-3 md:col-span-5 md:col-start-8 md:grid-cols-1 md:gap-0 md:pt-0 lg:col-span-4 lg:col-start-9 fade-in ${
+          className={`t-meta col-span-12 grid grid-cols-1 gap-4 border-t border-rule pt-4 min-[400px]:grid-cols-3 md:col-span-5 md:col-start-8 md:grid-cols-1 md:gap-0 md:ml-6 md:pt-0 lg:col-span-4 lg:ml-0 lg:col-start-9 fade-in ${
             shortTitle ? "lg:row-start-2 lg:mb-6 lg:self-end" : ""
           }`}
         >
@@ -161,7 +161,9 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
               </h2>
               <T as="p" v={s.body} className="col-span-12 max-w-[31rem] text-pretty text-[1.15rem] text-ink-2 md:col-span-8 md:col-start-4" />
               {s.points?.length ? (
-                <dl className="col-span-12 max-w-[31rem] border-t border-rule text-[1.15rem] md:col-span-8 md:col-start-4">
+                // the lead takes its own 11rem column, so the list is that much wider
+                // than the body: its text keeps the body's measure, not 19rem
+                <dl className="col-span-12 max-w-[31rem] border-t border-rule text-[1.15rem] md:col-span-8 md:col-start-4 sm:max-w-[43rem]">
                   {s.points.map((pt, k) => (
                     <div
                       key={pt.lead}

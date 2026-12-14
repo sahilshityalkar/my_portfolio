@@ -12,7 +12,7 @@ import type { Post } from "../writing";
 export const loupe: Post = {
   slug: "profiling-a-canvas-loupe",
   title: "A canvas loupe at 4x CPU: 50 ms to 16.8 ms at p95",
-  dek: "Culling draw calls barely helped. A CPU profile showed the browser rasterising the whole viewport on every pointer move; caching the scene and shrinking the canvas to the lens brought the average from 21.8 to 17.6 ms. Measured in headless Chromium.",
+  dek: "Culling draw calls barely helped. A CPU profile showed the browser rasterising the whole viewport on every pointer move; caching the scene and shrinking the canvas to the lens took the p95 frame from 50 to 16.8 ms. Measured in headless Chromium.",
   date: "2026-11-03",
   tags: ["performance", "canvas", "profiling"],
   links: [

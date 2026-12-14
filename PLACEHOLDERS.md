@@ -110,20 +110,20 @@ would rather not stand behind (remove it from `src/content/writing.ts`).
       appear automatically.
 - [ ] Check what you're allowed to say publicly about Clyra's internals
 - [ ] Imagery: ReplyAI's case page shows a screenshot of the live site
-      (`public/work/replyai-home.png`), and the same screenshot is what the AS BUILT
+      (`public/work/replyai-generates.png`), and the same screenshot is what the AS BUILT
       lens reveals on Plate I. For the Clyra cases, add screenshots to
       `public/work/` and set `image: { src, alt, url }` on each case; they
       show on the case page after "Decisions", and the index then gives that
       plate the lens too. Only do this for a real, shipped screen.
-- [ ] **A better ReplyAI screenshot.** The current one is the product's
-      marketing page. An engineering manager wants the product itself: the
-      inbox, the three replies, the approval step. Replace
-      `public/work/replyai-home.png` with a real in-app screen (same 4:3-ish crop,
-      top-aligned). Note: the current screenshot's own button text, "Try it
-      free — no card needed", contains an em dash (it is in the image, so the
-      page's HTML stays dash-free, but it is visible inside the lens).
-
-### `src/content/about.ts`
+- [ ] **A better ReplyAI screenshot.** The current one is the product's own
+      output on its public page ("See what it generates": two complaints and
+      their generated replies), since the inbox itself needs a login. An
+      in-app screen (the inbox, the approval step) would be stronger; replace
+      `public/work/replyai-generates.png` at the same 2848 by 1728 crop. Note:
+      the generated replies and their labels contain em dashes ("ReplyAI —
+      empathetic tone"). They are in the image, so the page's HTML stays
+      dash-free; fixing them in ReplyAI's landing copy and recapturing would
+      clear them from the lens too.
 - [ ] Capability "Frontend architecture" is demo (its proof, "Frontend lead
       at Clyra, see Experience", links to the Experience section).
       "Interface quality" points at the measured title block in the footer,

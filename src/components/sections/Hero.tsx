@@ -128,7 +128,7 @@ export function Hero() {
                   <a
                     href={c.href}
                     data-print={c.href.startsWith("http") ? shortUrl(c.href) : undefined}
-                    className="link-draw text-ink"
+                    className="tap link-draw text-ink"
                     {...(c.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
                   >
                     {c.label}
@@ -160,7 +160,7 @@ export function Hero() {
             <InspectHint />
           </div>
           <SheetCallout className="hidden pb-[0.6875rem] sm:mr-auto sm:inline lg:hidden" />
-          <a href="#work" className="t-meta shrink-0 text-ink-3 hover:text-ink lg:ml-auto">
+          <a href="#work" className="tap t-meta shrink-0 text-ink-3 hover:text-ink lg:ml-auto">
             Selected work ↓
           </a>
         </div>

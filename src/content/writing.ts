@@ -47,7 +47,7 @@ export const getPost = (slug: string) => posts.find((p) => p.slug === slug);
  */
 export const featured: Post[] = [greenBuild, loupe, titleBlock];
 
-export { formatDate } from "@/lib/reading";
+export { formatDate, formatMonth } from "@/lib/reading";
 import { minutes as bodyMinutes } from "@/lib/reading";
 
 /** A post's reading time in minutes. */

@@ -71,7 +71,7 @@ export function Header() {
       <div className="wrap relative flex h-full items-center justify-between gap-4 sm:gap-6">
         <Link
           href="/"
-          className="t-meta flex items-baseline gap-3 whitespace-nowrap"
+          className="tap t-meta flex items-baseline gap-3 whitespace-nowrap"
           aria-label={`${profile.name}, home`}
         >
           <span className="text-ink">{profile.name}</span>
@@ -184,7 +184,7 @@ export function Header() {
             {/* one cell for both labels: a stored Night theme is applied after
                 hydration, and a width change here would shift the whole bar */}
             {/* between lg and xl the full nav needs the room: the dot alone */}
-            <span className="hidden sm:inline-grid lg:hidden xl:inline-grid">
+            <span className="hidden sm:inline-grid">
               <span
                 className={`col-start-1 row-start-1 ${t === "day" ? "" : "invisible"}`}
               >

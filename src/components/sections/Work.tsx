@@ -111,10 +111,11 @@ export function Work() {
                 <T as="p" v={c.kicker} className={`mt-4 max-w-[38ch] text-pretty text-ink-2 ${story}`} />
                 {c.proof ? <ProofLine proof={c.proof} className={`mt-4 ${story}`} /> : null}
                 {/* on paper only: the résumé is forwarded to people who never
-                    open the site, so the shipped case carries its decisions */}
+                    open the site, so the shipped case carries its decisions:
+                    the engineering ones, so the job still leads page one */}
                 {printPoints?.length ? (
                   <ul className="hidden print:block">
-                    {printPoints.map((pt) => (
+                    {printPoints.slice(1).map((pt) => (
                       <li key={pt.lead}>
                         <span className="t-meta text-mark">{pt.lead}:</span> {pt.text}
                       </li>

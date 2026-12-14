@@ -105,8 +105,9 @@ export const work: CaseStudy[] = [
       },
     ],
     image: {
-      src: "/work/replyai-home.png",
-      alt: "The ReplyAI landing page: “Customer replies, handled from one workspace”, with language options and an example customer complaint.",
+      // the product's own output on its public page; the inbox itself needs a login
+      src: "/work/replyai-generates.png",
+      alt: "ReplyAI’s “See what it generates” section: two customer complaints, each answered by a generated reply, one in an empathetic tone and one in an apologetic tone.",
       url: "complaint-reply-generator.vercel.app",
     },
     links: [

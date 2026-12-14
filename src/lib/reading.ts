@@ -21,6 +21,10 @@ export function minutes(body: Block[]) {
 export const formatDate = (iso: string) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
+/** Month and year, for lists and cards; the note itself carries the day. */
+export const formatMonth = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+
 /** A heading's anchor: lower case, letters and digits, words joined by hyphens. */
 export const anchor = (text: string) =>
   text

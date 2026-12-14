@@ -1,5 +1,5 @@
 import { profile } from "@/content/profile";
-import { formatDate, getPost, posts } from "@/content/writing";
+import { formatMonth, getPost, posts } from "@/content/writing";
 import { cardSize, noteCard } from "@/lib/note-card";
 
 export const size = cardSize;
@@ -16,7 +16,7 @@ export default async function OG({ params }: { params: Promise<{ slug: string }>
   const post = getPost(slug);
   return noteCard({
     label: "Note",
-    meta: post ? formatDate(post.date) : "",
+    meta: post ? formatMonth(post.date) : "",
     title: post?.title ?? profile.name,
     kicker: post?.dek ?? "",
     path: `/writing/${slug}`,

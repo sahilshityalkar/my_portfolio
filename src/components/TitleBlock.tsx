@@ -196,7 +196,7 @@ export function TitleBlock({ sheet }: { sheet?: string } = {}) {
             className="link-draw uppercase text-ink"
           >
             {/* same pointer swap as the hero hint: no keyboard on a phone */}
-            <span className="hidden [@media(pointer:fine)]:inline">{keyOn ? "Press L" : "Open"}</span>
+            <span className="hidden [@media(pointer:fine)]:inline">Open the glass</span>
             <span className="[@media(pointer:fine)]:hidden">Tap to inspect</span>
           </button>
           {/* a single letter shortcut has to be possible to turn off */}
@@ -206,7 +206,7 @@ export function TitleBlock({ sheet }: { sheet?: string } = {}) {
             onClick={() => letterKey.set((v) => !v)}
             className="hidden uppercase text-ink-3 hover:text-ink [@media(pointer:fine)]:inline"
           >
-            L shortcut{" "}
+            L key{" "}
             <span
               aria-hidden="true"
               className={`ml-1 inline-block rounded-[2px] border px-1 ${keyOn ? "border-ink bg-ink text-paper" : "border-(--rule-strong) text-ink-3"}`}

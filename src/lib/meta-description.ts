@@ -26,4 +26,4 @@ export function metaDescription(text: string, max = MAX_DESCRIPTION): string {
   return cut.replace(/[\s,;:.(]+$/, "") + "…";
 }
 
-const dangling = /\s+(a|an|the|and|or|but|with|without|of|to|in|on|at|for|from|by|as|its|their|your|every|each|one|two|is|are)$/i;
+const dangling = /\s+(a|an|the|and|or|but|with|without|of|to|in|on|at|for|from|by|as|its|their|your|every|each|one|two|is|are|it|what|how|that|which|where|when|whose|who)$/i;

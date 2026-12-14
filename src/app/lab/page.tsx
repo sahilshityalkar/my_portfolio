@@ -1,3 +1,4 @@
+import { metaDescription } from "@/lib/meta-description";
 import { labDescription } from "@/content/descriptions";
 import { pageMeta } from "@/lib/social";
 import type { Metadata } from "next";
@@ -107,8 +108,9 @@ export default function LabIndex() {
                       <span id={`${b.slug}-t`} className="mt-1 block font-serif text-[1.3rem] leading-tight tracking-[-0.01em] text-ink transition-colors group-hover:text-mark">
                         {b.title}
                       </span>
-                      <span id={`${b.slug}-s`} className="mt-1 line-clamp-3 text-pretty text-ink-2">
-                        {b.summary}
+                      {/* shortened at a clause, not clamped mid-word; the page has it whole */}
+                      <span id={`${b.slug}-s`} className="mt-1 block text-pretty text-ink-2">
+                        {metaDescription(b.summary, 100)}
                       </span>
                     </span>
                   </Link>

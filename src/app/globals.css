@@ -623,7 +623,7 @@ body::before {
    muddy grey against the warm paper) */
 :root[data-theme="night"] .asbuilt-shot img,
 :root[data-theme="night"] .case-shot img {
-  filter: brightness(0.9);
+  filter: brightness(0.86);
 }
 /* by night the brass row of Plate III must stay the brightest thing on it */
 :root[data-theme="night"] .slip {
@@ -1153,11 +1153,17 @@ html:not(.js) .asbuilt-toggle {
     margin-bottom: 0 !important;
     row-gap: 0 !important;
   }
-  /* page two starts with Experience (the work, with its proof, fills page
-     one exactly; Experience first left half a page empty); a head never
-     ends a page */
-  #experience {
-    break-before: page;
+  /* on paper the job comes first: a recruiter reads page one for the
+     employer, so Experience follows the header and the work follows it */
+  main#main {
+    display: flex;
+    flex-direction: column;
+  }
+  main#main > #experience {
+    order: -1;
+  }
+  main#main > #intro {
+    order: -2;
   }
   [data-section-head] {
     break-after: avoid;
@@ -1274,7 +1280,21 @@ html:not(.js) .asbuilt-toggle {
     font-size: 7.5pt;
   }
   #experience ol > li {
-    row-gap: 3mm !important;
+    row-gap: 2mm !important;
+  }
+  /* compact on paper, so the first case still starts on page one */
+  #experience .t-lede {
+    font-size: 1.15rem;
+  }
+  #experience ol ul {
+    margin-top: 2mm !important;
+  }
+  #experience ol ul > li {
+    padding-block: 1.1mm !important;
+  }
+  #experience > div:last-child {
+    margin-top: 3mm !important;
+    padding-top: 2mm !important;
   }
   #about > div,
   #experience > div,
@@ -1616,6 +1636,12 @@ html:not(.js) .asbuilt-toggle {
 /* a tap answers at once: the browser's grey flash is replaced by the
    control itself dimming while pressed */
 @media (pointer: coarse) {
+  /* a small text link gets a finger-sized target without moving anything */
+  .tap {
+    display: inline-block;
+    padding: 0.5rem 0.4rem;
+    margin: -0.5rem -0.4rem;
+  }
   html {
     -webkit-tap-highlight-color: transparent;
   }
