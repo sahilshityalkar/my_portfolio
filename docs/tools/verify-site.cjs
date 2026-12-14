@@ -5,7 +5,10 @@
 // every route in the sitemap and the 404; CLS (largest session window, by
 // src/lib/vitals.ts) and LCP on / at desktop and phone sizes, against a budget;
 // the glass (L) and As built toggles; the page still showing the name and
-// email without JavaScript. Prints JSON; exits 1 on any failure.
+// email without JavaScript; a keyboard walk (every Tab stop ringed, on screen
+// and uncovered; the skip link, the phone menu and the glass by keyboard) and
+// a static accessibility pass (names, alt, labels, ids, ARIA references,
+// headings) on one page of each kind. Prints JSON; exits 1 on any failure.
 const { chromium } = require("playwright");
 const path = require("path");
 const fs = require("fs");
@@ -37,6 +40,52 @@ async function sitemapRoutes() {
   const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
   if (paths.length < 10) throw new Error(`sitemap.xml lists only ${paths.length} URLs`);
   return [...paths, "/nope-404"];
+}
+
+// in the page: what a static checker would catch
+function audit() {
+  const out = [];
+  const shown = (e) => {
+    const s = getComputedStyle(e);
+    const r = e.getBoundingClientRect();
+    return s.visibility !== "hidden" && s.display !== "none" && (r.width > 0 || r.height > 0);
+  };
+  const text = (e) => [...e.childNodes].map((n) => (n.nodeType === 3 ? n.textContent : n.nodeType === 1 && shown(n) && n.getAttribute("aria-hidden") !== "true" ? (n.getAttribute("alt") ?? n.getAttribute("aria-label") ?? text(n)) : "")).join("");
+  const name = (e) =>
+    (e.getAttribute("aria-label") || (e.getAttribute("aria-labelledby") || "").split(/\s+/).map((i) => document.getElementById(i)?.textContent || "").join(" ") || text(e) || e.getAttribute("title") || "").trim();
+  for (const e of document.querySelectorAll("a[href], button, [role=button], summary"))
+    if (shown(e) && !e.closest("[aria-hidden=true], [inert]") && !name(e)) out.push(`no accessible name: ${e.outerHTML.slice(0, 80)}`);
+  for (const e of document.querySelectorAll("img:not([alt])")) out.push(`img without alt: ${e.getAttribute("src")}`);
+  for (const e of document.querySelectorAll("input:not([type=hidden]), select, textarea"))
+    if (!e.labels?.length && !e.getAttribute("aria-label") && !e.getAttribute("aria-labelledby") && !e.title) out.push(`field without a label: ${e.outerHTML.slice(0, 80)}`);
+  const ids = {};
+  for (const e of document.querySelectorAll("[id]")) ids[e.id] = (ids[e.id] || 0) + 1;
+  for (const [k, n] of Object.entries(ids)) if (n > 1) out.push(`id "${k}" used ${n} times`);
+  for (const a of ["aria-labelledby", "aria-describedby", "aria-controls", "aria-activedescendant"])
+    for (const e of document.querySelectorAll(`[${a}]`)) for (const i of e.getAttribute(a).split(/\s+/)) if (i && !document.getElementById(i)) out.push(`${a} points at missing #${i}`);
+  const hs = [...document.querySelectorAll("h1,h2,h3,h4,h5,h6")].filter(shown).map((h) => +h.tagName[1]);
+  if (hs.filter((h) => h === 1).length !== 1) out.push(`${hs.filter((h) => h === 1).length} visible h1`);
+  for (let i = 1; i < hs.length; i++) if (hs[i] > hs[i - 1] + 1) out.push(`heading jumps from h${hs[i - 1]} to h${hs[i]}`);
+  if (!document.querySelector("main")) out.push("no <main>");
+  if (!document.documentElement.lang) out.push("no lang on <html>");
+  return out;
+}
+
+// in the page: the focused element, its ring, and whether it can be seen
+function focusState() {
+  const e = document.activeElement;
+  if (!e || e === document.body) return null;
+  const s = getComputedStyle(e);
+  const r = e.getBoundingClientRect();
+  const x = Math.min(Math.max(r.x + r.width / 2, 0), innerWidth - 1);
+  const y = Math.min(Math.max(r.y + r.height / 2, 0), innerHeight - 1);
+  const top = document.elementFromPoint(x, y);
+  return {
+    label: (e.getAttribute("aria-label") || e.textContent || e.tagName).trim().replace(/\s+/g, " ").slice(0, 40),
+    ring: (s.outlineStyle !== "none" && parseFloat(s.outlineWidth) > 0) || s.boxShadow !== "none",
+    onScreen: r.width > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth,
+    covered: top && !e.contains(top) && !top.contains(e) ? (top.closest("body > header") ? "the header" : `<${top.tagName.toLowerCase()}>`) : null,
+  };
 }
 
 (async () => {
@@ -165,6 +214,71 @@ async function sitemapRoutes() {
       if (r.asBuiltOn !== "true") r.problems.push("As built did not switch on");
     } else r.problems.push("no As built toggle on /");
     await ctx.close();
+  }
+
+  // the keyboard and a static accessibility pass, on one page of each kind
+  {
+    const kinds = ["/", "/work/", "/writing/", "/lab", "/lab/", "/nope-404"];
+    const pages = kinds.map((k) => (k.endsWith("/") && k !== "/" ? ROUTES.find((p) => p.startsWith(k) && p !== k) : k)).filter(Boolean);
+    r.keyboard = {};
+    for (const w of [1440, 390]) {
+      const ctx = await browser.newContext({ viewport: { width: w, height: 900 } });
+      const page = await ctx.newPage();
+      for (const route of pages) {
+        await page.goto(base + route, { waitUntil: "networkidle" });
+        const found = await page.evaluate(audit);
+        let stops = 0;
+        for (; stops < 400; stops++) {
+          await page.keyboard.press("Tab");
+          const f = await page.evaluate(focusState);
+          if (!f) break; // past the last stop, focus leaves for the browser
+          if (!f.ring) found.push(`Tab stop "${f.label}" has no focus ring`);
+          if (!f.onScreen) found.push(`Tab stop "${f.label}" is off screen`);
+          if (f.covered) found.push(`Tab stop "${f.label}" is covered by ${f.covered}`);
+        }
+        r.keyboard[`${route}@${w}`] = stops;
+        for (const m of new Set(found)) r.problems.push(`${route} at ${w}: ${m}`);
+      }
+
+      // the skip link: first stop, and the next Tab lands inside <main>
+      await page.goto(base + pages[1], { waitUntil: "networkidle" });
+      await page.keyboard.press("Tab");
+      const first = await page.evaluate(() => document.activeElement?.id);
+      await page.keyboard.press("Enter");
+      await page.keyboard.press("Tab");
+      const inMain = await page.evaluate(() => !!document.activeElement?.closest("main"));
+      if (first !== "skip" || !inMain) r.problems.push(`skip link at ${w}: first stop "${first}", next stop in main ${inMain}`);
+
+      if (w < 768) {
+        // the phone menu: opens by keyboard, keeps focus inside, Escape hands it back
+        await page.goto(base + "/", { waitUntil: "networkidle" });
+        const btn = page.locator("body > header button[aria-expanded]").last();
+        await btn.focus();
+        await page.keyboard.press("Enter");
+        await page.waitForSelector("#menu");
+        let escaped = false;
+        for (let i = 0; i < 20; i++) {
+          await page.keyboard.press("Tab");
+          // body is the hop out to the browser's own controls, not the page
+          if (await page.evaluate(() => document.activeElement !== document.body && !document.activeElement?.closest("body > header"))) escaped = true;
+        }
+        await page.keyboard.press("Escape");
+        await page.waitForTimeout(200);
+        const back = await page.evaluate(() => document.activeElement?.getAttribute("aria-expanded"));
+        if (escaped) r.problems.push("the phone menu let focus reach the page behind it");
+        if (back !== "false") r.problems.push("Escape did not close the phone menu and return focus to its button");
+      }
+
+      // the glass from its button, by keyboard
+      await page.goto(base + "/", { waitUntil: "networkidle" });
+      await page.locator('body > header button[aria-keyshortcuts="L"]').first().focus();
+      await page.keyboard.press("Enter");
+      await page.waitForTimeout(500);
+      const on = await page.evaluate(() => !!document.querySelector('header button[aria-keyshortcuts="L"][data-on]'));
+      await page.keyboard.press("Escape");
+      if (!on) r.problems.push(`the glass did not open from its button by keyboard at ${w}`);
+      await ctx.close();
+    }
   }
 
   // no JavaScript

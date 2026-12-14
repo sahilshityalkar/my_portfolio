@@ -495,7 +495,7 @@ first-person notes on the Start here six, in your own words.
 - [x] P7-9 The lab is 87% of the code; point reviewers at the core.
 - [x] P7-10 Seven review screenshots in the repo root (removed); six @media print blocks in globals.css.
   Kept: each print block sits beside the component rules it overrides (main résumé block at the page rule); merging them would separate each from its screen styles.
-- [ ] P7-11 Tests are logic only; add a Playwright spec for the glass and keyboard path, and an axe pass.
+- [x] P7-11 Tests are logic only; add a Playwright spec for the glass and keyboard path, and an axe pass. Done inside verify-site (CI): a Tab walk on one page of each kind at 1440 and 390 (ring, on screen, not covered), skip link, phone menu focus and Escape, glass by keyboard, and a static pass (names, alt, labels, ids, ARIA references, headings). No axe: it would be a new dependency; the static pass covers what axe flagged here before. Proven to fail on a page with rings removed. Found one bug: aria-controls pointed at a menu that only exists when open.
   Parked: verify-site and labcheck already drive the glass, As built, keyboard focus and every route in a real browser in CI; @playwright/test and axe-core would be the first new dependencies. Revisit if the owner wants them.
 - [x] P7-12 Print: "Toolkit" for skills (done: "Skills" on paper); Type 3 fonts; About runs long on paper.
   Type 3: Chrome embeds the variable Newsreader that way, but every font carries a ToUnicode map (pdffonts: uni yes) and pdftotext reads the text cleanly, so a second static print font is not worth its weight. About still fits page two.

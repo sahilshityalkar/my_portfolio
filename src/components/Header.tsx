@@ -229,7 +229,7 @@ export function Header() {
             ref={menuButton}
             className="flex h-9 items-center px-2 uppercase text-ink md:hidden"
             aria-expanded={open}
-            aria-controls="menu"
+            aria-controls={open ? "menu" : undefined}
             onClick={() => setOpen((o) => !o)}
           >
             {/* both words hold the same cell, so the swap never moves the
