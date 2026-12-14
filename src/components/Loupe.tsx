@@ -295,6 +295,10 @@ export function Loupe() {
       demo = { from: { ...pointer }, timers: [] };
       pointer = { x: at(0.12), y, seen: true };
       inspect.set("lens");
+      // the lens crosses the name only: it stops short of the role and the
+      // statement under it, which a first-time visitor is reading
+      const below = document.querySelector('#intro [data-spec="Role"]')?.parentElement?.getBoundingClientRect().top;
+      if (below !== undefined) radius.target = Math.min(radius.target, Math.max(b.height * 0.6, below - y - 8));
       const step = (ms: number, f: number) =>
         demo?.timers.push(
           window.setTimeout(() => {
@@ -506,9 +510,10 @@ export function Loupe() {
           <span className="hidden sm:inline">
             <span className="inline-block min-w-[3ch] text-right">{hud.nodes}</span> measured nodes
           </span>
-          {/* a fixed slot: 99 to 120 fps must not move the text after it */}
+          {/* a fixed slot: 99 to 120 fps must not move the text after it;
+              dots until the first frames are measured, never a false 0 */}
           <span>
-            <span className="inline-block min-w-[3ch] text-right">{hud.fps}</span> fps
+            <span className="inline-block min-w-[3ch] text-right">{hud.fps || "···"}</span> fps
           </span>
           <span className="hidden sm:[@media(pointer:fine)]:inline">
             {mode === "lens" ? "Click empty space to flood · Esc to close" : "Click to return · Esc to close"}

@@ -525,8 +525,9 @@ Interview probes: what did you decide and what did agents write (show a rejected
 - [x] H8-2 Résumé names no note: list the two strongest notes with titles and addresses in print.
 - [ ] H8-3 The lab's AI line reads as a disclaimer. Frame it as the method: written plan, second-agent review, tests for keyboard, themes, phone widths, console.
 - [ ] H8-4 ReplyAI decisions are features. Add the real trade-off (history insert fails: return replies, log loudly, schema gate) with the code links.
-- [ ] H8-5 Proof undersells: the note measured 2.6 to 2.9 s live. Check the note before changing "under 5 s".
-- [ ] H8-6 First-visit glass demo covers the statement at 1440; first FPS sample reads 0.
+- [~] H8-5 Proof undersells: the note measured 2.6 to 2.9 s live. Check the note before changing "under 5 s".
+  Parked: the 2.6 to 2.9 s figure is one localhost session in the note. The headline keeps the product promise until the owner confirms a measured number.
+- [x] H8-6 First-visit glass demo covers the statement at 1440; first FPS sample reads 0.
 - [ ] H8-7 ReplyAI on a phone: the screenshot text is about 5 px; the Decisions plate scrolls sideways and hides approval and Send.
 - [ ] H8-8 Product screenshot carries em dashes (ReplyAI's own copy). Crop to a dash-free pair, or owner recaptures.
 - [x] H8-9 axe label-content-name-mismatch: title block "Open the glass" vs aria-label "Inspect the page"; card links named by title only.
