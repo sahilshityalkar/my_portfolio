@@ -122,20 +122,18 @@ if (x1 > x0 && y1 > y0) {
     { type: "h", text: "A cache key is a list of inputs" },
     {
       type: "p",
-      text: "The key is the scroll position, the viewport size, the device pixel ratio and a focus counter, plus identity checks on the model and the palette, which are replaced as whole objects when the page is remeasured or re-themed.",
+      text: "The key is the scroll position, the viewport size, the device pixel ratio and a focus counter, plus identity checks on the model and the palette, which are replaced as whole objects when the page is remeasured or re-themed. The check lives in a small `SceneCache` in `glass/controller.ts`, tested on its own.",
     },
     {
       type: "code",
       lang: "ts",
       caption: "Loupe.tsx: when the scene is rendered again",
       code: `const key = keyFor({ scrollX, scrollY, w: W, h: H, dpr, focusGen });
-if (key !== sceneKey || model !== sceneModel || palette !== scenePalette) {
+if (cache.stale(key, model, palette)) {
   /* ... resize the scene canvas if the viewport changed ... */
   // a lens wider than the viewport: the whole scene, no culling, no rim
   draw({ ...frame, ctx: sctx, cx: W / 2, cy: H / 2, r: Math.hypot(W, H) * 2, scan: false, reveal: 1 });
-  sceneKey = key;
-  sceneModel = model;
-  scenePalette = palette;
+  cache.keep(key, model, palette);
 }
 drawLens(frame, scene);`,
     },

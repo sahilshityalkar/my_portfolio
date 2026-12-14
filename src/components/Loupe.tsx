@@ -6,7 +6,8 @@ import { inspect, lastPointer, letterKey, useStore, type InspectMode } from "@/l
 import { EMPTY, measure, type Model } from "./glass/model";
 import { draw, drawLens, hatch, readMono, readPalette, type Frame, type Palette } from "./glass/draw";
 import { isTyping } from "./glass/keys";
-import { aperture, demoMayRun, lensRadius as radiusFor, quality, sceneKey as keyFor, wantsSmall, windowOrigin, windowSide } from "./glass/plan";
+import { clickAction, demoPath, keyAction, modeChange, movesGeometry, SceneCache } from "./glass/controller";
+import { demoMayRun, lensRadius as radiusFor, quality, sceneKey as keyFor, wantsSmall, windowOrigin, windowSide } from "./glass/plan";
 
 /**
  * The Loupe: the site's signature.
@@ -95,9 +96,7 @@ export function Loupe() {
     // the scene behind the lens, rendered only when something it shows changes
     const scene = document.createElement("canvas");
     const sctx = scene.getContext("2d");
-    let sceneKey = "";
-    let sceneModel: Model | null = null;
-    let scenePalette: Palette | null = null;
+    const cache = new SceneCache<Model, Palette>();
     const windowFor = () => windowSide(lensRadius());
     const size = (w: number, h: number) => {
       canvas.width = Math.round(w * dpr);
@@ -196,7 +195,7 @@ export function Loupe() {
       if (small && sctx) {
         // re-render the scene only when what it shows has changed
         const key = keyFor({ scrollX, scrollY, w: W, h: H, dpr, focusGen });
-        if (key !== sceneKey || model !== sceneModel || palette !== scenePalette) {
+        if (cache.stale(key, model, palette)) {
           if (scene.width !== Math.round(W * dpr) || scene.height !== Math.round(H * dpr)) {
             scene.width = Math.round(W * dpr);
             scene.height = Math.round(H * dpr);
@@ -204,9 +203,7 @@ export function Loupe() {
           sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
           // a lens wider than the viewport: the whole scene, no culling, no rim
           draw({ ...frame, ctx: sctx, cx: W / 2, cy: H / 2, r: Math.hypot(W, H) * 2, scan: false, reveal: 1 });
-          sceneKey = key;
-          sceneModel = model;
-          scenePalette = palette;
+          cache.keep(key, model, palette);
         }
         drawLens(frame, scene);
       } else {
@@ -231,23 +228,21 @@ export function Loupe() {
     const apply = (m: InspectMode) => {
       const prev = current;
       current = m;
-      if (m !== "off") {
+      const next = modeChange(prev, m, { coarse: coarse.matches, w: W, h: H, pointer });
+      if (next.reveal) {
         setVisible(true);
         // everything waiting to be revealed is revealed, so the drawing matches the page
         document.querySelectorAll("[data-reveal]").forEach((el) => el.setAttribute("data-in", ""));
         stale = true;
       }
-      if (coarse.matches) {
-        scan.target = m === "off" ? 0 : 1;
-      } else {
-        if (m === "lens" && prev === "off") {
-          const at = pointer.seen ? pointer : { x: W * 0.62, y: H * 0.5 };
-          px.snap(at.x);
-          py.snap(at.y);
-        }
-        const a = aperture(m, prev, W, H);
-        radius.config = springs[a.spring];
-        radius.target = a.target;
+      if (next.scan !== null) scan.target = next.scan;
+      if (next.snapTo) {
+        px.snap(next.snapTo.x);
+        py.snap(next.snapTo.y);
+      }
+      if (next.aperture) {
+        radius.config = springs[next.aperture.spring];
+        radius.target = next.aperture.target;
       }
       kick();
     };
@@ -286,28 +281,24 @@ export function Loupe() {
       } catch {
         return;
       }
-      const y = b.top + b.height * 0.55;
-      const at = (f: number) => b.left + b.width * f;
-      demo = { from: { ...pointer }, timers: [] };
-      pointer = { x: at(0.12), y, seen: true };
-      inspect.set("lens");
       // the lens crosses the name only: it stops short of the role and the
       // statement under it, which a first-time visitor is reading
       const below = document.querySelector('#intro [data-spec="Role"]')?.parentElement?.getBoundingClientRect().top;
-      if (below !== undefined) radius.target = Math.min(radius.target, Math.max(b.height * 0.6, below - y - 8));
-      const step = (ms: number, f: number) =>
-        demo?.timers.push(
+      demo = { from: { ...pointer }, timers: [] };
+      const path = demoPath(b, below, lensRadius());
+      pointer = { ...path.start, seen: true };
+      inspect.set("lens");
+      radius.target = Math.min(radius.target, path.radius);
+      for (const s of path.steps)
+        demo.timers.push(
           window.setTimeout(() => {
             if (!demo) return;
-            px.target = at(f);
-            py.target = y;
+            px.target = s.x;
+            py.target = s.y;
             kick();
-          }, ms),
+          }, s.ms),
         );
-      step(500, 0.42);
-      step(1300, 0.72);
-      step(2100, 0.9);
-      demo.timers.push(window.setTimeout(() => endDemo(true), 3300));
+      demo.timers.push(window.setTimeout(() => endDemo(true), path.closeAt));
     }, 3600);
 
     const onMove = (e: PointerEvent) => {
@@ -327,37 +318,36 @@ export function Loupe() {
 
     const onKey = (e: KeyboardEvent) => {
       const plain = !isTyping(e.target) && !e.metaKey && !e.ctrlKey && !e.altKey;
-      if (demo) {
-        const from = demo.from;
-        const tryIt = plain && letterKey.get() && e.key.toLowerCase() === "l";
-        endDemo(!tryIt && e.key !== "Escape");
-        // "Press L" while the demo runs means "let me try": the open lens is
-        // handed to the visitor's pointer, not toggled shut
-        if (tryIt) {
-          pointer = { x: from.x, y: from.y, seen: true };
-          px.target = from.x;
-          py.target = from.y;
-          kick();
-          return;
-        }
+      const from = demo?.from;
+      const a = keyAction({ key: e.key, plain, letterKey: letterKey.get(), demo: !!demo, mode: current });
+      if (a.endDemo) endDemo(a.endDemo === "close");
+      // "Press L" while the demo runs means "let me try": the open lens is
+      // handed to the visitor's pointer, not toggled shut
+      if (a.handOff && from) {
+        pointer = { x: from.x, y: from.y, seen: true };
+        px.target = from.x;
+        py.target = from.y;
+        kick();
       }
-      if (!plain) return;
-      if (e.key === "Escape" && current !== "off") inspect.set("off");
-      else if (letterKey.get() && e.key.toLowerCase() === "l") inspect.set(current === "off" ? "lens" : "off");
+      if (a.set) inspect.set(a.set);
     };
 
     // a click floods or returns the glass; the end of a drag (selecting
     // text) or a click that leaves a selection is reading, not a request
     let downAt = { x: 0, y: 0 };
     const onClick = (e: MouseEvent) => {
-      if (coarse.matches || isInteractive(e.target)) return;
-      if (Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) > 4) return;
-      if (String(getSelection() ?? "").length > 0) return;
-      if (current === "lens") {
+      const to = clickAction({
+        coarse: coarse.matches,
+        interactive: isInteractive(e.target),
+        moved: Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y),
+        selection: String(getSelection() ?? "").length > 0,
+        mode: current,
+      });
+      if (to === "full") {
         px.target = e.clientX;
         py.target = e.clientY;
         inspect.set("full");
-      } else if (current === "full") {
+      } else if (to === "lens") {
         px.snap(e.clientX);
         py.snap(e.clientY);
         inspect.set("lens");
@@ -407,12 +397,11 @@ export function Loupe() {
     // transitions end in bursts (a reveal, a row of underlines): one remeasure
     // after the burst, not one per event
     let settle = 0;
-    // a link's colour or underline ending changes nothing the glass draws
-    const GEOMETRY = /^(transform|translate|scale|rotate|width|height|inset|top|left|right|bottom|margin|padding|font|letter-spacing|line-height|max-width|grid)/;
     const onSettle = (e?: Event) => {
       if (current === "off") return;
-      if (e instanceof TransitionEvent && !GEOMETRY.test(e.propertyName)) return;
-      if ((e instanceof TransitionEvent || e instanceof AnimationEvent) && e.target instanceof Element && e.target.closest("a, button")) return;
+      const kind = e instanceof TransitionEvent ? "transition" : e instanceof AnimationEvent ? "animation" : "other";
+      const inControl = e?.target instanceof Element && !!e.target.closest("a, button");
+      if (!movesGeometry({ kind, property: e instanceof TransitionEvent ? e.propertyName : undefined, inControl })) return;
       clearTimeout(settle);
       settle = window.setTimeout(() => {
         stale = true;

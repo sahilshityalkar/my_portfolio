@@ -38,7 +38,7 @@ The lab is most of the code (100 self-contained experiments under
 
 | Path | What it is |
 | --- | --- |
-| `src/components/Loupe.tsx`, `src/components/glass/` | The glass: measuring the live DOM and drawing it on a canvas |
+| `src/components/Loupe.tsx`, `src/components/glass/` | The glass: measuring the live DOM and drawing it on a canvas. Its rules (what a key, a click or a mode change does; when the cached scene is stale) are pure functions in `glass/controller.ts` and `glass/plan.ts`, tested in `tests/glass-*.test.ts` |
 | `src/components/TitleBlock.tsx`, `src/lib/vitals.ts` | The footer's own web vitals, and the CLS that CI uses too |
 | `src/components/hero/` | The hero's draggable measure, set on a canvas with the page's own line breaking |
 | `src/app/work/[slug]/page.tsx`, `src/components/sections/` | Case studies and the home page sections |
