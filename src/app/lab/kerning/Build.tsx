@@ -180,7 +180,7 @@ export default function Build() {
   const finalW = reading ? (kerning === "normal" ? reading.onW : reading.offW) + (sumTrack / 1000) * fs : 0;
 
   const summary = reading
-    ? `${word} at ${fs} pixels, kerning ${kerning === "normal" ? "on" : "off"}. Pair kerning in thousandths of an em: ${chars
+    ? `${word} at ${Math.round(fs)} pixels, kerning ${kerning === "normal" ? "on" : "off"}. Pair kerning in thousandths of an em: ${chars
         .slice(0, -1)
         .map((c, i) => `${c}${chars[i + 1]} ${reading.kern[i] ?? 0}${tracks[i] ? `, tracked ${tracks[i]}` : ""}`)
         .join("; ")}. Selected pair ${chars[sel]}${chars[sel + 1]}.`
@@ -197,9 +197,15 @@ export default function Build() {
           aria-label={`${summary} Left and Right choose a pair, Up and Down track it.`}
           onKeyDown={onKey}
           onClick={onClick}
-          className="relative cursor-text select-none overflow-hidden px-4 pb-16 pt-12 outline-offset-[-3px] sm:px-6"
+          className="relative cursor-text select-none overflow-hidden px-4 pb-16 pt-12 outline-offset-[-3px] [container-type:inline-size] sm:px-6"
         >
-          <div className="relative mx-auto w-fit" style={{ fontSize: fs, fontWeight: 400, lineHeight: 1.25, whiteSpace: "pre" }}>
+          {/* before the first measurement the size is the same fit worked out in CSS
+              (the stage is a size container), so the stage does not grow once
+              the script has measured it */}
+          <div
+            className="relative mx-auto w-fit"
+            style={{ fontSize: reading ? fs : "clamp(36px, calc((100cqw - 4px) / 4.6), 220px)", fontWeight: 400, lineHeight: 1.25, whiteSpace: "pre" }}
+          >
             <div ref={shown} aria-hidden="true" className="font-serif text-ink" style={{ fontKerning: kerning }}>
               {glyphs(true)}
               <span ref={base} className="inline-block h-0 w-0 align-baseline" />
@@ -215,7 +221,8 @@ export default function Build() {
           {reading ? <Drawing reading={reading} tracks={tracks} sel={sel} kerning={kerning} fs={fs} /> : null}
         </div>
         <figcaption className="t-meta border-t border-rule px-4 py-3 text-ink-3 sm:px-6">
-          Newsreader at {fs} px · boxes: each glyph&apos;s advance from Range rects, width above in 1/1000 em · shaded: what the font&apos;s kern took · bar under the baseline: your tracking · below: kern, then your tracking
+          {/* a fixed slot for the size, so the caption wraps the same before and after the measurement */}
+          Newsreader at <span className="inline-block min-w-[3ch] text-right tabular-nums">{reading ? Math.round(fs) : "···"}</span> px · boxes: each glyph&apos;s advance from Range rects, width above in 1/1000 em · shaded: what the font&apos;s kern took · bar under the baseline: your tracking · below: kern, then your tracking
         </figcaption>
       </figure>
 

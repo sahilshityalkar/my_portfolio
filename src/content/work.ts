@@ -22,7 +22,7 @@ export const work: CaseStudy[] = [
      * src/lib/safety.ts at 209c9de (risky complaints go to a person, never an
      * automatic reply). The save bug the tests missed is the note's story. */
     // the two short facts first: the long one wraps whole onto a line of its own
-    proof: "3 replies in under 5 s · live · risky complaints go to a person",
+    proof: "3 replies in under five seconds · live · risky complaints go to a person",
     description:
       "Designed and built alone by Sahil Shityalkar: a Next.js 16 and Supabase workspace that drafts three on-brand replies to a complaint in under five seconds.",
     summary:

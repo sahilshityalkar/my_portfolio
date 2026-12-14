@@ -187,7 +187,7 @@ body {
   }
   /* the ruler and its labels sit in the right gutter: keep right-aligned
      content clear of them where the page meets the window's edge */
-  html.ruler :is(main .wrap, .home-foot.wrap) {
+  html.ruler :is(main .wrap, .home-foot.wrap, body > header .wrap) {
     padding-right: max(var(--gutter), calc(3.5rem - max(0px, (100vw - var(--max)) / 2)));
   }
 }

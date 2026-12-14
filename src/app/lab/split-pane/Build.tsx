@@ -57,7 +57,8 @@ export default function Build() {
   );
   const [width, setWidth] = useState<number | null>(null);
   const [last, setLast] = useState("None yet");
-  const [attrs, setAttrs] = useState<Attr[]>([]);
+  // one line per attribute from the first paint, values filled in once read
+  const [attrs, setAttrs] = useState<Attr[]>(() => SHOWN.map((n) => [n, "···"]));
   const reduced = useReducedMotion();
 
   const box = useRef<HTMLDivElement>(null);
@@ -226,7 +227,9 @@ export default function Build() {
 
   const ease = animate ? "transition-[width,left] duration-200 ease-out" : "";
 
-  const pos = `${pct}%`;
+  // before the box is measured, CSS applies the same pixel floor, so a phone's
+  // first paint already has the list at its open minimum and nothing moves
+  const pos = width === null && asked === START ? `max(${START}%, ${MIN_PX}px)` : `${pct}%`;
   const caretRight = pct > 55;
 
   return (
@@ -351,7 +354,7 @@ export default function Build() {
               <div className="t-meta flex flex-wrap items-baseline justify-between gap-x-2 border-b border-rule px-3 py-2 text-ink-3">
                 <span>Sheets</span>
                 <span className="shrink-0 tabular-nums">
-                  {leftPx === null ? "" : `${leftPx} px`}
+                  {leftPx === null ? "··· px" : `${leftPx} px`}
                 </span>
               </div>
               <ol className="font-mono text-[12px]">
@@ -407,7 +410,7 @@ export default function Build() {
               <div className="t-meta flex flex-wrap items-baseline justify-between gap-x-2 border-b border-rule px-4 py-2 text-ink-3">
                 <span>A2 · Floor plans</span>
                 <span className="shrink-0 tabular-nums">
-                  {rightPx === null ? "" : `${rightPx} px`}
+                  {rightPx === null ? "··· px" : `${rightPx} px`}
                 </span>
               </div>
               <p className="max-w-[60ch] px-4 py-3 text-[0.9rem] leading-relaxed text-ink-2 sm:px-5 sm:text-[0.95rem]">

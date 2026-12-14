@@ -516,7 +516,7 @@ export function Loupe() {
             <span className="inline-block min-w-[3ch] text-right">{hud.fps || "···"}</span> fps
           </span>
           <span className="hidden sm:[@media(pointer:fine)]:inline">
-            {mode === "lens" ? "Click empty space to flood · Esc to close" : "Click to return · Esc to close"}
+            {mode === "lens" ? "Click empty space to open the whole sheet · Esc to close" : "Click to return · Esc to close"}
           </span>
           {/* touch: no Esc key, so say where the way out is */}
           <span className="[@media(pointer:fine)]:hidden">Tap the lens icon to close</span>

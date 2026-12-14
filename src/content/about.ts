@@ -49,7 +49,7 @@ export const about: {
     {
       title: "Full-stack product work",
       body: "Auth, Postgres, webhooks and automated tests when the product needs them, not just the screens.",
-      proof: "The note: a data-loss bug 22 passing tests missed",
+      proof: "The note: a data-loss bug that 22 passing tests missed",
       href: "/writing/a-green-build-is-not-a-working-product",
       // on paper the note is named in full: the title is the claim
       printProof: "the note “A green build is not a working product”",

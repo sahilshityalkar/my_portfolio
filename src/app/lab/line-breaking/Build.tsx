@@ -11,6 +11,22 @@ const SAMPLE =
 const FS = 17; // px, the text size on both stages
 const LH = 26; // px, the line height
 const PAD = { l: 16, t: 34, b: 14 };
+// lines the sample takes at the default width, by viewport (narrow columns clamp
+// the width and take more lines), measured on the production build
+const RESERVE = (
+  [
+    [Infinity, 13],
+    [440, 15],
+    [400, 17],
+    [370, 20],
+    [340, 23],
+  ] as const
+)
+  .map(([vw, n]) => {
+    const rule = `.lb-canvas{height:${PAD.t + n * LH + PAD.b}px}`;
+    return vw === Infinity ? rule : `@media (max-width:${vw}px){${rule}}`;
+  })
+  .join("");
 const MARGIN = 56; // the badness column
 const MIN_W = 200;
 
@@ -131,11 +147,14 @@ function Stage({
   const body = r?.lines.slice(0, -1) ?? [];
   return (
     <figure className="border border-rule bg-paper-2">
+      <style>{RESERVE}</style>
       <figcaption className="t-meta border-b border-rule px-4 py-3 text-ink-3">{title}</figcaption>
       <canvas
         ref={canvas}
-        className="block w-full"
-        style={{ height: PAD.t + rows * LH + PAD.b }}
+        className="lb-canvas block w-full"
+        // until the paragraph is set, the height a column this wide needs
+        // (RESERVE below), so the readouts under it do not move
+        style={{ height: r ? PAD.t + rows * LH + PAD.b : undefined }}
         role="img"
         aria-label={
           r
