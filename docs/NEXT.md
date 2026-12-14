@@ -518,3 +518,16 @@ Interview probes: what did you decide and what did agents write (show a rejected
 - [x] D8-10 As built shows "AS BUILT" twice (button and stamp; stamp clipped at 390).
 - [x] D8-11 Note endings: email twice within 500 px. "Written by" to name and role.
 - [x] D8-12 Doubled rule in the phone menu above Get in touch.
+
+## Hiring panel round 8 (14 December: director 6, principal 7, design 8)
+
+- [x] H8-1 Résumé PDF links pointed at localhost; LinkedIn, GitHub and X were not clickable (zero-height boxes in print). Now canonical, tagged PDF with outline, and --check fails on a local or missing profile link.
+- [ ] H8-2 Résumé names no note: list the two strongest notes with titles and addresses in print.
+- [ ] H8-3 The lab's AI line reads as a disclaimer. Frame it as the method: written plan, second-agent review, tests for keyboard, themes, phone widths, console.
+- [ ] H8-4 ReplyAI decisions are features. Add the real trade-off (history insert fails: return replies, log loudly, schema gate) with the code links.
+- [ ] H8-5 Proof undersells: the note measured 2.6 to 2.9 s live. Check the note before changing "under 5 s".
+- [ ] H8-6 First-visit glass demo covers the statement at 1440; first FPS sample reads 0.
+- [ ] H8-7 ReplyAI on a phone: the screenshot text is about 5 px; the Decisions plate scrolls sideways and hides approval and Send.
+- [ ] H8-8 Product screenshot carries em dashes (ReplyAI's own copy). Crop to a dash-free pair, or owner recaptures.
+- [ ] H8-9 axe label-content-name-mismatch: title block "Open the glass" vs aria-label "Inspect the page"; card links named by title only.
+- [ ] H8-10 768 header has no Résumé or menu; hero readouts compete with role and statement at 1440.

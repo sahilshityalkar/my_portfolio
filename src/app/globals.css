@@ -1132,6 +1132,11 @@ html:not(.js) .asbuilt-toggle {
     color: var(--ink);
   }
   /* a link with a short form prints only that: no label, arrow and full URL twice */
+  /* inline, a profile link with no text of its own has no height, and the
+     PDF keeps no clickable area for it: the box holds the printed address */
+  #intro a[data-print] {
+    display: inline-block;
+  }
   main a[data-print] {
     font-size: 0 !important;
     letter-spacing: 0 !important;
@@ -1265,8 +1270,12 @@ html:not(.js) .asbuilt-toggle {
   }
   /* Experience: the role's facts on one line over its text, not in a column
      beside it, for the same reason */
-  #experience ol > li > div {
+  #experience ol > li > div,
+  #experience > div > ul {
     grid-column: 1 / -1 !important;
+    /* the screen measure is for reading beside the heading: on paper the
+       column is already narrow */
+    max-width: none !important;
   }
   #experience ol > li > div:first-child > div {
     display: flex;
