@@ -524,7 +524,7 @@ Interview probes: what did you decide and what did agents write (show a rejected
 - [x] H8-1 Résumé PDF links pointed at localhost; LinkedIn, GitHub and X were not clickable (zero-height boxes in print). Now canonical, tagged PDF with outline, and --check fails on a local or missing profile link.
 - [x] H8-2 Résumé names no note: list the two strongest notes with titles and addresses in print.
 - [x] H8-3 The lab's AI line reads as a disclaimer. Frame it as the method: written plan, second-agent review, tests for keyboard, themes, phone widths, console.
-- [ ] H8-4 ReplyAI decisions are features. Add the real trade-off (history insert fails: return replies, log loudly, schema gate) with the code links.
+- [x] H8-4 ReplyAI decisions are features. Add the real trade-off (history insert fails: return replies, log loudly, schema gate) with the code links.
 - [~] H8-5 Proof undersells: the note measured 2.6 to 2.9 s live. Check the note before changing "under 5 s".
   Parked: the 2.6 to 2.9 s figure is one localhost session in the note. The headline keeps the product promise until the owner confirms a measured number.
 - [x] H8-6 First-visit glass demo covers the statement at 1440; first FPS sample reads 0.

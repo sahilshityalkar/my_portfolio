@@ -96,7 +96,24 @@ export const work: CaseStudy[] = [
       },
       {
         heading: "Outcome",
-        body: "The core flow (generate, apply brand voice, persist, history, safety) works end to end against a real auth session, a real Supabase database and live model calls, with 22 of 22 unit tests passing (test report, June 2026). Testing the running app also caught a high-severity bug a green build had missed: a missing migration made reply-history inserts fail silently. The fix was the migration, plus making the API log insert errors instead of swallowing them.",
+        body: "The core flow (generate, apply brand voice, persist, history, safety) works end to end against a real auth session, a real Supabase database and live model calls, with 22 of 22 unit tests passing (test report, June 2026). Testing the running app also caught a high-severity bug a green build had missed: a missing migration made reply-history inserts fail silently.",
+      },
+      {
+        heading: "A trade-off",
+        body: "Once the migration was applied, the question was what the route should do the next time storage breaks. It keeps answering: the replies are the product, and someone answering a complaint should still get them. The failure is made loud instead, and caught before a deploy.",
+        // checked against the public repo at 209c9de; the links open the code
+        points: [
+          {
+            lead: "Keep the replies, log the failure",
+            text: "When the history insert fails, the generate route still returns the three drafts and writes the error to the logs instead of discarding it.",
+            href: "https://github.com/sahilshityalkar/complaint-reply-generator/blob/209c9de34439ec94de33a486c6fe0b40c8e5cafa/src/app/api/generate/route.ts#L133-L152",
+          },
+          {
+            lead: "Check the schema first",
+            text: "A script lists every table and column the code depends on, asks the database for each, and exits non-zero if one is missing, so it can gate a deploy.",
+            href: "https://github.com/sahilshityalkar/complaint-reply-generator/blob/209c9de34439ec94de33a486c6fe0b40c8e5cafa/scripts/check-schema.js",
+          },
+        ],
       },
       {
         heading: "In hindsight",
