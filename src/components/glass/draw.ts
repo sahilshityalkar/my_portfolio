@@ -300,7 +300,10 @@ export function draw(f: Frame) {
     if (out(t.x - sx, ty - 20, t.w, t.h + 20)) continue;
     ctx.textBaseline = "alphabetic";
     ctx.strokeStyle = p.ink;
-    ctx.lineWidth = Math.max(0.75, t.size / 160);
+    ctx.fillStyle = p.paper;
+    // doubled, because the paper fill drawn over it hides the inner half and,
+    // with it, the overlapping contours inside a variable font's letters
+    ctx.lineWidth = 2 * Math.max(0.75, t.size / 160);
     const rows = new Map<number, Word[]>();
     for (const w of t.words) {
       const key = Math.round(w.y);
@@ -309,6 +312,7 @@ export function draw(f: Frame) {
       ctx.font = w.font;
       LS(w.spacing);
       ctx.strokeText(w.text, w.x - sx, w.y - sy + w.ascent);
+      ctx.fillText(w.text, w.x - sx, w.y - sy + w.ascent);
     }
     LS("0px");
 

@@ -317,8 +317,10 @@ reduced motion respected (toasts aside), focus rings everywhere.
   the page. Close it when the demo ends unless the visitor asked; ignore clicks after a drag or with a selection.
 - [x] D6-2 The theme wash takes 1.35 s and swallows clicks; the 0.985 settle leaves a dark border. Shorter, skip a
   running transition, drop the scale.
-- [ ] D6-3 Stroked variable Newsreader shows overlapping contours (hero draft, glass headings). Needs an overlap-removed
+- [x] D6-3 Stroked variable Newsreader shows overlapping contours (hero draft, glass headings). Needs an overlap-removed
   static instance for the outline phase.
+  Done without a new font: stroke first, then a paper fill on top (paint-order on the hero, fillText in the glass);
+  the fill covers the stroke's inner half and every overlap inside the letter. Checked at 2x in both themes.
 - [x] D6-4 Notes have no contents below 1280. Add a details "In this note" under the meta row.
 - [x] D6-5 Life at 390: 5 px cells, no grid lines. Bigger cells on small screens.
   Partly: the grid is drawn (fainter) down to 4 px cells. A finger-sized grid needs a pannable viewport; left.
