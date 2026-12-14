@@ -494,6 +494,7 @@ first-person notes on the Start here six, in your own words.
 - [ ] P7-8 OWNER: Clyra decisions show no constraint, alternative or result.
 - [x] P7-9 The lab is 87% of the code; point reviewers at the core.
 - [x] P7-10 Seven review screenshots in the repo root (removed); six @media print blocks in globals.css.
+  Kept: each print block sits beside the component rules it overrides (main résumé block at the page rule); merging them would separate each from its screen styles.
 - [ ] P7-11 Tests are logic only; add a Playwright spec for the glass and keyboard path, and an axe pass.
 - [ ] P7-12 Print: "Toolkit" for skills (done: "Skills" on paper); Type 3 fonts; About runs long on paper.
 
