@@ -133,7 +133,9 @@ export const work: CaseStudy[] = [
         src: "/work/replyai-replies.png",
         width: 1842,
         height: 1270,
-        alt: "Two customer complaints from ReplyAI’s public page, each answered by a generated reply: one in an empathetic tone, one in an apologetic tone.",
+        alt: "Customer complaints from ReplyAI’s public page, each answered by a generated reply in the tone it was asked for, empathetic or apologetic.",
+        // the first card as the live page lays it out at 390px wide (2x)
+        phone: { src: "/work/replyai-reply-phone.png", width: 756, height: 826 },
       },
     },
     links: [

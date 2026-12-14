@@ -58,8 +58,15 @@ export type CaseStudy = {
   /** A real screenshot of the shipped product (file in /public), shown on the case page. */
   /** The shipped product: `src` is the whole screen (the home page's As built
    * lens); `detail`, when given, is the crop the case page shows, so its words
-   * can be read at the text column's width. */
-  image?: { src: string; alt: string; url?: string; detail?: { src: string; width: number; height: number; alt: string } };
+   * can be read at the text column's width; `phone`, when given, is the
+   * product's own phone layout of one card, shown below sm, where the wide
+   * crop's words would be too small to read. */
+  image?: {
+    src: string;
+    alt: string;
+    url?: string;
+    detail?: { src: string; width: number; height: number; alt: string; phone?: { src: string; width: number; height: number } };
+  };
   /** Slugs of notes in Writing about this work. */
   notes?: string[];
   /** Where the work was done; absent for independent work. */

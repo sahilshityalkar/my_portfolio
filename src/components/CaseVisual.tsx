@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import type { CaseStudy } from "@/content/types";
 import { Plate } from "@/components/Plate";
 
@@ -28,8 +28,13 @@ export function CaseScreenshot({ c }: { c: CaseStudy }) {
         ) : null}
       </figcaption>
       {/* the reply cards at their own shape: nothing cropped, and on the
-          text column their words are set near body size */}
-      {c.image.detail ? (
+          text column their words are set near body size. On a phone, the
+          product's own phone layout of the first card, so it can be read */}
+      {c.image.detail?.phone ? (
+        <div className="p-3">
+          <ArtDirected detail={c.image.detail} phone={c.image.detail.phone} />
+        </div>
+      ) : c.image.detail ? (
         <Image
           src={c.image.detail.src}
           alt={c.image.detail.alt}
@@ -46,5 +51,37 @@ export function CaseScreenshot({ c }: { c: CaseStudy }) {
         </div>
       )}
     </figure>
+  );
+}
+
+/** One picture, two crops: below sm the phone layout, above it the wide crop.
+ * Each crop keeps its own aspect ratio from the first frame, so nothing
+ * shifts when the image arrives. */
+function ArtDirected({
+  detail,
+  phone,
+}: {
+  detail: { src: string; width: number; height: number; alt: string };
+  phone: { src: string; width: number; height: number };
+}) {
+  const common = { alt: detail.alt, loading: "eager" as const, fetchPriority: "high" as const };
+  const {
+    props: { srcSet: wide },
+  } = getImageProps({ ...common, src: detail.src, width: detail.width, height: detail.height, sizes: "(min-width: 1024px) 60vw, calc(100vw - 2 * clamp(1rem, 4vw, 3rem))" });
+  const {
+    props: { srcSet: narrow, ...rest },
+  } = getImageProps({ ...common, src: phone.src, width: phone.width, height: phone.height, sizes: "calc(100vw - 2 * clamp(1rem, 4vw, 3rem) - 1.5rem)" });
+  return (
+    <picture>
+      <source media="(min-width: 640px)" srcSet={wide} sizes="(min-width: 1024px) 60vw, calc(100vw - 2 * clamp(1rem, 4vw, 3rem))" />
+      <source srcSet={narrow} />
+      {/* getImageProps feeds a <picture>, as the Image docs show for art direction */}
+      <img
+        {...rest}
+        alt={detail.alt}
+        className="block h-auto w-full aspect-(--ar-phone) sm:aspect-(--ar-wide)"
+        style={{ ["--ar-phone" as string]: `${phone.width} / ${phone.height}`, ["--ar-wide" as string]: `${detail.width} / ${detail.height}` }}
+      />
+    </picture>
   );
 }
