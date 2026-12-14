@@ -67,3 +67,16 @@ test("the home page's featured experiments match their pages in the lab", () => 
     assert.match(meta, new RegExp(`title: "${title}"`), `${slug}: title differs from the featured entry`);
   }
 });
+
+test("every code excerpt still starts on a line of its file", async () => {
+  const { excerptLines } = await import("../src/lib/excerpt.ts");
+  for (const { slug } of list) {
+    const meta = readFileSync(join(labDir, slug, "meta.ts"), "utf8");
+    const m = meta.match(/excerpt: \{\s*file: "([^"]+)",\s*from: "((?:[^"\\]|\\.)*)",\s*lines: (\d+)/);
+    if (!m) continue;
+    const source = readFileSync(join(labDir, slug, m[1]!), "utf8");
+    const code = excerptLines(source, JSON.parse(`"${m[2]}"`), Number(m[3]));
+    assert.ok(code, `${slug}: "${m[2]}" not found in ${m[1]}`);
+    assert.ok(!dashes.test(code!), `${slug}: a dash in the excerpt`);
+  }
+});

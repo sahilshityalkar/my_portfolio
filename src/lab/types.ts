@@ -50,4 +50,10 @@ export type LabMeta = {
   controls?: string[];
   /** The day it was added, YYYY-MM-DD. */
   added: string;
+  /**
+   * A few lines of the experiment's own source, shown under How it works: read
+   * from `file` (in its folder) at build time, starting at the line that
+   * contains `from`, so the excerpt can never drift from the code.
+   */
+  excerpt?: { file: string; from: string; lines: number; caption: string };
 };

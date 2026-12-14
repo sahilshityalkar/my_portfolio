@@ -556,7 +556,7 @@ Interview probes: what did you decide and what did agents write (show a rejected
 ## Hiring panel round 9 (14 December: director 6, principal 7, design 7.5)
 
 - [x] H9-1 Lab intro leads with volume and agents; lead with what the three featured experiments show, disclosure as one clause.
-- [ ] H9-2 No code visible behind the lab: a short excerpt on the featured lab pages.
+- [x] H9-2 No code visible behind the lab: a short excerpt on the featured lab pages.
 - [x] H9-3 Résumé proof addresses on page 2 are plain text; the interface proof drops #the-interface.
 - [x] H9-4 ReplyAI case: the 853 px screenshot fills the second screen; cap it.
 - [x] H9-5 Clyra rows: "Read the case study" overpromises four short sections; Experience repeats the rows.

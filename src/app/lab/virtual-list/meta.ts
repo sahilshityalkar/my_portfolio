@@ -21,4 +21,10 @@ export const meta: LabMeta = {
     "Click a row to make it active",
   ],
   added: "2026-12-03",
+  excerpt: {
+    file: "fenwick.ts",
+    from: "/** The row that contains offset y. */",
+    lines: 13,
+    caption: "fenwick.ts: the row under a scroll offset in O(log n), walking the tree's powers of two",
+  },
 };

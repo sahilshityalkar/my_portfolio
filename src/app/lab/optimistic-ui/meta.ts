@@ -16,4 +16,10 @@ export const meta: LabMeta = {
   ],
   controls: ["+ and −: send a request for that sheet", "Sliders: arrow keys step, Page Up and Page Down jump"],
   added: "2026-12-03",
+  excerpt: {
+    file: "sim.ts",
+    from: "/** Confirmed plus every change still in flight",
+    lines: 6,
+    caption: "sim.ts: the optimistic count is replayed from the confirmed one, so a failure just drops out",
+  },
 };

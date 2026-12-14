@@ -21,4 +21,10 @@ export const meta: LabMeta = {
     "Escape: close the list, again to clear",
   ],
   added: "2026-12-03",
+  excerpt: {
+    file: "Build.tsx",
+    from: "/** Speak the count once the typing pauses",
+    lines: 14,
+    caption: "Build.tsx: one announcement per pause in typing, not one per keystroke",
+  },
 };

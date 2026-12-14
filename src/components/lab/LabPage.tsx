@@ -6,6 +6,10 @@ import { inReadingOrder, labAnchor, type LabMeta } from "@/lab/types";
 import { builds } from "@/lab/registry";
 import { links, profile } from "@/content/profile";
 import { JsonLd } from "@/lib/jsonld";
+import { excerptLines } from "@/lib/excerpt";
+import { CodeFocus } from "@/components/CodeFocus";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 
 /** Every experiment's page metadata, from its meta.ts. */
 export function labMetadata(m: LabMeta): Metadata {
@@ -82,6 +86,7 @@ export function LabPage({ meta, children }: { meta: LabMeta; children: ReactNode
               </p>
             ))}
           </div>
+          {meta.excerpt ? <Excerpt slug={meta.slug} {...meta.excerpt} /> : null}
         </section>
 
         <dl className="col-span-12 grid content-start gap-y-5 lg:col-span-4 lg:col-start-9">
@@ -142,5 +147,31 @@ export function LabPage({ meta, children }: { meta: LabMeta; children: ReactNode
         </div>
       </nav>
     </article>
+  );
+}
+
+/**
+ * A few lines of the experiment's own source, read at build time from its
+ * folder (the pages are static), set like a note's code block.
+ */
+function Excerpt({ slug, file, from, lines, caption }: { slug: string } & NonNullable<LabMeta["excerpt"]>) {
+  const code = excerptLines(readFileSync(path.join(process.cwd(), "src/app/lab", slug, file), "utf8"), from, lines);
+  if (!code) return null;
+  return (
+    <div className="prose mt-8 max-w-none">
+      <figure className="prose-code">
+        <figcaption className="t-meta">{caption}</figcaption>
+        <pre tabIndex={0} role="region" aria-label={`Code: ${caption}`} data-label={`Code: ${caption}`}>
+          <code data-lang={file.split(".").pop()}>
+            {code.split("\n").map((line, k) => (
+              <span key={k} className="code-line" style={{ ["--i" as string]: line.length - line.trimStart().length }}>
+                {line || " "}
+              </span>
+            ))}
+          </code>
+        </pre>
+      </figure>
+      <CodeFocus />
+    </div>
   );
 }
