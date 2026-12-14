@@ -563,7 +563,7 @@ Interview probes: what did you decide and what did agents write (show a rejected
   Done: compact rows say "Read the overview". Experience keeps its bullets until the owner's Clyra facts arrive (they are demo copy).
 - [x] H9-6 Case calls to action are 11 px mono like metadata.
 - [x] H9-7 Reveals start at the viewport edge and take 0.9 s; a skimmer sees half-faded sections.
-- [ ] H9-8 Lab thumbnails cut live text mid-word (Dialog, Kerning, Glass).
+- [x] H9-8 Lab thumbnails cut live text mid-word (Dialog, Kerning, Glass).
 - [~] H9-9 768 to 859 has no header Résumé. Kept: decided in H8-10; the hero links it on the first screen.
 - [x] H9-10 "L KEY [ON]" reads as a status light; theme toggle shows the current theme.
   Done: the footer switch reads "Shortcut L [on]". The theme button keeps showing the current theme with its half-moon icon, the usual pattern.

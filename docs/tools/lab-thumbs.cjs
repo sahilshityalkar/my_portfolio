@@ -35,7 +35,10 @@ const STAGE = 'main section[aria-label$="the experiment"]';
 const OVERRIDES = {
   combobox: "top",
   "command-palette": "top",
-  dialog: "top",
+  // the whole stage at a narrow viewport, so no line of text is cut at the edges
+  dialog: "fit@640",
+  kerning: "fit@640",
+  glass: "fit@640",
   "event-loop": "top",
   flip: "top",
   "optimistic-ui": "top",
@@ -80,6 +83,9 @@ const WIN_H = 450;
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2 });
     await page.addInitScript((t) => localStorage.setItem("theme", t), theme);
     for (const slug of slugs) {
+      // "mode@width" takes the picture at that viewport width
+      const [mode, vw] = (OVERRIDES[slug] ?? "").split("@");
+      await page.setViewportSize({ width: Number(vw) || 1280, height: 900 });
       await page.goto(`${base}/lab/${slug}`, { waitUntil: "networkidle" });
       const stage = page.locator(STAGE).first();
       await stage.scrollIntoViewIfNeeded();
@@ -95,6 +101,7 @@ const WIN_H = 450;
           const [ax, ay] = mode.slice(3).split(",").map(Number);
           return { cx: sr.x + ax, cy: sr.y + ay, stage: sr, sx: scrollX, sy: scrollY };
         }
+        if (mode === "fit") return { fit: true, cx: 0, cy: 0, stage: sr, sx: scrollX, sy: scrollY };
         if (mode === "top" || mode === "right") {
           return { cx: mode === "right" ? sr.right - 300 : sr.x + 300, cy: sr.y + 225, stage: sr, sx: scrollX, sy: scrollY };
         }
@@ -110,17 +117,17 @@ const WIN_H = 450;
         // a picture: its centre; none: the top of the stage
         const r = best ?? sr;
         return { cx: r.x + r.width / 2, cy: best ? r.y + r.height / 2 : sr.y + 225, stage: sr, sx: scrollX, sy: scrollY };
-      }, [STAGE, OVERRIDES[slug] ?? null]);
+            }, [STAGE, mode || null]);
       if (!box) {
         console.log(slug, theme, "no stage");
         continue;
       }
       // the fixed window around that centre, slid back inside the stage
-      const { cx, cy, stage: st, sx, sy } = box;
-      const w = Math.min(WIN_W, st.width);
-      const h = Math.min(WIN_H, st.height, (w * 3) / 4);
-      const x = Math.min(Math.max(cx - w / 2, st.x), st.x + st.width - w);
-      const y = Math.min(Math.max(cy - h / 2, st.y), st.y + st.height - h);
+      const { cx, cy, stage: st, sx, sy, fit } = box;
+      const w = fit ? st.width : Math.min(WIN_W, st.width);
+      const h = Math.min(fit ? Infinity : WIN_H, st.height, (w * 3) / 4);
+      const x = fit ? st.x : Math.min(Math.max(cx - w / 2, st.x), st.x + st.width - w);
+      const y = fit ? st.y : Math.min(Math.max(cy - h / 2, st.y), st.y + st.height - h);
       const clip = { x: x + sx, y: y + sy, width: w, height: h };
       const png = await page.screenshot({ clip, fullPage: true });
       await sharp(png).resize(W, H, { fit: "cover" }).webp({ quality: 74 }).toFile(path.join(out, `${slug}-${theme}.webp`));
