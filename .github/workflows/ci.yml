@@ -62,6 +62,8 @@ jobs:
           for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:3100/ && break; sleep 1; done
       - name: Verify the site
         run: node docs/tools/verify-site.cjs http://localhost:3100 --out "$RUNNER_TEMP/siteshots"
+      - name: Interaction specs (the glass, As built, the phone menu, the theme)
+        run: npm run test:browser
       - name: Check lab experiments (the start row and any this push changed)
         run: node docs/tools/labcheck.cjs --base http://localhost:3100 --out "$RUNNER_TEMP/siteshots/lab" $(node docs/tools/lab-slugs.cjs "${{ github.event.before }}")
       - name: The résumé PDF matches the print view

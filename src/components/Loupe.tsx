@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Spring, springs } from "@/lib/spring";
-import { inspect, lastPointer, letterKey, useStore, type InspectMode } from "@/lib/store";
+import { glassReady, inspect, lastPointer, letterKey, useStore, type InspectMode } from "@/lib/store";
 import { EMPTY, measure, type Model } from "./glass/model";
 import { draw, drawLens, hatch, readMono, readPalette, type Frame, type Palette } from "./glass/draw";
 import { isTyping } from "./glass/keys";
@@ -442,6 +442,7 @@ export function Loupe() {
     addEventListener("pointerdown", onDown, true);
     addEventListener("keydown", onAnyKey, true);
     addEventListener("keydown", onKey);
+    glassReady.current = true;
     addEventListener("click", onClick);
     addEventListener("focusin", onFocus);
     addEventListener("focusout", onBlur);
@@ -464,6 +465,7 @@ export function Loupe() {
       removeEventListener("scroll", onScroll);
       document.removeEventListener("scroll", onInnerScroll, { capture: true });
       removeEventListener("keydown", onKey);
+      glassReady.current = false;
       removeEventListener("click", onClick);
       removeEventListener("focusin", onFocus);
       removeEventListener("focusout", onBlur);

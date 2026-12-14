@@ -43,7 +43,7 @@ The lab is most of the code (100 self-contained experiments under
 | `src/components/hero/` | The hero's draggable measure, set on a canvas with the page's own line breaking |
 | `src/app/work/[slug]/page.tsx`, `src/components/sections/` | Case studies and the home page sections |
 | `src/app/globals.css` | Type, grid, themes and the print résumé |
-| `tests/`, `docs/tools/verify-site.cjs` | Unit tests, and the browser check CI runs |
+| `tests/`, `tests/browser/`, `docs/tools/verify-site.cjs` | Unit tests, interaction specs, and the browser check CI runs |
 
 ## Run
 
@@ -72,6 +72,7 @@ npm run start      # serve the build on :3000
 npm run lint
 npm run typecheck  # generates route types, then tsc
 npm test           # unit tests (node:test, no extra dependencies)
+npm run test:browser  # interaction specs against a running build on :3100 (needs Playwright)
 ```
 
 Performance audit, run against the production build:

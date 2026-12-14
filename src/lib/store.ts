@@ -42,6 +42,11 @@ export const openGlass = () => inspect.set(matchMedia("(pointer: coarse)").match
  * it), so a lens opened by the first L press starts under the pointer. */
 export const lastPointer = { x: 0, y: 0, seen: false };
 
+/** Whether the glass's own key handling is mounted (Loupe sets it). Until it
+ * is, GlassMount answers L and Escape, so a key pressed while the glass's
+ * code is still arriving is not lost. */
+export const glassReady = { current: false };
+
 export type Theme = "day" | "night";
 export const theme = createStore<Theme>("day");
 

@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { inspect, lastPointer, letterKey, useStore } from "@/lib/store";
+import { glassReady, inspect, lastPointer, letterKey, useStore } from "@/lib/store";
 import { isGlassKey } from "./glass/keys";
 
 // the glass's measuring and drawing code, fetched the first time it is wanted
@@ -26,6 +26,10 @@ function demoPossible(path: string) {
  * buttons open it through the store) and keeps the pointer's position, so
  * the lens opens where the pointer is. A first visit to the home page loads
  * it at once, for the demonstration. Once loaded it stays.
+ *
+ * The keys are answered here until the glass's own handler is mounted
+ * (glassReady): L toggles and Escape closes, so a second press made while
+ * its code is still arriving is not dropped.
  */
 export function GlassMount() {
   const mode = useStore(inspect, "off");
@@ -46,16 +50,19 @@ export function GlassMount() {
       lastPointer.y = e.clientY;
       lastPointer.seen = true;
     };
-    const onKey = (e: KeyboardEvent) => {
-      if (isGlassKey(e, letterKey.get())) inspect.set("lens");
-    };
     addEventListener("pointermove", onMove, { passive: true });
-    addEventListener("keydown", onKey);
-    return () => {
-      removeEventListener("pointermove", onMove);
-      removeEventListener("keydown", onKey);
-    };
+    return () => removeEventListener("pointermove", onMove);
   }, [wanted, path]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (glassReady.current) return;
+      if (isGlassKey(e, letterKey.get())) inspect.set(inspect.get() === "off" ? "lens" : "off");
+      else if (e.key === "Escape" && inspect.get() !== "off") inspect.set("off");
+    };
+    addEventListener("keydown", onKey);
+    return () => removeEventListener("keydown", onKey);
+  }, []);
 
   return wanted ? <Loupe /> : null;
 }

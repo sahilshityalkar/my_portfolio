@@ -1,0 +1,155 @@
+// Interaction contracts, in a real browser against a running production build.
+// The logic behind them has unit tests (tests/*.test.ts); these check that the
+// page keeps the promises a visitor relies on: the glass opens and closes the
+// ways it says, As built toggles and announces itself, the phone menu holds
+// focus and hands it back, and the theme survives a reload.
+//
+//   npx next build && npx next start -p 3100 &
+//   npm run test:browser                 (BASE=http://host:port to point elsewhere)
+//
+// Playwright is not a dependency of the site: it is installed for CI's browser
+// job only (npm install --no-save playwright), as for docs/tools/verify-site.cjs.
+const { test, before, after } = require("node:test");
+const assert = require("node:assert/strict");
+const { chromium } = require("playwright");
+
+const BASE = process.env.BASE || "http://localhost:3100";
+// a note: the home page runs a demo of the glass on its own, which would race these
+const NOTE = "/writing/a-green-build-is-not-a-working-product";
+
+let browser;
+before(async () => {
+  browser = await chromium.launch();
+});
+after(async () => {
+  await browser?.close();
+});
+
+async function open(path, viewport = { width: 1440, height: 900 }, options = {}) {
+  const ctx = await browser.newContext({ viewport, ...options });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  await page.goto(BASE + path, { waitUntil: "networkidle" });
+  return { ctx, page, errors };
+}
+
+const inspectButton = (page) => page.locator('body > header button[aria-keyshortcuts="L"], body > header button[aria-label="Inspect the page"], body > header button[aria-label="Close the glass"]').first();
+const glassOn = (page) => page.evaluate(() => !!document.querySelector("body > header button[data-on]"));
+// polled from here rather than with page.waitForFunction: the first open loads
+// the glass's chunk, and an in-page wait started in that moment never settled
+async function waitGlass(page, on, timeout = 5000) {
+  const end = Date.now() + timeout;
+  while (Date.now() < end) {
+    if ((await glassOn(page)) === on) return;
+    await page.waitForTimeout(100);
+  }
+  assert.fail(`the glass did not turn ${on ? "on" : "off"} within ${timeout} ms`);
+}
+
+test("the glass: L opens it, L closes it, Escape closes it", async () => {
+  const { ctx, page, errors } = await open(NOTE);
+  await page.mouse.move(700, 450);
+  await page.keyboard.press("l");
+  await waitGlass(page, true);
+  assert.equal(await inspectButton(page).getAttribute("aria-label"), "Close the glass");
+  await page.keyboard.press("l");
+  await waitGlass(page, false);
+  await page.keyboard.press("l");
+  await waitGlass(page, true);
+  await page.keyboard.press("Escape");
+  await waitGlass(page, false);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("the glass: typing an l into a field does not open it", async () => {
+  const { ctx, page } = await open("/lab/combobox");
+  const field = page.locator("main input[type=text], main input:not([type]), main [role=combobox]").first();
+  await field.click();
+  await page.keyboard.type("lol");
+  await page.waitForTimeout(400);
+  assert.equal(await glassOn(page), false);
+  await ctx.close();
+});
+
+test("the glass: a pointer click on Inspect opens it and leaves no focus ring for Escape", async () => {
+  const { ctx, page } = await open(NOTE);
+  await inspectButton(page).click();
+  await waitGlass(page, true);
+  await page.keyboard.press("Escape");
+  await waitGlass(page, false);
+  const focused = await page.evaluate(() => document.activeElement?.tagName);
+  assert.equal(focused, "BODY");
+  await ctx.close();
+});
+
+test("the glass: opens from its button by keyboard", async () => {
+  const { ctx, page } = await open(NOTE);
+  await inspectButton(page).focus();
+  await page.keyboard.press("Enter");
+  await waitGlass(page, true);
+  await page.keyboard.press("Escape");
+  await waitGlass(page, false);
+  await ctx.close();
+});
+
+test("As built: toggles by click and by Enter, with its state pressed and announced", async () => {
+  const { ctx, page, errors } = await open("/");
+  const toggle = page.locator("button.asbuilt-toggle").first();
+  await toggle.scrollIntoViewIfNeeded();
+  const pressed = (v) =>
+    page.waitForFunction((want) => document.querySelector("button.asbuilt-toggle")?.getAttribute("aria-pressed") === want, v, { timeout: 5000 });
+
+  await toggle.click();
+  await pressed("true");
+  const live = page.locator("button.asbuilt-toggle + [aria-live]").first();
+  assert.match(await live.textContent(), /Showing the live public page/);
+
+  await toggle.click();
+  await pressed("false");
+  assert.match(await live.textContent(), /Showing the drawing/);
+
+  await toggle.focus();
+  await page.keyboard.press("Enter");
+  await pressed("true");
+  await page.keyboard.press("Enter");
+  await pressed("false");
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("the phone menu: opens, keeps focus inside, and Escape returns focus to its button", async () => {
+  const { ctx, page } = await open("/", { width: 390, height: 844 }, { hasTouch: true, isMobile: true });
+  const button = page.locator("body > header button[aria-expanded]").last();
+  await button.focus();
+  await page.keyboard.press("Enter");
+  await page.waitForSelector("#menu");
+  assert.equal(await button.getAttribute("aria-expanded"), "true");
+  assert.equal(await button.getAttribute("aria-controls"), "menu");
+
+  for (let i = 0; i < 20; i++) {
+    await page.keyboard.press("Tab");
+    // body is the hop out to the browser's own controls, not the page
+    const outside = await page.evaluate(() => document.activeElement !== document.body && !document.activeElement?.closest("body > header"));
+    assert.equal(outside, false, `focus left the menu after ${i + 1} Tab presses`);
+  }
+
+  await page.keyboard.press("Escape");
+  await page.waitForFunction(() => !document.querySelector("#menu"), null, { timeout: 3000 });
+  assert.equal(await page.evaluate(() => document.activeElement?.getAttribute("aria-expanded")), "false");
+  await ctx.close();
+});
+
+test("the theme: the header switch flips Day and Night and the choice survives a reload", async () => {
+  const { ctx, page } = await open(NOTE, { width: 1440, height: 900 }, { colorScheme: "light" });
+  const theme = () => page.evaluate(() => document.documentElement.dataset.theme);
+  assert.equal(await theme(), "day");
+  await page.locator('body > header button[aria-label^="Day theme"]').click();
+  await page.waitForFunction(() => document.documentElement.dataset.theme === "night");
+  await page.reload({ waitUntil: "networkidle" });
+  assert.equal(await theme(), "night");
+  await page.locator('body > header button[aria-label^="Night theme"]').click();
+  await page.waitForFunction(() => document.documentElement.dataset.theme === "day");
+  await ctx.close();
+});
