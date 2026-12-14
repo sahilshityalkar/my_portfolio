@@ -112,7 +112,7 @@ export function Button({
       aria-pressed={pressed}
       aria-label={label}
       disabled={disabled}
-      className="t-meta h-9 border border-(--rule-strong) px-3 text-ink transition-colors hover:border-ink disabled:opacity-40 aria-pressed:border-mark aria-pressed:bg-(--mark-soft) aria-pressed:text-mark"
+      className="t-meta h-9 border border-(--rule-strong) px-3 text-ink transition-colors hover:border-ink active:bg-(--rule) active:duration-0 disabled:opacity-40 [@media(pointer:coarse)]:h-11 aria-pressed:border-mark aria-pressed:bg-(--mark-soft) aria-pressed:text-mark"
     >
       {children}
     </button>

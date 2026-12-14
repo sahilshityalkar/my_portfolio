@@ -35,7 +35,17 @@ export function setTheme(next: Theme) {
 
   if (!document.startViewTransition) return apply();
 
+  // a second press during the wash is not lost: the running wash is skipped
+  // (its theme lands at once) and the new one starts from there
+  running?.skipTransition();
   root.dataset.transition = next === "night" ? "dusk" : "dawn";
   const vt = document.startViewTransition(apply);
-  vt.finished.finally(() => delete root.dataset.transition);
+  running = vt;
+  vt.finished.finally(() => {
+    if (running !== vt) return;
+    running = null;
+    delete root.dataset.transition;
+  });
 }
+
+let running: ViewTransition | null = null;

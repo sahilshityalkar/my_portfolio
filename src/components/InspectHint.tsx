@@ -35,7 +35,8 @@ export function InspectHint() {
           live from its own DOM.
         </span>
         <span aria-hidden={mode === "off"} className={`col-start-1 row-start-1 ${mode === "off" ? "invisible" : ""}`}>
-          Under the glass. Esc to close.
+          Under the glass. <span className="hidden [@media(pointer:fine)]:inline">Esc to close.</span>
+          <span className="[@media(pointer:fine)]:hidden">Tap again to close.</span>
         </span>
       </span>
     </button>

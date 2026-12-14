@@ -38,8 +38,14 @@ export function NavProgress() {
     };
   }, []);
 
-  // the new path has rendered: done (a state from another path is stale)
+  // the new path has rendered: the line completes and fades, then clears
   const pending = state !== null && state.from === path && state.shown;
+  const done = state !== null && state.from !== path && state.shown;
+  useEffect(() => {
+    if (!done) return;
+    const t = window.setTimeout(() => setState(null), 400);
+    return () => clearTimeout(t);
+  }, [done]);
 
-  return <div aria-hidden="true" className={`nav-progress ${pending ? "is-on" : ""}`} />;
+  return <div aria-hidden="true" className={`nav-progress ${pending ? "is-on" : done ? "is-done" : ""}`} />;
 }

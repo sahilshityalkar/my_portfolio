@@ -258,8 +258,9 @@ export function Loupe() {
 
     /* ---- the one-time demonstration ----
        On a first visit, once the name has inked and the visitor is still, the
-       glass crosses the surname by itself. Moving the mouse hands it over;
-       scrolling or a key closes it. Never on touch or with reduced motion. */
+       glass crosses the surname by itself, then closes. Moving the mouse,
+       scrolling or a key closes it at once; only pressing L keeps it (the
+       visitor asked). Never on touch or with reduced motion. */
     let demo: { from: { x: number; y: number }; timers: number[] } | null = null;
     const endDemo = (close: boolean) => {
       if (!demo) return;
@@ -311,9 +312,10 @@ export function Loupe() {
 
     const onMove = (e: PointerEvent) => {
       if (demo) {
-        // a deliberate move takes the glass over; a nudge doesn't
+        // a deliberate move ends the demonstration and closes the glass: the
+        // visitor did not ask for it; a nudge doesn't count
         if (Math.hypot(e.clientX - demo.from.x, e.clientY - demo.from.y) < 24) return;
-        endDemo(false);
+        endDemo(true);
       }
       pointer = { x: e.clientX, y: e.clientY, seen: true };
       if (current === "lens") {
@@ -344,8 +346,13 @@ export function Loupe() {
       else if (letterKey.get() && e.key.toLowerCase() === "l") inspect.set(current === "off" ? "lens" : "off");
     };
 
+    // a click floods or returns the glass; the end of a drag (selecting
+    // text) or a click that leaves a selection is reading, not a request
+    let downAt = { x: 0, y: 0 };
     const onClick = (e: MouseEvent) => {
       if (coarse.matches || isInteractive(e.target)) return;
+      if (Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) > 4) return;
+      if (String(getSelection() ?? "").length > 0) return;
       if (current === "lens") {
         px.target = e.clientX;
         py.target = e.clientY;
@@ -385,6 +392,7 @@ export function Loupe() {
     // a link) is never interrupted by the demonstration; a press on a control
     // while it runs ends it and leaves that control's result alone
     const onDown = (e: Event) => {
+      if (e instanceof PointerEvent) downAt = { x: e.clientX, y: e.clientY };
       clearTimeout(demoTimer);
       if (demo && isInteractive(e.target)) endDemo(true);
     };

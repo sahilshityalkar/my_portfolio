@@ -5,6 +5,7 @@ import { formatDate, getPost, minutes, posts } from "@/content/writing";
 import { links, profile } from "@/content/profile";
 import { Prose } from "@/components/Prose";
 import { NoteContents } from "@/components/NoteContents";
+import { NoteContentsInline } from "@/components/NoteContentsInline";
 import { anchor } from "@/lib/reading";
 import { JsonLd, personId } from "@/lib/jsonld";
 
@@ -100,6 +101,7 @@ export default async function PostPage({ params }: PageProps<"/writing/[slug]">)
           <NoteContents headings={headings.map((h) => ({ text: h, id: anchor(h) }))} />
         ) : null}
         <div className="col-span-12 row-start-1 lg:col-span-8 lg:col-start-3">
+          {headings.length > 1 ? <NoteContentsInline headings={headings.map((h) => ({ text: h, id: anchor(h) }))} /> : null}
           <Prose body={post.body} />
 
           {post.links?.length ? (

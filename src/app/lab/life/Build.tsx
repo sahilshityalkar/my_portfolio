@@ -95,8 +95,11 @@ function drawGrid(ctx: CanvasRenderingContext2D, w: number, h: number, t: Tokens
   ctx.fillStyle = t.paper;
   ctx.fillRect(0, 0, w, h);
 
-  if (cw >= 6) {
+  // on a phone the cells are about 5 px: the grid is still drawn, fainter,
+  // so the stage reads as a grid to draw on, not blank paper
+  if (cw >= 4) {
     ctx.strokeStyle = t.rule;
+    ctx.globalAlpha = cw >= 6 ? 1 : 0.55;
     ctx.lineWidth = 1;
     ctx.beginPath();
     for (let x = 1; x < COLS; x++) {
@@ -110,6 +113,7 @@ function drawGrid(ctx: CanvasRenderingContext2D, w: number, h: number, t: Tokens
       ctx.lineTo(w, py);
     }
     ctx.stroke();
+    ctx.globalAlpha = 1;
   }
 
   const rx = (x: number) => Math.round(x * cw);

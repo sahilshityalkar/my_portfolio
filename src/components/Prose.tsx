@@ -71,14 +71,22 @@ export function Prose({ body }: { body: Block[] }) {
           ) : b.type === "code" ? (
             <figure className="prose-code">
               {b.caption ? <figcaption className="t-meta">{b.caption}</figcaption> : null}
-              {/* a long line scrolls inside the block, never the page */}
+              {/* a long line scrolls inside the block, never the page; on a
+                  narrow screen it wraps instead, hanging under its own indent
+                  (one block per line carries its indent as --i) */}
               <pre
                 tabIndex={0}
                 role="region"
                 aria-label={b.caption ? `Code: ${b.caption}` : "Code"}
                 data-label={b.caption ? `Code: ${b.caption}` : "Code"}
               >
-                <code data-lang={b.lang}>{b.code}</code>
+                <code data-lang={b.lang}>
+                  {b.code.split("\n").map((line, k) => (
+                    <span key={k} className="code-line" style={{ ["--i" as string]: line.length - line.trimStart().length }}>
+                      {line || " "}
+                    </span>
+                  ))}
+                </code>
               </pre>
             </figure>
           ) : b.type === "quote" ? (

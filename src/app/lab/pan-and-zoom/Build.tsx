@@ -287,14 +287,17 @@ export default function Build() {
         ctx.beginPath();
         ctx.arc(cx, cy, r, 0, Math.PI * 2);
         ctx.stroke();
-        ctx.fillStyle = tokens.mark;
         const right = cx < w - 150;
+        const label = `SIDE ${side(next.s)} · ZOOM HERE`;
+        const lx = cx + (right ? r + 6 : -r - 6);
+        // a paper ground under the label, so the squares' edges never run
+        // through its letters
+        const tw = ctx.measureText(label).width;
+        ctx.fillStyle = tokens.paper2;
+        ctx.fillRect(right ? lx - 3 : lx - tw - 3, cy - 7, tw + 6, 14);
+        ctx.fillStyle = tokens.mark;
         ctx.textAlign = right ? "left" : "right";
-        ctx.fillText(
-          `SIDE ${side(next.s)} · ZOOM HERE`,
-          cx + (right ? r + 6 : -r - 6),
-          cy + 3,
-        );
+        ctx.fillText(label, lx, cy + 3);
         ctx.textAlign = "left";
       }
     }

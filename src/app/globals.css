@@ -392,6 +392,19 @@ body::before {
     color: var(--ink);
     tab-size: 2;
   }
+  .prose-code .code-line {
+    display: block;
+  }
+  @media (max-width: 1023.98px) {
+    .prose-code pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .prose-code .code-line {
+      padding-left: calc((var(--i) + 2) * 1ch);
+      text-indent: calc((var(--i) + 2) * -1ch);
+    }
+  }
   .prose blockquote {
     border-left: 1px solid var(--mark);
     padding-left: 1.1em;
@@ -881,14 +894,14 @@ html:not(.js) .asbuilt-toggle {
 
 :root[data-transition="dusk"]::view-transition-new(root) {
   mask: linear-gradient(to bottom, #000 40%, transparent 60%) 0 0 / 100% 250% no-repeat;
-  animation: wash-down 1.35s var(--ease-in-out) both;
+  animation: wash-down 0.7s var(--ease-in-out) both;
 }
 :root[data-transition="dawn"]::view-transition-new(root) {
   mask: linear-gradient(to top, #000 40%, transparent 60%) 0 0 / 100% 250% no-repeat;
-  animation: wash-up 1.35s var(--ease-in-out) both;
+  animation: wash-up 0.7s var(--ease-in-out) both;
 }
 :root[data-transition]::view-transition-old(root) {
-  animation: settle 1.35s var(--ease-in-out) both;
+  animation: settle 0.7s var(--ease-in-out) both;
 }
 
 @keyframes wash-down {
@@ -907,9 +920,10 @@ html:not(.js) .asbuilt-toggle {
     mask-position: 0 100%;
   }
 }
+/* the old light dims as the new one washes over it; no scale, which left
+   a dark border round the old page */
 @keyframes settle {
   to {
-    transform: scale(0.985);
     filter: brightness(0.92);
   }
 }
@@ -1540,6 +1554,23 @@ html:not(.js) .asbuilt-toggle {
 .nav-progress.is-on {
   opacity: 1;
   animation: nav-progress 8s cubic-bezier(0.1, 0.6, 0.2, 1) forwards;
+}
+/* a tap answers at once: the browser's grey flash is replaced by the
+   control itself dimming while pressed */
+@media (pointer: coarse) {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  :is(a[href], button, [role="button"], summary):not(:disabled):active {
+    opacity: 0.6;
+    transition-duration: 0s;
+  }
+}
+
+/* arrived: the line reaches the edge and fades, instead of retracting */
+.nav-progress.is-done {
+  transform: scaleX(1);
+  transition: opacity 0.3s var(--ease-out) 0.08s;
 }
 @keyframes nav-progress {
   to {

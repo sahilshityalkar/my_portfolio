@@ -231,7 +231,14 @@ export function Header() {
             aria-controls="menu"
             onClick={() => setOpen((o) => !o)}
           >
-            {open ? "Close" : "Menu"}
+            {/* both words hold the same cell, so the swap never moves the
+                buttons beside it */}
+            <span className="grid">
+              <span className={`col-start-1 row-start-1 ${open ? "invisible" : ""}`}>Menu</span>
+              <span aria-hidden={!open} className={`col-start-1 row-start-1 ${open ? "" : "invisible"}`}>
+                Close
+              </span>
+            </span>
           </button>
         </div>
       </div>
@@ -245,7 +252,8 @@ export function Header() {
             aria-label="Site"
             className="wrap flex h-full flex-col justify-between pb-10 pt-6"
           >
-            <ul>
+            {/* the last row is closed by a rule like the others are opened by one */}
+            <ul className="border-b border-rule">
               {nav.map((n, i) => (
                 <li
                   key={n.href}

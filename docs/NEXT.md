@@ -308,6 +308,31 @@ axe-core: 0 violations on 15 pages in both themes at 1280 and 390.
 - [x] H12. Note dates: month and year only. Declined: the dates are true, and
   hiding them to look less batched would be the wrong kind of polish.
 
+## Design round 6, 14 December (interaction and motion, 8/10)
+
+All 100 experiments at 1440 and 390 at 2x: no console errors, no overflow, 2x canvases, p95 16.7 ms on autoplay,
+reduced motion respected (toasts aside), focus rings everywhere.
+
+- [x] D6-1 The first-visit demo hands the lens to the pointer and leaves it open; a click (or a drag-select) then floods
+  the page. Close it when the demo ends unless the visitor asked; ignore clicks after a drag or with a selection.
+- [x] D6-2 The theme wash takes 1.35 s and swallows clicks; the 0.985 settle leaves a dark border. Shorter, skip a
+  running transition, drop the scale.
+- [ ] D6-3 Stroked variable Newsreader shows overlapping contours (hero draft, glass headings). Needs an overlap-removed
+  static instance for the outline phase.
+- [x] D6-4 Notes have no contents below 1280. Add a details "In this note" under the meta row.
+- [x] D6-5 Life at 390: 5 px cells, no grid lines. Bigger cells on small screens.
+  Partly: the grid is drawn (fainter) down to 4 px cells. A finger-sized grid needs a pannable viewport; left.
+- [x] D6-6 No :active feedback on buttons; 36 px buttons on touch.
+- [x] D6-7 The lab subject bar's mask removes its background: content shows through its right edge at 390.
+- [x] D6-8 The navigation line retracts on arrival instead of completing.
+- [x] D6-9 The phone menu label swap nudges the header 7 px; close is instant; last row lacks a rule.
+  Done: label swap holds one cell; the last row has its rule. Close stays instant (no exit animation).
+- [x] D6-10 Code blocks overflow by a few px at 1440; phones scroll prose comments sideways. Wrap with a hanging indent
+  on narrow screens; keep desktop lines inside the column.
+  Done: below 1024 code wraps, each line hanging under its own indent. Desktop keeps scrolling.
+- [x] D6-11 InspectHint tells touch visitors to press Esc.
+- [x] D6-12 Pan and zoom: the "side 100" label collides with a line.
+
 ## Hiring panel round 5, 13 December (design-led HM 7, interviewer 6, founder 7)
 
 New panel: a design-led hiring manager, the technical interviewer (checked claims against the ReplyAI repo at 209c9de),
