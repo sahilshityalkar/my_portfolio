@@ -58,20 +58,29 @@ export function Lab() {
   );
 }
 
-/** One row: a small still of the experiment, what it is, and where it opens. */
+/**
+ * One row: a small still of the experiment, what it is, and where it opens.
+ * On a phone the still would leave the words a narrow column, so the row is
+ * words only, led by the experiment's number.
+ */
 function Entry({ e }: { e: Experiment }) {
   return (
-    <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-start gap-x-4 sm:grid-cols-[8rem_minmax(0,1fr)_auto] sm:gap-x-6">
-      <figure className="relative aspect-[4/3] overflow-hidden border border-rule bg-paper-2 transition-colors group-hover:border-(--rule-strong)">
+    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-x-4 sm:grid-cols-[8rem_minmax(0,1fr)_auto] sm:gap-x-6">
+      <figure className="relative hidden aspect-[4/3] overflow-hidden border border-rule bg-paper-2 transition-colors group-hover:border-(--rule-strong) sm:block">
         <LabPreview kind={e.preview} />
         <figcaption className="t-meta absolute left-1 top-1 bg-paper-2 px-1 text-[10px] text-mark">{e.index}</figcaption>
       </figure>
       <div>
-        <h3 id={`lab-${e.slug}-t`} className="font-serif text-[1.45rem] leading-tight tracking-[-0.015em] text-ink">{e.title}</h3>
+        <h3 id={`lab-${e.slug}-t`} className="font-serif text-[1.45rem] leading-tight tracking-[-0.015em] text-ink">
+          <span aria-hidden="true" className="t-meta mr-3 align-[0.3em] text-mark sm:hidden">
+            {e.index}
+          </span>
+          {e.title}
+        </h3>
         <p id={`lab-${e.slug}-s`} className="mt-1 max-w-[52ch] text-ink-2 [overflow-wrap:anywhere]">{e.summary}</p>
         <p className="t-meta mt-2 text-ink-3">{e.tech}</p>
       </div>
-      <div className="t-meta col-start-2 mt-3 sm:col-start-3 sm:mt-1.5 sm:text-right">
+      <div className="t-meta mt-3 sm:col-start-3 sm:mt-1.5 sm:text-right">
         <span aria-hidden="true" className="text-ink-3 transition-colors group-hover:text-ink">
           Open →
         </span>
