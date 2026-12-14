@@ -160,7 +160,7 @@ export function drawDecay(ctx: CanvasRenderingContext2D, w: number, h: number, t
   ctx.rect(pad.l, pad.t, pw, ph);
   ctx.clip();
   // predicted: harmonic k loses 20 log10(loop gain) dB on every pass
-  const ends: { k: number; x: number; y: number }[] = [];
+  const ends: { k: number; i: number }[] = [];
   FAN.forEach((k, i) => {
     const f = k * p.freq;
     if (f >= p.rate / 2) return;
@@ -173,7 +173,7 @@ export function drawDecay(ctx: CanvasRenderingContext2D, w: number, h: number, t
     ctx.moveTo(X(0), Y(0));
     ctx.lineTo(X(sEnd), Y(perS * sEnd));
     ctx.stroke();
-    ends.push({ k, x: X(sEnd), y: Y(perS * sEnd) });
+    ends.push({ k, i });
   });
   ctx.setLineDash([]);
   // measured: the RMS of every pass
@@ -189,15 +189,27 @@ export function drawDecay(ctx: CanvasRenderingContext2D, w: number, h: number, t
   ctx.stroke();
   ctx.restore();
 
-  // labels for the fan, where each line leaves the plot
+  // a key in the top right corner, which every line leaves empty (they all
+  // fall from 0 dB at the left): labels at the line ends crowded each other
+  // and the -60 dB line on a phone
+  const rows = [...ends.map((e) => ({ text: `K = ${e.k}`, color: t.mark, width: e.i === 0 ? 1.5 : 1, dash: [[], [6, 3], [2, 3]][e.i]! })), { text: "MEASURED", color: t.ink, width: 1.5, dash: [] as number[] }];
+  const right = pad.l + pw - 6;
+  const sample = 22;
+  const textW = Math.max(...rows.map((r) => ctx.measureText(r.text).width));
+  const left = right - textW - 8 - sample;
+  ctx.fillStyle = t.paper2;
+  ctx.fillRect(left - 6, pad.t + 4, right - left + 10, rows.length * 14 + 6);
   ctx.textAlign = "right";
-  let prevY = -Infinity;
-  for (const e of ends) {
-    // keep labels that end near each other from overlapping
-    const y = Math.max(e.y - 6, prevY + 13);
-    prevY = y;
-    tag(ctx, t, `K = ${e.k}`, Math.max(pad.l + 40, e.x - 4), y, t.mark);
-  }
+  rows.forEach((r, j) => {
+    const y = pad.t + 16 + j * 14;
+    ctx.strokeStyle = r.color;
+    ctx.lineWidth = r.width;
+    ctx.setLineDash(r.dash);
+    hline(ctx, left, left + sample, y - 3.5);
+    ctx.setLineDash([]);
+    ctx.fillStyle = r.color;
+    ctx.fillText(r.text, right, y);
+  });
 
   // where the delay line drawing is looking
   const x = X((pass * p.n) / p.rate);
