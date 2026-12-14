@@ -863,6 +863,17 @@ html:not(.js) .asbuilt-toggle {
 :root:has([data-measuring]) #work {
   filter: opacity(0.12);
 }
+/* At rest the callouts step back, so the first read is name, role,
+   statement and contact rather than the readings. Pointing at the name or
+   the statement, focusing the handle or dragging it brings the redline up. */
+.callout[data-ready] {
+  opacity: 0.4;
+}
+#intro-title:hover .callout-cap,
+[data-spec="Statement"]:is(:hover, :focus-within) .callout-measure,
+.callout-measure.is-live {
+  opacity: 1;
+}
 @media (max-width: 639.98px) {
   .callout-cap,
   .callout-measure {

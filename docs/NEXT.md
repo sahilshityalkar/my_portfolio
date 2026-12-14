@@ -625,7 +625,7 @@ Interview probes: what did you decide and what did agents write (show a rejected
 - [ ] H11-6 OWNER: CI on the ReplyAI repo (another repository; out of this site's scope), then update the note's "next step" line.
 - [ ] H11-7 OWNER: 2021 to 2024 history (fills page 2 of the résumé).
 - [ ] H11-8 OWNER: ReplyAI "In hindsight" in the owner's words.
-- [ ] H11-9 Writing leans to the site itself (4 of 5 notes). Home should lead with the ReplyAI note; OWNER: a lead-level Clyra note if true.
+- [x] H11-9 Writing leans to the site itself (4 of 5 notes). Home should lead with the ReplyAI note; OWNER: a lead-level Clyra note if true. Home now features two notes, the ReplyAI bug first, then the loupe profile; the self-measuring footer note waits in the archive. OWNER part (a lead-level Clyra note) stays open.
 - [x] H11-10 Meta type floor 10 to 11px, including the first-screen "Since Jan 2025 · Mumbai, India"; raise required facts to 12px. Fixed: .t-meta is 12px (was 11px); the date and city each stay whole. Header fits from 768 up, no overflow at any width, the email still on the first screen at 320x568. Sub-12px text left is decorative only (ruler numbers, key cap, drawing labels).
-- [ ] H11-11 Hero callouts (CAP 88 PX, the measure) read as telemetry in the first 30 seconds on a laptop.
+- [x] H11-11 Hero callouts (CAP 88 PX, the measure) read as telemetry in the first 30 seconds on a laptop. Fixed: the callouts rest at 40% opacity and come up to full when the name or statement is hovered, the handle is focused, or the measure is live; the measure stays draggable.
 - [ ] H11-12 Promote the CI browser checks for the glass, As built and the phone menu to named specs beside tests/.

@@ -43,9 +43,10 @@ export const getPost = (slug: string) => posts.find((p) => p.slug === slug);
 
 /**
  * The home page's pick, in reading order: a product bug first, then the
- * profiling story, then the self-measuring footer. The archive is by date.
+ * profiling story. Two, so the product leads and the site's notes about
+ * itself wait in the archive, which is by date.
  */
-export const featured: Post[] = [greenBuild, loupe, titleBlock];
+export const featured: Post[] = [greenBuild, loupe];
 
 export { formatDate, formatMonth } from "@/lib/reading";
 import { minutes as bodyMinutes } from "@/lib/reading";
