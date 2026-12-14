@@ -591,7 +591,7 @@ Interview probes: what did you decide and what did agents write (show a rejected
 - [ ] H10-2 OWNER decides: notes signed "Written by" describe work the history credits to agents. Rewrite, disclose, or unlist.
 - [ ] H10-3 OWNER decides (was P7-3): Clyra case pages are full templates around demo text; retire to Experience until facts arrive.
 - [x] H10-4 Phone first screen names no work; render the case index below lg too.
-- [ ] H10-5 Résumé is the home page printed: Clyra cards duplicate Experience, ReplyAI columns interleave in text order, page 2 ends blank.
+- [x] H10-5 Résumé is the home page printed: Clyra cards duplicate Experience, ReplyAI columns interleave in text order, page 2 ends blank.
 - [ ] H10-6 OWNER: no real product screens (needs a login or permission).
 - [ ] H10-7 OWNER: a note in his own words on how he directs agents.
 - [ ] H10-8 OWNER: ReplyAI's speed is the tagline, not a measurement; usage unstated.

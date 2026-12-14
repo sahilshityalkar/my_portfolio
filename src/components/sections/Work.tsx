@@ -30,7 +30,7 @@ function Tally() {
 export function Work() {
   return (
     <section id="work" aria-labelledby="work-title" data-spec="Work" data-measure-yield className="wrap pb-12 pt-10 sm:pb-16 sm:pt-12 lg:pt-8">
-      <SectionHead n={sheet("work")} id="work-title" title="Selected work" aside={<Tally />} size="primary" />
+      <SectionHead n={sheet("work")} id="work-title" title="Selected work" aside={<span className="print:hidden"><Tally /></span>} size="primary" />
       <ol className="mt-8 sm:mt-12">
         {work.map((c, i) => {
           const href = `/work/${c.slug}`;
@@ -48,6 +48,8 @@ export function Work() {
               key={c.slug}
               data-reveal
               data-spec={`Case ${c.index}`}
+              // on paper the Clyra work is the Experience entry; a card here would repeat it
+              data-compact={compact || undefined}
               className={`grid-12 group items-start ${
                 compact
                   ? `gap-y-4 border-t border-rule pt-6 ${afterFull ? "mt-12 sm:mt-20" : "mt-8 sm:mt-10"}`

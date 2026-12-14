@@ -1058,6 +1058,7 @@ html:not(.js) .asbuilt-toggle {
   main button,
   [data-plate-col],
   #intro div[data-measure-yield],
+  #work ol > li[data-compact],
   #lab,
   #writing,
   #contact,
@@ -1202,28 +1203,15 @@ html:not(.js) .asbuilt-toggle {
     order: 0 !important;
     padding-top: 0 !important;
     max-width: none !important;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: 8mm;
-    align-items: start;
+    /* one column, so the case reads (and a parser extracts it) in order:
+       the story, then the role and stack, then where to see it */
+    display: block;
   }
   #work ol > li > div > * {
-    grid-column: 1;
     margin-top: 1.5mm !important;
     max-width: none !important;
   }
-  #work ol > li > div > dl,
   #work ol > li > div > p:last-child {
-    grid-column: 2;
-  }
-  #work ol > li > div > dl {
-    grid-row: 1 / span 2;
-    margin-top: 0 !important;
-    padding-top: 1.5mm !important;
-  }
-  #work ol > li > div > p:last-child {
-    grid-row: 3 / span 3;
-    align-self: start;
     row-gap: 1mm !important;
   }
   /* no address after a title: the case study line carries it */
