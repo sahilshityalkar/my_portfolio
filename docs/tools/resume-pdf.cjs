@@ -2,7 +2,7 @@
 // same two pages the Print résumé button gives (uses the machine's Playwright).
 // Usage: node docs/tools/resume-pdf.cjs [base=http://localhost:3100]
 //        node docs/tools/resume-pdf.cjs [base] --check
-// --check prints a fresh copy to a temp file and compares the text of the two
+// --check prints a fresh copy to a temp file and compares the words of the two
 // (pdftotext, from poppler-utils): it exits 1 if public/resume.pdf is stale.
 const { chromium } = require("playwright");
 const { execFileSync } = require("child_process");
@@ -24,9 +24,16 @@ async function print(file) {
 }
 
 const raw = (file) => execFileSync("pdftotext", ["-layout", file, "-"], { encoding: "utf8" });
-// the words in order, not their spacing: another Chromium build may set a
-// column a few points apart without the content changing
-const text = (file) => raw(file).replace(/\s+/g, " ").trim();
+// the words, not where they fall: another Chromium build wraps a line a few
+// points differently, which reorders columns in the extracted text without
+// the content changing; a changed, added or removed word still fails
+const words = (file) => raw(file).split(/\s+/).filter(Boolean).sort();
+function difference(a, b) {
+  const count = new Map();
+  for (const w of a) count.set(w, (count.get(w) || 0) + 1);
+  for (const w of b) count.set(w, (count.get(w) || 0) - 1);
+  return [...count].filter(([, n]) => n !== 0).map(([w, n]) => `${n > 0 ? "+" : "-"}${w}`);
+}
 
 (async () => {
   if (!check) {
@@ -38,8 +45,9 @@ const text = (file) => raw(file).replace(/\s+/g, " ").trim();
   }
   const fresh = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "resume-")), "resume.pdf");
   await print(fresh);
-  if (!fs.existsSync(target) || text(fresh) !== text(target)) {
-    console.error("public/resume.pdf is out of date: run npm run resume:pdf against a production build");
+  const diff = fs.existsSync(target) ? difference(words(fresh), words(target)) : ["(no public/resume.pdf)"];
+  if (diff.length) {
+    console.error(`public/resume.pdf is out of date (${diff.slice(0, 20).join(" ")}): run npm run resume:pdf against a production build`);
     process.exit(1);
   }
   console.log("public/resume.pdf matches the print view");
