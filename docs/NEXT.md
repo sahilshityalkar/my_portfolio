@@ -481,3 +481,20 @@ first-person notes on the Start here six, in your own words.
 - [x] D7-10 Touch targets under 24 px on phones: header name link, "Selected work ↓", the X link.
 - [x] D7-11 Theme toggle loses its label only at 1024; the case summary nearly touches the meta table at 768.
 - [x] D7-12 Footer Inspect cell reads "PRESS L  L SHORTCUT ON". One label.
+
+## Hiring panel round 7 (14 December: director 6, principal 5, product 5.5)
+
+- [ ] P7-1 OWNER: the repo is public, so PLACEHOLDERS.md ("demo content"), docs/NEXT.md (panel scores) and docs/profile (drafted posts) are readable. Make the repo private or move those docs out (history keeps them either way).
+- [ ] P7-2 Authorship: all commits are by Claude. Say how the site was built in the README (done here); a footer line is the owner's call.
+- [ ] P7-3 OWNER: 36 demo() strings carry the whole Clyra story. Answer PLACEHOLDERS.md 1 to 3, or cut cases II and III to a paragraph.
+- [ ] P7-4 OWNER: first-person notes describe work the history attributes to agents. Redo and rewrite, or disclose.
+- [ ] P7-5 The printed lab line drops the AI disclosure the web page carries.
+- [ ] P7-6 No résumé file to forward (links.resume is null).
+- [ ] P7-7 ReplyAI's proof line leads with a bug; its Outcome is about tests, not users.
+- [ ] P7-8 OWNER: Clyra decisions show no constraint, alternative or result.
+- [ ] P7-9 The lab is 87% of the code; point reviewers at the core.
+- [ ] P7-10 Seven review screenshots in the repo root (removed); six @media print blocks in globals.css.
+- [ ] P7-11 Tests are logic only; add a Playwright spec for the glass and keyboard path, and an axe pass.
+- [ ] P7-12 Print: "Toolkit" for skills; Type 3 fonts; About runs long on paper.
+
+Interview probes: what did you decide and what did agents write (show a rejected change); Clyra team size and one heatmap decision you got wrong; when is returning 200 after a failed history insert the wrong call.

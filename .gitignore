@@ -19,3 +19,6 @@ docs/video/
 
 # review crawl output
 /dash.json
+
+# review screenshots belong in a scratch folder, never the repo root
+/*.png
