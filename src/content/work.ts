@@ -59,7 +59,7 @@ export const work: CaseStudy[] = [
           {
             lead: "Where support happens",
             text: "Email and WhatsApp channels behind authenticated webhooks, data connectors that let replies draw on the business’s own Postgres data, and usage tracking per plan.",
-            href: "https://github.com/sahilshityalkar/complaint-reply-generator/tree/main/src/app/api/webhooks",
+            href: "https://github.com/sahilshityalkar/complaint-reply-generator/tree/209c9de34439ec94de33a486c6fe0b40c8e5cafa/src/app/api/webhooks",
           },
         ],
       },
