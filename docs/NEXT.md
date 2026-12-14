@@ -598,4 +598,4 @@ Interview probes: what did you decide and what did agents write (show a rejected
 - [ ] H10-9 OWNER: availability copy is demo; remote, relocation, notice missing.
 - [ ] H10-10 Uppercase mono labels are about 30% of home's words; trim to eyebrows and section labels.
 - [ ] H10-11 Loupe.tsx is one 430-line effect; extract a tested controller.
-- [ ] H10-12 Every route ships the glass; load it on first use.
+- [x] H10-12 Every route ships the glass; load it on first use.

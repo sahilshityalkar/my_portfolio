@@ -24,9 +24,10 @@ const WIDTHS = [320, 375, 390, 768, 1024, 1440, 1920];
 
 // Budgets, compressed bytes as served: about 15% over the heaviest route when
 // they were set (December 2026: 164 KB of JS on /, 512 KB in all on /lab with
-// its thumbnails), so a real regression fails and noise does not. LCP is
+// its thumbnails; JS lowered to 180 when the glass began loading on first
+// use, 157 KB on /), so a real regression fails and noise does not. LCP is
 // generous for a shared CI machine.
-const BUDGET = { jsKb: 190, totalKb: 600, lcpMs: 2500 };
+const BUDGET = { jsKb: 180, totalKb: 600, lcpMs: 2500 };
 
 // the title block's CLS, loaded into the page from its one definition
 const { stripTypeScriptTypes } = require("node:module");

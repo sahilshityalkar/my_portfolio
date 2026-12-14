@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Spring, springs } from "@/lib/spring";
-import { inspect, letterKey, useStore, type InspectMode } from "@/lib/store";
+import { inspect, lastPointer, letterKey, useStore, type InspectMode } from "@/lib/store";
 import { EMPTY, measure, type Model } from "./glass/model";
 import { draw, drawLens, hatch, readMono, readPalette, type Frame, type Palette } from "./glass/draw";
+import { isTyping } from "./glass/keys";
 import { aperture, demoMayRun, lensRadius as radiusFor, quality, sceneKey as keyFor, wantsSmall, windowOrigin, windowSide } from "./glass/plan";
 
 /**
@@ -30,13 +31,6 @@ import { aperture, demoMayRun, lensRadius as radiusFor, quality, sceneKey as key
 
 /* ------------------------------------------------------------------ component */
 
-// typing, or a composite widget that owns its letter keys (a listbox's
-// type-ahead, a grid): there, L is the widget's, not the glass's
-const isTyping = (t: EventTarget | null) =>
-  t instanceof HTMLElement &&
-  (t.isContentEditable ||
-    /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) ||
-    !!t.closest("[role=listbox],[role=grid],[role=tree],[role=treegrid],[role=application],[role=menu]"));
 const isInteractive = (t: EventTarget | null) =>
   t instanceof Element && !!t.closest("a,button,input,textarea,select,label,summary,[role=button],[data-loupe-skip]");
 
@@ -72,14 +66,16 @@ export function Loupe() {
     let pattern: CanvasPattern | null = null;
     let model: Model = EMPTY;
     let stale = true;
-    let current: InspectMode = inspect.get();
+    // starts closed: a glass mounted already open (GlassMount loads it on
+    // first use) replays the opening below, from where the pointer was
+    let current: InspectMode = "off";
 
     const px = new Spring(W / 2, springs.glass);
     const py = new Spring(H / 2, springs.glass);
     const radius = new Spring(0, springs.aperture);
     const scan = new Spring(0, springs.flood);
 
-    let pointer = { x: W / 2, y: H / 2, seen: false };
+    let pointer = lastPointer.seen ? { ...lastPointer } : { x: W / 2, y: H / 2, seen: false };
     let raf = 0;
     let last = 0;
     let frameAvg = 16.7;
@@ -447,7 +443,7 @@ export function Loupe() {
 
     resize();
     const unsub = inspect.subscribe(() => apply(inspect.get()));
-    if (current !== "off") apply(current);
+    if (inspect.get() !== "off") apply(inspect.get());
 
     addEventListener("resize", resize);
     addEventListener("pointermove", onMove, { passive: true });

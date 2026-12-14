@@ -38,6 +38,10 @@ export const inspect = createStore<InspectMode>("off");
 /** Open the glass: a lens that follows a fine pointer, the whole blueprint on touch. */
 export const openGlass = () => inspect.set(matchMedia("(pointer: coarse)").matches ? "full" : "lens");
 
+/** Where the pointer was last seen before the glass loaded (GlassMount keeps
+ * it), so a lens opened by the first L press starts under the pointer. */
+export const lastPointer = { x: 0, y: 0, seen: false };
+
 export type Theme = "day" | "night";
 export const theme = createStore<Theme>("day");
 

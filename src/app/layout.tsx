@@ -6,7 +6,7 @@ import localFont from "next/font/local";
 import { NavProgress } from "@/components/NavProgress";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Header } from "@/components/Header";
-import { Loupe } from "@/components/Loupe";
+import { GlassMount } from "@/components/GlassMount";
 import { RevealObserver } from "@/components/Reveal";
 import { SmoothAnchors } from "@/components/SmoothAnchors";
 import { profile } from "@/content/profile";
@@ -93,7 +93,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SiteFooter
           printNote={`Printed from ${shortUrl(profile.siteUrl)}, which also has ${posts.length} technical notes at ${shortUrl(profile.siteUrl)}/writing${printedNote ? `, among them “${printedNote.title}”,` : ""} and ${builds.length} interactive experiments, built with AI coding agents, at ${shortUrl(profile.siteUrl)}/lab.`}
         />
-        <Loupe />
+        <GlassMount />
         <RevealObserver />
         <SmoothAnchors />
       </body>
