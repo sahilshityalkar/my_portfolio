@@ -58,8 +58,10 @@ function linkProblems(file) {
 const raw = (file) => execFileSync("pdftotext", ["-layout", file, "-"], { encoding: "utf8" });
 // the words, not where they fall: another Chromium build wraps a line a few
 // points differently, which reorders columns in the extracted text without
-// the content changing; a changed, added or removed word still fails
-const words = (file) => raw(file).split(/\s+/).filter(Boolean).sort();
+// the content changing; a changed, added or removed word still fails;
+// words split at hyphens too, since a long address may wrap after a
+// different hyphen on another build
+const words = (file) => raw(file).split(/[\s-]+/).filter(Boolean).sort();
 function difference(a, b) {
   const count = new Map();
   for (const w of a) count.set(w, (count.get(w) || 0) + 1);
