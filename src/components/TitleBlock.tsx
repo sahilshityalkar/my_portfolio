@@ -130,7 +130,8 @@ export function TitleBlock({ sheet }: { sheet?: string } = {}) {
 
   return (
     <div className="titleblock t-meta grid grid-flow-dense grid-cols-2 gap-px border border-(--rule-strong) bg-(--rule-strong) lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)_minmax(0,1.3fr)_auto]">
-      <Cell label="Sheet">
+      {/* a phone gives the address the whole row, so the domain never breaks */}
+      <Cell label="Sheet" className="col-span-2 sm:col-span-1">
         <span className="normal-case tracking-normal [overflow-wrap:anywhere]">
           {profile.siteUrl
             .replace(/^https?:\/\//, "")
@@ -186,7 +187,7 @@ export function TitleBlock({ sheet }: { sheet?: string } = {}) {
           </>
         ) : null}
       </Cell>
-      <Cell label="Inspect" className="[html:not(.js)_&]:hidden">
+      <Cell label="Inspect" className="col-span-2 sm:col-span-1 [html:not(.js)_&]:hidden">
         <span className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
           <button
             type="button"
