@@ -501,3 +501,18 @@ first-person notes on the Start here six, in your own words.
   Type 3: Chrome embeds the variable Newsreader that way, but every font carries a ToUnicode map (pdffonts: uni yes) and pdftotext reads the text cleanly, so a second static print font is not worth its weight. About still fits page two.
 
 Interview probes: what did you decide and what did agents write (show a rejected change); Clyra team size and one heatmap decision you got wrong; when is returning 200 after a failed history insert the wrong call.
+
+## Design round 8 (14 December, 8/10)
+
+- [ ] D8-1 Back navigation replays reveals and re-inks the hero name. Instant on back/forward; ink once per session.
+- [x] D8-2 Header Résumé button clipped at 768 to 818 px (sm:flex while the full nav shows from md).
+- [x] D8-3 Phone menu still says Print résumé; inner-page footer leaves out Résumé.
+- [x] D8-4 /lab scrolls 24 px sideways at 320 ("document.startViewTransition" in a card summary).
+- [ ] D8-5 404 copy is museum language; its footer shifts (CLS 0.001) when the sheet path fills in.
+- [ ] D8-6 Experience body starts on column 6, two columns off its heading; note and lab-note edges drift.
+- [ ] D8-7 Next links, breadcrumbs and numbering differ by template; lab sequence reads 060 · 027.
+- [x] D8-8 Home Writing tags start a line with a middle dot. Use DotList.
+- [ ] D8-9 Home Lab rows on phones: 88 px thumbnails and 7-line summaries.
+- [ ] D8-10 As built shows "AS BUILT" twice (button and stamp; stamp clipped at 390).
+- [ ] D8-11 Note endings: email twice within 500 px. "Written by" to name and role.
+- [x] D8-12 Doubled rule in the phone menu above Get in touch.

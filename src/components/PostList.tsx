@@ -1,5 +1,5 @@
-import { Fragment } from "react";
 import Link from "next/link";
+import { DotList } from "@/components/DotList";
 import { formatMonth, minutes, posts as all, type Post } from "@/content/writing";
 
 /** A note's number, as its page shows it: the oldest is Note 01. */
@@ -44,18 +44,8 @@ export function PostList({
                 </span>
               </span>
             ) : (
-              <span className="t-meta pt-1.5 text-mark">
-                {/* a tag never breaks inside itself; the dot goes down with the tag after it */}
-                {p.tags.slice(0, 2).map((t, i) => (
-                  <Fragment key={t}>
-                    {i ? " " : ""}
-                    <span className="whitespace-nowrap">
-                      {i ? "· " : ""}
-                      {t}
-                    </span>
-                  </Fragment>
-                ))}
-              </span>
+              // a wrapped tag drops its dot, so no line starts with one
+              <DotList items={p.tags.slice(0, 2)} className="t-meta pt-1.5 text-mark" />
             )}
             <span>
               <H id={`${idPrefix}${p.slug}-t`} className="text-balance font-serif text-[clamp(1.35rem,2.2vw,1.75rem)] leading-tight tracking-[-0.015em] text-ink transition-transform duration-700 ease-(--ease-out) group-hover:translate-x-1.5">

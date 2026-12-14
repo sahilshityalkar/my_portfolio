@@ -12,7 +12,7 @@ export function Experience() {
       <ol className="mt-8 sm:mt-12">
         {experience.map((r) => (
           <li key={r.company} className="grid-12 gap-y-8" data-reveal>
-            <div className="col-span-12 md:col-span-5 lg:col-span-4">
+            <div className="col-span-12 md:col-span-3">
               <div className="md:sticky md:top-[calc(var(--header-h)+2rem)]">
                 <h3 className="font-serif text-[clamp(2.4rem,5vw,4rem)] font-normal italic leading-[0.9] tracking-[-0.03em]">{r.company}</h3>
                 <p className="t-meta mt-5 text-ink-2">{r.title}</p>
@@ -27,7 +27,8 @@ export function Experience() {
                 {r.location ? <T as="p" v={r.location} className="t-meta mt-1.5 text-ink-3" /> : null}
               </div>
             </div>
-            <div className="col-span-12 md:col-span-7 lg:col-span-7 lg:col-start-6">
+            {/* on the section title's edge (column 4), like every other section's text */}
+            <div className="col-span-12 max-w-[44rem] md:col-span-9 md:col-start-4">
               <T as="p" v={r.summary} className="t-lede text-balance" />
               <ul className="mt-8 border-t border-rule">
                 {r.notes.map((n, i) => (
@@ -41,8 +42,8 @@ export function Experience() {
         ))}
       </ol>
       <div className="grid-12 mt-12 gap-y-4 border-t border-rule pt-5 sm:mt-16" data-reveal>
-        <h3 className="t-meta col-span-12 text-ink-3 md:col-span-4">Education</h3>
-        <ul className="col-span-12 md:col-span-7 md:col-start-6">
+        <h3 className="t-meta col-span-12 text-ink-3 md:col-span-3">Education</h3>
+        <ul className="col-span-12 max-w-[44rem] md:col-span-9 md:col-start-4">
           {education.map((e) => (
             <li key={e.school} className="grid gap-x-6 gap-y-1 sm:grid-cols-[1fr_auto]">
               <span>

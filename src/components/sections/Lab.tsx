@@ -68,7 +68,7 @@ function Entry({ e }: { e: Experiment }) {
       </figure>
       <div>
         <h3 id={`lab-${e.slug}-t`} className="font-serif text-[1.45rem] leading-tight tracking-[-0.015em] text-ink">{e.title}</h3>
-        <p id={`lab-${e.slug}-s`} className="mt-1 max-w-[52ch] text-ink-2">{e.summary}</p>
+        <p id={`lab-${e.slug}-s`} className="mt-1 max-w-[52ch] text-ink-2 [overflow-wrap:anywhere]">{e.summary}</p>
         <p className="t-meta mt-2 text-ink-3">{e.tech}</p>
       </div>
       <div className="t-meta col-start-2 mt-3 sm:col-start-3 sm:mt-1.5 sm:text-right">

@@ -34,6 +34,7 @@ export function SiteFooter({ printNote }: { printNote: string }) {
       </footer>
     );
   const elsewhere = [
+    { label: "Résumé", href: links.resume },
     { label: "LinkedIn", href: links.linkedin },
     { label: "GitHub", href: links.github },
     { label: "X", href: links.x },

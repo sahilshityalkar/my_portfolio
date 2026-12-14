@@ -109,7 +109,7 @@ export default function LabIndex() {
                         {b.title}
                       </span>
                       {/* shortened at a clause, not clamped mid-word; the page has it whole */}
-                      <span id={`${b.slug}-s`} className="mt-1 block text-pretty text-ink-2">
+                      <span id={`${b.slug}-s`} className="mt-1 block text-pretty text-ink-2 [overflow-wrap:anywhere]">
                         {metaDescription(b.summary, 100)}
                       </span>
                     </span>

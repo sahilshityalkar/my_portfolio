@@ -204,7 +204,8 @@ export function Header() {
           {links.resume ? (
             <a
               href={links.resume}
-              className="hidden h-9 items-center rounded-full border border-(--rule-strong) px-4 text-ink transition-colors hover:bg-ink hover:text-paper sm:flex"
+              // not between md and lg: the full nav takes that room
+              className="hidden h-9 items-center whitespace-nowrap rounded-full border border-(--rule-strong) px-4 uppercase text-ink transition-colors hover:bg-ink hover:text-paper sm:flex md:hidden lg:flex"
             >
               Résumé
             </a>
@@ -276,7 +277,9 @@ export function Header() {
             {/* a recruiter halfway down the page reaches the address in one tap */}
             {links.email ? (
               <div
-                className="fade-in border-t border-rule pt-5"
+                // no rule of its own: the list's closing rule is already above,
+                // and on a short phone the two sat 40 px apart, doubled
+                className="fade-in pt-5"
                 style={{ ["--i" as string]: nav.length - 3 }}
               >
                 <p className="t-meta text-ink-3">Get in touch</p>
@@ -288,7 +291,11 @@ export function Header() {
                 </a>
                 <div className="t-meta mt-4 flex flex-wrap items-center gap-3">
                   <CopyEmail email={links.email} />
-                  {home ? (
+                  {links.resume ? (
+                    <a href={links.resume} className="inline-flex h-9 items-center rounded-[2px] border border-(--rule-strong) px-4 uppercase text-ink">
+                      Résumé (PDF)
+                    </a>
+                  ) : home ? (
                     <PrintButton className="inline-flex h-9 items-center rounded-[2px] border border-(--rule-strong) px-4 uppercase text-ink">
                       Print résumé
                     </PrintButton>
