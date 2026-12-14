@@ -23,12 +23,15 @@ async function print(file) {
   await browser.close();
 }
 
-const text = (file) => execFileSync("pdftotext", ["-layout", file, "-"], { encoding: "utf8" });
+const raw = (file) => execFileSync("pdftotext", ["-layout", file, "-"], { encoding: "utf8" });
+// the words in order, not their spacing: another Chromium build may set a
+// column a few points apart without the content changing
+const text = (file) => raw(file).replace(/\s+/g, " ").trim();
 
 (async () => {
   if (!check) {
     await print(target);
-    const pages = text(target).split("\f").filter((p) => p.trim()).length;
+    const pages = raw(target).split("\f").filter((p) => p.trim()).length;
     console.log(`wrote public/resume.pdf, ${pages} pages`);
     if (pages > 2) process.exit(1);
     return;
