@@ -534,4 +534,5 @@ Interview probes: what did you decide and what did agents write (show a rejected
   Owner: both reply labels in the live page carry the dash, so no crop avoids it. Remove the dashes in ReplyAI, then recapture.
 - [x] H8-9 axe label-content-name-mismatch: title block "Open the glass" vs aria-label "Inspect the page"; card links named by title only.
   Done: the title block button is named by its visible words. Cards keep the title as their name and the summary as description: the name is the words a speech user would say, and the whole card read as a name is worse for a screen reader.
-- [ ] H8-10 768 header has no Résumé or menu; hero readouts compete with role and statement at 1440.
+- [x] H8-10 768 header has no Résumé or menu; hero readouts compete with role and statement at 1440.
+  Done: the header Résumé shows from 860px (hidden only from 768 to 859, where the full nav needs the room). The hero readouts stay: they are the drawing the site is built on, and they sit in ink-3 beside the ink role and statement.

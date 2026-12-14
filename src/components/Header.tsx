@@ -204,8 +204,8 @@ export function Header() {
           {links.resume ? (
             <a
               href={links.resume}
-              // not between md and lg: the full nav takes that room
-              className="hidden h-9 items-center whitespace-nowrap rounded-full border border-(--rule-strong) px-4 uppercase text-ink transition-colors hover:bg-ink hover:text-paper sm:flex md:hidden lg:flex"
+              // not from md to 860px: the full nav takes that room
+              className="hidden h-9 items-center whitespace-nowrap rounded-full border border-(--rule-strong) px-4 uppercase text-ink transition-colors hover:bg-ink hover:text-paper sm:flex md:max-[859.98px]:hidden"
             >
               Résumé
             </a>
