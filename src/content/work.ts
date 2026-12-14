@@ -44,17 +44,17 @@ export const work: CaseStudy[] = [
           {
             lead: "Sound like the business",
             text: "Brand-voice profiles distil a reusable voice “DNA” and apply it to every draft.",
-            href: "https://github.com/sahilshityalkar/complaint-reply-generator/blob/main/src/lib/voice.ts",
+            href: "https://github.com/sahilshityalkar/complaint-reply-generator/blob/209c9de34439ec94de33a486c6fe0b40c8e5cafa/src/lib/voice.ts",
           },
           {
             lead: "Say nothing it shouldn’t",
             text: "A safety engine reads each incoming complaint and sends the risky ones (legal threats, chargebacks, sensitive data) to a person instead of an automatic reply.",
-            href: "https://github.com/sahilshityalkar/complaint-reply-generator/blob/main/src/lib/safety.ts",
+            href: "https://github.com/sahilshityalkar/complaint-reply-generator/blob/209c9de34439ec94de33a486c6fe0b40c8e5cafa/src/lib/safety.ts",
           },
           {
             lead: "A person approves first",
             text: "An approval inbox sits between the AI drafts and sending.",
-            href: "https://github.com/sahilshityalkar/complaint-reply-generator/blob/main/src/components/ApprovalInbox.tsx",
+            href: "https://github.com/sahilshityalkar/complaint-reply-generator/blob/209c9de34439ec94de33a486c6fe0b40c8e5cafa/src/components/ApprovalInbox.tsx",
           },
           {
             lead: "Where support happens",
@@ -71,22 +71,22 @@ export const work: CaseStudy[] = [
           {
             lead: "Server pages, small client parts",
             text: "The history dashboard and the inbox are server components: they check the Clerk session and query Supabase before any HTML is sent. Only the parts you touch (search, pagination, the inbox actions) ship as client components.",
-            href: "https://github.com/sahilshityalkar/complaint-reply-generator/blob/main/src/app/dashboard/page.tsx",
+            href: "https://github.com/sahilshityalkar/complaint-reply-generator/blob/209c9de34439ec94de33a486c6fe0b40c8e5cafa/src/app/dashboard/page.tsx",
           },
           {
             lead: "Filters live in the URL",
             text: "Search, tone, business type and page number are query parameters. Changing one pushes a new URL and the server page queries again, so a filtered view can be shared and Back works.",
-            href: "https://github.com/sahilshityalkar/complaint-reply-generator/blob/main/src/components/SearchBar.tsx",
+            href: "https://github.com/sahilshityalkar/complaint-reply-generator/blob/209c9de34439ec94de33a486c6fe0b40c8e5cafa/src/components/SearchBar.tsx",
           },
           {
             lead: "The server stays the truth",
             text: "The inbox keeps only the edited drafts and which card is busy. After approve, reject or regenerate it refreshes the server read instead of patching a local copy, and only that card’s buttons wait.",
-            href: "https://github.com/sahilshityalkar/complaint-reply-generator/blob/main/src/components/ApprovalInbox.tsx",
+            href: "https://github.com/sahilshityalkar/complaint-reply-generator/blob/209c9de34439ec94de33a486c6fe0b40c8e5cafa/src/components/ApprovalInbox.tsx",
           },
           {
             lead: "Signed out never renders",
             text: "The proxy (Next.js 16’s middleware) requires a session for the app and the dashboard before a page starts rendering.",
-            href: "https://github.com/sahilshityalkar/complaint-reply-generator/blob/main/src/proxy.ts",
+            href: "https://github.com/sahilshityalkar/complaint-reply-generator/blob/209c9de34439ec94de33a486c6fe0b40c8e5cafa/src/proxy.ts",
           },
         ],
       },

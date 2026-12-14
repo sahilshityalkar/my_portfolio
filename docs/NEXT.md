@@ -327,7 +327,7 @@ axe-core: 0 violations on 15 pages in both themes at 1280 and 390.
 - [ ] P6-9 The web-vitals logic in TitleBlock is untested; verify-site sums every shift instead of session windows.
 - [ ] P6-10 The X handle is hardcoded in 6 files; share metadata rebuilt by hand per route; shortUrl not reused.
 - [x] P6-11 Dead code (InspectButton.tsx, kit lerp), a doubled doc comment, a stale date in PLACEHOLDERS.md.
-- [ ] P6-12 ReplyAI code links use /blob/main/ though the claims were checked at 209c9de. Pin them.
+- [x] P6-12 ReplyAI code links use /blob/main/ though the claims were checked at 209c9de. Pin them.
 
 ## Design round 6, 14 December (interaction and motion, 8/10)
 
