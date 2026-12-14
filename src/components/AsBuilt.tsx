@@ -316,7 +316,8 @@ export function AsBuilt({ src, alt, url }: AsBuiltImage) {
         ref={readRef}
         aria-hidden="true"
         data-loupe-skip
-        className="asbuilt-read t-meta absolute left-0 top-0 z-30 pointer-events-none whitespace-nowrap border border-(--rule-strong) bg-paper px-1.5 py-0.5 text-[10px] text-ink-2"
+        // pressed, the button already says As built: the label would repeat it
+        className={`asbuilt-read t-meta absolute left-0 top-0 z-30 pointer-events-none whitespace-nowrap border border-(--rule-strong) bg-paper px-1.5 py-0.5 text-[10px] text-ink-2 ${flooded ? "invisible" : ""}`}
       >
         <span className="text-mark">As built</span>
         {url ? (

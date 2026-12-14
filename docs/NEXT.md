@@ -514,6 +514,6 @@ Interview probes: what did you decide and what did agents write (show a rejected
 - [ ] D8-7 Next links, breadcrumbs and numbering differ by template; lab sequence reads 060 · 027.
 - [x] D8-8 Home Writing tags start a line with a middle dot. Use DotList.
 - [x] D8-9 Home Lab rows on phones: 88 px thumbnails and 7-line summaries.
-- [ ] D8-10 As built shows "AS BUILT" twice (button and stamp; stamp clipped at 390).
+- [x] D8-10 As built shows "AS BUILT" twice (button and stamp; stamp clipped at 390).
 - [x] D8-11 Note endings: email twice within 500 px. "Written by" to name and role.
 - [x] D8-12 Doubled rule in the phone menu above Get in touch.
