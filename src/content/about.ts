@@ -51,8 +51,8 @@ export const about: {
       body: "Auth, Postgres, webhooks and automated tests when the product needs them, not just the screens.",
       proof: "The note: a data-loss bug 22 passing tests missed",
       href: "/writing/a-green-build-is-not-a-working-product",
-      printProof: "the note",
-      printPath: "/writing",
+      // on paper the note is named in full: the title is the claim
+      printProof: "the note “A green build is not a working product”",
     },
   ],
 

@@ -191,7 +191,6 @@ export function TitleBlock({ sheet }: { sheet?: string } = {}) {
           <button
             type="button"
             onClick={openGlass}
-            aria-label="Inspect the page"
             aria-keyshortcuts={keyOn ? "L" : undefined}
             className="link-draw uppercase text-ink"
           >

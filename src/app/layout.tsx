@@ -49,6 +49,8 @@ const plexMono = localFont({
 const newsreaderFace = (newsreader.style.fontFamily.split(",")[0] ?? "").trim();
 
 const title = `${profile.name} · ${profile.role}`;
+// the résumé closes on the note with the clearest measured result
+const printedNote = posts.find((p) => p.slug === "profiling-a-canvas-loupe");
 // The hero states the role once, visually; search results still need it in words.
 
 export const metadata: Metadata = {
@@ -89,7 +91,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {/* paper only, under the home page's résumé: where it came from and what
             else is there (the notes and the lab are left off paper) */}
         <SiteFooter
-          printNote={`Printed from ${shortUrl(profile.siteUrl)}, which also has ${posts.length} technical notes at ${shortUrl(profile.siteUrl)}/writing and ${builds.length} interactive experiments, built with AI coding agents, at ${shortUrl(profile.siteUrl)}/lab.`}
+          printNote={`Printed from ${shortUrl(profile.siteUrl)}, which also has ${posts.length} technical notes at ${shortUrl(profile.siteUrl)}/writing${printedNote ? `, among them “${printedNote.title}”,` : ""} and ${builds.length} interactive experiments, built with AI coding agents, at ${shortUrl(profile.siteUrl)}/lab.`}
         />
         <Loupe />
         <RevealObserver />
