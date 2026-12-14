@@ -568,6 +568,12 @@ body::before {
   animation: fade 1.2s var(--ease-out) both;
   animation-delay: calc(var(--i, 0) * 70ms + 120ms);
 }
+/* once a session: a reload, or a way back to the home page, finds the name
+   inked and the first screen in place (Reveal.tsx and theme-boot.ts set it) */
+.seen #intro .mask-line > span,
+.seen #intro .fade-in {
+  animation: none;
+}
 
 /* Drafting plates draw themselves when revealed: strokes are traced, then
    connections, cells and labels arrive (see Plate.tsx for the order). Quick

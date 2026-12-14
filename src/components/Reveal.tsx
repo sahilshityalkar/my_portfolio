@@ -62,13 +62,36 @@ export function RevealObserver() {
       requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("reveal-instant")));
     }
 
+    // Back and forward return to a page already seen: it comes back as it
+    // was left, with nothing rising or drawing in again. For a moment after
+    // the history step, everything the new page adds is shown at once.
+    let back = 0;
+    const onPop = () => {
+      const root = document.documentElement;
+      root.classList.add("reveal-instant", "seen");
+      clearTimeout(back);
+      back = window.setTimeout(() => root.classList.remove("reveal-instant"), 800);
+    };
+    const added = () => {
+      if (document.documentElement.classList.contains("reveal-instant")) pending().forEach(show);
+      observe();
+    };
+
+    // the hero's draw-in plays once a session: after it has, coming back to
+    // the home page finds the name already inked
+    const inked = window.setTimeout(() => document.documentElement.classList.add("seen"), 2500);
+
     observe();
     sweep();
-    const mo = new MutationObserver(observe);
+    const mo = new MutationObserver(added);
     mo.observe(document.body, { childList: true, subtree: true });
     addEventListener("scroll", sweep, { passive: true });
     addEventListener("hashchange", sweep);
+    addEventListener("popstate", onPop);
     return () => {
+      clearTimeout(back);
+      clearTimeout(inked);
+      removeEventListener("popstate", onPop);
       io.disconnect();
       mo.disconnect();
       clearTimeout(t);

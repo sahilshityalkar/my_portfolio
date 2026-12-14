@@ -504,7 +504,7 @@ Interview probes: what did you decide and what did agents write (show a rejected
 
 ## Design round 8 (14 December, 8/10)
 
-- [ ] D8-1 Back navigation replays reveals and re-inks the hero name. Instant on back/forward; ink once per session.
+- [x] D8-1 Back navigation replays reveals and re-inks the hero name. Instant on back/forward; ink once per session.
 - [x] D8-2 Header Résumé button clipped at 768 to 818 px (sm:flex while the full nav shows from md).
 - [x] D8-3 Phone menu still says Print résumé; inner-page footer leaves out Résumé.
 - [x] D8-4 /lab scrolls 24 px sideways at 320 ("document.startViewTransition" in a card summary).
