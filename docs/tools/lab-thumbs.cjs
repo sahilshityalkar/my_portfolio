@@ -29,8 +29,9 @@ const STAGE = 'main section[aria-label$="the experiment"]';
 // background drawing), say what to take instead: "top" is the stage's top
 // left corner, 720 px wide (most interface experiments: the component and
 // its readout), "right" its top right corner; "stage" is the top of the
-// whole stage; anything else is a
-// selector inside the stage. Or mark the element with data-thumb.
+// whole stage; "at:X,Y" centres the window X, Y CSS px from the stage's top
+// left; anything else is a selector inside the stage. Or mark the element
+// with data-thumb.
 const OVERRIDES = {
   combobox: "top",
   "command-palette": "top",
@@ -38,14 +39,34 @@ const OVERRIDES = {
   "event-loop": "top",
   flip: "top",
   "optimistic-ui": "top",
-  "pan-and-zoom": "top",
+  "pan-and-zoom": "at:592,260",
   "scroll-timeline": "top",
   sortable: "top",
   sorting: "top",
-  "swipe-actions": "top",
-  toasts: "top",
+  "swipe-actions": "right",
+  toasts: "stage",
   springs: "top",
   "tooltip-placement": "right",
+  // text-led experiments read from their top left, where the readout starts
+  "baseline-grid": "top",
+  benford: "top",
+  broadcast: "top",
+  contrast: "top",
+  cron: "top",
+  "crisp-lines": "top",
+  "flex-or-grid": "top",
+  "font-loading": "top",
+  "frame-budget": "top",
+  intl: "top",
+  "layered-shadows": "at:300,270",
+  measure: "top",
+  "page-load": "top",
+  regex: "top",
+  "text-wrap": "top",
+  "type-scale": "top",
+  units: "top",
+  "view-transitions": "top",
+  "virtual-list": "top",
 };
 const W = 480;
 const H = 360;
@@ -70,6 +91,10 @@ const WIN_H = 450;
         const sr = s.getBoundingClientRect();
         let best = null;
         let area = 0;
+        if (mode && mode.startsWith("at:")) {
+          const [ax, ay] = mode.slice(3).split(",").map(Number);
+          return { cx: sr.x + ax, cy: sr.y + ay, stage: sr, sx: scrollX, sy: scrollY };
+        }
         if (mode === "top" || mode === "right") {
           return { cx: mode === "right" ? sr.right - 300 : sr.x + 300, cy: sr.y + 225, stage: sr, sx: scrollX, sy: scrollY };
         }
