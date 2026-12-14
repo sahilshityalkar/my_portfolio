@@ -50,7 +50,7 @@ export function SubjectNav({ subjects }: { subjects: Subject[] }) {
     });
   }, [current]);
 
-  const fade = `${edges.start ? "transparent, #000 1.5rem" : "#000"}, ${edges.end ? "#000 calc(100% - 2.5rem), transparent" : "#000"}`;
+  const fade = `${edges.start ? "transparent, #000 1.5rem" : "#000"}, ${edges.end ? "#000 calc(100% - 4rem), transparent" : "#000"}`;
 
   return (
     // the bar (paper and rule) stays whole; only the scrolling row inside it

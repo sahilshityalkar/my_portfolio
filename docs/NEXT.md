@@ -599,3 +599,18 @@ Interview probes: what did you decide and what did agents write (show a rejected
 - [x] H10-10 Uppercase mono labels are about 30% of home's words; trim to eyebrows and section labels. Content strings (role, stack, proof, availability, plate captions, the lens hint) are now sentence case; capitals stay on labels and buttons. Uppercase share 26% to 14% (137 of 1011 words). Print keeps capitals; résumé regenerated, 2 pages.
 - [x] H10-11 Loupe.tsx is one 430-line effect; extract a tested controller.
 - [x] H10-12 Every route ships the glass; load it on first use.
+
+## Design review round 11, 14 December (8.3/10)
+
+- [ ] D11-1 OWNER: Clyra cases are thinner than the side project. Needs real facts (Interface, Outcome, Trade-off) or a redrawn to-scale wireframe; see P7-3, H10-1.
+- [ ] D11-2 OWNER: the home Lab intro and print footer lead with "built by AI coding agents". Needs the owner's decision on authorship wording (P7-4, H10-2); no first-person claims can be written for them.
+- [ ] D11-3 Section titles sit in column 4 below lg while intro text starts in column 1 (768, 1024); About lede and Contact email start in column 1 at 1440.
+- [ ] D11-4 Hero work list cramped at 1024 to 1399 on short screens: label hidden, rows py-0.5, top rule on the baseline of "Sahil".
+- [ ] D11-5 The surname loses its scale on phones (213 of 358px at 390).
+- [ ] D11-6 ReplyAI screenshot unreadable at 390 (needs a mobile crop) and muddy at night (brightness filter; mount on a paper-2 mat instead).
+- [ ] D11-7 Lab thumbnails: labels flush to the crop edge, mixed mats, lone cards at the end of a subject.
+- [x] D11-8 The right edge jumps 8px between header and home content (ruler padding). Fixed: every page reserves the ruler gutter at lg (header, main, footer), so right edges match at 1384 at 1440 on every page.
+- [ ] D11-9 Print: source URL breaks at the slash, mixed link labels, arrows on paper, page 2 half empty.
+- [x] D11-10 Work row hover nudges the title 8px out of line (group-hover:translate-x-2). Fixed: translate removed; the drawn underline stays.
+- [x] D11-11 Focus ring stays on Inspect after a pointer open and Esc close. Fixed: a pointer click on Inspect blurs the button, so Escape leaves focus on body.
+- [x] D11-12 404 italic "f" hangs into the gutter at 320; /lab subject row cut off at 390 with no sign it scrolls. Fixed: italic inset 0.1em; the subject row end fade widened to 4rem.

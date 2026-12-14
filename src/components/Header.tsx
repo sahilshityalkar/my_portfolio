@@ -118,7 +118,13 @@ export function Header() {
             data-on={inspecting || undefined}
             aria-label={inspecting ? "Close the glass" : "Inspect the page"}
             aria-keyshortcuts={keyOn ? "L" : undefined}
-            onClick={() => (inspecting ? inspect.set("off") : openGlass())}
+            onClick={(e) => {
+              if (inspecting) inspect.set("off");
+              else openGlass();
+              // a pointer click leaves no focus behind, so a later Escape
+              // does not light the keyboard ring on this button
+              if (e.detail > 0) e.currentTarget.blur();
+            }}
             className="group flex h-9 items-center gap-1.5 px-2 uppercase sm:gap-2 text-ink-2 [html:not(.js)_&]:hidden sm:px-3 transition-colors hover:text-ink data-[on]:text-mark"
           >
             <svg

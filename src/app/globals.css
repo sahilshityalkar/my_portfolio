@@ -186,9 +186,10 @@ body {
     display: none;
   }
   /* the ruler and its labels sit in the right gutter: keep right-aligned
-     content clear of them where the page meets the window's edge (the
-     header is above the ruler, so it keeps the same padding on every page) */
-  html.ruler :is(main .wrap, .home-foot.wrap) {
+     content clear of them where the page meets the window's edge. Every
+     page reserves the same gutter, header included, so the right edge holds
+     still from the header down and from page to page */
+  :is(header .wrap, main .wrap, footer.wrap) {
     padding-right: max(var(--gutter), calc(3.5rem - max(0px, (100vw - var(--max)) / 2)));
   }
 }

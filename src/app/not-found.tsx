@@ -20,7 +20,7 @@ export default function NotFound() {
     <div data-not-found className="wrap min-h-[85svh] pb-4 pt-[calc(var(--header-h)+clamp(2rem,10vh,7rem))]">
       <p className="t-meta text-mark">404</p>
       <h1 className="t-display mt-6 hyphens-manual" data-spec-type="Newsreader">
-        Page not <span className="italic">found.</span>
+        Page not <span className="italic pl-[0.1em]">found.</span>
       </h1>
       <p className="t-lede mt-8 max-w-[34ch] text-balance text-ink-2">The address may be mistyped, or the page has moved.</p>
       <p className="t-meta mt-10">

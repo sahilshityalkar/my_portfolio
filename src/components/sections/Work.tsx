@@ -101,7 +101,7 @@ export function Work() {
                   <T v={c.year} />
                 </p>
                 <h3
-                  className={`t-title mt-3 text-balance transition-transform duration-700 ease-(--ease-out) group-hover:translate-x-2 ${story} ${
+                  className={`t-title mt-3 text-balance ${story} ${
                     compact ? "text-[clamp(1.85rem,3.2vw,2.75rem)]" : "text-[clamp(2.2rem,4.2vw,3.25rem)]"
                   }`}
                   data-spec-type="Newsreader"
