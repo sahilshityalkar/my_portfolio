@@ -6,6 +6,7 @@ export const meta: LabMeta = {
   title: "Dithering",
   summary:
     "Turn a generated picture, or one of your own that never leaves your device, into black and white pixels with threshold, ordered Bayer, Floyd and Steinberg, or Atkinson dithering, and compare how much light each keeps.",
+  blurb: "Turn a picture into black and white pixels four ways and compare the light kept.",
   tech: "TypeScript · Canvas 2D · ImageData",
   category: "Graphics",
   notes: [

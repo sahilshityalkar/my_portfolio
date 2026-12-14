@@ -6,6 +6,7 @@ export const meta: LabMeta = {
   title: "Hatching",
   summary:
     "Drag the light around a sphere and a torus and watch them shaded the way a pen plotter would draw them: straight cross-hatched strokes, denser where the surface turns away.",
+  blurb: "Move the light around a sphere and a torus drawn in cross-hatched strokes.",
   tech: "TypeScript · Canvas 2D · Signed distance raymarching · Pointer events",
   category: "Graphics",
   notes: [

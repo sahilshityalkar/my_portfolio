@@ -6,6 +6,7 @@ export const meta: LabMeta = {
   title: "Temperament",
   summary:
     "Play a chord in equal temperament and in just intonation, switch between them while it sounds, and see how far each note moves and how fast its harmonics beat.",
+  blurb: "Play a chord in two tunings and see each note move and its harmonics beat.",
   tech: "TypeScript · Web Audio API · PeriodicWave · Canvas 2D",
   category: "Sound",
   notes: [

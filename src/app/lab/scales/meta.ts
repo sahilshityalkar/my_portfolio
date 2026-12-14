@@ -5,6 +5,7 @@ export const meta: LabMeta = {
   index: "050",
   title: "Scales",
   summary: "Read one series of sample data on linear, log and square root axes at once, move a cursor along it, and see how much height each axis gives every tenfold rise.",
+  blurb: "One sample series on linear, log and square root axes at once.",
   tech: "TypeScript · Canvas 2D · Pointer Events",
   category: "Data",
   notes: [

@@ -6,6 +6,7 @@ export const meta: LabMeta = {
   title: "Isometric",
   summary:
     "Stack cubes on an isometric grid by clicking their faces or with a keyboard cursor, scrub the order they are painted in, and export the drawing as SVG.",
+  blurb: "Stack cubes on an isometric grid, scrub their paint order, and export SVG.",
   tech: "TypeScript · Canvas 2D · SVG · Blob",
   category: "Graphics",
   notes: [

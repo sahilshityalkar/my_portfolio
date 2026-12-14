@@ -1,4 +1,3 @@
-import { metaDescription } from "@/lib/meta-description";
 import { labDescription } from "@/content/descriptions";
 import { pageMeta } from "@/lib/social";
 import type { Metadata } from "next";
@@ -67,7 +66,8 @@ export default function LabIndex() {
           </h2>
           <ol className="grid gap-px border-b border-rule bg-rule sm:grid-cols-2 lg:grid-cols-3">
             {picks.map((b) => (
-              <li key={b.slug} className="bg-paper">
+              // the left column's cards start on the page's edge, like the text above them
+              <li key={b.slug} className="bg-paper sm:max-lg:[&:nth-child(odd)>a]:pl-0 lg:[&:nth-child(3n+1)>a]:pl-0">
                 <Link
                   href={`/lab/${b.slug}`}
                   aria-labelledby={`start-${b.slug}-t`}
@@ -110,9 +110,9 @@ export default function LabIndex() {
                       <span id={`${b.slug}-t`} className="mt-1 block font-serif text-[1.3rem] leading-tight tracking-[-0.01em] text-ink transition-colors group-hover:text-mark">
                         {b.title}
                       </span>
-                      {/* shortened at a clause, not clamped mid-word; the page has it whole */}
+                      {/* the card's own short line; the page has the whole summary */}
                       <span id={`${b.slug}-s`} className="mt-1 block text-pretty text-ink-2 [overflow-wrap:anywhere]">
-                        {metaDescription(b.summary, 100)}
+                        {b.blurb}
                       </span>
                     </span>
                   </Link>
@@ -123,11 +123,13 @@ export default function LabIndex() {
         ))}
       </div>
 
-      <section aria-labelledby="lab-made" className="mt-20 border-t border-(--rule-strong) pt-6 sm:grid sm:grid-cols-[4rem_minmax(0,1fr)] sm:gap-x-6">
-        <h2 id="lab-made" className="t-meta text-ink-3 sm:col-span-2">
+      {/* on the page grid, like the home page's Education row: the label in the
+          first three columns, the text from the fourth */}
+      <section aria-labelledby="lab-made" className="grid-12 mt-20 gap-y-3 border-t border-(--rule-strong) pt-6">
+        <h2 id="lab-made" className="t-meta col-span-12 text-ink-3 md:col-span-3">
           How these were made
         </h2>
-        <p className="mt-3 max-w-[60ch] text-pretty text-ink-2 sm:col-start-2">
+        <p className="col-span-12 max-w-[60ch] text-pretty text-ink-2 md:col-span-9 md:col-start-4">
           With AI coding agents, working from a written plan and a small shared kit. Each experiment was checked by a second
           agent and by automated tests (keyboard use, both themes, phone widths, no console errors) and corrected before it
           went up.

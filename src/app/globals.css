@@ -356,7 +356,8 @@ body::before {
   .prose li + li {
     margin-top: 0.45em;
   }
-  .prose :not(pre) > code {
+  .prose :not(pre) > code,
+  .lab-notes code {
     font-family: var(--mono);
     font-size: 0.82em;
     /* the tint reaches past the word, the spacing does not: a chip before a

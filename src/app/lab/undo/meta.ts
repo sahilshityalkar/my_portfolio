@@ -6,6 +6,7 @@ export const meta: LabMeta = {
   title: "Undo",
   summary:
     "Edit a small drawing by dragging or with the keyboard, then undo, redo or scrub the history line, and see each command beside the inverse that takes it back.",
+  blurb: "Edit a small drawing, then undo, redo or scrub its history of commands.",
   tech: "React · SVG · Pointer Events · setPointerCapture · ARIA slider",
   category: "Interface",
   notes: [

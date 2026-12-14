@@ -5,6 +5,7 @@ export const meta: LabMeta = {
   index: "049",
   title: "Bins",
   summary: "Slide the bin width and offset of a histogram over one fixed sample, with every value drawn as a rug beneath it, and compare your width with the Freedman and Diaconis suggestion.",
+  blurb: "Slide a histogram’s bin width and offset over one fixed sample.",
   tech: "TypeScript · Canvas 2D · Float64Array",
   category: "Data",
   notes: [

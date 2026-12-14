@@ -41,10 +41,13 @@ export type LabMeta = {
   title: string;
   /** One sentence: what a visitor can do on the page. Plain, no hype. */
   summary: string;
+  /** The card line on /lab: one short sentence, at most 80 characters, ending in a full stop. */
+  blurb: string;
   /** The web platform pieces it is made of, joined with " · ". No libraries: there are none. */
   tech: string;
   category: LabCategory;
-  /** Two to four short paragraphs: how it works and the one choice that shapes it. Vary the wording. */
+  /** Two to four short paragraphs: how it works and the one choice that shapes it. Vary the wording.
+   * Code (a property, a call, an operator) goes in backticks and is set as code. */
   notes: string[];
   /** The keys and gestures the experiment answers to, if any, as short lines. */
   controls?: string[];

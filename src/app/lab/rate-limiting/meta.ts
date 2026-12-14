@@ -6,6 +6,7 @@ export const meta: LabMeta = {
   title: "Rate limiting",
   summary:
     "Run one sample stream of requests through a token bucket, a fixed window and a sliding window set to the same limit, and see which requests each admits and how many it lets through in its busiest stretch.",
+  blurb: "One stream of requests through three limiters set to the same limit.",
   tech: "TypeScript · Canvas 2D",
   category: "Algorithms",
   notes: [

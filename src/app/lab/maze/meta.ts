@@ -6,6 +6,7 @@ export const meta: LabMeta = {
   title: "Maze",
   summary:
     "Watch a seeded maze carved by the recursive backtracker, Prim or Kruskal, then solved by breadth-first search, and compare the texture each generator leaves behind.",
+  blurb: "Three generators carve a seeded maze, each leaving its own texture.",
   tech: "TypeScript · Canvas 2D · requestAnimationFrame",
   category: "Algorithms",
   notes: [

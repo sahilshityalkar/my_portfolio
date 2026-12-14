@@ -6,6 +6,7 @@ export const meta: LabMeta = {
   title: "Glass",
   summary:
     "Drag a magnifying lens over a block of text drawn into a WebGL2 texture, and change its power and dispersion to see the image grow and its rim split into colour.",
+  blurb: "Move a lens over text and turn up its power and dispersion.",
   tech: "WebGL2 · GLSL · Canvas 2D",
   category: "Graphics",
   notes: [

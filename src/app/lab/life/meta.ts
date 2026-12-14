@@ -6,6 +6,7 @@ export const meta: LabMeta = {
   title: "Life",
   summary:
     "Run Conway’s Game of Life from classic patterns or your own drawing, step one generation at a time to see which cells the rule will birth and kill, and switch the edges between dead and wraparound.",
+  blurb: "Draw or load a pattern, then step the Game of Life one generation at a time.",
   tech: "TypeScript · Canvas 2D · Pointer Events · requestAnimationFrame",
   category: "Algorithms",
   notes: [

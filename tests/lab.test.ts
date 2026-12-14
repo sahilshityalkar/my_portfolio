@@ -80,3 +80,15 @@ test("every code excerpt still starts on a line of its file", async () => {
     assert.ok(!dashes.test(code!), `${slug}: a dash in the excerpt`);
   }
 });
+
+test("every experiment has a short card line, and its notes' code marks are paired", async () => {
+  for (const { slug } of list) {
+    const { meta } = await import(join(labDir, slug, "meta.ts"));
+    const b: unknown = meta.blurb;
+    assert.ok(typeof b === "string" && b.length > 0, `${slug}: blurb missing`);
+    assert.ok(b.length <= 80, `${slug}: blurb is ${b.length} characters (80 at most)`);
+    assert.match(b, /\.$/, `${slug}: blurb must end in a full stop`);
+    assert.ok(!b.includes("`") && !dashes.test(b), `${slug}: blurb has a backtick or a dash`);
+    for (const n of meta.notes as string[]) assert.equal((n.match(/`/g) ?? []).length % 2, 0, `${slug}: unpaired backtick in "${n.slice(0, 40)}"`);
+  }
+});

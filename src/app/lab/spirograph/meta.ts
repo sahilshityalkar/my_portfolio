@@ -6,6 +6,7 @@ export const meta: LabMeta = {
   title: "Spirograph",
   summary:
     "Set the teeth of a ring and a wheel and where the pen sits, watch the wheel roll and draw, and see the greatest common divisor predict how many laps the curve needs to close.",
+  blurb: "Roll a wheel inside a ring and let the gcd predict when the curve closes.",
   tech: "TypeScript · Canvas 2D · requestAnimationFrame",
   category: "Graphics",
   notes: [

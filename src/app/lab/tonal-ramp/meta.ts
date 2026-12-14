@@ -6,6 +6,7 @@ export const meta: LabMeta = {
   title: "Tonal ramp",
   summary:
     "Pick one colour and get a ten-step OKLCH ramp of its hue, with the WCAG contrast of every pair of steps and the custom properties to copy.",
+  blurb: "From one colour, a ten-step OKLCH ramp with the contrast of every pair.",
   tech: "TypeScript · OKLCH · Canvas 2D · CSS custom properties",
   category: "Tools",
   notes: [

@@ -5,6 +5,7 @@ export const meta: LabMeta = {
   index: "056",
   title: "Treemap",
   summary: "Lay out the same sample data as a squarified treemap and as slice and dice, change the shape of the box, and compare the mean aspect ratio of each.",
+  blurb: "Squarified and slice and dice layouts of the same data, side by side.",
   tech: "TypeScript · Canvas 2D · Pointer Events",
   category: "Data",
   notes: [

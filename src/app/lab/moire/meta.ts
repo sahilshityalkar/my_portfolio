@@ -6,6 +6,7 @@ export const meta: LabMeta = {
   title: "Moiré",
   summary:
     "Lay one grating of lines or rings over another, turn or scale the second and slide it by hand, and see the fringes appear exactly where the difference of their two frequencies predicts.",
+  blurb: "Overlay two gratings and find the fringes where their frequencies predict.",
   tech: "TypeScript · Canvas 2D · Path2D",
   category: "Graphics",
   notes: [

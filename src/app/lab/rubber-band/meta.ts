@@ -6,6 +6,7 @@ export const meta: LabMeta = {
   title: "Rubber band",
   summary:
     "Drag a sheet past the edge of its panel and see how far it follows: the resistance curve plotted against your pointer’s offset, with its constant on a slider.",
+  blurb: "Pull a sheet past its panel’s edge and follow the resistance curve.",
   tech: "TypeScript · Pointer Events · Canvas 2D · requestAnimationFrame",
   category: "Motion",
   notes: [

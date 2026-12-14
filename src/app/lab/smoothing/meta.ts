@@ -5,6 +5,7 @@ export const meta: LabMeta = {
   index: "051",
   title: "Smoothing",
   summary: "Smooth a noisy sample series with a simple and an exponential moving average of the window you choose, and read the lag each one adds in samples.",
+  blurb: "Smooth a noisy series with two moving averages and read the lag of each.",
   tech: "TypeScript · Canvas 2D · Float64Array",
   category: "Data",
   notes: [

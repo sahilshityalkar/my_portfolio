@@ -6,6 +6,7 @@ export const meta: LabMeta = {
   title: "Pathfinding",
   summary:
     "Draw walls and mud on a grid and watch breadth-first search, Dijkstra and A* expand across the same map side by side, with the cells each one explored and the path it found.",
+  blurb: "Draw walls and mud, then race three searches across the same grid.",
   tech: "TypeScript · Canvas 2D · Pointer Events",
   category: "Algorithms",
   notes: [

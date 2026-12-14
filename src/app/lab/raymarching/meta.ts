@@ -6,6 +6,7 @@ export const meta: LabMeta = {
   title: "Raymarching",
   summary:
     "Orbit a scene drawn by a WebGL2 raymarcher in ink on paper, with outlines, hatching and switchable shadows, and see how many steps each pixel’s ray took.",
+  blurb: "Orbit an ink-drawn raymarched scene and count the steps each ray took.",
   tech: "WebGL2 · GLSL · Multiple render targets · Canvas 2D",
   category: "Graphics",
   notes: [

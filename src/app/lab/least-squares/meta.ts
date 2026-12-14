@@ -6,6 +6,7 @@ export const meta: LabMeta = {
   title: "Least squares",
   summary:
     "Add and drag points, and see the regression line as what it is: the one straight line whose residual squares, drawn here as real squares, have the smallest total area.",
+  blurb: "Drag points and see the regression line as the least total area of squares.",
   tech: "TypeScript · Canvas 2D · Pointer Events",
   category: "Data",
   notes: [

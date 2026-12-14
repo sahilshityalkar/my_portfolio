@@ -6,6 +6,7 @@ export const meta: LabMeta = {
   title: "Halftone",
   summary:
     "Screen a generated picture, or one of your own that stays on your device, into round dots, square dots or lines at the angle and cell size you choose, read any cell under a loupe, and export the result as a PNG.",
+  blurb: "Screen a picture into dots or lines and read any cell under a loupe.",
   tech: "TypeScript · Canvas 2D · Path2D · ImageData",
   category: "Graphics",
   notes: [

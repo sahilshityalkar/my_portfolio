@@ -79,10 +79,20 @@ export function LabPage({ meta, children }: { meta: LabMeta; children: ReactNode
           <h2 id="how" className="t-meta text-ink-3">
             How it works
           </h2>
-          <div className="mt-4 max-w-[29rem] space-y-4 text-pretty text-[1.0625rem] leading-relaxed text-ink-2">
+          <div className="lab-notes mt-4 max-w-[29rem] space-y-4 text-pretty text-[1.0625rem] leading-relaxed text-ink-2">
             {meta.notes.map((n) => (
               <p key={n} className="text-pretty">
-                {n}
+                {/* `backticks` mark code: every odd piece between them; a short
+                    one never breaks (z-index at its hyphen), a long one may */}
+                {n.split("`").map((part, i) =>
+                  i % 2 ? (
+                    <code key={i} className={part.length <= 20 ? "whitespace-nowrap" : undefined}>
+                      {part}
+                    </code>
+                  ) : (
+                    part
+                  ),
+                )}
               </p>
             ))}
           </div>

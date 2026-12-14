@@ -6,6 +6,7 @@ export const meta: LabMeta = {
   title: "Contours",
   summary:
     "A contour map of sample terrain traced with marching squares: change the number of levels and the grid, grow new terrain, and probe any cell to see the case that decides its line.",
+  blurb: "Contour lines traced over sample terrain, with any cell open to a probe.",
   tech: "TypeScript · Canvas 2D · Pointer events",
   category: "Graphics",
   notes: [

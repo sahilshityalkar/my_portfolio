@@ -3,11 +3,10 @@
 // dependency of this script).
 // Usage: node docs/tools/lab-thumbs.cjs [--base http://localhost:3100] [slug...]
 // With no slugs, every experiment. For each slug and theme it loads
-// /lab/<slug> at 1280 wide, lets the experiment settle, picks the largest
-// canvas, svg or [data-thumb] element inside the stage (falling back to the
-// stage itself), and writes public/lab/thumbs/<slug>-<day|night>.webp at
-// 480x360 (and 960x720 as <slug>-<theme>@2x.webp) from a fixed 600x450 CSS px window centred on that element (kept
-// inside the stage), so every thumbnail has the same scale and type size.
+// /lab/<slug>, lets the experiment settle, and writes
+// public/lab/thumbs/<slug>-<day|night>.webp at 480x360 (and 960x720 as
+// <slug>-<theme>@2x.webp) from the view described at DEFAULT below.
+// --out DIR writes elsewhere (to compare before replacing).
 const { chromium } = require("playwright");
 const sharp = require("sharp");
 const path = require("path");
@@ -16,60 +15,28 @@ const fs = require("fs");
 const args = process.argv.slice(2);
 const bi = args.indexOf("--base");
 const base = bi >= 0 ? args.splice(bi, 2)[1] : "http://localhost:3100";
+const oi = args.indexOf("--out");
+const outArg = oi >= 0 ? args.splice(oi, 2)[1] : null;
 const root = path.join(__dirname, "../..");
 const labDir = path.join(root, "src/app/lab");
-const out = path.join(root, "public/lab/thumbs");
+const out = outArg ? path.resolve(outArg) : path.join(root, "public/lab/thumbs");
 fs.mkdirSync(out, { recursive: true });
 const slugs = args.length
   ? args
   : fs.readdirSync(labDir).filter((d) => fs.existsSync(path.join(labDir, d, "meta.ts")));
 
 const STAGE = 'main section[aria-label$="the experiment"]';
-// Where the largest picture is not the experiment (an empty track, a faint
-// background drawing), say what to take instead: "top" is the stage's top
-// left corner, 720 px wide (most interface experiments: the component and
-// its readout), "right" its top right corner; "stage" is the top of the
-// whole stage; "at:X,Y" centres the window X, Y CSS px from the stage's top
-// left; anything else is a selector inside the stage. Or mark the element
-// with data-thumb.
+// Every thumbnail is the stage's full width at a 640 px viewport, from its
+// top: the experiments lay out for a narrow screen there, so the picture and
+// its readout fit whole and no line of text is cut at the sides (589 x 442
+// CSS px, the same scale for all). An override takes another view, at 1280
+// unless it says "@width": "auto" is the largest canvas, svg or [data-thumb]
+// in the stage; "top" or "right" a 600 x 450 window at that corner; "at:X,Y"
+// one centred X, Y px from the stage's top left; anything else a selector.
+const DEFAULT = "fit@640";
 const OVERRIDES = {
-  combobox: "top",
-  "command-palette": "top",
-  // the whole stage at a narrow viewport, so no line of text is cut at the edges
-  dialog: "fit@640",
-  kerning: "fit@640",
-  glass: "fit@640",
-  "event-loop": "top",
-  flip: "top",
-  "optimistic-ui": "top",
-  "pan-and-zoom": "at:592,260",
-  "scroll-timeline": "top",
-  sortable: "top",
-  sorting: "top",
-  "swipe-actions": "right",
-  toasts: "stage",
-  springs: "top",
-  "tooltip-placement": "right",
-  // text-led experiments read from their top left, where the readout starts
-  "baseline-grid": "top",
-  benford: "top",
-  broadcast: "top",
-  contrast: "top",
-  cron: "top",
-  "crisp-lines": "top",
-  "flex-or-grid": "top",
-  "font-loading": "top",
-  "frame-budget": "top",
-  intl: "top",
-  "layered-shadows": "at:300,270",
-  measure: "top",
-  "page-load": "top",
-  regex: "top",
-  "text-wrap": "top",
-  "type-scale": "top",
-  units: "top",
-  "view-transitions": "top",
-  "virtual-list": "top",
+  // the construction drawing is the experiment, and it is drawn at desktop width
+  blueprint: "auto",
 };
 const W = 480;
 const H = 360;
@@ -84,7 +51,7 @@ const WIN_H = 450;
     await page.addInitScript((t) => localStorage.setItem("theme", t), theme);
     for (const slug of slugs) {
       // "mode@width" takes the picture at that viewport width
-      const [mode, vw] = (OVERRIDES[slug] ?? "").split("@");
+      const [mode, vw] = (OVERRIDES[slug] ?? DEFAULT).split("@");
       await page.setViewportSize({ width: Number(vw) || 1280, height: 900 });
       await page.goto(`${base}/lab/${slug}`, { waitUntil: "networkidle" });
       const stage = page.locator(STAGE).first();
@@ -117,7 +84,7 @@ const WIN_H = 450;
         // a picture: its centre; none: the top of the stage
         const r = best ?? sr;
         return { cx: r.x + r.width / 2, cy: best ? r.y + r.height / 2 : sr.y + 225, stage: sr, sx: scrollX, sy: scrollY };
-            }, [STAGE, mode || null]);
+            }, [STAGE, mode === "auto" ? null : mode || null]);
       if (!box) {
         console.log(slug, theme, "no stage");
         continue;

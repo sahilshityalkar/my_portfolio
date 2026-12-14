@@ -6,6 +6,7 @@ export const meta: LabMeta = {
   title: "Percentiles",
   summary:
     "Give a simulated service a slow path and watch the mean, p50, p95 and p99 of its latency move, or not move, as the slow requests grow.",
+  blurb: "Grow a slow path in a simulated service and see which percentiles move.",
   tech: "TypeScript · Canvas 2D · Float64Array",
   category: "Data",
   notes: [

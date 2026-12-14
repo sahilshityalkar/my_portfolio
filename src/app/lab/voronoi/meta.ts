@@ -6,6 +6,7 @@ export const meta: LabMeta = {
   title: "Voronoi",
   summary:
     "Drag seed points and watch each one’s cell, the region nearer to it than to any other seed, cut out by half-plane clipping, with the Delaunay triangulation on a switch.",
+  blurb: "Each seed’s cell, cut out one half-plane at a time as you drag the seeds.",
   tech: "TypeScript · Canvas 2D · Pointer events",
   category: "Graphics",
   notes: [

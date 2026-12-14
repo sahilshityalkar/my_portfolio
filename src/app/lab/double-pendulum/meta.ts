@@ -6,6 +6,7 @@ export const meta: LabMeta = {
   title: "Double pendulum",
   summary:
     "Two double pendulums leave the same position with the same time step, one integrated with RK4 and one with forward Euler; watch their energy errors grow apart on a log scale while the lower bobs draw their paths.",
+  blurb: "RK4 against forward Euler on twin pendulums, their energy errors on a log scale.",
   tech: "TypeScript · Canvas 2D · requestAnimationFrame",
   category: "Motion",
   notes: [

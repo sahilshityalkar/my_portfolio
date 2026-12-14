@@ -6,6 +6,7 @@ export const meta: LabMeta = {
   title: "Sorting",
   summary:
     "Race insertion, merge, quick and heap sort through the same seeded sample data, one operation per step, and count every comparison and swap each one makes.",
+  blurb: "Race four sorts through the same data, counting every comparison and swap.",
   tech: "TypeScript · Canvas 2D · requestAnimationFrame",
   category: "Algorithms",
   notes: [

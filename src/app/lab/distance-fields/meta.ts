@@ -6,6 +6,7 @@ export const meta: LabMeta = {
   title: "Distance fields",
   summary:
     "Combine a circle and a box as signed distance fields by union, intersection or smooth union, drawn as iso-lines, and probe any point to compare the field’s value with the measured distance to the edge.",
+  blurb: "Combine a circle and a box as distance fields and probe any point.",
   tech: "TypeScript · Canvas 2D · Path2D",
   category: "Graphics",
   notes: [
