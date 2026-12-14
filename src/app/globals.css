@@ -1200,6 +1200,19 @@ html:not(.js) .asbuilt-toggle {
     color: var(--ink-2) !important;
   }
 
+  /* where to see a case: one address a line, labelled alike (CASE STUDY,
+     LIVE SITE, SOURCE), whole, and without the screen's arrows */
+  #work .case-links {
+    display: flex !important;
+    flex-direction: column;
+    align-items: flex-start;
+    row-gap: 0.6mm !important;
+    white-space: nowrap;
+  }
+  #work .case-links [aria-hidden="true"] {
+    display: none !important;
+  }
+
   /* each case as one row: what it is on the left, the facts on the right */
   #work ol {
     margin-top: 3mm !important;

@@ -1,6 +1,7 @@
 import { printUrl } from "@/lib/url";
 import Link from "next/link";
 import { work } from "@/content/work";
+import { profile } from "@/content/profile";
 import { T, plain } from "@/components/Draftable";
 import { CaseVisual } from "@/components/CaseVisual";
 import { SectionHead } from "@/components/SectionHead";
@@ -134,7 +135,7 @@ export function Work() {
                   <dt className="text-ink-3">Stack</dt>
                   <T as="dd" v={c.stackShort ?? c.stack} className="normal-case" />
                 </dl>
-                <p className={`t-meta mt-6 flex flex-wrap items-baseline gap-x-5 gap-y-2 text-ink ${compact ? `${facts} md:row-start-3 md:mt-4` : ""}`}>
+                <p className={`case-links t-meta mt-6 flex flex-wrap items-baseline gap-x-5 gap-y-2 text-ink ${compact ? `${facts} md:row-start-3 md:mt-4` : ""}`}>
                   {/* the row's call to action, in the reading face at reading
                       size: the links beside it are references, set as metadata */}
                   <span className="case-cta font-serif text-[1.0625rem] normal-case tracking-normal">
@@ -142,13 +143,13 @@ export function Work() {
                         is the same page, for the pointer and for voice control */}
                     {/* a compact row's page is a short overview until its facts
                         arrive: the link says so rather than promising a study */}
-                    <Link href={href} tabIndex={-1} className="link-draw">
+                    <Link href={href} tabIndex={-1} data-print={printUrl("Case study", `${profile.siteUrl}${href}`, { wrap: false })} className="link-draw">
                       {compact ? "Read the overview" : "Read the case study"}
                     </Link>{" "}
                     <span aria-hidden="true">→</span>
                   </span>
                   {external.map((l) => (
-                    <a key={l.label} href={l.href} data-print={printUrl(l.label, l.href)} target="_blank" rel="noreferrer" className="link-draw text-ink-2 hover:text-ink">
+                    <a key={l.label} href={l.href} data-print={printUrl(l.label, l.href, { wrap: false })} target="_blank" rel="noreferrer" className="link-draw text-ink-2 hover:text-ink">
                       {l.label}
                       <span aria-hidden="true" className="ml-1 text-ink-3">
                         ↗
