@@ -144,12 +144,14 @@ export default function LabIndex() {
  * A still of the experiment, captured from its own stage in both themes
  * (docs/tools/lab-thumbs.cjs). Only the current theme's image is shown, and
  * a hidden lazy image is never fetched. The title beside it names the link,
- * so the image is decorative.
+ * so the image is decorative. Each still is mounted on the same paper mat,
+ * inset from the frame, so a capture whose labels run to its edge (and the
+ * stages' own differing grounds) still reads as one set of prints.
  */
 function Thumb({ slug, className = "" }: { slug: string; className?: string }) {
   return (
     <span
-      className={`lab-thumb relative block aspect-[4/3] overflow-hidden border border-rule bg-paper-2 transition-colors group-hover:border-(--rule-strong) ${className}`}
+      className={`lab-thumb relative block aspect-[4/3] overflow-hidden border border-rule bg-paper-2 p-[clamp(0.375rem,1.4%,0.625rem)] transition-colors group-hover:border-(--rule-strong) ${className}`}
     >
       {(["day", "night"] as const).map((t) => (
         // eslint-disable-next-line @next/next/no-img-element -- fixed-size stills, already sized and compressed
@@ -163,7 +165,7 @@ function Thumb({ slug, className = "" }: { slug: string; className?: string }) {
           loading="lazy"
           decoding="async"
           data-theme-img={t}
-          className="size-full object-cover"
+          className="size-full border border-rule object-cover object-left-top"
         />
       ))}
     </span>
