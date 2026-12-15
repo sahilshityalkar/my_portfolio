@@ -1,0 +1,282 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,300..400;1,6..72,300..400&display=swap" rel="stylesheet">
+
+<style>
+  .dirs { grid-template-columns: 1fr !important; gap: 2rem !important; }
+  .dirs .card { overflow: hidden; }
+  .dirs .card:hover { transform: none; }
+  .m-tag { font: 400 0.7rem/1 "IBM Plex Mono", ui-monospace, monospace; text-transform: uppercase; letter-spacing: 0.08em; color: #777; padding: 0.7rem 1rem 0.5rem; }
+  .m-tag + .m-shot, .m-tag + .m-after { margin-top: 0; }
+
+  /* one "screen": everything inside is sized in cqw, so it scales with the card */
+  .m-shot, .m-after {
+    container-type: inline-size;
+    --paper: #f5f2ec; --paper2: #ebe6dd; --ink: #1c1b19; --ink2: #4f4b45; --ink3: #625c54;
+    --rule: rgba(28,27,25,.16); --rule2: rgba(28,27,25,.34); --mark: #a8402a;
+    --d-paper: #11100f; --d-paper2: #191816; --d-ink: #ebe5da; --d-ink2: #b4ac9f; --d-rule: rgba(235,229,218,.2); --d-mark: #cfa868;
+    background: var(--paper); color: var(--ink);
+    font-family: "Newsreader", "Iowan Old Style", Georgia, serif; font-weight: 380;
+    border-top: 1px solid rgba(0,0,0,.12); border-bottom: 1px solid rgba(0,0,0,.12);
+    position: relative; overflow: hidden; text-align: left;
+  }
+  .m-shot > .m-in { aspect-ratio: 16 / 10; display: flex; flex-direction: column; }
+  .m-mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-weight: 400; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.82cqw; }
+  .m-head { display: flex; align-items: center; justify-content: space-between; padding: 1.5cqw 3.3cqw; }
+  .m-head .m-nav { display: flex; gap: 2.4cqw; color: var(--ink2); }
+  .m-head .m-right { display: flex; gap: 1.6cqw; align-items: center; color: var(--ink2); }
+  .m-btn { border: 1px solid var(--rule2); padding: 0.75cqw 1.2cqw; color: var(--ink); display: inline-block; }
+  .m-btn.m-solid { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .m-name { letter-spacing: -0.02em; line-height: 0.92; font-weight: 340; }
+  .m-name i { font-style: italic; }
+  .m-role { color: var(--ink); }
+  .m-role span { color: var(--ink3); }
+  .m-say { color: var(--ink2); line-height: 1.32; }
+  .m-arrow { font-family: "IBM Plex Mono", monospace; }
+  .m-dark { background: var(--d-paper); color: var(--d-ink); }
+  .m-dark .m-sub, .m-dark .m-mono { color: var(--d-ink2); }
+  .m-dark .m-accent { color: var(--d-mark); }
+  .m-thumb { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--d-rule); background: var(--d-paper2); }
+  .m-plate { aspect-ratio: 4 / 3; border: 1px solid var(--rule2); background:
+      linear-gradient(var(--rule) 1px, transparent 1px) 0 0 / 100% 12.5%,
+      linear-gradient(90deg, var(--rule) 1px, transparent 1px) 0 0 / 11.1% 100%, var(--paper2);
+    position: relative; }
+  .m-plate::before, .m-plate::after { content: ""; position: absolute; border: 1.5px solid var(--ink); border-radius: 0.5cqw; background: var(--paper); }
+  .m-plate::before { left: 10%; top: 36%; width: 28%; height: 28%; }
+  .m-plate::after { right: 10%; top: 16%; width: 32%; height: 68%; background:
+      linear-gradient(var(--paper) 0 0) padding-box,
+      repeating-linear-gradient(var(--ink) 0 1.5px, transparent 1.5px 33.3%) border-box; }
+
+  /* ---------- A ---------- */
+  .a-body { padding: 4.6cqw 3.3cqw 0; flex: 1; }
+  .a-name { font-size: 10.6cqw; }
+  .a-line { margin-top: 2.6cqw; display: grid; grid-template-columns: 27cqw 46cqw; gap: 3cqw; font-size: 1.85cqw; }
+  .a-doors { margin-top: 4.4cqw; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3cqw; }
+  .m-door { border: 1px solid var(--rule2); padding: 1.5cqw 1.7cqw 1.6cqw; display: flex; flex-direction: column; gap: 1.1cqw; }
+  .m-door .m-t { font-size: 3.3cqw; line-height: 1; display: flex; justify-content: space-between; align-items: baseline; }
+  .m-door .m-t .m-arrow { font-size: 1.6cqw; }
+  .m-door .m-sub { color: var(--ink3); }
+  .m-door.m-dark { border-color: var(--d-paper); }
+  .m-door.m-dark .m-sub { color: var(--d-ink2); }
+
+  /* ---------- B ---------- */
+  .b-body { flex: 1; display: grid; grid-template-columns: 5fr 6fr; min-height: 0; }
+  .b-left { padding: 4.2cqw 3cqw 0 3.3cqw; }
+  .b-name { font-size: 7.4cqw; }
+  .b-role { font-size: 1.8cqw; margin-top: 2.6cqw; }
+  .b-say { font-size: 1.7cqw; margin-top: 1cqw; max-width: 32cqw; }
+  .b-cta { margin-top: 2.8cqw; display: flex; gap: 1cqw; }
+  .b-lab { padding: 2.2cqw 3.3cqw 0 2.6cqw; display: flex; flex-direction: column; gap: 1.2cqw; }
+  .b-lab .b-top { display: flex; justify-content: space-between; }
+  .b-stage { position: relative; }
+  .b-stage .m-thumb { aspect-ratio: 16 / 9.4; object-position: top; }
+  .b-chip { position: absolute; right: 1cqw; top: 1cqw; background: var(--d-mark); color: var(--d-paper); padding: 0.6cqw 1cqw; }
+  .b-cap { display: flex; justify-content: space-between; align-items: baseline; }
+  .b-cap b { font-weight: 380; font-size: 2.1cqw; }
+  .b-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.9cqw; }
+
+  /* ---------- C ---------- */
+  .c-intro { padding: 2.6cqw 3.3cqw 2.4cqw; display: grid; grid-template-columns: 1fr 44cqw; gap: 3cqw; align-items: end; }
+  .c-name { font-size: 5.6cqw; }
+  .c-say { font-size: 1.6cqw; }
+  .c-doors { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); min-height: 0; border-top: 1px solid var(--rule2); }
+  .c-door { padding: 2cqw 2.2cqw 2.2cqw; display: flex; flex-direction: column; gap: 1.3cqw; border-right: 1px solid var(--rule2); min-height: 0; }
+  .c-door:last-child { border-right: 0; }
+  .c-door .m-t { font-size: 4.6cqw; line-height: 1; display: flex; justify-content: space-between; align-items: baseline; }
+  .c-door .m-t .m-arrow { font-size: 1.8cqw; }
+  .c-door.c-work { background: var(--paper2); }
+  .c-door .m-sub { color: var(--ink3); line-height: 1.7; }
+  .c-door.m-dark .m-sub { color: var(--d-ink2); }
+  .c-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8cqw; }
+  .c-mail { font-size: 2.05cqw; letter-spacing: -0.01em; }
+  .c-list { display: grid; gap: 0.9cqw; border-top: 1px solid var(--rule); padding-top: 1.2cqw; }
+  .c-fill { flex: 1; }
+
+  /* ---------- what follows ---------- */
+  .m-after { border-top: 0; }
+  .m-sec { padding: 2.2cqw 3.3cqw 2.4cqw; border-bottom: 1px solid var(--rule); }
+  .m-sec h4 { font: inherit; font-size: 2.8cqw; margin: 0 0 1.4cqw; font-weight: 360; }
+  .m-work { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 2cqw; align-items: start; }
+  .m-work .m-w b { display: block; font-weight: 380; font-size: 1.9cqw; margin-top: 0.8cqw; }
+  .m-work .m-w .m-sub { color: var(--ink3); margin-top: 0.5cqw; }
+  .m-work .m-plate.m-small { aspect-ratio: 16 / 7.4; }
+  .m-labband { padding: 2.6cqw 3.3cqw 2.8cqw; }
+  .m-labband .m-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.5cqw; }
+  .m-labband h4 { font: inherit; font-size: 4.4cqw; margin: 0; font-weight: 340; line-height: 1; }
+  .m-labband .m-lede { font-size: 1.7cqw; color: var(--d-ink2); max-width: 40cqw; }
+  .m-labgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1cqw; }
+  .m-labgrid div b { display: block; font-weight: 380; font-size: 1.5cqw; margin-top: 0.7cqw; }
+  .m-rest { padding: 1.3cqw 3.3cqw; color: var(--ink3); }
+  .m-note { padding: 2.2cqw 3.3cqw; font-size: 1.7cqw; color: var(--ink2); }
+
+  .dirs .card-body ul { margin: 0.5rem 0 0; padding-left: 1.1rem; font-size: 0.88rem; }
+  .dirs .card-body li { margin: 0.15rem 0; }
+  .dirs .card-body .m-pick { display: inline-block; font-size: 0.7rem; letter-spacing: 0.05em; text-transform: uppercase; background: #a8402a; color: #fff; padding: 0.15rem 0.45rem; border-radius: 3px; margin-left: 0.4rem; vertical-align: middle; }
+</style>
+
+<h2>Which direction for the home page?</h2>
+<p class="subtitle">Each one shows the first screen at laptop size, then what comes next when you scroll. All three drop the ruler, the readouts and the section numbers, and all three give the lab its own dark look. Click the one that feels right, or tell me what to mix.</p>
+
+<div class="cards dirs">
+
+  <!-- ============================== A ============================== -->
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="m-tag">A · First screen</div>
+    <div class="m-shot"><div class="m-in">
+      <div class="m-head m-mono">
+        <span style="color:var(--ink)">Sahil Shityalkar</span>
+        <span class="m-nav"><span>Work</span><span>Lab</span><span>Writing</span><span>About</span><span>Contact</span></span>
+        <span class="m-right"><span>◐ Day</span><span class="m-btn">Résumé</span></span>
+      </div>
+      <div class="a-body">
+        <div class="m-name a-name">Sahil <i>Shityalkar</i></div>
+        <div class="a-line">
+          <div class="m-role">Frontend Lead Engineer <span>at</span> Clyra</div>
+          <div class="m-say">I build interfaces end to end: the architecture underneath, the motion on top, and the small decisions that make software feel trustworthy.</div>
+        </div>
+        <div class="a-doors">
+          <div class="m-door"><div class="m-t">Work <span class="m-arrow">→</span></div><div class="m-mono m-sub">3 case studies</div></div>
+          <div class="m-door m-dark"><div class="m-t">Lab <span class="m-arrow m-accent">→</span></div><div class="m-mono m-sub">100 experiments you can play with</div></div>
+          <div class="m-door"><div class="m-t">Contact <span class="m-arrow">→</span></div><div class="m-mono m-sub" style="text-transform:none;letter-spacing:0">sahilshityalkar05@gmail.com</div></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="m-tag">A · Then, scrolling down</div>
+    <div class="m-after">
+      <div class="m-sec">
+        <h4>Selected work</h4>
+        <div class="m-work">
+          <div class="m-w"><div class="m-plate m-small"></div><b>ReplyAI</b><div class="m-mono m-sub">Independent project · 2026</div></div>
+          <div class="m-w"><div class="m-plate m-small"></div><b>Clyra student app</b><div class="m-mono m-sub">Clyra · 2025</div></div>
+          <div class="m-w"><div class="m-plate m-small"></div><b>Clyra for schools</b><div class="m-mono m-sub">Clyra · 2025</div></div>
+        </div>
+      </div>
+      <div class="m-labband m-dark">
+        <div class="m-top"><h4>Lab</h4><span class="m-mono m-accent">All 100 experiments →</span></div>
+        <div class="m-labgrid">
+          <div><img class="m-thumb" src="https://sahilshityalkar.vercel.app/lab/thumbs/optimistic-ui-night.webp" alt=""><b>Optimistic UI</b></div>
+          <div><img class="m-thumb" src="https://sahilshityalkar.vercel.app/lab/thumbs/combobox-night.webp" alt=""><b>Combobox</b></div>
+          <div><img class="m-thumb" src="https://sahilshityalkar.vercel.app/lab/thumbs/springs-night.webp" alt=""><b>Springs</b></div>
+          <div><img class="m-thumb" src="https://sahilshityalkar.vercel.app/lab/thumbs/halftone-night.webp" alt=""><b>Halftone</b></div>
+        </div>
+      </div>
+      <div class="m-rest m-mono">Then: Experience · About · Writing · Contact</div>
+    </div>
+    <div class="card-body">
+      <h3>A. Quiet front door <span class="m-pick">My pick</span></h3>
+      <p>The same site, with far less on the first screen: your name, one line, three ways in. The lab moves up to second place as a large dark band.</p>
+      <ul>
+        <li><b>Good:</b> fixes all four complaints with the least rebuilding. The long page stays, so someone who only scrolls still sees everything, and the printed résumé keeps working.</li>
+        <li><b>Cost:</b> the lab is prominent but still below the first screen.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============================== B ============================== -->
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="m-tag">B · First screen</div>
+    <div class="m-shot"><div class="m-in">
+      <div class="m-head m-mono">
+        <span style="color:var(--ink)">Sahil Shityalkar</span>
+        <span class="m-nav"><span>Work</span><span>Lab</span><span>Writing</span><span>About</span><span>Contact</span></span>
+        <span class="m-right"><span>◐ Day</span><span class="m-btn">Résumé</span></span>
+      </div>
+      <div class="b-body">
+        <div class="b-left">
+          <div class="m-name b-name">Sahil<br><i>Shityalkar</i></div>
+          <div class="m-role b-role">Frontend Lead Engineer <span>at</span> Clyra</div>
+          <div class="m-say b-say">I build interfaces end to end: the architecture underneath, the motion on top, and the small decisions that make software feel trustworthy.</div>
+          <div class="b-cta m-mono"><span class="m-btn m-solid">See the work →</span><span class="m-btn">Get in touch</span></div>
+        </div>
+        <div class="b-lab m-dark">
+          <div class="b-top m-mono"><span class="m-accent">From the lab</span><span>1 of 100</span></div>
+          <div class="b-stage">
+            <img class="m-thumb" src="https://sahilshityalkar.vercel.app/lab/thumbs/optimistic-ui-night@2x.webp" alt="">
+            <span class="b-chip m-mono">Live: try it here</span>
+          </div>
+          <div class="b-cap"><b>Optimistic UI</b><span class="m-mono m-accent">All 100 experiments →</span></div>
+          <div class="b-row">
+            <img class="m-thumb" src="https://sahilshityalkar.vercel.app/lab/thumbs/combobox-night.webp" alt="">
+            <img class="m-thumb" src="https://sahilshityalkar.vercel.app/lab/thumbs/springs-night.webp" alt="">
+            <img class="m-thumb" src="https://sahilshityalkar.vercel.app/lab/thumbs/virtual-list-night.webp" alt="">
+            <img class="m-thumb" src="https://sahilshityalkar.vercel.app/lab/thumbs/halftone-night.webp" alt="">
+          </div>
+        </div>
+      </div>
+    </div></div>
+    <div class="m-tag">B · Then, scrolling down</div>
+    <div class="m-after">
+      <div class="m-sec">
+        <h4>Selected work</h4>
+        <div class="m-work">
+          <div class="m-w"><div class="m-plate m-small"></div><b>ReplyAI</b><div class="m-mono m-sub">Independent project · 2026</div></div>
+          <div class="m-w"><div class="m-plate m-small"></div><b>Clyra student app</b><div class="m-mono m-sub">Clyra · 2025</div></div>
+          <div class="m-w"><div class="m-plate m-small"></div><b>Clyra for schools</b><div class="m-mono m-sub">Clyra · 2025</div></div>
+        </div>
+      </div>
+      <div class="m-rest m-mono">Then: Experience · About · Writing · Contact</div>
+    </div>
+    <div class="card-body">
+      <h3>B. The lab on the first screen</h3>
+      <p>The first screen is split: you on the left, a live experiment you can play with on the right. The lab becomes the thing people remember.</p>
+      <ul>
+        <li><b>Good:</b> the lab is impossible to miss, and the page shows skill before anyone reads a word.</li>
+        <li><b>Cost:</b> two things share the first look again, so it is busier than A. A live experiment up top also makes the first load heavier, and the lab pieces were built by AI agents, so it leads with them over your own work.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============================== C ============================== -->
+  <div class="card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="m-tag">C · First screen (the whole home page)</div>
+    <div class="m-shot"><div class="m-in">
+      <div class="m-head m-mono">
+        <span style="color:var(--ink)">Sahil Shityalkar</span>
+        <span class="m-right"><span>◐ Day</span><span class="m-btn">Résumé</span></span>
+      </div>
+      <div class="c-intro">
+        <div class="m-name c-name">Sahil <i>Shityalkar</i></div>
+        <div class="c-say"><span class="m-role">Frontend Lead Engineer <span>at</span> Clyra.</span> <span class="m-say">I build interfaces end to end: the architecture underneath, the motion on top, and the small decisions that make software feel trustworthy.</span></div>
+      </div>
+      <div class="c-doors">
+        <div class="c-door c-work">
+          <div class="m-t">Work <span class="m-arrow">→</span></div>
+          <div class="m-plate" style="aspect-ratio:16/8.6"></div>
+          <div class="m-mono m-sub">3 case studies<br>ReplyAI · Clyra student app · Clyra for schools</div>
+        </div>
+        <div class="c-door m-dark">
+          <div class="m-t">Lab <span class="m-arrow m-accent">→</span></div>
+          <div class="c-grid">
+            <img class="m-thumb" style="aspect-ratio:16/8.2" src="https://sahilshityalkar.vercel.app/lab/thumbs/optimistic-ui-night.webp" alt="">
+            <img class="m-thumb" style="aspect-ratio:16/8.2" src="https://sahilshityalkar.vercel.app/lab/thumbs/springs-night.webp" alt="">
+            <img class="m-thumb" style="aspect-ratio:16/8.2" src="https://sahilshityalkar.vercel.app/lab/thumbs/combobox-night.webp" alt="">
+            <img class="m-thumb" style="aspect-ratio:16/8.2" src="https://sahilshityalkar.vercel.app/lab/thumbs/halftone-night.webp" alt="">
+          </div>
+          <div class="m-mono m-sub">100 experiments you can play with</div>
+        </div>
+        <div class="c-door">
+          <div class="m-t">About <span class="m-arrow">→</span></div>
+          <div class="c-mail">sahilshityalkar05@gmail.com</div>
+          <div class="c-list m-mono m-sub" style="line-height:1.2">
+            <span>Experience and skills</span>
+            <span>Writing · 5 notes</span>
+            <span>Résumé · LinkedIn · GitHub</span>
+          </div>
+        </div>
+      </div>
+    </div></div>
+    <div class="m-tag">C · Then, scrolling down</div>
+    <div class="m-after">
+      <div class="m-note">Nothing more. The home page ends here: Work, Lab and About each open their own page.</div>
+    </div>
+    <div class="card-body">
+      <h3>C. Three doors</h3>
+      <p>The home page is one screen and nothing else. It is the navigation: three large doors, each opening its own page.</p>
+      <ul>
+        <li><b>Good:</b> the simplest first look of the three, and the lab gets a full third of it.</li>
+        <li><b>Cost:</b> nothing is visible without a click, so a recruiter who only scrolls sees no work at all. It needs new Work and About pages, and the printed résumé has to be rebuilt because it is made from the home page today.</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
