@@ -68,7 +68,8 @@ export const viewport: Viewport = { themeColor: PAPER.day };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" data-theme="day" className={`${newsreader.variable} ${plexMono.variable}`}
-      style={{ ["--nr-face" as string]: newsreaderFace }}
+      // --site-host: the address the print styles write after a link to a case or a note
+      style={{ ["--nr-face" as string]: newsreaderFace, ["--site-host" as string]: JSON.stringify(shortUrl(profile.siteUrl)) }}
       suppressHydrationWarning
     >
       <head>

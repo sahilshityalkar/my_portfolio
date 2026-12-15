@@ -9,6 +9,12 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  # where the site is served (the same value as the Vercel project's variable):
+  # the build writes it into canonical links, and the résumé check compares
+  # public/resume.pdf, whose links carry it, against this build's print view
+  NEXT_PUBLIC_SITE_URL: https://sahilshityalkar.vercel.app
+
 jobs:
   check:
     name: Typecheck, lint, test, build

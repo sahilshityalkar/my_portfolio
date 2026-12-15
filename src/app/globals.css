@@ -1205,7 +1205,8 @@ html:not(.js) .asbuilt-toggle {
   }
   main a[href^="/work/"]:not([data-proof])::after,
   main a[href^="/writing/"]:not([data-proof])::after {
-    content: " sahilshityalkar.com" attr(href);
+    /* the site's own host, set on <html> from profile.siteUrl (layout.tsx) */
+    content: " " var(--site-host) attr(href);
     font-family: var(--mono);
     font-size: 7.5pt;
     text-transform: none;
