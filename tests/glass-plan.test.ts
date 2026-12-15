@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { aperture, demoMayRun, lensRadius, quality, sceneKey, wantsSmall, windowOrigin, windowSide } from "../src/components/glass/plan.ts";
+import { aperture, lensRadius, quality, sceneKey, wantsSmall, windowOrigin, windowSide } from "../src/components/glass/plan.ts";
 
 test("glass: the lens is a fifth of the short side, between 120 and 190 px", () => {
   assert.equal(lensRadius(390, 844), 120); // a phone: the floor
@@ -53,16 +53,4 @@ test("glass: quality drops to 1x only after 41 slow frames in a row on a dense s
   assert.deepEqual(quality(30, 2, n), { slowFrames: 0, drop: true });
   assert.deepEqual(quality(16, 2, 39), { slowFrames: 0, drop: false }); // one fast frame resets
   assert.deepEqual(quality(30, 1, 39), { slowFrames: 0, drop: false }); // already at 1x
-});
-
-test("glass: the demonstration runs only for a still visitor at the top with the surname in view", () => {
-  const ok = { fine: true, reduced: false, mode: "off" as const, scrollY: 0, word: { width: 300, top: 200, bottom: 280 }, viewportH: 900 };
-  assert.equal(demoMayRun(ok), true);
-  assert.equal(demoMayRun({ ...ok, fine: false }), false);
-  assert.equal(demoMayRun({ ...ok, reduced: true }), false);
-  assert.equal(demoMayRun({ ...ok, mode: "lens" }), false);
-  assert.equal(demoMayRun({ ...ok, scrollY: 41 }), false);
-  assert.equal(demoMayRun({ ...ok, word: null }), false); // not the home page
-  assert.equal(demoMayRun({ ...ok, word: { width: 40, top: 200, bottom: 230 } }), false);
-  assert.equal(demoMayRun({ ...ok, word: { width: 300, top: 950, bottom: 1030 } }), false);
 });

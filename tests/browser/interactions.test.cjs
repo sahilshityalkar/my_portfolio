@@ -14,7 +14,7 @@ const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
 
 const BASE = process.env.BASE || "http://localhost:3100";
-// a note: the home page runs a demo of the glass on its own, which would race these
+// a note: the glass specs below open it from a page with no hero readouts
 const NOTE = "/writing/a-green-build-is-not-a-working-product";
 
 let browser;
@@ -192,4 +192,55 @@ test("the header: the current page is marked", async () => {
   const writing = b.page.locator('body > header nav[aria-label="Primary"] a', { hasText: "Writing" });
   assert.ok(await writing.getAttribute("aria-current"));
   await b.ctx.close();
+});
+
+test("the glass: it never opens by itself", async () => {
+  const { ctx, page, errors } = await open("/");
+  for (let i = 0; i < 14; i++) {
+    assert.equal(await glassOn(page), false, `the glass was open at sample ${i}`);
+    await page.waitForTimeout(500);
+  }
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+const opacityOf = (page, sel) => page.evaluate((s) => Number(getComputedStyle(document.querySelector(s)).opacity), sel);
+async function waitOpacity(page, sel, above, timeout = 3000) {
+  const end = Date.now() + timeout;
+  while (Date.now() < end) {
+    if ((await opacityOf(page, sel)) > above) return;
+    await page.waitForTimeout(50);
+  }
+  assert.fail(`${sel} did not rise above ${above}`);
+}
+
+test("the hero readouts: hidden until asked for", async () => {
+  const { ctx, page, errors } = await open("/");
+  await page.mouse.move(5, 5);
+  await page.waitForTimeout(600);
+  for (const sel of [".callout-cap", ".callout-measure"]) {
+    const hidden = await page.evaluate((s) => {
+      const c = getComputedStyle(document.querySelector(s));
+      return c.opacity === "0" || c.visibility === "hidden";
+    }, sel);
+    assert.ok(hidden, `${sel} should rest hidden`);
+  }
+  await page.hover("#intro-title");
+  await waitOpacity(page, ".callout-cap", 0.5);
+  await page.mouse.move(5, 5);
+  await page.waitForTimeout(600);
+  await page.keyboard.press("l");
+  await waitGlass(page, true);
+  await waitOpacity(page, ".callout-cap", 0.5);
+  await waitOpacity(page, ".callout-measure", 0.5);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("the hero readouts: never on touch", async () => {
+  const { ctx, page } = await open("/", { width: 820, height: 1180 }, { hasTouch: true, isMobile: true });
+  for (const sel of [".callout-cap", ".callout-measure"]) {
+    assert.equal(await page.locator(sel).isVisible(), false, `${sel} should not show on touch`);
+  }
+  await ctx.close();
 });

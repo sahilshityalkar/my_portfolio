@@ -719,7 +719,7 @@ html:not(.js) .asbuilt-toggle {
   -webkit-text-stroke: 0;
   hyphens: none;
 }
-.callout[data-ready] {
+.callout-sheet[data-ready] {
   opacity: 1;
 }
 .callout-num {
@@ -857,27 +857,35 @@ html:not(.js) .asbuilt-toggle {
 :root:has([data-measuring]) #work {
   filter: opacity(0.12);
 }
-/* At rest the callouts step back, so the first read is name, role,
-   statement and contact rather than the readings. Pointing at the name or
-   the statement, focusing the handle or dragging it brings the redline up. */
-.callout-cap[data-ready],
-.callout-measure[data-ready] .callout-label,
-.callout-measure[data-ready]::before {
-  opacity: 0.4;
-  transition: opacity 0.4s var(--ease-out);
+/* The cap and the measure rest hidden: the first read is name, role,
+   statement and contact, not the readings. They show while the name or the
+   statement is pointed at or holds focus (the handle is focusable), while
+   the measure is dragged, and while the glass is open (GlassMount sets
+   data-glass on the document). Quick, ease-out, and instant with reduced
+   motion. */
+.callout-cap,
+.callout-measure {
+  opacity: 0;
+  transition: opacity 0.15s var(--ease-out);
 }
-/* the measure's handle and its Drag cue stay at full strength: they are the
-   invitation, and quieted with the reading nobody found them */
-/* the measure's reading is the live value of a control, so it stays legible
-   at rest: quieter than the name, not faint */
-.callout-measure[data-ready] .callout-label {
-  opacity: 0.7;
-}
-#intro-title:hover .callout-cap,
-[data-measuring] .callout-measure .callout-label,
-[data-spec="Statement"]:is(:hover, :focus-within) .callout-measure .callout-label,
-[data-spec="Statement"]:is(:hover, :focus-within) .callout-measure::before {
+#intro-title:is(:hover, :focus-within) .callout-cap,
+[data-spec="Statement"]:is(:hover, :focus-within) .callout-measure,
+[data-measuring] .callout-measure,
+:root[data-glass] :is(.callout-cap, .callout-measure) {
   opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .callout-cap,
+  .callout-measure {
+    transition: none;
+  }
+}
+/* no pointer to ask with: never shown on touch */
+@media (pointer: coarse) {
+  .callout-cap,
+  .callout-measure {
+    display: none;
+  }
 }
 @media (max-width: 639.98px) {
   .callout-cap,

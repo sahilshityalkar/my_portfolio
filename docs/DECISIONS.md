@@ -261,6 +261,20 @@ script applies it before first paint, so there's never a flash.
 - Two families total, self-hosted with `next/font/local` (no network at build
   time, no layout shift thanks to fallback metric adjustment).
 
+## Seventh pass: the quiet front door (15 December 2026)
+
+The plan for this entry called it the "Fifth pass"; that number was already
+taken above, so it is numbered in order. The owner's reaction to the live page
+and the research on how people read a first screen overruled two earlier
+signature decisions. The lens is now opened by the visitor: the automatic
+first-visit demonstration of the glass (second pass) is removed, with its
+timers, its session flag and its decisions. The glass's code loads on first
+use (L, the Inspect button or a click). The hero's readouts, the cap-height
+callout and the draggable measure, rest hidden instead of at reduced opacity
+(fourth pass): they show when the name or the statement is hovered or focused,
+while the measure is dragged and while the glass is open, and never on touch
+screens. The "Drag the measure" note says so.
+
 ## Motion language
 
 One integrator (`src/lib/spring.ts`): a damped spring stepped in fixed

@@ -330,8 +330,6 @@ export function MeasureCallout() {
       if (e.button !== 0) return;
       e.preventDefault();
       knob.setPointerCapture(e.pointerId);
-      // a deliberate act: the automatic glass demonstration gives way
-      dispatchEvent(new Event("glass:yield"));
       if (inspect.get() !== "off") inspect.set("off");
       start();
       from = e.clientX;

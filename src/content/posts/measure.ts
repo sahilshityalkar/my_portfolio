@@ -20,7 +20,7 @@ export const measure: Post = {
   body: [
     {
       type: "p",
-      text: "In typography the *measure* is the length of a line. The statement under my name on the home page has its measure drawn beneath it as a dimension line, like an annotation on a drawing, ending in a small drafting diamond. Drag the diamond, or focus it and use the arrow keys, and the paragraph is re-set at the new width while the dimension reads `MEASURE n CH · n PX · n LINES`. Let go and it springs back.",
+      text: "In typography the *measure* is the length of a line. The statement under my name on the home page has its measure drawn beneath it as a dimension line, like an annotation on a drawing, ending in a small drafting diamond. It appears when you hover the statement or focus the diamond with a mouse or keyboard. Drag the diamond, or focus it and use the arrow keys, and the paragraph is re-set at the new width while the dimension reads `MEASURE n CH · n PX · n LINES`. Let go and it springs back.",
     },
     {
       type: "p",
@@ -139,7 +139,7 @@ const cw = Math.min(maxW + padL + PAD, document.documentElement.clientWidth - bo
     },
     {
       type: "p",
-      text: "I checked it at 640 to 1440 px after Tab, End and Esc, and with a touch drag on an 820 px tablet: no overflow.",
+      text: "I checked it at 640 to 1440 px after Tab, End and Esc: no overflow.",
     },
 
     { type: "h", text: "A slider for keyboards and screen readers" },
@@ -149,7 +149,7 @@ const cw = Math.min(maxW + padL + PAD, document.documentElement.clientWidth - bo
     },
     {
       type: "p",
-      text: "Reviewing the code showed that the slider’s bounds depend on the layout. They are now read when the handle receives focus, which is when assistive tech announces them. With reduced motion, release snaps back instead of springing. Below 640 px the measure is not shown.",
+      text: "Reviewing the code showed that the slider’s bounds depend on the layout. They are now read when the handle receives focus, which is when assistive tech announces them. With reduced motion, release snaps back instead of springing. The measure is not shown on touch screens.",
     },
 
     { type: "h", text: "Results" },
