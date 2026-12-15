@@ -461,7 +461,9 @@ body::before {
 .grid-12 {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: clamp(0.75rem, 1.6vw, 1.5rem);
+  /* 16px on a phone, 20 at 768, 24 from about 1000: at 1.6vw alone a tablet
+     gutter was 12px against a 31px margin, and two text sizes nearly touched */
+  column-gap: clamp(1rem, 0.5rem + 1.6vw, 1.5rem);
 }
 
 .rule {
@@ -884,7 +886,13 @@ html:not(.js) .asbuilt-toggle {
 }
 /* the measure's handle and its Drag cue stay at full strength: they are the
    invitation, and quieted with the reading nobody found them */
+/* the measure's reading is the live value of a control, so it stays legible
+   at rest: quieter than the name, not faint */
+.callout-measure[data-ready] .callout-label {
+  opacity: 0.7;
+}
 #intro-title:hover .callout-cap,
+[data-measuring] .callout-measure .callout-label,
 [data-spec="Statement"]:is(:hover, :focus-within) .callout-measure .callout-label,
 [data-spec="Statement"]:is(:hover, :focus-within) .callout-measure::before {
   opacity: 1;
@@ -1362,6 +1370,8 @@ html:not(.js) .asbuilt-toggle {
   #experience ol > li > div:first-child > div > h3 {
     flex-basis: 100%;
     margin-bottom: 1.5mm;
+    /* a step under the section heads (15pt), so the page's hierarchy holds */
+    font-size: 14pt;
   }
   #experience ol > li > div:first-child > div > :not(h3) {
     margin-top: 0 !important;

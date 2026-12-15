@@ -270,7 +270,7 @@ export default function Build() {
         <Readout label="Character" value={zeta < 0.98 ? "Rings" : zeta <= 1.02 ? "Critical" : "Creeps"} />
         <Readout label="Overshoot" value={`${Math.round(overshoot * 100)}%`} />
         <Readout label="At rest after" value={`${settle.toFixed(2)} s`} />
-        <Readout label="Per frame, 30 · 60 · 144 Hz" value={perFrame.map((o) => `${Math.round(o * 100)}%`).join(" · ")} />
+        <Readout label="Per frame at 30, 60, 144 Hz" value={perFrame.map((o) => `${Math.round(o * 100)}%`).join(" · ")} />
       </div>
 
       <div className="space-y-3">

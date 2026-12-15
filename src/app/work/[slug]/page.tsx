@@ -172,7 +172,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
                     <div
                       key={pt.lead}
                       data-callout={decisionsDrawn && s.heading === "Decisions" ? k + 1 : undefined}
-                      className="decision-row grid gap-x-6 gap-y-1 border-b border-rule py-3 last:border-b-0 sm:grid-cols-[11rem_minmax(0,1fr)]"
+                      className="decision-row grid gap-x-6 gap-y-1 border-b border-rule py-3 last:border-b-0 lg:grid-cols-[11rem_minmax(0,1fr)]"
                     >
                       <dt className="t-meta flex gap-2 pt-1 text-mark">
                         {/* keyed to the numbers on the drawing below */}
@@ -233,16 +233,23 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
             })}
           </div>
         ) : null}
+        {/* labelled in the section column like every section above, so the
+            page does not end on links that seem to belong to nothing */}
         {external.length ? (
-          <ul className="t-meta col-span-12 flex flex-wrap gap-x-6 gap-y-2 md:col-span-9 md:col-start-4">
-            {external.map((l) => (
-              <li key={l.label}>
-                <a href={l.href} className="link-draw" target="_blank" rel="noreferrer">
-                  {l.label} ↗
-                </a>
-              </li>
-            ))}
-          </ul>
+          <section aria-labelledby="case-links" className="col-span-12 grid grid-cols-subgrid gap-y-3 border-t border-rule pt-5">
+            <h2 id="case-links" className="t-meta col-span-12 text-ink-3 md:col-span-3">
+              Links
+            </h2>
+            <ul className="t-meta col-span-12 flex flex-wrap gap-x-6 gap-y-2 md:col-span-9 md:col-start-4">
+              {external.map((l) => (
+                <li key={l.label}>
+                  <a href={l.href} className="link-draw" target="_blank" rel="noreferrer">
+                    {l.label} ↗
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
         ) : null}
       </div>
 

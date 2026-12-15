@@ -1,4 +1,5 @@
 import { pageMeta } from "@/lib/social";
+import { DotList } from "@/components/DotList";
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -102,7 +103,9 @@ export function LabPage({ meta, children }: { meta: LabMeta; children: ReactNode
         <dl className="col-span-12 grid content-start gap-y-5 lg:col-span-4 lg:col-start-9">
           <div>
             <dt className="t-meta text-ink-3">Made with</dt>
-            <dd className="t-mono mt-1.5 text-ink">{meta.tech}</dd>
+            <dd className="t-mono mt-1.5 text-ink">
+              <DotList items={meta.tech.split(" · ")} />
+            </dd>
             <dd className="t-meta mt-1.5 text-ink-3">
               <Link href="/lab#lab-made" className="link-draw hover:text-ink">
                 AI coding agents from a written plan, reviewed by a second agent and tested

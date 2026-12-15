@@ -1,4 +1,5 @@
 import { pageMeta } from "@/lib/social";
+import { DotList } from "@/components/DotList";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -82,7 +83,9 @@ export default async function PostPage({ params }: PageProps<"/writing/[slug]">)
           </div>
           <div className="flex gap-2">
             <dt className="text-ink-3">Topics</dt>
-            <dd>{post.tags.join(" · ")}</dd>
+            <dd className="min-w-0">
+              <DotList items={post.tags} />
+            </dd>
           </div>
         </dl>
       </header>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { DotList } from "@/components/DotList";
 import { usePathname } from "next/navigation";
 import { links, profile } from "@/content/profile";
 import { letterKey, openGlass, useStore } from "@/lib/store";
@@ -178,16 +179,13 @@ export function TitleBlock({ sheet }: { sheet?: string } = {}) {
       </Cell>
       <Cell label="Built with" className="col-span-2 lg:col-span-1">
         {/* as the README and the lab say: the whole site, not only the lab */}
-        {/* it wraps between items, never inside one */}
-        <span className="whitespace-nowrap">Next.js 16</span> · <span className="whitespace-nowrap">AI coding agents</span> ·{" "}
-        <span className="whitespace-nowrap">no animation libraries</span>
+        {/* it wraps between items, and no dot ends a line */}
+        <DotList items={["Next.js 16", "AI coding agents", "no animation libraries"]} />
+        {/* a link, so on its own line: the dot list clips its edges */}
         {source ? (
-          <>
-            {" · "}
-            <a href={source} target="_blank" rel="noreferrer" className="link-draw text-ink">
-              Source ↗
-            </a>
-          </>
+          <a href={source} target="_blank" rel="noreferrer" className="link-draw mt-1 inline-block text-ink">
+            Source ↗
+          </a>
         ) : null}
       </Cell>
       <Cell label="Inspect" className="col-span-2 sm:col-span-1 [html:not(.js)_&]:hidden">

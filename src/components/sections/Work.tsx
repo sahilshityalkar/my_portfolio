@@ -136,7 +136,7 @@ export function Work() {
                 ) : null}
                 <dl
                   className={`t-meta mt-6 grid grid-cols-[6rem_1fr] gap-y-1.5 border-t border-rule pt-4 ${
-                    compact ? `${facts} lg:row-span-2 lg:row-start-1 lg:mt-1 lg:content-start` : ""
+                    compact ? `${facts} lg:row-span-2 lg:row-start-1 lg:mt-1 lg:content-start lg:border-t-0 lg:pt-0` : ""
                   }`}
                 >
                   <dt className="text-ink-3">Role</dt>

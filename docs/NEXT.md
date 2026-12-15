@@ -688,3 +688,17 @@ Interview probes: what did you decide and what did agents write (show a rejected
 - [ ] H13-9 Parked: an axe-core scan would add a dependency (the brief rules out new npm dependencies, even CI-only). verify-site's own checks stay.
 - [ ] H13-10 OWNER: work mode, relocation, notice period, reply time.
 - [x] H13-11 /resume 404s; redirect to /resume.pdf.
+
+## Design review round 14, 15 December (8.5)
+
+- [ ] D14-1 OWNER: Clyra case pages need real screens, an outcome with a number and a trade-off.
+- [x] D14-2 Print résumé: Clyra h3 now 14pt, under the 15pt section heads. Length stays until the owner's facts arrive.
+- [x] D14-3 .grid-12 gutter 12px at 768; text sizes nearly touch.
+- [x] D14-4 Case decisions side by side at 768 leave a 33ch text column; stack below lg.
+- [ ] D14-5 Off-grid edges at 1440: /writing titles, Experience rules, lab Start here, 404 columns.
+- [x] D14-6 Compact work rows: doubled hairline from the facts' own top rule at lg.
+- [x] D14-7 Dangling middle dots at line ends (footer Built with, note Topics, lab Made with).
+- [ ] D14-8 Night As built reads as a muddy slab; mat it and dim it less.
+- [x] D14-9 Hero measure readout about 1.8:1 at rest.
+- [x] D14-10 Contact availability line set in the quietest style; set it in the serif.
+- [x] D14-11 Case pages end on unlabelled links.
