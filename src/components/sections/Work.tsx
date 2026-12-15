@@ -117,11 +117,18 @@ export function Work() {
                 {/* on paper only: the résumé is forwarded to people who never
                     open the site, so the shipped case carries its decisions:
                     the engineering ones, so the job still leads page one */}
+                {/* the case's decisions: on paper always, and on screens wide
+                    enough (xl) that the plate beside it would otherwise stand
+                    over empty paper */}
                 {printPoints?.length ? (
-                  <ul className="hidden print:block">
+                  <ul className="hidden print:block xl:mt-6 xl:block xl:space-y-3 xl:border-t xl:border-rule xl:pt-4">
                     {printPoints.slice(1).map((pt) => (
-                      <li key={pt.lead}>
-                        <span className="t-meta text-mark">{pt.lead}:</span> {pt.text}
+                      <li key={pt.lead} className="xl:max-w-[44ch] xl:text-[0.9375rem] xl:leading-snug xl:text-ink-2">
+                        <span className="t-meta text-mark xl:mb-1 xl:block">
+                          {pt.lead}
+                          <span className="xl:hidden">:</span>
+                        </span>{" "}
+                        {pt.text}
                       </li>
                     ))}
                   </ul>
