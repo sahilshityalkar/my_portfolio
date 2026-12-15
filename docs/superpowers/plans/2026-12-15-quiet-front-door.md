@@ -102,11 +102,11 @@ PATH="$SCRATCH/bin:$PATH" node docs/tools/resume-pdf.cjs http://localhost:3100 -
 - Consumes: `nav` and `SectionWatch` from Task 1 (unchanged here).
 - Produces: `<Tiles />` exporting three tiles with `data-tile="work" | "lab" | "contact"`. The Work tile's link is `a[href="#work"]`, the Lab tile is `a[href="/lab"]`, the Contact tile's main link is `a[href="#contact"]`.
 
-Exact copy: Work tile "Work" and `${work.length} case studies`; Lab tile `${builds.length}` as the numeral, then "interactive experiments" and the title "Lab"; Contact tile "Contact", the email from `links.email`, "Mumbai, India · UTC+5:30" and "Résumé". The cue: keep `InspectHint`'s existing words.
+Exact copy: Work tile "Work" and `${work.length} case studies`; Lab tile `${builds.length}` as the numeral, then "interactive experiments" and the title "Lab"; Contact tile "Contact", the email from `links.email` as plain text with its copy control (the tile's one link goes to `#contact`), "Mumbai, India · UTC+5:30", and "Résumé" only below `lg`, where the header shows no Résumé button (nothing is offered twice on one screen). The cue: keep `InspectHint`'s existing words.
 
 - [ ] **Step 1: Write the failing browser specs:**
   - "the first screen: three tiles above the fold": at 1440x900 and at 1366x768 on `/`, each `[data-tile]` is visible and its bottom edge is at most `innerHeight`; at 390x844 the same.
-  - "the first screen: a budget": at 1440x900, visible words whose boxes intersect the viewport number at most 80, and visible `a, button` intersecting the viewport at most 14; at 390x844 at most 60 words and 10 targets.
+  - "the first screen: a budget": at 1440x900, visible words whose boxes intersect the viewport (header and drawing labels included) number at most 95, and visible `a, button` intersecting the viewport at most 16; at 390x844 at most 60 words and 10 targets. (Today: 118 words and 30 targets at 1440.)
   - "the first screen: no nesting": `document.querySelector("a button, a a, button a, button button")` is null on `/`.
   - "the first screen: without JavaScript": context with `javaScriptEnabled: false`, 1440x900; all three `[data-tile]` are visible and their links have the hrefs above.
   - "As built: one visible toggle": at 1440x900 and at 390x844, exactly one `button.asbuilt-toggle` is visible, and all element ids on `/` are unique.
@@ -131,7 +131,7 @@ Exact copy: Work tile "Work" and `${work.length} case studies`; Lab tile `${buil
 - [ ] **Step 1: Write the failing unit test** in `tests/lab.test.ts`: every slug in `labMore` and every featured slug exists in the registry; `labMore` has five distinct slugs, none featured; no featured entry has a `preview` property.
 - [ ] **Step 2: Write the failing browser specs:**
   - "the lab band: second on the home page": on `/`, the `<section>` elements inside `main` with an id are ordered `intro, work, lab, experience, about, writing, contact`.
-  - "the lab band: the count, three stills, five names": inside `#lab`, an element `[data-lab-count]` whose text is the number of experiments (read it from `/lab`'s heading count); exactly three `img` whose `currentSrc` contains `-night`; five links whose hrefs are `/lab/<slug>` for `labMore`; one link to `/lab`; one link to `/lab#lab-made`.
+  - "the lab band: the count, three stills, five names": after scrolling `#lab` into view (the stills are lazy), inside `#lab`, an element `[data-lab-count]` whose text is the number of experiments (read it from `/lab`'s heading count); exactly three `img` whose `currentSrc` contains `-night`; five links whose hrefs are `/lab/<slug>` for `labMore`; one link to `/lab`; one link to `/lab#lab-made`.
   - "the lab band: readable in both themes": with `localStorage.theme` set to `day` and then `night`, the band's sentence has a contrast ratio of at least 4.5 against the band's computed background, and the band's background differs from `body`'s.
   - "the lab band: without JavaScript": with scripting off, the three still links and five name links are visible.
 - [ ] **Step 3: Run** them. Expected: FAIL.

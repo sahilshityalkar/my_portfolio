@@ -44,8 +44,9 @@ behind them. Its findings shape the revisions marked "(research)" below:
 ## Goals
 
 1. A first screen with only: the header, the name, the role line, one
-   sentence, and three tiles (Work, Lab, Contact), about 60 words and at most
-   14 clickable things at 1440x900.
+   sentence, and three tiles (Work, Lab, Contact): under 95 words in all,
+   header and drawing labels included, and at most 16 clickable things at
+   1440x900 (today 118 and 30).
 2. A header with five plain links and no numbers, where Lab and Writing open
    their own pages.
 2a. One lit object on the first screen: the Plate I drawing with its lens
@@ -149,7 +150,7 @@ phones). The mockup's three plain doors become three richer tiles (research):
 | --- | --- | --- |
 | Work | The Plate I drawing as a raised sheet, with its As built lens and toggle exactly as they work today (hover or press to see the live product's public page). Under it: "Work" and "3 case studies" (count from `work`). | `#work` |
 | Lab | Dark. The number of experiments (from the registry, 100 today) as a display numeral in the serif, then "interactive experiments". One still from the lab may sit behind or beside it. | `/lab` |
-| Contact | The email address with its copy control, "Mumbai, India · UTC+5:30", and "Résumé". | `#contact`, and the résumé file |
+| Contact | The email address as text with its copy control, "Mumbai, India · UTC+5:30", and "Résumé" only below `lg` (the header carries it from `lg`). | `#contact` |
 
 The Work tile is the first screen's one lit object: a raised sheet with a soft
 two-layer shadow, on the paper ground. The accent colour appears on the first
@@ -341,7 +342,8 @@ them. Nothing may be invented.
 
 - At 1440x900 and 390x844, in Day and Night, the first screen shows only the
   header, name, role line, statement, three tiles and (on fine pointers) the
-  one-line cue; about 60 words and no more than 14 clickable things at 1440.
+  one-line cue; under 95 words in all and no more than 16 clickable things
+  at 1440.
 - The header has five links without numbers; Lab and Writing open their pages.
 - The lab band is second on the home page with the count, three stills and
   five named links.
