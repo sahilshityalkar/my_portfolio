@@ -58,3 +58,14 @@ export const labMore: readonly string[] = ["springs", "halftone", "glass", "even
 export const labTileStill = "contours";
 
 export const labHref = (slug: string) => `/lab/${slug}`;
+
+/**
+ * A still on the home band opens into its experiment's stage: its link
+ * carries the transition type `labOpen`, and the still and the stage share
+ * one view transition name, which only that type turns on (`labOpenShare`),
+ * so Back and every other way into an experiment simply cut. The morph's
+ * look is in globals.css, under "lab open".
+ */
+export const labOpen = "lab-open";
+export const labOpenName = (slug: string) => `lab-still-${slug}`;
+export const labOpenShare = { [labOpen]: "lab-morph", default: "none" };

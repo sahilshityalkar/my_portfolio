@@ -2,7 +2,8 @@ import { pageMeta } from "@/lib/social";
 import { DotList } from "@/components/DotList";
 import type { Metadata } from "next";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { ViewTransition, type ReactNode } from "react";
+import { labOpenName, labOpenShare } from "@/content/lab";
 import { inReadingOrder, labAnchor, type LabMeta } from "@/lab/types";
 import { builds } from "@/lab/registry";
 import { links, profile } from "@/content/profile";
@@ -72,7 +73,10 @@ export function LabPage({ meta, children }: { meta: LabMeta; children: ReactNode
             This experiment runs in the browser and needs JavaScript.
           </p>
         </noscript>
-        <div data-lab-stage="">{children}</div>
+        {/* where a still on the home band lands when it is opened */}
+        <ViewTransition name={labOpenName(meta.slug)} share={labOpenShare} default="none">
+          <div data-lab-stage="">{children}</div>
+        </ViewTransition>
       </section>
 
       <div className="grid-12 mt-14 gap-y-10 border-t border-rule pt-10">

@@ -990,6 +990,59 @@ html:not(.js) .asbuilt-toggle {
   }
 }
 
+/* ------------------------------------------------------------------ lab open
+   A still on the home band, opened, grows into its experiment's stage
+   (content/lab.ts, labOpen), in a view transition React starts. React
+   mostly leaves the root out of its transitions; when it takes it in, the
+   root's snapshots do not move (the wash's rule above) and this first rule
+   ends it at once, so the page itself still cuts, as navigations always
+   did. In a lab-open transition the header is lifted out of the page so the
+   still passes under it, and the still alone moves. */
+:root:not([data-transition])::view-transition-group(root) {
+  animation: none;
+}
+:root:active-view-transition-type(lab-open) body > header {
+  view-transition-name: site-header;
+}
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 1;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+/* the still and the stage share a corner, the top left, as the stills were
+   taken from it. The night still gives way to the stage early in the
+   flight (by day a slow crossfade of dark into light reads as grey murk,
+   and the still, taken narrower than the stage, as a blown-up ghost); the
+   browser's own crossfade keeps the box opaque while it does. */
+::view-transition-group(.lab-morph) {
+  overflow: clip;
+  animation-duration: 0.3s;
+  animation-timing-function: var(--ease-out);
+}
+::view-transition-old(.lab-morph),
+::view-transition-new(.lab-morph) {
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+  animation-duration: 0.15s;
+  animation-timing-function: var(--ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(.lab-morph),
+  ::view-transition-image-pair(.lab-morph),
+  ::view-transition-new(.lab-morph) {
+    animation: none;
+  }
+  ::view-transition-old(.lab-morph) {
+    display: none;
+  }
+}
+
 /* ------------------------------------------------------------------ motion off
    Reduced motion keeps the composition and the light, drops the travel. */
 

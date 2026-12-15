@@ -423,6 +423,75 @@ test("the lab band: without JavaScript", async () => {
   await ctx.close();
 });
 
+// Every view transition the page starts, with its types and, once it is
+// ready, the view-transition pseudo-elements that animate in it and for how
+// long (React itself adds a few of 0 ms, which only hide what it leaves out).
+function recordViewTransitions() {
+  window.__viewTransitions = [];
+  const start = document.startViewTransition?.bind(document);
+  if (!start) return;
+  document.startViewTransition = (arg) => {
+    const vt = start(arg);
+    const seen = { types: [...(arg?.types ?? [])], animated: null };
+    window.__viewTransitions.push(seen);
+    const list = () =>
+      document.documentElement
+        .getAnimations({ subtree: true })
+        .filter((a) => a.effect?.pseudoElement?.startsWith("::view-transition"))
+        .map((a) => ({ on: a.effect.pseudoElement, ms: Number(a.effect.getTiming().duration) || 0 }));
+    vt.ready.then(
+      () => (seen.animated = list()),
+      () => (seen.animated = []),
+    );
+    return vt;
+  };
+}
+
+test("the lab band: a still opens its page", async () => {
+  const [first] = LAB_STILLS;
+  for (const reducedMotion of ["no-preference", "reduce"]) {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion });
+    await ctx.addInitScript(recordViewTransitions);
+    const page = await ctx.newPage();
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(String(e)));
+    page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    const still = page.locator(`#lab a.lab-still[href="/lab/${first}"]`);
+    await still.scrollIntoViewIfNeeded();
+    // in view, the link prefetches its page; the morph needs it there
+    await page.waitForLoadState("networkidle");
+
+    await still.click();
+    // with reduced motion the site cuts every transition to 1 ms (globals.css,
+    // "motion off"), so a few of those may be on the list: nothing longer
+    const running = await page.evaluate(() =>
+      document
+        .getAnimations()
+        .filter((a) => Number(a.effect?.getTiming().duration) > 1)
+        .map((a) => a.animationName || a.transitionProperty || a.effect?.pseudoElement || "an animation"),
+    );
+    await page.waitForURL(`**/lab/${first}`);
+    await page.locator("main h1").filter({ hasText: "Optimistic UI" }).waitFor({ state: "visible" });
+    await page.waitForTimeout(600);
+    const seen = await page.evaluate(() => window.__viewTransitions);
+    const animated = seen.flatMap((t) => t.animated ?? []);
+
+    if (reducedMotion === "reduce") {
+      assert.deepEqual(running, [], "nothing animates right after the click with reduced motion");
+      const moving = animated.filter((a) => a.ms > 0).map((a) => a.on);
+      assert.deepEqual(moving, [], "with reduced motion the page changes at once");
+    } else {
+      const open = seen.find((t) => t.types.includes("lab-open"));
+      assert.ok(open, "the still's link starts a lab-open view transition");
+      const morph = (open.animated ?? []).find((a) => a.on === `::view-transition-group(lab-still-${first})`);
+      assert.ok(morph && morph.ms > 0, `the still grows into its page (animated: ${JSON.stringify(open.animated)})`);
+    }
+    assert.deepEqual(errors, [], `no console errors (${reducedMotion})`);
+    await ctx.close();
+  }
+});
+
 // the Work section's cards, scrolled into view and risen in (a card waiting
 // for its reveal is at opacity 0, so none of its words would count)
 async function workCards(page) {

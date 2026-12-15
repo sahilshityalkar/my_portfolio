@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { lab, labHref, labLive, labMore, labUrl } from "@/content/lab";
+import { ViewTransition } from "react";
+import { lab, labHref, labLive, labMore, labOpen, labOpenName, labOpenShare, labUrl } from "@/content/lab";
 import { builds, getBuild } from "@/lab/registry";
 import { LabThumb } from "@/components/lab/LabThumb";
 
@@ -46,8 +47,11 @@ export function Lab() {
         <ol className="lab-stills">
           {lab.map((e) => (
             <li key={e.slug}>
-              <Link href={labHref(e.slug)} className="lab-still group">
-                <LabThumb slug={e.slug} theme="night" sizes="(min-width: 768px) min(30vw, 28rem), calc(100vw - 2.5rem)" />
+              {/* opened from here, the still grows into its page's stage */}
+              <Link href={labHref(e.slug)} transitionTypes={[labOpen]} className="lab-still group">
+                <ViewTransition name={labOpenName(e.slug)} share={labOpenShare} default="none">
+                  <LabThumb slug={e.slug} theme="night" sizes="(min-width: 768px) min(30vw, 28rem), calc(100vw - 2.5rem)" />
+                </ViewTransition>
                 <span className="lab-still-cap">
                   <span className="lab-still-title">{e.title}</span>
                   <span aria-hidden="true" className="t-meta text-ink-3">
