@@ -3,7 +3,6 @@ import { T } from "@/components/Draftable";
 import { draft } from "@/content/types";
 import { CopyEmail } from "@/components/CopyEmail";
 import { SectionHead } from "@/components/SectionHead";
-import { sheet } from "@/content/sections";
 import { PrintButton } from "@/components/PrintButton";
 
 export function Contact() {
@@ -16,7 +15,7 @@ export function Contact() {
 
   return (
     <section id="contact" aria-labelledby="contact-title" data-spec="Contact" className="wrap pt-12 sm:pt-16">
-      <SectionHead n={sheet("contact")} id="contact-title" title="Contact" />
+      <SectionHead id="contact-title" title="Contact" />
       <div className="grid-12 mt-6 gap-y-10 sm:mt-10 sm:gap-y-12">
         <div className="col-span-12" data-reveal>
           {links.email ? (

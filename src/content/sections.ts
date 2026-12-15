@@ -1,4 +1,4 @@
-import { labLive } from "./lab";
+import { labLive } from "./lab.ts";
 
 const all = [
   { id: "intro", label: "Intro" },
@@ -13,22 +13,21 @@ const all = [
 export type SectionId = (typeof all)[number]["id"];
 
 /**
- * The home page's sections, in order: their anchors, sheet numbers and names.
- * The header nav, the ruler and each section head read them from here. The
- * lab appears once its site is live (content/lab.ts): until then its one
- * entry would only repeat the hero, and the numbers close up around it.
+ * The home page's sections, in order: their anchors and names. SectionWatch
+ * reads them to tell the header which one is in view. The lab appears once
+ * its site is live (content/lab.ts).
  */
-export const sections = all
-  .filter((s) => s.id !== "lab" || labLive)
-  .map((s, i) => ({ ...s, n: String(i + 1).padStart(2, "0") }));
+export const sections = all.filter((s) => s.id !== "lab" || labLive);
 
 /**
- * A section's sheet number, e.g. sheet("work") === "02". Asking for one that
- * is not on the page is a mistake, and fails the build rather than printing
- * an empty number.
+ * The header's five links: the sections a visitor comes for, then the pages
+ * that hold more. Lab and Writing are pages of their own; the rest are
+ * anchors on the home page.
  */
-export const sheet = (id: SectionId) => {
-  const s = sections.find((x) => x.id === id);
-  if (!s) throw new Error(`sheet("${id}"): that section is not on the page`);
-  return s.n;
-};
+export const nav: readonly { href: string; label: string }[] = [
+  { href: "/#work", label: "Work" },
+  { href: "/lab", label: "Lab" },
+  { href: "/writing", label: "Writing" },
+  { href: "/#about", label: "About" },
+  { href: "/#contact", label: "Contact" },
+];

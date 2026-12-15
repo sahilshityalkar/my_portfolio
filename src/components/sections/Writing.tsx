@@ -2,14 +2,12 @@ import Link from "next/link";
 import { featured } from "@/content/writing";
 import { SectionHead } from "@/components/SectionHead";
 import { PostList } from "@/components/PostList";
-import { sheet } from "@/content/sections";
 
 /** A pick of the notes, as a ruled list; the archive, by date, is /writing. */
 export function Writing() {
   return (
     <section id="writing" aria-labelledby="writing-title" data-spec="Writing" className="wrap py-12 sm:py-16">
       <SectionHead
-        n={sheet("writing")}
         id="writing-title"
         title="Writing"
         aside={

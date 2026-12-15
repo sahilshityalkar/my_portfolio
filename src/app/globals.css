@@ -176,24 +176,6 @@ body {
   overflow-x: clip;
 }
 
-/* The drafting ruler is the scrollbar on wide screens (see Ruler.tsx). Wheel,
-   trackpad, keyboard and touch scrolling are untouched; only the bar is hidden. */
-@media (min-width: 1024px) {
-  html.ruler {
-    scrollbar-width: none;
-  }
-  html.ruler::-webkit-scrollbar {
-    display: none;
-  }
-  /* the ruler and its labels sit in the right gutter: keep right-aligned
-     content clear of them where the page meets the window's edge. Every
-     page reserves the same gutter, header included, so the right edge holds
-     still from the header down and from page to page */
-  :is(header .wrap, main .wrap, footer.wrap) {
-    padding-right: max(var(--gutter), calc(3.5rem - max(0px, (100vw - var(--max)) / 2)));
-  }
-}
-
 ::selection {
   background: var(--selection);
   color: var(--ink);
@@ -280,7 +262,7 @@ body::before {
     font-family: var(--mono);
     /* 12px: the drafting hand carries first-screen facts (start date, city,
        stack), so it is never the smallest text a reader must read; only
-       decorative marks (ruler numbers, the key cap, drawing labels) go below */
+       decorative marks (the key cap, drawing labels) go below */
     font-size: 0.75rem;
     line-height: 1.4;
     /* lightly tracked: a label, not a shouted eyebrow */

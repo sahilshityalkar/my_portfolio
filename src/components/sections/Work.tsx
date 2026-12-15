@@ -5,7 +5,6 @@ import { profile } from "@/content/profile";
 import { T, plain } from "@/components/Draftable";
 import { CaseVisual } from "@/components/CaseVisual";
 import { SectionHead } from "@/components/SectionHead";
-import { sheet } from "@/content/sections";
 import { ProofLine } from "@/components/ProofLine";
 import { DotList } from "@/components/DotList";
 
@@ -31,7 +30,7 @@ function Tally() {
 export function Work() {
   return (
     <section id="work" aria-labelledby="work-title" data-spec="Work" data-measure-yield className="wrap pb-12 pt-10 sm:pb-16 sm:pt-12 lg:pt-8">
-      <SectionHead n={sheet("work")} id="work-title" title="Selected work" aside={<span className="print:hidden"><Tally /></span>} size="primary" />
+      <SectionHead id="work-title" title="Selected work" aside={<span className="print:hidden"><Tally /></span>} size="primary" />
       <ol className="mt-8 sm:mt-12">
         {work.map((c, i) => {
           const href = `/work/${c.slug}`;

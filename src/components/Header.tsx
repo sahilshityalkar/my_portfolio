@@ -15,18 +15,21 @@ import { readTheme, setTheme } from "@/lib/theme";
 import { usePathname } from "next/navigation";
 import { PrintButton } from "@/components/PrintButton";
 import { CopyEmail } from "@/components/CopyEmail";
-import { sections } from "@/content/sections";
+import { nav } from "@/content/sections";
 
-export const nav = sections
-  .filter((s) => s.id !== "intro")
-  .map((s) => ({ href: `/#${s.id}`, label: s.label, n: s.n }));
+/** Which link marks the current place: a page by its path, a home-page anchor by the section in view. */
+function current(href: string, path: string, here: string | null) {
+  if (href.startsWith("/#")) return path === "/" && href === `/#${here}` ? "location" : undefined;
+  return path === href || path.startsWith(`${href}/`) ? "page" : undefined;
+}
 
 export function Header() {
   const mode = useStore(inspect, "off");
   const keyOn = useStore(letterKey, true);
   const t = useStore(theme, "day");
   const here = useStore(section, null);
-  const home = usePathname() === "/";
+  const path = usePathname();
+  const home = path === "/";
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const band = useRef<HTMLDivElement>(null);
@@ -95,17 +98,10 @@ export function Header() {
               <li key={n.href}>
                 <a
                   href={n.href}
-                  aria-current={n.href === `/#${here}` ? "location" : undefined}
-                  className="link-draw transition-colors hover:text-ink aria-[current=location]:text-ink aria-[current=location]:[background-size:100%_1px]"
+                  aria-current={current(n.href, path, here)}
+                  className="link-draw transition-colors hover:text-ink aria-[current]:text-ink aria-[current]:[background-size:100%_1px]"
                 >
                   {n.label}
-                  {/* the sheet number, as on the ruler and the section heads */}
-                  <span
-                    aria-hidden="true"
-                    className="ml-1.5 hidden w-[2ch] text-ink-3 tabular-nums lg:inline-block"
-                  >
-                    {n.n}
-                  </span>
                 </a>
               </li>
             ))}
@@ -283,12 +279,10 @@ export function Header() {
                   <a
                     href={n.href}
                     onClick={() => setOpen(false)}
+                    aria-current={current(n.href, path, here)}
                     className="flex items-baseline justify-between py-4"
                   >
                     <span className="t-title">{n.label}</span>
-                    <span aria-hidden="true" className="t-meta text-ink-3">
-                      {n.n}
-                    </span>
                   </a>
                 </li>
               ))}

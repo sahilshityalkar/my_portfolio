@@ -5,7 +5,7 @@ import { About } from "@/components/sections/About";
 import { Lab } from "@/components/sections/Lab";
 import { Writing } from "@/components/sections/Writing";
 import { Contact } from "@/components/sections/Contact";
-import { Ruler } from "@/components/Ruler";
+import { SectionWatch } from "@/components/SectionWatch";
 import { JsonLd, person } from "@/lib/jsonld";
 import { PrintOnArrival } from "@/components/PrintButton";
 import { profile } from "@/content/profile";
@@ -21,7 +21,7 @@ export default function Home() {
       <Writing />
       <Lab />
       <Contact />
-      <Ruler />
+      <SectionWatch />
       <PrintOnArrival />
     </>
   );

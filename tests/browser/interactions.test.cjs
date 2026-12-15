@@ -153,3 +153,43 @@ test("the theme: the header switch flips Day and Night and the choice survives a
   await page.waitForFunction(() => document.documentElement.dataset.theme === "day");
   await ctx.close();
 });
+
+test("the header: five links, no numbers", async () => {
+  const { ctx, page } = await open("/");
+  const texts = await page.$$eval('body > header nav[aria-label="Primary"] a', (as) => as.map((a) => a.textContent.trim()));
+  assert.deepEqual(texts, ["Work", "Lab", "Writing", "About", "Contact"]);
+  assert.equal(await page.locator("[data-ruler], .ruler").count(), 0);
+  assert.equal(await page.evaluate(() => document.documentElement.classList.contains("ruler")), false);
+  await ctx.close();
+});
+
+test("the header: Work from another page lands on the Work section", async () => {
+  const { ctx, page } = await open("/lab");
+  await page.locator('body > header nav[aria-label="Primary"] a', { hasText: "Work" }).click();
+  await page.waitForURL((u) => u.pathname === "/" && u.hash === "#work", { timeout: 5000 });
+  const end = Date.now() + 3000;
+  let ok = false;
+  let box;
+  while (Date.now() < end && !ok) {
+    box = await page.evaluate(() => {
+      const t = document.getElementById("work-title").getBoundingClientRect();
+      const h = document.querySelector("body > header").getBoundingClientRect();
+      return { top: t.top, headerBottom: h.bottom, vh: innerHeight };
+    });
+    ok = box.top >= 0 && box.top <= box.vh * 0.6 && box.top >= box.headerBottom;
+    if (!ok) await page.waitForTimeout(100);
+  }
+  assert.ok(ok, `#work-title not in view below the header: ${JSON.stringify(box)}`);
+  await ctx.close();
+});
+
+test("the header: the current page is marked", async () => {
+  const a = await open("/lab/glass");
+  const lab = a.page.locator('body > header nav[aria-label="Primary"] a', { hasText: "Lab" });
+  assert.ok(await lab.getAttribute("aria-current"));
+  await a.ctx.close();
+  const b = await open("/writing");
+  const writing = b.page.locator('body > header nav[aria-label="Primary"] a', { hasText: "Writing" });
+  assert.ok(await writing.getAttribute("aria-current"));
+  await b.ctx.close();
+});

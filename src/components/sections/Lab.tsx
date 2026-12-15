@@ -4,7 +4,6 @@ import { builds } from "@/lab/registry";
 import type { Experiment } from "@/content/types";
 import { LabPreview } from "@/components/LabPreview";
 import { SectionHead } from "@/components/SectionHead";
-import { sheet } from "@/content/sections";
 
 /**
  * Three featured experiments as one compact list, each opening its page in
@@ -18,7 +17,6 @@ export function Lab() {
   return (
     <section id="lab" aria-labelledby="lab-title" data-spec="Lab" className="wrap py-12 sm:py-16">
       <SectionHead
-        n={sheet("lab")}
         id="lab-title"
         title="Lab"
         aside={
