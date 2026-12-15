@@ -95,7 +95,8 @@ export function Work() {
                 className={
                   compact
                     ? "col-span-12 md:col-span-8 md:col-start-5 lg:grid lg:grid-cols-subgrid lg:col-span-9 lg:col-start-4"
-                    : /* beside its plate from lg; on a tablet below it, at a reading width */ `col-span-12 max-w-[40rem] lg:col-span-4 lg:max-w-none lg:pt-2 ${i % 2 ? "lg:order-1 lg:col-start-1" : "lg:col-start-9"}`
+                    : /* beside its plate from lg; on a tablet below it, its words at a reading
+                       width and its rules to the edge, level with the rows below */ `col-span-12 lg:col-span-4 lg:pt-2 ${i % 2 ? "lg:order-1 lg:col-start-1" : "lg:col-start-9"}`
                 }
               >
                 <p className={`t-meta flex gap-3 text-ink-3 ${story}`}>
@@ -103,7 +104,7 @@ export function Work() {
                   <T v={c.year} />
                 </p>
                 <h3
-                  className={`t-title mt-3 text-balance ${story} ${
+                  className={`t-title mt-3 max-w-[40rem] text-balance ${story} ${
                     compact ? "text-[clamp(1.85rem,3.2vw,2.75rem)]" : "text-[clamp(2.2rem,4.2vw,3.25rem)]"
                   }`}
                   data-spec-type="Newsreader"
@@ -113,7 +114,7 @@ export function Work() {
                   </Link>
                 </h3>
                 <T as="p" v={c.kicker} className={`mt-4 max-w-[38ch] text-pretty text-ink-2 ${story}`} />
-                {c.proof ? <ProofLine proof={c.proof} className={`mt-4 ${story}`} /> : null}
+                {c.proof ? <ProofLine proof={c.proof} className={`mt-4 max-w-[40rem] ${story}`} /> : null}
                 {/* on paper only: the résumé is forwarded to people who never
                     open the site, so the shipped case carries its decisions:
                     the engineering ones, so the job still leads page one */}
@@ -146,7 +147,9 @@ export function Work() {
                 <p className={`case-links t-meta mt-6 flex flex-wrap items-baseline gap-x-5 gap-y-2 text-ink ${compact ? `${facts} lg:row-start-3 lg:mt-4` : ""}`}>
                   {/* the row's call to action, in the reading face at reading
                       size: the links beside it are references, set as metadata */}
-                  <span className="case-cta font-serif text-[1.0625rem] normal-case tracking-normal">
+                  {/* in the narrow column between lg and xl the call to action takes its own
+                      line, so the references share the next rather than one dropping alone */}
+                  <span className={`case-cta font-serif text-[1.0625rem] normal-case tracking-normal ${compact ? "" : "lg:max-xl:basis-full"}`}>
                     {/* the title above is this card's one keyboard stop; this
                         is the same page, for the pointer and for voice control */}
                     {/* a compact row's page is a short overview until its facts

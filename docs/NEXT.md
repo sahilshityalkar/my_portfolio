@@ -659,3 +659,18 @@ Interview probes: what did you decide and what did agents write (show a rejected
 - [x] H12-10 /writing: group by subject (ReplyAI, then this site) so product work leads.
 - [ ] H12-11 Hero chrome (CAP callout, side ruler) competes in a 30-second read. Already quieted to 40% (H11-11); hiding until the glass opens would remove the identity's first sign, so this stays as is unless a later review disagrees.
 - [ ] H12-12 OWNER: leadership facts on résumé page 1 once H12-1 and H12-5 exist.
+
+## Design review round 13, 15 December (8.5)
+
+- [ ] D13-1 OWNER: Clyra cases thin next to ReplyAI; need an outcome, a trade-off and a real or redacted screen, then Outcome and In hindsight sections.
+- [x] D13-2 As built plate: `sizes` wrong between 768 and 1023, too bright at night, toggle flush in the corner on phones. Done: sizes from lg, warm dim by night, toggle inset 8px (12px from lg). OWNER part still open: a signed-in inbox screen.
+- [x] D13-3 Glass blueprint on phones: size readouts struck by the next box's border; x-height label covers the surname.
+- [x] D13-4 Case page at lg: decisions table stops 195px short of the figures.
+- [x] D13-5 Home: Writing and Lab title columns 16px apart (9rem vs 8rem).
+- [x] D13-6 Footer strip off the 12-column grid; Sheet cell too narrow for long URLs.
+- [x] D13-7 Lab sliders: long labels wrap at w-40; fling's two buttons split at 390.
+- [x] D13-8 Home 1024: "Source" wraps alone in work row I.
+- [ ] D13-9 OWNER: next note should come from product work (Clyra).
+- [x] D13-10 Home 768: row I's meta rule stops short of rows II and III.
+- [x] D13-11 Focus rings in three colours; use var(--mark) everywhere.
+- [x] D13-12 Case facts on phones stack label over value; use the home rows' 6rem grid.

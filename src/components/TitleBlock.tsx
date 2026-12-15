@@ -129,7 +129,7 @@ export function TitleBlock({ sheet }: { sheet?: string } = {}) {
   const source = links.source;
 
   return (
-    <div className="titleblock t-meta grid grid-flow-dense grid-cols-2 gap-px border border-(--rule-strong) bg-(--rule-strong) lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)_minmax(0,1.3fr)_auto]">
+    <div className="titleblock t-meta grid grid-flow-dense grid-cols-2 gap-px border border-(--rule-strong) bg-(--rule-strong) lg:grid-cols-4">
       {/* a phone gives the address the whole row, so the domain never breaks */}
       <Cell label="Sheet" className="col-span-2 sm:col-span-1">
         <span className="normal-case tracking-normal [overflow-wrap:anywhere]">

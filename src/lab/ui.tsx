@@ -28,7 +28,8 @@ export function Slider({
   step = 1,
   onChange,
   format = (v) => String(v),
-  width = "w-40",
+  // at least 10rem, and as wide as its label and value on one line
+  width = "min-w-40",
 }: {
   label: string;
   value: number;
@@ -42,7 +43,7 @@ export function Slider({
   const id = useId();
   return (
     <div className={`flex flex-col gap-1.5 ${width} max-w-full`}>
-      <div className="t-meta flex items-baseline justify-between gap-3">
+      <div className="t-meta flex items-baseline justify-between gap-3 whitespace-nowrap">
         <label htmlFor={id} className="text-ink-3">
           {label}
         </label>

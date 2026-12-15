@@ -515,8 +515,11 @@ export default function Build() {
         </Controls>
         <Controls label="Fling without a pointer">
           <Slider label="Fling speed" value={speed} min={300} max={5000} step={100} onChange={setSpeed} format={(v) => `${v} px/s`} />
-          <Button onClick={() => flingBy(-speed)}>Fling left</Button>
-          <Button onClick={() => flingBy(speed)}>Fling right</Button>
+          {/* the pair wraps together */}
+          <div className="flex items-center gap-3">
+            <Button onClick={() => flingBy(-speed)}>Fling left</Button>
+            <Button onClick={() => flingBy(speed)}>Fling right</Button>
+          </div>
           <Button onClick={replaySample}>Replay sample flick</Button>
         </Controls>
         <Hint>

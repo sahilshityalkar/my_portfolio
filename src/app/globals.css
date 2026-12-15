@@ -210,6 +210,12 @@ body {
 
 /* in the base layer too, so a rounded-full control keeps its shape on focus */
 @layer base {
+  /* every ring starts in the accent: a control with transition-colors also
+     animates outline-color, and from the default (its text colour) the ring
+     flashed grey before it turned */
+  :where(*) {
+    outline-color: var(--mark);
+  }
   :focus-visible {
     outline: 2px solid var(--mark);
     outline-offset: 3px;
@@ -639,13 +645,13 @@ body::before {
   will-change: transform;
   background: var(--paper-2);
 }
-/* by night the As built screenshot stays untinted, only a touch less bright,
-   so it reads as a lit sheet on the table rather than a white slab (0.8 went
-   muddy grey against the warm paper). The case page's screenshot, mounted
+/* by night the As built screenshot is dimmed and warmed a little toward the
+   paper, so it reads as a lit sheet on the table rather than the brightest
+   thing on the page (dimming alone, at 0.8, went muddy grey). The case page's screenshot, mounted
    on its mat, is dimmed a little less, so it is a lit print on the sheet,
    not the brightest thing on the page. */
 :root[data-theme="night"] .asbuilt-shot img {
-  filter: brightness(0.86);
+  filter: brightness(0.76) sepia(0.12);
 }
 :root[data-theme="night"] .case-shot img {
   filter: brightness(0.9);

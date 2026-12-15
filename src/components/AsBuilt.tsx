@@ -303,7 +303,7 @@ export function AsBuilt({ src, alt, url }: AsBuiltImage) {
               src={src}
               alt={alt}
               fill
-              sizes="(min-width: 768px) 56vw, 100vw"
+              sizes="(min-width: 1024px) 56vw, 100vw"
               loading="eager"
               fetchPriority="low"
               className="object-cover object-top"
@@ -335,7 +335,7 @@ export function AsBuilt({ src, alt, url }: AsBuiltImage) {
         aria-pressed={flooded}
         title={flooded ? "Back to the drawing" : "Show the live public page"}
         onClick={toggle}
-        className="asbuilt-toggle t-meta absolute right-0 top-0 z-40 flex h-8 items-center border-b border-l border-(--rule-strong) bg-paper px-3 text-ink transition-colors hover:border-mark aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper max-[359.98px]:h-7 sm:right-2 sm:top-2 sm:rounded-[2px] sm:border lg:right-3 lg:top-3"
+        className="asbuilt-toggle t-meta absolute z-40 flex h-8 items-center border-(--rule-strong) bg-paper px-3 text-ink transition-colors hover:border-mark aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper max-[359.98px]:h-7 right-2 top-2 rounded-[2px] border lg:right-3 lg:top-3"
       >
         As built
       </button>

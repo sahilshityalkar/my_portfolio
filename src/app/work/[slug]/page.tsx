@@ -109,10 +109,10 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
         </div>
         <dl
           data-spec="Facts"
-          // a phone sets the facts side by side; from md they are a ruled column
-          // of label and value, so a long role or stack never wraps to nine lines.
-          // Every case sheet sets them on the same row, level with the lede
-          className={`t-meta col-span-12 grid grid-cols-1 gap-4 border-t border-rule pt-4 min-[400px]:grid-cols-3 md:col-span-5 md:col-start-8 md:grid-cols-1 md:gap-0 md:ml-6 md:pt-0 lg:col-span-4 lg:ml-0 lg:col-start-9 fade-in`}
+          // a ruled column of label and value at every width, as the work rows on
+          // the home page set them, so a long role or stack never wraps to nine
+          // lines. Every case sheet sets them on the same row, level with the lede
+          className={`t-meta col-span-12 grid grid-cols-1 border-t border-rule md:col-span-5 md:col-start-8 md:ml-6 lg:col-span-4 lg:ml-0 lg:col-start-9 fade-in`}
         >
           {(
             [
@@ -123,11 +123,11 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
           ).map(([k, v]) => (
             <div
               key={k}
-              className="md:grid md:grid-cols-[4.5rem_minmax(0,1fr)] md:gap-4 md:border-b md:border-rule md:py-2.5"
+              className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-4 border-b border-rule py-2.5"
             >
               <dt className="text-ink-3">{k}</dt>
               {/* the label is a label, in capitals; the value is content, in sentence case */}
-              <T as="dd" v={v} className="mt-1 normal-case [overflow-wrap:anywhere] md:mt-0" />
+              <T as="dd" v={v} className="normal-case [overflow-wrap:anywhere]" />
             </div>
           ))}
         </dl>
@@ -165,8 +165,9 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
               <T as="p" v={s.body} className="col-span-12 max-w-[31rem] text-pretty text-[1.15rem] text-ink-2 md:col-span-8 md:col-start-4" />
               {s.points?.length ? (
                 // the lead takes its own 11rem column, so the list is that much wider
-                // than the body: its text keeps the body's measure, not 19rem
-                <dl className="col-span-12 max-w-[31rem] border-t border-rule text-[1.15rem] md:col-span-8 md:col-start-4 sm:max-w-[43rem]">
+                // than the body: its text keeps the body's measure, not 19rem. From lg
+                // the rules run to the figures' edge and the text keeps a 36rem measure
+                <dl className="col-span-12 max-w-[31rem] border-t border-rule text-[1.15rem] md:col-span-8 md:col-start-4 sm:max-w-[43rem] lg:max-w-none">
                   {s.points.map((pt, k) => (
                     <div
                       key={pt.lead}
@@ -182,7 +183,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
                         ) : null}
                         {pt.lead}
                       </dt>
-                      <dd className="text-pretty text-ink-2">
+                      <dd className="max-w-[36rem] text-pretty text-ink-2">
                         {pt.text}
                         {pt.href ? (
                           <>

@@ -65,7 +65,7 @@ export function Lab() {
  */
 function Entry({ e }: { e: Experiment }) {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-x-4 sm:grid-cols-[8rem_minmax(0,1fr)_auto] sm:gap-x-6">
+    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-x-4 sm:grid-cols-[9rem_minmax(0,1fr)_auto] sm:gap-x-6">
       <figure className="relative hidden aspect-[4/3] overflow-hidden border border-rule bg-paper-2 transition-colors group-hover:border-(--rule-strong) sm:block">
         <LabPreview kind={e.preview} />
         <figcaption className="t-meta absolute left-1 top-1 bg-paper-2 px-1 text-[10px] text-mark">{e.index}</figcaption>

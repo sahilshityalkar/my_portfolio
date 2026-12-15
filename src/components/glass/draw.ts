@@ -348,6 +348,11 @@ export function draw(f: Frame) {
         if ((first || t.size > 60) && !crowded) {
           ctx.font = MONO;
           const lw = ctx.measureText(label).width;
+          // past the row's last glyph; where the row runs to the edge (the
+          // surname on a phone) a later row goes unlabelled rather than
+          // printing over its own letters
+          const fits = rowEnd + 24 + lw <= W - 16;
+          if (!fits && !first) continue;
           const lx = Math.min(rowEnd + 24, W - lw - 16);
           ctx.fillStyle = p.paper;
           ctx.fillRect(lx - 4, ly - 7, lw + 8, 13);
@@ -405,7 +410,15 @@ export function draw(f: Frame) {
       // the last line box of short components
       const dw = ctx.measureText(dims).width;
       const dx = Math.min(x + b.w - dw, W - dw - 6);
-      if (free(dx, y + b.h + 2, dw, 12)) {
+      // and not where the next box's dashed top edge would strike through it
+      // (stacked full-width boxes on a phone)
+      const struck = model.boxes.some((o) => {
+        if (o === b) return false;
+        const ox = o.x - (o.fixed ? 0 : sx);
+        const oy = o.y - (o.fixed ? 0 : sy);
+        return oy > y + b.h - 1 && oy < y + b.h + 16 && ox < dx + dw && ox + o.w > dx;
+      });
+      if (!struck && free(dx, y + b.h + 2, dw, 12)) {
         ctx.fillStyle = p.mark;
         ctx.fillText(dims, dx, y + b.h + 12);
       }
