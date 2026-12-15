@@ -1618,6 +1618,142 @@ html:not(.js) .asbuilt-toggle {
   color: var(--mark);
 }
 
+/* ------------------------------------------------------------------ work
+   The Work section's three cards (Work.tsx): a picture, the title, one line,
+   a year and role line, and one link that covers the card. Stacked on a
+   phone; from md each picture stands beside its words; from lg the three
+   stand in one row on the page's gutter, ReplyAI a little wider, with their
+   pictures at one height and their year lines and links level. No
+   hairlines at rest: the pictures are the surfaces. */
+.case-cards {
+  display: grid;
+  row-gap: clamp(3rem, 2rem + 3vw, 4.5rem);
+}
+.case-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  row-gap: 1.25rem;
+}
+/* the screenshot that stands in for the plate is shown from lg only */
+.case-pic {
+  display: none;
+}
+.case-text {
+  display: flex;
+  flex-direction: column;
+}
+.case-title {
+  font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.25rem);
+  line-height: 1.05;
+}
+/* the description: the reading face at the body's size */
+.case-kicker {
+  margin-top: 0.75rem;
+  max-width: 40ch;
+}
+.case-meta {
+  margin-top: 1.5rem;
+}
+/* at card size the drawn numeral names a plate, so its caption steps out
+   (the hero case's plate keeps it: below lg it sits beside As built) */
+.case-card[data-compact] > .plate figcaption {
+  display: none;
+}
+
+@media screen {
+  /* the card's one link covers the card; the plate lies above it and lets
+     the pointer through to it (so As built's lens, which listens on the
+     card, still opens), all but its As built toggle */
+  .case-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+  }
+  .case-card > .plate {
+    position: relative;
+    z-index: 11;
+    pointer-events: none;
+  }
+  .case-card .asbuilt-toggle {
+    pointer-events: auto;
+  }
+  /* hover and focus: the line underlines, the arrow steps on, and the
+     picture's edge is drawn */
+  .case-link {
+    transition: background-size 0.18s var(--ease-out);
+  }
+  .case-arrow {
+    display: inline-block;
+    color: var(--ink-3);
+    transition:
+      transform 0.18s var(--ease-out),
+      color 0.18s var(--ease-out);
+  }
+  .case-cta:has(.case-link:is(:hover, :focus-visible)) .case-arrow {
+    color: var(--ink);
+    transform: translateX(0.2em);
+  }
+  .case-card > :is(.plate, .case-pic) {
+    outline: 1px solid transparent;
+    outline-offset: -1px;
+    transition: outline-color 0.18s var(--ease-out);
+  }
+  .case-card:has(.case-link:is(:hover, :focus-visible)) > :is(.plate, .case-pic) {
+    outline-color: var(--rule-strong);
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .case-card {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(1rem, 0.5rem + 1.6vw, 1.5rem);
+    align-items: start;
+  }
+  .case-text {
+    padding-top: 0.25rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  /* two rows shared by all three cards (subgrid): the pictures, then the
+     words. The plates set the picture row's height; the screenshot fills
+     it, contained on its mat, and adds no height of its own */
+  .case-cards {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 4fr);
+    grid-template-rows: auto auto;
+    column-gap: clamp(1rem, 0.5rem + 1.6vw, 1.5rem);
+    row-gap: 0;
+  }
+  .case-card {
+    grid-row: span 2;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
+    row-gap: 1.5rem;
+    /* normal: the screenshot's mat and the words stretch to their rows, and
+       a plate (it has an aspect ratio) keeps its own height */
+    align-items: normal;
+  }
+  .case-card[data-shot] > .plate {
+    display: none;
+  }
+  .case-pic {
+    display: block;
+    position: relative;
+    background: var(--paper-2);
+  }
+  .case-text {
+    padding-top: 0;
+  }
+  /* the year line and the link sit level across the row, at its foot */
+  .case-meta {
+    margin-top: auto;
+    padding-top: 1.75rem;
+  }
+}
+
 /* ------------------------------------------------------------------ print
    Print (or Save as PDF) sets the home page as a two-page summary for the
    people who forward it: who, how to reach them, the work with its proof,
@@ -1654,7 +1790,8 @@ html:not(.js) .asbuilt-toggle {
   body > canvas,
   body > [data-loupe-skip],
   main button,
-  [data-plate-col],
+  #work .plate,
+  #work .case-pic,
   #intro div[data-measure-yield],
   #work ol > li[data-compact],
   #lab,
@@ -1791,6 +1928,9 @@ html:not(.js) .asbuilt-toggle {
   /* each case as one row: what it is on the left, the facts on the right */
   #work ol {
     margin-top: 3mm !important;
+    /* a list, not the screen's grid of cards: the case's top margin
+       collapses into the list's, as the résumé has always set it */
+    display: block;
   }
   #work ol > li {
     break-inside: avoid;
@@ -1813,20 +1953,18 @@ html:not(.js) .asbuilt-toggle {
   [data-section-head] {
     break-after: avoid;
   }
-  #work ol > li > div {
-    grid-column: 1 / -1 !important;
-    order: 0 !important;
+  #work .case-text {
     padding-top: 0 !important;
     max-width: none !important;
     /* one column, so the case reads (and a parser extracts it) in order:
        the story, then the role and stack, then where to see it */
     display: block;
   }
-  #work ol > li > div > * {
+  #work .case-text > * {
     margin-top: 1.5mm !important;
     max-width: none !important;
   }
-  #work ol > li > div > p:last-child {
+  #work .case-text > p:last-child {
     row-gap: 1mm !important;
   }
   /* no address after a title: the case study line carries it */
@@ -2035,16 +2173,16 @@ html:not(.js) .asbuilt-toggle {
 
 /* The printed résumé: the shipped case's decisions, under its summary */
 @media print {
-  #work ol > li > div > ul {
+  #work .case-text > ul {
     margin-top: 2mm !important;
     font-size: 9pt;
     line-height: 1.35;
     color: var(--ink-2);
   }
-  #work ol > li > div > ul > li + li {
+  #work .case-text > ul > li + li {
     margin-top: 1mm;
   }
-  #work ol > li > div > ul .t-meta {
+  #work .case-text > ul .t-meta {
     font-size: 7pt;
   }
 }

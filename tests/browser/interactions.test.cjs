@@ -423,6 +423,66 @@ test("the lab band: without JavaScript", async () => {
   await ctx.close();
 });
 
+// the Work section's cards, scrolled into view and risen in (a card waiting
+// for its reveal is at opacity 0, so none of its words would count)
+async function workCards(page) {
+  await page.locator("#work").scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => {
+    const cards = document.querySelectorAll('#work [data-spec^="Case "]');
+    return cards.length > 0 && [...cards].every((c) => !document.documentElement.classList.contains("js") || c.hasAttribute("data-in"));
+  }, null, { timeout: 5000 });
+  // past the rise (0.6 s)
+  await page.waitForTimeout(800);
+  return page.locator('#work [data-spec^="Case "]');
+}
+
+test("Work: three cards in a row", async () => {
+  const { ctx, page, errors } = await open("/");
+  await workCards(page);
+  const cards = await page.$$eval('#work [data-spec^="Case "]', (els) =>
+    els.map((e) => {
+      // in the tab order: shown, not taken out by tabindex, not inside something hidden from everyone
+      const tabbable = (a) => a.tabIndex >= 0 && a.checkVisibility({ visibilityProperty: true }) && !a.closest("[inert], [aria-hidden=true]");
+      const links = [...e.querySelectorAll('a[href^="/work/"]')].filter(tabbable).map((a) => a.getAttribute("href"));
+      return { spec: e.dataset.spec, top: e.getBoundingClientRect().top, links };
+    }),
+  );
+  assert.equal(cards.length, 3, "three cards");
+  const tops = cards.map((c) => c.top);
+  assert.ok(Math.max(...tops) - Math.min(...tops) <= 4, `the cards do not share a row: tops ${tops.map(Math.round).join(", ")}`);
+  for (const c of cards) {
+    assert.equal(c.links.length, 1, `${c.spec} has ${c.links.length} links to a case page in the tab order (want 1): ${c.links.join(", ")}`);
+    assert.match(c.links[0], /^\/work\/[a-z0-9-]+$/, `${c.spec} links to a case page`);
+  }
+  assert.equal(new Set(cards.map((c) => c.links[0])).size, 3, "each card links to its own case page");
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("Work: one line each", async () => {
+  const { ctx, page } = await open("/");
+  await workCards(page);
+  const counts = await page.$$eval('#work [data-spec^="Case "]', (els) =>
+    els.map((card) => {
+      // as the first screen's budget counts: seen text, a word has a letter or digit
+      const seen = (el) =>
+        el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) &&
+        !(el.getBoundingClientRect().width <= 1 && el.getBoundingClientRect().height <= 1);
+      let words = 0;
+      const walker = document.createTreeWalker(card, NodeFilter.SHOW_TEXT);
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        const el = n.parentElement;
+        if (!el || !seen(el)) continue;
+        words += (n.data.match(/\S+/g) || []).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+      }
+      return { spec: card.dataset.spec, words };
+    }),
+  );
+  assert.equal(counts.length, 3, "three cards");
+  for (const c of counts) assert.ok(c.words <= 45, `${c.spec} shows ${c.words} words (at most 45)`);
+  await ctx.close();
+});
+
 test("the hero readouts: never on touch", async () => {
   const { ctx, page } = await open("/", { width: 820, height: 1180 }, { hasTouch: true, isMobile: true });
   for (const sel of [".callout-cap", ".callout-measure"]) {

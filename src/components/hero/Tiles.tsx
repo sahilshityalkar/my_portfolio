@@ -4,6 +4,7 @@ import { builds } from "@/lab/registry";
 import { links, profile } from "@/content/profile";
 import { plain } from "@/components/Draftable";
 import { CaseVisual } from "@/components/CaseVisual";
+import { heroCase } from "@/components/sections/Work";
 import { CopyEmail } from "@/components/CopyEmail";
 import { LabThumb } from "@/components/lab/LabThumb";
 import { labTileStill } from "@/content/lab";
@@ -26,7 +27,8 @@ import { labTileStill } from "@/content/lab";
  * each), and Plate I stays in the ReplyAI entry of the Work section.
  */
 export function Tiles() {
-  const lead = work.find((c) => c.image);
+  // the same case whose card in the Work section shows its screenshot from lg
+  const lead = heroCase;
   const place = `${plain(profile.location)} · UTC+5:30`;
   return (
     <div data-measure-yield className="tiles print:hidden">
