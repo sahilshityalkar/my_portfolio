@@ -19,7 +19,9 @@ export function About() {
       <div className="grid-12 mt-6 gap-y-6 sm:mt-10">
         {lede ? (
           <div className="col-span-12 md:col-span-8 lg:col-span-6 lg:col-start-4" data-reveal>
-            <T as="p" v={lede} className="t-lede text-pretty" />
+            <p className="t-lede text-pretty">
+              <T v={lede} /> <T v={about.screenCoda} className="print:hidden" />
+            </p>
           </div>
         ) : null}
         {rest.map((p, i) => (

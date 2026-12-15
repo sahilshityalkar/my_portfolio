@@ -177,7 +177,10 @@ export function TitleBlock({ sheet }: { sheet?: string } = {}) {
         </span>
       </Cell>
       <Cell label="Built with" className="col-span-2 lg:col-span-1">
-        Next.js 16 · no animation libraries
+        {/* as the README and the lab say: the whole site, not only the lab */}
+        {/* it wraps between items, never inside one */}
+        <span className="whitespace-nowrap">Next.js 16</span> · <span className="whitespace-nowrap">AI coding agents</span> ·{" "}
+        <span className="whitespace-nowrap">no animation libraries</span>
         {source ? (
           <>
             {" · "}

@@ -18,17 +18,21 @@ export type Capability = {
  */
 export const about: {
   paragraphs: Text[];
+  /** ends the lede on screen only: on paper there is no construction to show */
+  screenCoda: Text;
   capabilities: Capability[];
   toolkit: { group: string; items: string[] }[];
 } = {
   paragraphs: [
     demo(
-      "The part of an interface I care about most is the part nobody screenshots: the loading state that doesn’t jump, the keyboard path that works, the number that is measured instead of claimed. This site shows its own construction for that reason.",
+      "The part of an interface I care about most is the part nobody screenshots: the loading state that doesn’t jump, the keyboard path that works, the number that is measured instead of claimed.",
     ),
     demo(
       "I started in full-stack JavaScript, first MERN and then Next.js, so I’m at home below the interface too: APIs, databases, auth. I still build products end to end, like ReplyAI, to keep that range sharp.",
     ),
   ],
+
+  screenCoda: demo("This site shows its own construction for that reason."),
 
   capabilities: [
     {

@@ -1,11 +1,18 @@
 "use client";
 
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Spring, springs } from "@/lib/spring";
 import { inspect } from "@/lib/store";
 
-export type AsBuiltImage = { src: string; alt: string; url?: string };
+export type AsBuiltImage = {
+  src: string;
+  alt: string;
+  url?: string;
+  /** the product's own phone layout of one card: below sm the desktop capture
+      would be shown at a quarter of its size, its words a few pixels tall */
+  detail?: { phone?: { src: string; width: number; height: number } };
+};
 
 /**
  * AS BUILT: the Loupe in reverse. The global glass turns the page into its
@@ -27,7 +34,8 @@ export type AsBuiltImage = { src: string; alt: string; url?: string };
  * the browser, so it would wait for the first hover). Without JS the drawing
  * simply shows.
  */
-export function AsBuilt({ src, alt, url }: AsBuiltImage) {
+export function AsBuilt({ src, alt, url, detail }: AsBuiltImage) {
+  const phone = detail?.phone;
   const layerRef = useRef<HTMLDivElement>(null);
   const shotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
@@ -299,15 +307,19 @@ export function AsBuilt({ src, alt, url }: AsBuiltImage) {
       <div ref={layerRef} className="asbuilt absolute left-0 top-0 z-20 pointer-events-none" data-loupe-skip aria-hidden={!flooded}>
         <div ref={shotRef} className="asbuilt-shot absolute left-0 top-0">
           {near ? (
-            <Image
-              src={src}
-              alt={alt}
-              fill
-              sizes="(min-width: 1024px) 56vw, 100vw"
-              loading="eager"
-              fetchPriority="low"
-              className="object-cover object-top"
-            />
+            phone ? (
+              <PhoneOrWide src={src} alt={alt} phone={phone} />
+            ) : (
+              <Image
+                src={src}
+                alt={alt}
+                fill
+                sizes="(min-width: 1024px) 56vw, 100vw"
+                loading="eager"
+                fetchPriority="low"
+                className="object-cover object-top"
+              />
+            )
           ) : null}
         </div>
       </div>
@@ -343,5 +355,23 @@ export function AsBuilt({ src, alt, url }: AsBuiltImage) {
         {flooded ? "Showing the live public page" : announced ? "Showing the drawing" : ""}
       </span>
     </>
+  );
+}
+
+/** Art direction, as the Image docs show it: getImageProps feeding a <picture>. */
+function PhoneOrWide({ src, alt, phone }: { src: string; alt: string; phone: { src: string; width: number; height: number } }) {
+  const common = { alt, fill: true, loading: "eager" as const, fetchPriority: "low" as const };
+  const {
+    props: { srcSet: wide },
+  } = getImageProps({ ...common, src, sizes: "(min-width: 1024px) 56vw, 100vw" });
+  const {
+    props: { srcSet: narrow, ...rest },
+  } = getImageProps({ ...common, src: phone.src, sizes: "100vw" });
+  return (
+    <picture>
+      <source media="(min-width: 640px)" srcSet={wide} sizes="(min-width: 1024px) 56vw, 100vw" />
+      <source srcSet={narrow} sizes="100vw" />
+      <img {...rest} alt={alt} className="object-cover object-top" />
+    </picture>
   );
 }

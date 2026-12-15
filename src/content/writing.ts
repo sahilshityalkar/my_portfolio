@@ -45,7 +45,7 @@ export const posts: Post[] = [titleBlock, greenBuild, measure, fallbacks, loupe]
  */
 export const subjects: { id: string; label: string; note: string; posts: Post[] }[] = [
   { id: "replyai", label: "ReplyAI", note: "Shipping and testing a product", posts: posts.filter((p) => p === greenBuild) },
-  { id: "this-site", label: "This site", note: "Performance, type and the glass", posts: posts.filter((p) => p !== greenBuild) },
+  { id: "this-site", label: "This site", note: "Performance, type and the glass, built with AI coding agents", posts: posts.filter((p) => p !== greenBuild) },
 ];
 
 export const getPost = (slug: string) => posts.find((p) => p.slug === slug);

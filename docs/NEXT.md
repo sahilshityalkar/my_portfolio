@@ -674,3 +674,17 @@ Interview probes: what did you decide and what did agents write (show a rejected
 - [x] D13-10 Home 768: row I's meta rule stops short of rows II and III.
 - [x] D13-11 Focus rings in three colours; use var(--mark) everywhere.
 - [x] D13-12 Case facts on phones stack label over value; use the home rows' 6rem grid.
+
+## Hiring panel round 13, 15 December (director 5, principal 6, design 8)
+
+- [ ] H13-1 OWNER: no evidence of leading (team size, reporting line, hiring or mentoring, one number per note).
+- [x] H13-2 Authorship: provenance line added to the "This site" group and the footer's Built with cell. OWNER: a note in his words on how he directed the agents; keep only notes he can defend line by line.
+- [ ] H13-3 OWNER: Clyra cases need outcomes and a real screen; else merge II and III into one honest entry.
+- [ ] H13-4 OWNER: nothing between the degree (2024) and the Lead title (Jan 2025).
+- [ ] H13-5 OWNER (ReplyAI repo): wire check:schema and a smoke test into ReplyAI's CI, then update the note and Outcome.
+- [x] H13-6 As built on phones renders the desktop capture at a quarter scale; use the phone crop below sm. OWNER: a recapture without the product's own dashes.
+- [x] H13-7 Résumé: the "own construction" sentence is screen only now. Page 2 stays as is until the owner's facts arrive (they will fill it).
+- [ ] H13-8 OWNER: one scope sentence on the first screen (team size).
+- [ ] H13-9 Parked: an axe-core scan would add a dependency (the brief rules out new npm dependencies, even CI-only). verify-site's own checks stay.
+- [ ] H13-10 OWNER: work mode, relocation, notice period, reply time.
+- [x] H13-11 /resume 404s; redirect to /resume.pdf.
