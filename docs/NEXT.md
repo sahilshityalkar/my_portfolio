@@ -640,7 +640,7 @@ Interview probes: what did you decide and what did agents write (show a rejected
 - [x] D12-6 /lab Start here: only column 1 drops its padding, so the first thumb is larger and the row's labels sit 15px lower. Fixed: equal cells with a 2.5rem gap, the column rules drawn in the middle of each gap; every Start here thumbnail is 419x314 at 1440 and the outer columns meet both edges.
 - [x] D12-7 Event loop overflows 3px at 320 (the kit Select sizes to its longest option). Fixed in the kit: Select and its wrapper are min-w-0 and the select max-w-full; event-loop 320px wide has no overflow.
 - [x] D12-8 Event loop copy: "drained in order, then and queueMicrotask alike" lost `.then`. Fixed: ".then callbacks and queueMicrotask callbacks alike".
-- [ ] D12-9 Wrapped dot lists: dangling dots, PostgreSQL orphaned, proof line's second clause unmarked, tags inconsistent.
+- [x] D12-9 Wrapped dot lists: dangling dots, PostgreSQL orphaned, proof line's second clause unmarked, tags inconsistent. Fixed where it was a slip: the hero's date and city now use DotList, so no dot ends a line (1024 breaks after "Since Jan 2025"). Kept by design: DotList clips the dot at a line's edge, so a wrapped tag or proof clause starts without one; a lone last stack item is the column's width, not a bug.
 - [x] D12-10 By night the case page screenshot is the brightest thing on the page. Fixed: by night the case page screenshot is brightness(0.9) on its mat (the As built lens stays 0.86).
 - [ ] D12-11 Home Plate I leaves a large empty area beside it at 1366 to 1920.
-- [ ] D12-12 Optimistic UI: request timeline half empty; the code block clips its comment line.
+- [x] D12-12 Optimistic UI: request timeline half empty; the code block clips its comment line. Fixed: the excerpted comment in sim.ts is two lines, so the code block no longer clips at 1440. Kept: the timeline reserves rows for the last seven requests, so it does not jump as they arrive.

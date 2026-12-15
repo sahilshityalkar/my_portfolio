@@ -49,7 +49,8 @@ export const arrival = (r: Req) => r.sent + r.latency / 2;
 export const answer = (r: Req) => r.sent + r.latency;
 export const pending = (r: Req) => r.done === null;
 
-/** Confirmed plus every change still in flight, replayed in order under the server's own rule: never below zero. */
+/** Confirmed plus every change still in flight, replayed in order
+ * under the server's own rule: never below zero. */
 const replay = (confirmed: number, reqs: Iterable<Req>, row: number) => {
   let v = confirmed;
   for (const r of reqs) if (r.row === row && pending(r)) v = Math.max(0, v + r.delta);

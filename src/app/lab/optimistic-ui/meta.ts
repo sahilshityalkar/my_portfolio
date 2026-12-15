@@ -20,7 +20,7 @@ export const meta: LabMeta = {
   excerpt: {
     file: "sim.ts",
     from: "/** Confirmed plus every change still in flight",
-    lines: 6,
+    lines: 7,
     caption: "sim.ts: the optimistic count is replayed from the confirmed one, so a failure just drops out",
   },
 };

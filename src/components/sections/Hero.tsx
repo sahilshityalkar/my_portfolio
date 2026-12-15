@@ -91,9 +91,9 @@ export function Hero() {
                 )}
               </span>
             </p>
+            {/* since when and where: each keeps its words, and a dot never ends a line */}
             <p className="t-meta mt-2 normal-case text-ink-2">
-              <span className="whitespace-nowrap">Since {profile.since}</span> ·{" "}
-              <span className="whitespace-nowrap"><T v={profile.location} /></span>
+              <DotList items={[`Since ${profile.since}`, plain(profile.location)]} />
             </p>
             {/* the stack: a line breaks between items, never beside a dot */}
             <p className="t-meta mt-1 normal-case text-ink-3">
