@@ -1,9 +1,52 @@
 # Next session: start here
 
-Read README.md, docs/DECISIONS.md (especially "Fourth pass") and
-PLACEHOLDERS.md first. Everything is committed on `main`.
+Read README.md, docs/DECISIONS.md (especially "Fourth pass" and "Seventh
+pass") and PLACEHOLDERS.md first. The latest work is on the branch
+`redesign/quiet-front-door`; everything before it is on `main`.
 
-## Latest (13 December 2026)
+## Latest (15 December 2026): the quiet front door
+
+The home page was rebuilt so a recruiter understands it in a few seconds.
+The work is on the branch `redesign/quiet-front-door`, not on `main` (every
+push to `main` deploys), and waits for the owner to look at it in a browser.
+The design and the calls made for him are in
+`docs/superpowers/specs/2026-12-15-quiet-front-door-design.md`, the plan
+beside it in `docs/superpowers/plans/2026-12-15-quiet-front-door.md`. The
+research behind it is `reports/Top tech portfolios and psychology.md`, the
+owner's own and not committed.
+
+What changed: the first screen is the name, the role line, one sentence and
+three tiles (Work with Plate I, a dark Lab tile with the count of
+experiments, Contact with the address, "Mumbai, India · UTC+5:30" and Copy);
+the header has five plain links; the ruler and the section numbers are gone;
+the glass opens only when asked and the hero readouts rest hidden; the lab is
+second on the page as a dark band (the count, three stills, five names);
+Work is three cards; the page ground has a faint paper grain, the first
+screen has three outlined elements, and Contact lists the facts an employer
+abroad asks first (only the location until the owner writes the rest).
+`docs/tools/verify-site.cjs` now takes the home page's LCP before its own
+scroll walk, as a visit would.
+
+Left for later, because they need the owner's facts or are separate work
+(the design's call 7):
+
+- Restructured case studies, with the decisions and the alternatives
+  rejected.
+- The early-lead scope statement.
+- The full logistics block: overlap hours, working arrangement, relocation
+  and start date wait as drafts in `facts` in `src/content/profile.ts`
+  (PLACEHOLDERS.md, question 7).
+- A fuller account of how he directs AI models.
+- A command palette over the lab.
+- The lab page's type labels.
+- The résumé's employer descriptor.
+
+Also open: trimming the sections below the lab (call 6), and whether `/lab`
+takes the lab band's own look (call 3). Before merging: a pull request
+(ask the owner first) so CI runs, the résumé check included, and a rebase
+on `main`.
+
+## 13 December 2026
 
 A round of autonomous work from fresh design (8/10) and hiring panel
 (6 / 7.5 / 5.5) reviews; see "Round, 13 December" below. The /lab index

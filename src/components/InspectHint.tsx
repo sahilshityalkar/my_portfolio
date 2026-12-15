@@ -16,7 +16,7 @@ export function InspectHint() {
     >
       <span
         aria-hidden="true"
-        className="relative grid size-8 shrink-0 place-items-center rounded-full border border-(--rule-strong) transition-[border-color,transform] duration-150 ease-(--ease-out) group-hover:scale-110 group-hover:border-ink-3"
+        className="relative grid size-8 shrink-0 place-items-center rounded-full bg-(--rule) transition-[background-color,transform] duration-150 ease-(--ease-out) group-hover:scale-110 group-hover:bg-(--rule-strong)"
       >
         <span className="size-1 rounded-full bg-ink-2" />
       </span>

@@ -42,6 +42,15 @@ are enough; they go into `src/content/` in your words.
    you own a design system? (Only true items go in the Toolkit.)
 6. **Files:** your résumé PDF, and, if you are allowed to share them, one
    real screenshot of each Clyra product and an in-app ReplyAI screen.
+7. **Contact facts** (`facts` in `src/content/profile.ts`): the Contact
+   section lists what an employer abroad asks first. Only "Location:
+   Mumbai, India (UTC+5:30)" shows today. These four are `draft("…")` and
+   stay off the page until you write them; replace a draft with your answer
+   as plain text and its row appears:
+   - **Overlap:** the hours you can overlap with US or European teams.
+   - **Arrangement:** remote, hybrid or on site.
+   - **Relocation:** whether you would relocate, and where.
+   - **Available from:** when you could start.
 
 ## The notes in Writing were written for you
 
@@ -78,14 +87,14 @@ would rather not stand behind (remove it from `src/content/writing.ts`).
    conversations about senior frontend and frontend lead roles. Replies
    within two working days." Only keep the reply time if you'll honour it.
    Its short form, `profile.availabilityShort` ("Open to senior frontend
-   and frontend lead roles"), is on the first screen in the accent colour:
-   delete it (set it to `""`) if you are not looking.
+   and frontend lead roles"), is printed on the résumé in the accent
+   colour: delete it (set it to `""`) if you are not looking.
 5. [ ] **About, paragraph 1** (`src/content/about.ts`): the paragraph about
    the part of an interface nobody screenshots. Written for you; make it
    sound like you. Paragraph 2 (MERN to Next.js, ReplyAI) is also demo.
 6. [ ] **The lab** (`/lab`, `src/app/lab`, `docs/LAB-PLAN.md`): the
-   experiments are built and live, featured on the home page (Glass,
-   Springs, Blueprint). They were built by AI agents working from a brief
+   experiments are built and live, featured on the home page's lab band
+   (Optimistic UI, Combobox and Virtual list as stills, five more by name). They were built by AI agents working from a brief
    and reviewed by another agent, so read the ones you will talk about in an
    interview, and decide whether the lab should say how it was made. Each
    page's "How it works" is written to be true of its code.
@@ -93,7 +102,7 @@ would rather not stand behind (remove it from `src/content/writing.ts`).
    `links.source` in `profile.ts` to its GitHub URL. The footer title block
    then shows "Source ↗". It stays hidden while `null`.
 8. [ ] **Freshness date**: bump `profile.updated` ("December 2026") whenever
-   you change content. It shows in the hero eyebrow.
+   you change content. It shows in the home page's footer.
 
 ## Also demo or draft
 

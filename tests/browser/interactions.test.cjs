@@ -483,6 +483,16 @@ test("Work: one line each", async () => {
   await ctx.close();
 });
 
+test("Contact: only verified facts show", async () => {
+  const { ctx, page, errors } = await open("/");
+  const rows = await page.$$eval("#contact [data-facts] > *", (rs) => rs.map((r) => [...r.children].map((c) => c.textContent.trim())));
+  assert.deepEqual(rows, [["Location", "Mumbai, India (UTC+5:30)"]]);
+  const text = await page.evaluate(() => document.body.innerText);
+  for (const label of ["Overlap", "Arrangement", "Relocation", "Available from"]) assert.ok(!text.includes(label), `the page shows "${label}"`);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
 test("the hero readouts: never on touch", async () => {
   const { ctx, page } = await open("/", { width: 820, height: 1180 }, { hasTouch: true, isMobile: true });
   for (const sel of [".callout-cap", ".callout-measure"]) {

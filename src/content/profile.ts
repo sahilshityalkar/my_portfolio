@@ -1,4 +1,4 @@
-import { demo, type Text } from "./types";
+import { demo, draft, isDraft, type Text } from "./types";
 
 /**
  * The single source of truth about the person this site is for.
@@ -33,6 +33,22 @@ export const profile = {
   /** The canonical domain. NEXT_PUBLIC_SITE_URL overrides it (e.g. for a staging copy). */
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://sahilshityalkar.com",
 };
+
+/**
+ * What an employer abroad asks first, shown as a short list in the Contact
+ * section. Only the location is verified; the rest are drafts, which the list
+ * leaves out entirely until they are written (see PLACEHOLDERS.md).
+ */
+export const facts: { label: string; value: Text }[] = [
+  { label: "Location", value: "Mumbai, India (UTC+5:30)" },
+  { label: "Overlap", value: draft("Hours you can overlap with US or European teams") },
+  { label: "Arrangement", value: draft("Remote, hybrid or on site") },
+  { label: "Relocation", value: draft("Whether you would relocate, and where") },
+  { label: "Available from", value: draft("When you could start") },
+];
+
+/** The facts that are written, in order; drafts are left out, as the case pages leave out draft sections. */
+export const shownFacts = () => facts.filter((f): f is { label: string; value: string } => !isDraft(f.value));
 
 export const links = {
   email: "sahilshityalkar05@gmail.com" as string | null, // published on the GitHub profile README

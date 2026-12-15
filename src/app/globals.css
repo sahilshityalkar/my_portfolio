@@ -144,9 +144,10 @@
   --color-mark: var(--mark);
   --color-rule: var(--rule);
   /* one hover timing for every transition-colors and friends: the drawn
-     underline's curve at a hover's pace (interface moves take 0.5s, entrances
-     0.7 to 0.9s, all on the same curve) */
-  --default-transition-duration: 300ms;
+     underline's curve at a hover's pace, under 200ms like the tiles' and the
+     cards' (interface moves take 0.5s, entrances 0.7 to 0.9s, all on the
+     same curve) */
+  --default-transition-duration: 180ms;
   --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -225,6 +226,33 @@ body::before {
 .header-band {
   background:
     radial-gradient(60rem 38rem at 28% -6rem, var(--glow), transparent 70%) fixed,
+    var(--paper);
+}
+
+/* The paper's grain, on the home page's ground only (the header's band
+   included, so the two still meet without a seam). An inline SVG, so no
+   request and no animation: fractal noise turned grey and added around the
+   paper's own colour, so the average stays the paper exactly and only the
+   texture is new. Each pixel strays at most about 4% from the paper by day
+   (k = 0.15 in the colour matrix: 0.05 per channel, offset paper - k/2),
+   less by night (k = 0.12), where the eye reads texture on dark sooner.
+   It is a background, not an element: text sits on top of it, the glass
+   does not measure it, the lab's dark surfaces and the raised sheets cover
+   it with their own grounds, and print replaces it with white. If a paper
+   colour changes, change its offsets here too. */
+:root {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='g' filterUnits='userSpaceOnUse' x='0' y='0' width='256' height='256' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0.05 0.05 0.05 0 0.8858 0.05 0.05 0.05 0 0.874 0.05 0.05 0.05 0 0.8505 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+:root[data-theme="night"] {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='g' filterUnits='userSpaceOnUse' x='0' y='0' width='256' height='256' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0.04 0.04 0.04 0 0.0067 0.04 0.04 0.04 0 0.0027 0.04 0.04 0.04 0 -0.0012 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+:root:has(#intro) body {
+  background-image: var(--grain);
+}
+:root:has(#intro) .header-band {
+  background:
+    radial-gradient(60rem 38rem at 28% -6rem, var(--glow), transparent 70%) fixed,
+    var(--grain),
     var(--paper);
 }
 
@@ -1208,6 +1236,7 @@ html:not(.js) .asbuilt-toggle {
   --ink-3: #9a9285;
   --rule: rgb(235 229 218 / 0.12);
   --rule-strong: rgb(235 229 218 / 0.28);
+  --selection: #3b3328;
   background: var(--paper);
 }
 .tile-dark:has(.tile-link:hover) {

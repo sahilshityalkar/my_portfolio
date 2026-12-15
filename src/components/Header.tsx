@@ -169,7 +169,7 @@ export function Header() {
             <kbd
               aria-hidden="true"
               data-key="L"
-              className={`hidden rounded border border-(--rule-strong) px-1 font-[inherit] text-[0.625rem] text-ink-3 after:content-[attr(data-key)] ${keyOn ? "xl:inline" : ""}`}
+              className={`hidden rounded border border-transparent bg-(--rule) px-1 font-[inherit] text-[0.625rem] text-ink-3 after:content-[attr(data-key)] ${keyOn ? "xl:inline" : ""}`}
             />
           </button>
 
