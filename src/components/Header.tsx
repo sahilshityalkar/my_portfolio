@@ -201,8 +201,9 @@ export function Header() {
             </span>
             {/* one cell for both labels: a stored Night theme is applied after
                 hydration, and a width change here would shift the whole bar */}
-            {/* between lg and xl the full nav needs the room: the dot alone */}
-            <span className="hidden sm:inline-grid">
+            {/* from md until the bar has room to spare (1200px) the nav needs
+                the space: the dot alone, so the bar keeps its right gutter */}
+            <span className="hidden sm:inline-grid md:max-[1199.98px]:hidden">
               <span
                 className={`col-start-1 row-start-1 ${t === "day" ? "" : "invisible"}`}
               >

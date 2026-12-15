@@ -115,6 +115,16 @@ function focusState() {
       const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       r.overflow[`${theme}@${w}`] = over;
       if (over > 0) r.problems.push(`overflow ${over}px on / at ${theme}@${w}`);
+      // the header's controls stay inside its padding: a bar that spills into
+      // the gutter shows no page overflow, so it needs its own check
+      const spill = await page.evaluate(() => {
+        const bar = document.querySelector("body > header .wrap");
+        if (!bar) return 0;
+        const edge = bar.getBoundingClientRect().right - parseFloat(getComputedStyle(bar).paddingRight);
+        const right = Math.max(...[...bar.querySelectorAll("a, button")].filter((e) => e.offsetParent).map((e) => e.getBoundingClientRect().right));
+        return Math.round(right - edge);
+      });
+      if (spill > 0) r.problems.push(`the header runs ${spill}px into its right gutter at ${theme}@${w}`);
       if (w === 390 || w === 1440) await page.screenshot({ path: path.join(out, `home-${theme}-${w}.png`) });
       await ctx.close();
     }

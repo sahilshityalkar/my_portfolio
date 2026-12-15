@@ -40,10 +40,11 @@ export function Work() {
           // a full case before it needs the larger gap; compact rows sit close
           const afterFull = !!work[i - 1]?.image;
           const printPoints = c.image ? c.sections.find((x) => x.points?.length)?.points : undefined;
-          // a compact row sits on the page grid: its facts start on the same
-          // column line as case I's (9), its story fills the columns before
-          const story = compact ? "md:col-span-7 md:col-start-1 lg:col-span-5" : "";
-          const facts = compact ? "md:col-span-4 md:col-start-9 lg:col-start-6" : "";
+          // a compact row sits on the page grid: from md its drawing stands
+          // beside its text; from lg the facts start on the same column line
+          // as case I's (9), and the story fills the columns before
+          const story = compact ? "lg:col-span-5" : "";
+          const facts = compact ? "lg:col-span-4 lg:col-start-6" : "";
           return (
             <li
               key={c.slug}
@@ -60,7 +61,7 @@ export function Work() {
               <div
                 data-plate-col
                 className={
-                  compact ? "col-span-12 sm:max-w-[15rem] lg:col-span-3 lg:max-w-none [&_figcaption]:hidden" /* at card size the numeral names it; on a phone the drawing spans the column, like case I's */ : `col-span-12 lg:col-span-7 ${i % 2 ? "lg:order-2 lg:col-start-6" : ""}`
+                  compact ? "col-span-12 sm:max-w-[15rem] md:col-span-4 md:max-w-none lg:col-span-3 [&_figcaption]:hidden" /* at card size the numeral names it; on a phone the drawing spans the column, like case I's */ : `col-span-12 lg:col-span-7 ${i % 2 ? "lg:order-2 lg:col-start-6" : ""}`
                 }
               >
                 <div className="relative">
@@ -93,7 +94,7 @@ export function Work() {
               <div
                 className={
                   compact
-                    ? "col-span-12 md:grid md:grid-cols-subgrid lg:col-span-9 lg:col-start-4"
+                    ? "col-span-12 md:col-span-8 md:col-start-5 lg:grid lg:grid-cols-subgrid lg:col-span-9 lg:col-start-4"
                     : /* beside its plate from lg; on a tablet below it, at a reading width */ `col-span-12 max-w-[40rem] lg:col-span-4 lg:max-w-none lg:pt-2 ${i % 2 ? "lg:order-1 lg:col-start-1" : "lg:col-start-9"}`
                 }
               >
@@ -127,7 +128,7 @@ export function Work() {
                 ) : null}
                 <dl
                   className={`t-meta mt-6 grid grid-cols-[6rem_1fr] gap-y-1.5 border-t border-rule pt-4 ${
-                    compact ? `${facts} md:row-span-2 md:row-start-1 md:mt-1 md:content-start` : ""
+                    compact ? `${facts} lg:row-span-2 lg:row-start-1 lg:mt-1 lg:content-start` : ""
                   }`}
                 >
                   <dt className="text-ink-3">Role</dt>
@@ -135,7 +136,7 @@ export function Work() {
                   <dt className="text-ink-3">Stack</dt>
                   <T as="dd" v={c.stackShort ?? c.stack} className="normal-case" />
                 </dl>
-                <p className={`case-links t-meta mt-6 flex flex-wrap items-baseline gap-x-5 gap-y-2 text-ink ${compact ? `${facts} md:row-start-3 md:mt-4` : ""}`}>
+                <p className={`case-links t-meta mt-6 flex flex-wrap items-baseline gap-x-5 gap-y-2 text-ink ${compact ? `${facts} lg:row-start-3 lg:mt-4` : ""}`}>
                   {/* the row's call to action, in the reading face at reading
                       size: the links beside it are references, set as metadata */}
                   <span className="case-cta font-serif text-[1.0625rem] normal-case tracking-normal">
