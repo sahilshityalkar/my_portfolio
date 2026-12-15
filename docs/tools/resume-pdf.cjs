@@ -61,10 +61,12 @@ const raw = (file) => execFileSync("pdftotext", ["-layout", file, "-"], { encodi
 // points differently, which reorders columns in the extracted text without
 // the content changing; a changed, added or removed word still fails;
 // words split at hyphens too, since a long address may wrap after a
-// different hyphen on another build. A lone middle dot is a separator, not a
-// word: a dot list hides the dot at each line's edge, so how many show
-// depends on where that build wrapped
-const words = (file) => raw(file).split(/[\s-]+/).filter((w) => w && w !== "·").sort();
+// different hyphen on another build, and at slashes, since a proof's address
+// may break after its domain (the <wbr> in About.tsx) on one build and fit
+// the line on another. A lone middle dot is a separator, not a word: a dot
+// list hides the dot at each line's edge, so how many show depends on where
+// that build wrapped
+const words = (file) => raw(file).split(/[\s/-]+/).filter((w) => w && w !== "·").sort();
 function difference(a, b) {
   const count = new Map();
   for (const w of a) count.set(w, (count.get(w) || 0) + 1);
