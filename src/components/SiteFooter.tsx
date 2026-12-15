@@ -33,7 +33,7 @@ export function SiteFooter({ printNote }: { printNote: string }) {
           <TitleBlock />
           {/* pre-rendered pages can hydrate in a later year than they were built */}
           <p suppressHydrationWarning>
-            © {new Date().getFullYear()} {profile.name} · <T v={profile.location} />
+            © {new Date().getFullYear()} {profile.name} · <T v={profile.location} /> · Updated {profile.updated}
           </p>
           <p className="print-note hidden">{printNote}</p>
         </div>

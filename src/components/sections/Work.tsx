@@ -1,5 +1,6 @@
 import { printUrl } from "@/lib/url";
 import Link from "next/link";
+import Image from "next/image";
 import { work } from "@/content/work";
 import { profile } from "@/content/profile";
 import { T, plain } from "@/components/Draftable";
@@ -63,12 +64,28 @@ export function Work() {
                   compact ? "col-span-12 sm:max-w-[15rem] md:col-span-4 md:max-w-none lg:col-span-3 [&_figcaption]:hidden" /* at card size the numeral names it; on a phone the drawing spans the column, like case I's */ : `col-span-12 lg:col-span-7 ${i % 2 ? "lg:order-2 lg:col-start-6" : ""}`
                 }
               >
-                <div className="relative">
+                {/* from lg Plate I is on the first screen (the Work tile), so
+                    here the case shows the product itself; below lg the
+                    tiles are compact and the plate stays here */}
+                <div className={`relative ${c.image?.detail ? "lg:hidden" : ""}`}>
                   <CaseVisual c={c} seed={i + 3} asBuilt={c.image} />
                   <Link href={href} aria-hidden="true" tabIndex={-1} className="absolute inset-0 z-10" />
                 </div>
+                {c.image?.detail ? (
+                  <div className="case-shot relative hidden bg-paper-2 p-4 lg:block">
+                    <Image
+                      src={c.image.detail.src}
+                      alt={c.image.detail.alt}
+                      width={c.image.detail.width}
+                      height={c.image.detail.height}
+                      sizes="(min-width: 1440px) 760px, 56vw"
+                      className="block h-auto w-full"
+                    />
+                    <Link href={href} aria-hidden="true" tabIndex={-1} className="absolute inset-0 z-10" />
+                  </div>
+                ) : null}
                 {c.image ? (
-                  <p className="t-meta mt-3 grid normal-case text-ink-3">
+                  <p className={`t-meta mt-3 grid normal-case text-ink-3 ${c.image.detail ? "lg:hidden" : ""}`}>
                     {/* the caption names what is showing (AsBuilt sets
                         data-asbuilt); both versions share one grid cell, so
                         the swap never changes its height */}

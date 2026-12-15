@@ -237,6 +237,111 @@ test("the hero readouts: hidden until asked for", async () => {
   await ctx.close();
 });
 
+// a phone: touch, a coarse pointer, and its own width
+const PHONE = [{ width: 390, height: 844 }, { hasTouch: true, isMobile: true }];
+
+test("the first screen: three tiles above the fold", async () => {
+  for (const [viewport, options] of [[{ width: 1440, height: 900 }], [{ width: 1366, height: 768 }], PHONE]) {
+    const { ctx, page, errors } = await open("/", viewport, options);
+    const tiles = await page.$$eval("[data-tile]", (els) =>
+      els.map((e) => {
+        const r = e.getBoundingClientRect();
+        return { tile: e.dataset.tile, shown: e.checkVisibility() && r.width > 0 && r.height > 0, top: r.top, bottom: r.bottom };
+      }),
+    );
+    const at = `${viewport.width}x${viewport.height}`;
+    assert.deepEqual(tiles.map((t) => t.tile), ["work", "lab", "contact"], `tiles at ${at}`);
+    for (const t of tiles) {
+      assert.ok(t.shown, `the ${t.tile} tile is not visible at ${at}`);
+      assert.ok(t.bottom <= viewport.height, `the ${t.tile} tile ends at ${Math.round(t.bottom)}, below the fold at ${at}`);
+    }
+    assert.deepEqual(errors, []);
+    await ctx.close();
+  }
+});
+
+// in the page: what a visitor can see and act on in the first viewport. A word
+// is a run of text with a letter or digit in it (a lone · or → is not one);
+// the header and the drawing's labels count. Text that is hidden, invisible,
+// at opacity 0 or screen-reader-only is not seen, so it does not.
+function firstScreen() {
+  const seen = (el) =>
+    el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) &&
+    // the screen-reader-only pattern: a 1px clipped box
+    !(el.getBoundingClientRect().width <= 1 && el.getBoundingClientRect().height <= 1);
+  const inView = (r) => r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
+  let words = 0;
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const range = document.createRange();
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    const el = n.parentElement;
+    if (!el || el.closest("script, style, noscript, template") || !seen(el)) continue;
+    // each word on its own: a long paragraph that starts on screen may end below it
+    const re = /\S+/g;
+    for (let m = re.exec(n.data); m; m = re.exec(n.data)) {
+      if (!/[\p{L}\p{N}]/u.test(m[0])) continue;
+      range.setStart(n, m.index);
+      range.setEnd(n, m.index + m[0].length);
+      if ([...range.getClientRects()].some(inView)) words++;
+    }
+  }
+  const targets = [...document.querySelectorAll("a, button")].filter((e) => seen(e) && inView(e.getBoundingClientRect())).length;
+  return { words, targets };
+}
+
+test("the first screen: a budget", async () => {
+  for (const [viewport, options, max] of [
+    [{ width: 1440, height: 900 }, {}, { words: 95, targets: 16 }],
+    [...PHONE, { words: 60, targets: 10 }],
+  ]) {
+    const { ctx, page } = await open("/", viewport, options);
+    // past the name's ink and the first-screen fades
+    await page.mouse.move(viewport.width - 5, viewport.height - 5);
+    await page.waitForTimeout(1600);
+    const got = await page.evaluate(firstScreen);
+    const at = `${viewport.width}x${viewport.height}`;
+    assert.ok(got.words <= max.words, `${got.words} words on the first screen at ${at} (at most ${max.words})`);
+    assert.ok(got.targets <= max.targets, `${got.targets} clickable things on the first screen at ${at} (at most ${max.targets})`);
+    await ctx.close();
+  }
+});
+
+test("the first screen: no nesting", async () => {
+  const { ctx, page } = await open("/");
+  assert.equal(await page.evaluate(() => document.querySelector("a button, a a, button a, button button")?.outerHTML.slice(0, 120) ?? null), null);
+  await ctx.close();
+});
+
+test("the first screen: without JavaScript", async () => {
+  const { ctx, page } = await open("/", { width: 1440, height: 900 }, { javaScriptEnabled: false });
+  const want = { work: "#work", lab: "/lab", contact: "#contact" };
+  for (const [tile, href] of Object.entries(want)) {
+    const el = page.locator(`[data-tile="${tile}"]`);
+    assert.equal(await el.count(), 1, `one ${tile} tile`);
+    assert.ok(await el.isVisible(), `the ${tile} tile is visible without JavaScript`);
+    const link = page.locator(`[data-tile="${tile}"] a[href="${href}"]`);
+    assert.equal(await link.count(), 1, `the ${tile} tile links to ${href}`);
+    assert.ok(await link.isVisible(), `the ${tile} tile's link is visible without JavaScript`);
+  }
+  await ctx.close();
+});
+
+test("As built: one visible toggle", async () => {
+  for (const [viewport, options] of [[{ width: 1440, height: 900 }], PHONE]) {
+    const { ctx, page } = await open("/", viewport, options);
+    const at = `${viewport.width}x${viewport.height}`;
+    const shown = await page.$$eval("button.asbuilt-toggle", (bs) => bs.filter((b) => b.checkVisibility()).length);
+    assert.equal(shown, 1, `${shown} As built toggles shown at ${at}`);
+    const twice = await page.evaluate(() => {
+      const seen = {};
+      for (const e of document.querySelectorAll("[id]")) seen[e.id] = (seen[e.id] || 0) + 1;
+      return Object.keys(seen).filter((k) => seen[k] > 1);
+    });
+    assert.deepEqual(twice, [], `ids used more than once at ${at}`);
+    await ctx.close();
+  }
+});
+
 test("the hero readouts: never on touch", async () => {
   const { ctx, page } = await open("/", { width: 820, height: 1180 }, { hasTouch: true, isMobile: true });
   for (const sel of [".callout-cap", ".callout-measure"]) {

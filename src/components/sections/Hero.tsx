@@ -4,79 +4,51 @@ import { profile, links } from "@/content/profile";
 import { T, plain } from "@/components/Draftable";
 import { draft } from "@/content/types";
 import { InspectHint } from "@/components/InspectHint";
-import { CopyEmail } from "@/components/CopyEmail";
-import { CapCallout, MeasureCallout, SheetCallout } from "@/components/HeroCallouts";
-import { PrintButton } from "@/components/PrintButton";
-import Link from "next/link";
-import { work } from "@/content/work";
+import { CapCallout, MeasureCallout } from "@/components/HeroCallouts";
+import { Tiles } from "@/components/hero/Tiles";
 
+/**
+ * The first screen: the name, one line (the role and the statement), three
+ * tiles (Work, Lab, Contact), and on fine pointers one quiet cue for the
+ * glass. Nothing else is on screen; what the printed résumé needs from here
+ * (since when, the city, the stack, the availability line and the profile
+ * links) stays in the page as print-only, so its words do not change.
+ */
 export function Hero() {
   const [first, ...rest] = profile.name.split(" ");
   const last = rest.join(" ");
-  const contact = [
-    { label: "Résumé", href: links.resume },
+  // on paper only: the résumé lists where else to find him (the résumé link
+  // would point at the sheet it is printed on)
+  const elsewhere = [
     { label: "LinkedIn", href: links.linkedin },
     { label: "GitHub", href: links.github },
     { label: "X", href: links.x },
-  ].filter((c) => c.label !== "Résumé" || c.href);
+  ];
 
   return (
-    <section
-      id="intro"
-      aria-labelledby="intro-title"
-      data-spec="Hero"
-      className="relative flex flex-col pb-6 pt-[calc(var(--header-h)+2.5rem)] md:pb-4 lg:pb-8 lg:pt-[calc(var(--header-h)+2rem)]"
-    >
-      <div className="wrap grid-12 gap-y-6 sm:gap-y-10 lg:gap-y-[clamp(1.75rem,4.2svh,2.5rem)]" data-spec-grid>
-        <p className="t-meta col-span-12 text-ink-3 fade-in print:hidden" style={{ ["--i" as string]: 0 }}>
-          Portfolio · updated {profile.updated}
-        </p>
-
-        {/* on short, wide screens the name gives up a little size so the Work
-            section's rule still peeks above the fold */}
-        <div className="relative col-span-12">
-          <h1
-            id="intro-title"
-            className="t-display"
-            data-spec-type="Newsreader"
-          >
-            <span className="mask-line" style={{ ["--i" as string]: 0 }}>
-              <span className="ink">
-                <span className="relative inline-block">
-                  {first}
-                  <CapCallout />
-                </span>
+    <section id="intro" aria-labelledby="intro-title" data-spec="Hero" className="hero relative">
+      <div className="wrap hero-wrap">
+        {/* one line from lg, first name roman and surname italic; below it the
+            surname takes a line of its own, set in from the left */}
+        <h1 id="intro-title" className="t-display" data-spec-type="Newsreader">
+          <span className="mask-line" style={{ ["--i" as string]: 0 }}>
+            <span className="ink">
+              <span className="relative inline-block">
+                {first}
+                <CapCallout />
               </span>
             </span>
-            {last ? (
-              <span className="mask-line pl-[12%] italic sm:pl-[16.66%] lg:pl-0 lg:pr-[0.093em] lg:text-right" style={{ ["--i" as string]: 1 }}>
-                <span className="ink">{last}</span>
-              </span>
-            ) : null}
-          </h1>
-          {/* Wide screens: the field left of the surname is where a drawing
-              keeps its schedule, so the work is listed there, one line and
-              one link per case, on the first screen at every desktop size.
-              It hangs a fixed distance under the first name's baseline and
-              stays in the flow, so on a short screen it pushes the next row
-              down rather than climbing into the name. (The header's Inspect
-              button, with its key, is the invitation.) */}
-          <div
-            data-measure-yield
-            className="hero-index relative hidden w-[min(19rem,34%)] lg:block fade-in"
-            style={{ ["--i" as string]: 4 }}
-          >
-            <WorkIndex id="hero-work" rowClassName="py-1 [@media(min-height:860px)]:py-1.5" />
-          </div>
-        </div>
+          </span>{" "}
+          {last ? (
+            <span className="mask-line pl-[12%] italic sm:pl-[16.66%] lg:pl-0" style={{ ["--i" as string]: 1 }}>
+              <span className="ink">{last}</span>
+            </span>
+          ) : null}
+        </h1>
 
-        <div className="col-span-12 grid grid-cols-subgrid gap-y-4 border-t border-rule pt-5 sm:gap-y-8 sm:pt-6">
-          <div
-            data-spec="Role"
-            className="col-span-12 md:col-span-4 lg:col-span-3"
-          >
-            {/* the recruiter line: who, at which company, since when, in reading
-                size and full ink; the details stay in the drafting hand below */}
+        <div className="hero-line grid grid-12 gap-y-3 sm:gap-y-4 print:border-t print:border-rule" data-spec-grid>
+          <div data-spec="Role" className="col-span-12 md:col-span-4">
+            {/* the recruiter line: who, and at which company */}
             <p className="font-(family-name:--serif-lede) text-[1.125rem] leading-snug text-ink sm:text-[1.1875rem]">
               {profile.role}{" "}
               {/* "at Clyra" stays together when the column is narrow */}
@@ -91,58 +63,44 @@ export function Hero() {
                 )}
               </span>
             </p>
-            {/* since when and where: each keeps its words, and a dot never ends a line */}
-            <p className="t-meta mt-2 normal-case text-ink-2">
-              <DotList items={[`Since ${profile.since}`, plain(profile.location)]} />
-            </p>
-            {/* the stack: a line breaks between items, never beside a dot */}
-            <p className="t-meta mt-1 normal-case text-ink-3">
-              <DotList items={plain(profile.focus).split(" · ")} />
-            </p>
-            <T as="p" v={profile.availabilityShort} className="mt-3 text-balance text-[1.0625rem] leading-snug text-mark" />
+            {/* on paper only: since when and where, the stack, availability */}
+            <div className="hidden print:block">
+              <p className="t-meta mt-2 normal-case text-ink-2">
+                <DotList items={[`Since ${profile.since}`, plain(profile.location)]} />
+              </p>
+              <p className="t-meta mt-1 normal-case text-ink-3">
+                <DotList items={plain(profile.focus).split(" · ")} />
+              </p>
+              <T as="p" v={profile.availabilityShort} className="mt-3 text-balance text-[1.0625rem] leading-snug text-mark" />
+            </div>
           </div>
 
           <p
             data-spec="Statement"
-            className="t-lede relative col-span-12 max-w-[18.7em] self-start text-balance md:col-span-8 lg:col-span-5"
+            className="t-lede relative col-span-12 max-w-[18.7em] self-start text-balance md:col-span-8 lg:col-start-5 lg:max-w-[30em]"
           >
             {profile.statement}
             <MeasureCallout />
           </p>
 
-          <ul
-            data-spec="Contact"
-            data-measure-yield
-            aria-label="Contact and links"
-            className="t-meta col-span-12 flex flex-wrap gap-x-5 gap-y-2 lg:col-span-4 lg:flex-col lg:items-end lg:gap-y-2.5"
-          >
+          {/* on paper only: how to reach him */}
+          <ul data-spec="Contact" aria-label="Contact and links" className="t-meta col-span-12 hidden flex-wrap gap-x-5 gap-y-2 print:flex">
             {links.email ? (
-              <li className="flex basis-full flex-wrap items-center gap-x-1 normal-case tracking-normal lg:basis-auto lg:justify-end">
-                <a href={`mailto:${links.email}`} className="link-draw text-ink [overflow-wrap:anywhere]">
-                  {links.email.split("@")[0]}@<wbr />
-                  {links.email.split("@").slice(1).join("@")}
+              <li className="basis-full normal-case tracking-normal">
+                <a href={`mailto:${links.email}`} className="text-ink">
+                  {links.email}
                 </a>
-                <CopyEmail email={links.email} compact />
               </li>
             ) : (
               <li>
                 <T v={draft("Email")} />
               </li>
             )}
-            {contact.map((c) =>
+            {elsewhere.map((c) =>
               c.href ? (
-                // on paper the résumé link would point at the page it is printed on
-                <li key={c.label} className={c.href === links.resume ? "print:hidden" : undefined}>
-                  <a
-                    href={c.href}
-                    data-print={c.href.startsWith("http") ? shortUrl(c.href) : undefined}
-                    className="tap link-draw text-ink"
-                    {...(c.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
-                  >
+                <li key={c.label}>
+                  <a href={c.href} data-print={shortUrl(c.href)} className="text-ink" target="_blank" rel="noreferrer">
                     {c.label}
-                    <span aria-hidden="true" className="ml-1 text-ink-3">
-                      ↗
-                    </span>
                   </a>
                 </li>
               ) : (
@@ -151,57 +109,16 @@ export function Hero() {
                 </li>
               ),
             )}
-            {/* no résumé file yet: the page prints as one, ready to forward */}
-            {links.resume ? null : (
-              // on wide screens the header carries it
-              <li className="lg:hidden">
-                <PrintButton className="link-draw uppercase text-ink">
-                  Print résumé
-                </PrintButton>
-              </li>
-            )}
           </ul>
         </div>
 
-        {/* below lg the work comes straight after the contact links, so a
-            phone's first screen names it too; each line opens its case */}
-        <div data-measure-yield className="col-span-12 fade-in sm:col-span-8 lg:hidden" style={{ ["--i" as string]: 5 }}>
-          <WorkIndex id="hero-work-narrow" rowClassName="py-2.5" />
-        </div>
+        <Tiles />
 
-        {/* one row, centred: the hint is a tall circle, so its words sit at its middle, and the callout sits there too */}
-        <div data-measure-yield className="col-span-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 fade-in lg:hidden" style={{ ["--i" as string]: 6 }}>
+        {/* the one invitation to the glass, where there is a pointer to use it */}
+        <div data-measure-yield className="hero-cue hidden [@media(pointer:fine)]:flex">
           <InspectHint />
-          <SheetCallout className="hidden sm:inline" />
         </div>
       </div>
     </section>
-  );
-}
-
-/** The cases, one line and one link each: numeral, title, year. On a short
- * desktop screen the rows close up a little. */
-function WorkIndex({ id, labelClassName = "", rowClassName }: { id: string; labelClassName?: string; rowClassName: string }) {
-  return (
-    <>
-      <p id={id} className={`t-meta mb-2.5 text-ink-3 ${labelClassName}`}>
-        Index
-      </p>
-      <ol aria-labelledby={id} className="border-t border-rule">
-        {work.map((c) => (
-          <li key={c.slug} className="border-b border-rule">
-            <Link href={`/work/${c.slug}`} className={`group grid grid-cols-[2.25rem_1fr_auto] items-baseline gap-x-3 ${rowClassName}`}>
-              <span className="t-meta text-mark">{c.index}</span>
-              <span className="link-draw justify-self-start text-[1.0625rem] leading-snug text-ink">
-                <T v={c.title} />
-              </span>
-              <span className="t-meta text-ink-3">
-                <T v={c.year} />
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ol>
-    </>
   );
 }

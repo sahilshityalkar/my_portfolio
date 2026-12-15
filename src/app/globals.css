@@ -719,9 +719,6 @@ html:not(.js) .asbuilt-toggle {
   -webkit-text-stroke: 0;
   hyphens: none;
 }
-.callout-sheet[data-ready] {
-  opacity: 1;
-}
 .callout-num {
   display: inline-block;
   color: var(--ink-2);
@@ -861,17 +858,18 @@ html:not(.js) .asbuilt-toggle {
    statement and contact, not the readings. They show while the name or the
    statement is pointed at or holds focus (the handle is focusable), while
    the measure is dragged, and while the glass is open (GlassMount sets
-   data-glass on the document). Quick, ease-out, and instant with reduced
-   motion. */
+   data-glass on the document), and only once measured (data-ready), so a
+   readout never shows before its position is set. Quick, ease-out, and
+   instant with reduced motion. */
 .callout-cap,
 .callout-measure {
   opacity: 0;
   transition: opacity 0.15s var(--ease-out);
 }
-#intro-title:is(:hover, :focus-within) .callout-cap,
-[data-spec="Statement"]:is(:hover, :focus-within) .callout-measure,
-[data-measuring] .callout-measure,
-:root[data-glass] :is(.callout-cap, .callout-measure) {
+#intro-title:is(:hover, :focus-within) .callout-cap[data-ready],
+[data-spec="Statement"]:is(:hover, :focus-within) .callout-measure[data-ready],
+[data-measuring] .callout-measure[data-ready],
+:root[data-glass] :is(.callout-cap, .callout-measure)[data-ready] {
   opacity: 1;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1011,37 +1009,79 @@ html:not(.js) .asbuilt-toggle {
   overflow-x: clip;
 }
 
-/* Wide screens: "Sahil" sits left and "Shityalkar" right, so the surname
-   rises into the field beside the first name instead of starting a full
-   line below it; the hero gives the first screen back to the work. */
-@media (min-width: 1024px) {
+/* ------------------------------------------------------------------ first screen
+   The name, one line (the role and the statement), three tiles, and on fine
+   pointers one cue (Hero.tsx, hero/Tiles.tsx). Four sizes of type: the name
+   (and the Lab tile's numeral), the statement and the tile titles, the role
+   and the contact lines, and the mono labels. */
+#intro {
+  padding-top: calc(var(--header-h) + 2rem);
+  padding-bottom: 1.5rem;
+}
+.hero-wrap {
+  display: flex;
+  flex-direction: column;
+}
+.hero-line {
+  margin-top: 1.5rem;
+}
+.tiles {
+  margin-top: 2rem;
+}
+.hero-cue {
+  margin-top: 1.25rem;
+}
+@media (min-width: 640px) {
   #intro {
-    /* on short, wide screens the name gives up a little size so the Work
-       section's rule still peeks above the fold */
-    --name-fs: clamp(3.4rem, min(12.2vw, 19.5svh), 12.5rem);
+    padding-top: calc(var(--header-h) + 2.5rem);
   }
-  #intro-title {
-    font-size: var(--name-fs);
+  .hero-line {
+    margin-top: 2rem;
   }
-  #intro-title .mask-line + .mask-line {
-    margin-top: calc(-0.2em - var(--rise, 0.34em));
-  }
-  /* the work list beside the surname: pulled up into the field under
-     "Sahil" so its label starts 1.5rem below that baseline. The first
-     baseline sits 0.685em into the name (ascent 0.735em less half of the
-     0.1em of negative leading); the name block, with the mask padding on
-     each line, ends 1.81em down, so the field under the baseline is 1.125em
-     (measured in Chromium at 122, 168, 175 and 200px). */
-  #intro .hero-index {
-    margin-top: calc(var(--name-fs) * -1.125 + 1.5rem);
+  .tiles {
+    margin-top: 2.5rem;
   }
 }
 
-/* Short laptop screens (1366x768, 1280x800): the name gives up a little
-   more height so the Work title is whole on the first screen. */
-@media (min-width: 1024px) and (max-height: 820px) {
+/* Wide screens: the name on one line, and the first screen is the screen.
+   The tiles take the height the rest leaves them (within bounds), so the
+   whole of it fits from 1366x768 up; the name gives up a little size on a
+   short screen. */
+@media (min-width: 1024px) {
   #intro {
-    --name-fs: clamp(3.4rem, min(12.2vw, 16svh), 12.5rem);
+    --name-fs: clamp(3.4rem, min(10.6vw, 17svh), 12.5rem);
+    padding-block: 0;
+  }
+  .hero-wrap {
+    min-height: 100svh;
+    padding-top: calc(var(--header-h) + clamp(1.25rem, 4svh, 3rem));
+    padding-bottom: clamp(1rem, 3svh, 2rem);
+  }
+  #intro-title {
+    font-size: var(--name-fs);
+    display: flex;
+    column-gap: 0.24em;
+    white-space: nowrap;
+  }
+  .hero-line {
+    margin-top: clamp(1rem, 2.6svh, 1.75rem);
+  }
+  .tiles {
+    flex: 1 1 auto;
+    min-height: 15rem;
+    /* never taller than wide: about a square at most */
+    max-height: min(25rem, 28vw);
+    margin-top: clamp(1.5rem, 4.5svh, 3rem);
+  }
+  .hero-cue {
+    margin-top: clamp(0.75rem, 2svh, 1.25rem);
+  }
+  /* the cap's label hangs under its tick: beside it, it would sit on the
+     surname */
+  .callout-cap::after {
+    left: 50%;
+    top: calc(100% + 0.6rem);
+    transform: translateX(-50%);
   }
 }
 
@@ -1054,23 +1094,296 @@ html:not(.js) .asbuilt-toggle {
   }
 }
 
-/* Short phone screens (375x667 and the like): the hero tightens so the whole
-   recruiter line, the work cue and the Work rule all fit on the first screen.
-   Unlayered, so it wins over the utilities it adjusts. */
+/* Short phone screens (375x667 and the like): the first screen tightens so
+   the tiles still fit. */
 @media (max-width: 1023.98px) and (max-height: 700px) {
   #intro {
     padding-top: calc(var(--header-h) + 1.25rem);
     padding-bottom: 0.5rem;
   }
-  #intro > .wrap {
-    row-gap: 1rem;
+  .hero-line {
+    margin-top: 1rem;
   }
-  #intro > .wrap > .grid {
-    row-gap: 0.75rem;
-    padding-top: 1rem;
+  .tiles {
+    margin-top: 1.25rem;
   }
   #work {
     padding-top: 0.5rem;
+  }
+}
+
+/* The tiles. Each is one link laid over the whole tile; its other controls
+   sit above the link, and its drawing and lines let the pointer through to
+   it. Three materials and no outlines: the Work tile is a lit sheet raised
+   off the paper (the first screen's one lit object), the Lab tile is the
+   night paper, and Contact is set on the page itself. Compact below lg (a
+   title and one line, stacked); three in a row from lg, on the page's
+   column lines. */
+.tiles {
+  display: grid;
+  gap: 0.5rem;
+}
+.tile {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-radius: 2px;
+  color: var(--ink);
+  transition:
+    box-shadow 0.18s var(--ease-out),
+    background-color 0.18s var(--ease-out);
+}
+.tile-link {
+  grid-area: 1 / 1 / -1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-radius: inherit;
+}
+.tile-foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "title arrow" "note arrow";
+  align-items: center;
+  column-gap: 1rem;
+  padding: 0.875rem 1rem;
+}
+.tile-title {
+  grid-area: title;
+  line-height: 1.15;
+}
+.tile-foot .tile-note {
+  grid-area: note;
+  margin-top: 0.25rem;
+}
+.tile-note {
+  color: var(--ink-2);
+}
+.tile-arrow {
+  grid-area: arrow;
+  font-family: var(--serif-lede);
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--ink-3);
+  transition:
+    transform 0.18s var(--ease-out),
+    color 0.18s var(--ease-out);
+}
+.tile-link:is(:hover, :focus-visible) .tile-arrow {
+  color: var(--ink);
+  transform: translateX(0.2em);
+}
+
+/* Work: the sheet. Lighter than the paper it lies on, by day and by night,
+   with a soft shadow in two layers (contact, then the lift); hover lifts it
+   a little further. */
+.tile-sheet {
+  background: #fcfbf8;
+  box-shadow:
+    0 1px 2px rgb(28 27 25 / 0.07),
+    0 14px 32px -14px rgb(28 27 25 / 0.2);
+}
+.tile-sheet:has(.tile-link:hover) {
+  box-shadow:
+    0 1px 2px rgb(28 27 25 / 0.08),
+    0 20px 40px -14px rgb(28 27 25 / 0.27);
+}
+:root[data-theme="night"] .tile-sheet {
+  background: #1c1b18;
+  box-shadow:
+    inset 0 1px 0 rgb(235 229 218 / 0.05),
+    0 1px 2px rgb(0 0 0 / 0.5),
+    0 16px 36px -12px rgb(0 0 0 / 0.8);
+}
+:root[data-theme="night"] .tile-sheet:has(.tile-link:hover) {
+  box-shadow:
+    inset 0 1px 0 rgb(235 229 218 / 0.06),
+    0 1px 2px rgb(0 0 0 / 0.55),
+    0 22px 44px -12px rgb(0 0 0 / 0.9);
+}
+/* the drawing is on the sheet from lg only (below it, Plate I stays in the
+   Work section); it lets the pointer through to the tile's link, all but
+   its As built toggle */
+.tile-sheet > .plate {
+  display: none;
+  pointer-events: none;
+  background: transparent;
+}
+.tile-sheet .asbuilt-toggle {
+  pointer-events: auto;
+}
+
+/* Lab: the night paper, in either light. By night, where the page is
+   already dark, it goes a step darker still. */
+.tile-dark {
+  --paper: #11100f;
+  --ink: #ebe5da;
+  --ink-2: #b4ac9f;
+  --ink-3: #9a9285;
+  background: var(--paper);
+}
+.tile-dark:has(.tile-link:hover) {
+  background: #1d1b19;
+}
+:root[data-theme="night"] .tile-dark {
+  --paper: #070706;
+}
+:root[data-theme="night"] .tile-dark:has(.tile-link:hover) {
+  background: #000;
+}
+.tile-dark .tile-link {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "num title arrow" "num note arrow";
+  align-items: center;
+  column-gap: 1rem;
+  padding: 0.875rem 1rem;
+}
+.tile-dark .tile-foot {
+  display: contents;
+}
+.tile-num {
+  grid-area: num;
+  font-family: var(--serif-display);
+  font-weight: 340;
+  font-size: 2.75rem;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  font-variant-numeric: lining-nums;
+}
+.tile-dark .tile-note {
+  grid-area: note;
+  align-self: start;
+}
+.tile-dark .tile-title {
+  align-self: end;
+}
+
+/* Contact: on the page, no surface until hovered. The lines are text for
+   reading and copying; Copy and Résumé are their own controls. */
+.tile-plain {
+  grid-template-rows: auto auto;
+}
+.tile-plain:has(.tile-link:hover) {
+  background: var(--paper-2);
+}
+.tile-plain .tile-link {
+  grid-template-rows: subgrid;
+}
+.tile-plain .tile-foot {
+  grid-row: 1;
+  padding-bottom: 0.25rem;
+}
+.tile-facts {
+  position: relative;
+  grid-area: 2 / 1;
+  padding: 0 1rem 0.875rem;
+  pointer-events: none;
+  font-family: var(--serif-lede);
+  font-size: 1.125rem;
+  line-height: 1.35;
+}
+.tile-facts :is(a, button) {
+  pointer-events: auto;
+}
+.tile-mail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.25rem;
+}
+.tile-place {
+  color: var(--ink-2);
+}
+.tile-resume {
+  margin-left: 1rem;
+}
+/* the header carries a Résumé button from sm, except from md to 860px:
+   nothing is offered twice on one screen */
+@media (min-width: 640px) and (max-width: 767.98px), (min-width: 860px) {
+  .tile-resume {
+    display: none;
+  }
+}
+@media (min-width: 640px) {
+  .tile-facts {
+    font-size: 1.1875rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* the page grid's gutter, so the tiles stand on its column lines */
+    column-gap: clamp(1rem, 0.5rem + 1.6vw, 1.5rem);
+  }
+  .tile {
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .tile-foot {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas: "title note arrow";
+    align-items: baseline;
+    column-gap: 0.875rem;
+    padding: 1.125rem 1.25rem 1rem;
+  }
+  .tile-foot .tile-note {
+    margin-top: 0;
+  }
+  /* Work: the drawing fills the sheet above the title; the sheet keeps the
+     tile's height, and the drawing keeps its proportions inside it */
+  .tile-sheet > .plate {
+    display: block;
+    grid-area: 1 / 1;
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 0;
+  }
+  /* the drawing starts under the plate's caption and its toggle, which
+     share a strip at the top of the sheet */
+  .tile-sheet > .plate svg {
+    top: 2.75rem;
+    height: calc(100% - 2.75rem);
+  }
+  .tile-sheet .tile-link {
+    grid-template-rows: subgrid;
+  }
+  .tile-sheet .tile-foot {
+    grid-row: 2;
+  }
+  /* Lab: the count at the name's size, alone on the night paper; the
+     title strip under it reads like the Work tile's (title, what it holds,
+     arrow), on the same baseline */
+  .tile-dark .tile-link {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas: "num num num" ". . ." "title note arrow";
+    align-items: baseline;
+    column-gap: 0.875rem;
+    padding: 1.25rem 1.25rem 1rem;
+  }
+  .tile-num {
+    font-size: var(--name-fs);
+    line-height: 0.8;
+    /* the figures rise past a 0.8 line: room for them under the edge */
+    padding-top: 0.14em;
+    margin-left: -0.05em;
+  }
+  .tile-dark .tile-note {
+    align-self: baseline;
+  }
+  .tile-dark .tile-title {
+    align-self: baseline;
+  }
+  /* Contact: the address and the city at the top, the title at the foot */
+  .tile-plain {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  .tile-plain .tile-foot {
+    grid-row: 3;
+    padding-bottom: 1rem;
+  }
+  .tile-facts {
+    grid-area: 1 / 1;
+    padding: 1.25rem 1.25rem 0;
   }
 }
 
@@ -1165,6 +1478,9 @@ html:not(.js) .asbuilt-toggle {
   }
   #intro > .wrap > .grid {
     padding-top: 3mm !important;
+  }
+  #intro .hero-line {
+    margin-top: 3mm !important;
   }
   .t-title {
     font-size: 15pt !important;

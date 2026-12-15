@@ -11,7 +11,7 @@ export const profile = {
   role: "Frontend Lead Engineer",
   company: "Clyra",
   companyUrl: "https://heyclyra.com" as string | null,
-  /** Start of the current role (verified). Shown beside the role in the hero. */
+  /** Start of the current role (verified). Printed beside the role on the résumé. */
   since: "Jan 2025",
   /** One honest sentence. Shown in the hero and used as the meta description. */
   statement:
@@ -26,9 +26,9 @@ export const profile = {
   availability: demo(
     "Open to conversations about senior frontend and frontend lead roles. Replies within two working days.",
   ) as Text,
-  /** The first screen's one-line version of `availability`. */
+  /** The one-line version of `availability`, printed on the résumé. */
   availabilityShort: demo("Open to senior frontend and frontend lead roles") as Text,
-  /** Shown in the hero eyebrow as a freshness signal. Bump it on every content change. */
+  /** Shown in the home page's footer as a freshness signal. Bump it on every content change. */
   updated: "December 2026",
   /** The canonical domain. NEXT_PUBLIC_SITE_URL overrides it (e.g. for a staging copy). */
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://sahilshityalkar.com",
