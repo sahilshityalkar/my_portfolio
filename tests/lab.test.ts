@@ -68,6 +68,25 @@ test("the home page's featured experiments match their pages in the lab", () => 
   }
 });
 
+test("the home page's lab band names experiments that exist, each once", async () => {
+  const { lab, labMore, labTileStill } = await import("../src/content/lab.ts");
+  const slugs = new Set(list.map((e) => e.slug));
+  const featured = new Set(lab.map((e: { slug: string }) => e.slug));
+  for (const e of lab) {
+    assert.ok(slugs.has(e.slug), `featured ${e.slug} is not in the registry`);
+    assert.equal("preview" in e, false, `featured ${e.slug} still has a preview`);
+  }
+  assert.equal(labMore.length, 5, "five more by name");
+  assert.equal(new Set(labMore).size, 5, "the five are distinct");
+  for (const slug of labMore) {
+    assert.ok(slugs.has(slug), `${slug} is not in the registry`);
+    assert.ok(!featured.has(slug), `${slug} is already featured`);
+  }
+  assert.ok(slugs.has(labTileStill), `the Lab tile's still, ${labTileStill}, is not in the registry`);
+  for (const f of [`${labTileStill}-night.webp`, `${labTileStill}-night@2x.webp`])
+    assert.ok(existsSync(join(import.meta.dirname, "../public/lab/thumbs", f)), `public/lab/thumbs/${f}`);
+});
+
 test("every code excerpt still starts on a line of its file", async () => {
   const { excerptLines } = await import("../src/lib/excerpt.ts");
   for (const { slug } of list) {

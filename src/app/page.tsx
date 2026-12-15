@@ -1,8 +1,8 @@
 import { Hero } from "@/components/sections/Hero";
 import { Work } from "@/components/sections/Work";
+import { Lab } from "@/components/sections/Lab";
 import { Experience } from "@/components/sections/Experience";
 import { About } from "@/components/sections/About";
-import { Lab } from "@/components/sections/Lab";
 import { Writing } from "@/components/sections/Writing";
 import { Contact } from "@/components/sections/Contact";
 import { SectionWatch } from "@/components/SectionWatch";
@@ -16,10 +16,10 @@ export default function Home() {
       <JsonLd data={{ "@type": "ProfilePage", url: profile.siteUrl, mainEntity: person() }} />
       <Hero />
       <Work />
+      <Lab />
       <Experience />
       <About />
       <Writing />
-      <Lab />
       <Contact />
       <SectionWatch />
       <PrintOnArrival />

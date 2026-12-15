@@ -342,6 +342,87 @@ test("As built: one visible toggle", async () => {
   }
 });
 
+// the lab band: its five named experiments (src/content/lab.ts, labMore) and
+// its three stills (the featured entries there)
+const LAB_MORE = ["springs", "halftone", "glass", "event-loop", "dialog"];
+const LAB_STILLS = ["optimistic-ui", "combobox", "virtual-list"];
+
+test("the lab band: second on the home page", async () => {
+  const { ctx, page } = await open("/");
+  const ids = await page.$$eval("main section[id]", (ss) => ss.map((s) => s.id));
+  assert.deepEqual(ids, ["intro", "work", "lab", "experience", "about", "writing", "contact"]);
+  await ctx.close();
+});
+
+test("the lab band: the count, three stills, five names", async () => {
+  const index = await open("/lab");
+  const count = (await index.page.locator("main h1 ~ p").filter({ hasText: /\d+ experiments/ }).first().textContent()).match(/(\d+) experiments/)[1];
+  await index.ctx.close();
+
+  const { ctx, page, errors } = await open("/");
+  // the stills are lazy: each is fetched once it nears the screen
+  for (const img of await page.locator("#lab img").all()) await img.scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => [...document.querySelectorAll("#lab img")].every((i) => i.complete && i.currentSrc), null, { timeout: 5000 });
+
+  assert.equal((await page.locator("#lab [data-lab-count]").textContent()).trim(), count);
+  const stills = await page.$$eval("#lab img", (is) => is.filter((i) => i.currentSrc.includes("-night")).length);
+  assert.equal(stills, 3, "three night stills");
+  for (const slug of LAB_STILLS) assert.equal(await page.locator(`#lab a[href="/lab/${slug}"]`).count(), 1, `one link to ${slug}`);
+  for (const slug of LAB_MORE) assert.equal(await page.locator(`#lab a[href="/lab/${slug}"]`).count(), 1, `one link to ${slug}`);
+  assert.equal(await page.locator('#lab a[href="/lab"]').count(), 1, "one link to the lab");
+  assert.equal(await page.locator('#lab a[href="/lab#lab-made"]').count(), 1, "one link to how the lab was made");
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+// WCAG relative luminance and contrast of two computed colours
+function contrast(a, b) {
+  const lum = (c) => {
+    const [r, g, bl] = c.match(/[\d.]+/g).slice(0, 3).map((v) => {
+      const s = Number(v) / 255;
+      return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+  };
+  const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+test("the lab band: readable in both themes", async () => {
+  for (const theme of ["day", "night"]) {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    await ctx.addInitScript((t) => localStorage.setItem("theme", t), theme);
+    const page = await ctx.newPage();
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), theme);
+    const got = await page.evaluate(() => {
+      const band = document.getElementById("lab");
+      const sentence = [...band.querySelectorAll("p")].find((p) => p.textContent.includes("Each experiment is one idea"));
+      return {
+        band: getComputedStyle(band).backgroundColor,
+        body: getComputedStyle(document.body).backgroundColor,
+        text: sentence ? getComputedStyle(sentence).color : null,
+      };
+    });
+    assert.ok(got.text, `the band's sentence is there in ${theme}`);
+    assert.notEqual(got.band, "rgba(0, 0, 0, 0)", `the band has a ground of its own in ${theme}`);
+    assert.notEqual(got.band, got.body, `the band's ground differs from the page's in ${theme}`);
+    const ratio = contrast(got.text, got.band);
+    assert.ok(ratio >= 4.5, `the band's sentence is ${ratio.toFixed(2)}:1 in ${theme} (at least 4.5)`);
+    await ctx.close();
+  }
+});
+
+test("the lab band: without JavaScript", async () => {
+  const { ctx, page } = await open("/", { width: 1440, height: 900 }, { javaScriptEnabled: false });
+  for (const slug of [...LAB_STILLS, ...LAB_MORE]) {
+    const link = page.locator(`#lab a[href="/lab/${slug}"]`);
+    await link.scrollIntoViewIfNeeded();
+    assert.ok(await link.isVisible(), `the link to ${slug} is visible without JavaScript`);
+  }
+  await ctx.close();
+});
+
 test("the hero readouts: never on touch", async () => {
   const { ctx, page } = await open("/", { width: 820, height: 1180 }, { hasTouch: true, isMobile: true });
   for (const sel of [".callout-cap", ".callout-measure"]) {

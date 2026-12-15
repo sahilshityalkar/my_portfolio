@@ -13,7 +13,7 @@ export const labUrl = "/lab";
 
 /**
  * True once every featured experiment below is built. While false the Lab
- * section is left off the home page and the sheet numbers close up.
+ * band is left off the home page.
  */
 export const labLive = true;
 
@@ -25,7 +25,6 @@ export const lab: Experiment[] = [
     summary:
       "Change a few counts against a simulated server whose latency and failure rate you set, and watch an optimistic view, a snapshot rollback and a waiting view disagree until the answers come back.",
     tech: "React · aria-live · Canvas 2D",
-    preview: "optimistic",
   },
   {
     slug: "combobox",
@@ -34,7 +33,6 @@ export const lab: Experiment[] = [
     summary:
       "Search every CSS property name your browser knows in an accessible autocomplete, and watch what a screen reader is told: the active option and the result count, spoken once you pause.",
     tech: "React · ARIA combobox and listbox · aria-activedescendant",
-    preview: "combobox",
   },
   {
     slug: "virtual-list",
@@ -43,8 +41,20 @@ export const lab: Experiment[] = [
     summary:
       "Scroll, page and jump through a hundred thousand log lines of varying height while only the rows in view, and a few either side, exist in the DOM, counted as you go.",
     tech: "TypeScript · DOM · Fenwick tree · ResizeObserver",
-    preview: "virtual",
   },
 ];
+
+/**
+ * Five more, named on one line under the three stills: a spread of what the
+ * rest of the lab covers (motion, rendering, the lens, the browser, the
+ * interface). Checked against the registry by tests/lab.test.ts.
+ */
+export const labMore: readonly string[] = ["springs", "halftone", "glass", "event-loop", "dialog"];
+
+/**
+ * The one still on the first screen, faint in the Lab tile's empty lower
+ * half (hero/Tiles.tsx): line work that reads as texture at low strength.
+ */
+export const labTileStill = "contours";
 
 export const labHref = (slug: string) => `/lab/${slug}`;

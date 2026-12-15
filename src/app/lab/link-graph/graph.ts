@@ -1,5 +1,5 @@
 import { about } from "@/content/about";
-import { lab } from "@/content/lab";
+import { lab, labMore } from "@/content/lab";
 import { isDraft } from "@/content/types";
 import { work } from "@/content/work";
 import { featured, posts } from "@/content/writing";
@@ -42,13 +42,14 @@ export function siteGraph(): Graph {
   };
 
   // the page bodies first, so a link that is in both keeps header: false
-  // home: work cases, about's proofs, featured notes and the writing index, the lab index and featured experiments
+  // home: work cases, about's proofs, featured notes and the writing index, the lab index, its featured experiments and the five named under them
   for (const c of work) add("/", `/work/${c.slug}`);
   for (const c of about.capabilities) if (c.href?.startsWith("/")) add("/", c.href);
   add("/", "/writing");
   for (const p of featured) add("/", `/writing/${p.slug}`);
   add("/", "/lab");
   for (const e of lab.slice(0, 3)) add("/", `/lab/${e.slug}`);
+  for (const slug of labMore) add("/", `/lab/${slug}`);
   // case studies: back to /#work, their notes, in-page sources, the next case
   work.forEach((c, i) => {
     const from = `/work/${c.slug}`;

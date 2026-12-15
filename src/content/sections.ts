@@ -3,10 +3,10 @@ import { labLive } from "./lab.ts";
 const all = [
   { id: "intro", label: "Intro" },
   { id: "work", label: "Work" },
+  { id: "lab", label: "Lab" },
   { id: "experience", label: "Experience" },
   { id: "about", label: "About" },
   { id: "writing", label: "Writing" },
-  { id: "lab", label: "Lab" },
   { id: "contact", label: "Contact" },
 ] as const;
 

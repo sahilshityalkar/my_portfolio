@@ -5,6 +5,8 @@ import { links, profile } from "@/content/profile";
 import { plain } from "@/components/Draftable";
 import { CaseVisual } from "@/components/CaseVisual";
 import { CopyEmail } from "@/components/CopyEmail";
+import { LabThumb } from "@/components/lab/LabThumb";
+import { labTileStill } from "@/content/lab";
 
 /**
  * The three ways in, under the name: Work, Lab, Contact. A server component,
@@ -18,9 +20,10 @@ import { CopyEmail } from "@/components/CopyEmail";
  * beneath, except on their own controls.
  *
  * From lg the Work tile is the first screen's one lit object: Plate I as a
- * raised sheet, with its As built lens and toggle. Below lg the tiles are
- * compact (a title and one line each), and Plate I stays in the ReplyAI
- * entry of the Work section.
+ * raised sheet, with its As built lens and toggle. The Lab tile is the lab's
+ * own night paper, as the lab band further down is, with one faint still
+ * under its count. Below lg the tiles are compact (a title and one line
+ * each), and Plate I stays in the ReplyAI entry of the Work section.
  */
 export function Tiles() {
   const lead = work.find((c) => c.image);
@@ -41,6 +44,9 @@ export function Tiles() {
       <div data-tile="lab" className="tile tile-dark">
         <Link href="/lab" className="tile-link">
           <span className="tile-num">{builds.length}</span>
+          {/* on a screen large enough to give it room: one still from the
+              lab, faint, in the tile's empty lower half (globals.css) */}
+          <LabThumb slug={labTileStill} theme="night" sizes="16rem" className="tile-still" />
           <span className="tile-note t-meta">interactive experiments</span>
           <span className="tile-foot">
             <span className="tile-title t-lede">Lab</span>

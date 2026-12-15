@@ -897,21 +897,6 @@ html:not(.js) .asbuilt-toggle {
   }
 }
 
-/* Lab card: the spring's curve redraws itself when the card is hovered. */
-.lab-draw {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-}
-.group:hover .lab-draw,
-.group:focus-visible .lab-draw {
-  animation: draw 1.4s var(--ease-out) both;
-}
-@keyframes draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-}
-
 @keyframes rise {
   from {
     transform: translate3d(0, 105%, 0);
@@ -1212,13 +1197,17 @@ html:not(.js) .asbuilt-toggle {
   pointer-events: auto;
 }
 
-/* Lab: the night paper, in either light. By night, where the page is
-   already dark, it goes a step darker still. */
+/* Lab: the night paper, in either light (the lab band further down is the
+   same material). By night, where the page is already dark, it goes a step
+   darker still. */
 .tile-dark {
   --paper: #11100f;
+  --paper-2: #191816;
   --ink: #ebe5da;
   --ink-2: #b4ac9f;
   --ink-3: #9a9285;
+  --rule: rgb(235 229 218 / 0.12);
+  --rule-strong: rgb(235 229 218 / 0.28);
   background: var(--paper);
 }
 .tile-dark:has(.tile-link:hover) {
@@ -1255,6 +1244,10 @@ html:not(.js) .asbuilt-toggle {
 }
 .tile-dark .tile-title {
   align-self: end;
+}
+/* the still under the count: only where the tile has room for it */
+.tile-still {
+  display: none;
 }
 
 /* Contact: on the page, no surface until hovered. The lines are text for
@@ -1385,6 +1378,244 @@ html:not(.js) .asbuilt-toggle {
     grid-area: 1 / 1;
     padding: 1.25rem 1.25rem 0;
   }
+}
+
+/* The Lab tile's still: on a screen wide and tall enough that the tile's
+   empty middle can hold it (at 1024 wide or 768 tall it would be a strip),
+   one still from the lab sits there, to the right under the count. Faint
+   and in grey, so the count stays the loudest thing in the tile and the
+   accent stays in Plate I. It is placed on the tile, out of the flow,
+   between the count's foot and the title strip, so it can neither size the
+   tile nor move anything; it is lazy, so where it is hidden it is never
+   fetched. Cropped wide, to the drawing in the still and not its readouts. */
+@media (min-width: 1280px) and (min-height: 820px) {
+  .tile-dark .tile-still {
+    display: block;
+    position: absolute;
+    right: 1.25rem;
+    /* the link's padding, the count's box (a 0.8 line and 0.14em above it), a gap */
+    top: calc(1.25rem + 0.94 * var(--name-fs) + 1.25rem);
+    bottom: 4.25rem;
+    max-height: 12rem;
+    width: auto;
+    margin-top: auto;
+    aspect-ratio: 16 / 9;
+    padding: 0;
+    border-color: transparent;
+    background: transparent;
+    opacity: 0.42;
+    filter: grayscale(1);
+    /* no edge of its own: it fades into the paper on every side */
+    mask-image:
+      linear-gradient(to right, transparent, #000 22%, #000 88%, transparent),
+      linear-gradient(to bottom, transparent, #000 22%, #000 80%, transparent);
+    mask-composite: intersect;
+    transition: opacity 0.18s var(--ease-out);
+  }
+  .tile-dark .tile-still img {
+    border-color: transparent;
+  }
+  .tile-link:is(:hover, :focus-visible) .tile-still {
+    opacity: 0.6;
+  }
+}
+
+/* ------------------------------------------------------------------ lab band
+   The lab, second on the home page, in a look of its own (sections/Lab.tsx):
+   the night paper and ink in either light, as the Lab tile on the first
+   screen is. By day it is the night page itself; by night, where the page is
+   already dark, it is the raised paper with a rule in the accent above and
+   below. Inside it the accent has one job, the link to the whole lab. The
+   count, three stills at a readable size and one line of five more names;
+   no outlines but the stills' own frames, and nothing moves until it is
+   hovered or focused. */
+.lab-band {
+  --paper: #11100f;
+  --paper-2: #191816;
+  --paper-3: #24221f;
+  --ink: #ebe5da;
+  --ink-2: #b4ac9f;
+  --ink-3: #9a9285;
+  --rule: rgb(235 229 218 / 0.12);
+  --rule-strong: rgb(235 229 218 / 0.28);
+  --mark: #cfa868;
+  --mark-soft: rgb(207 168 104 / 0.12);
+  --selection: #3b3328;
+  color-scheme: dark;
+  position: relative;
+  background: var(--paper);
+  color: var(--ink);
+  padding-block: clamp(4rem, 3rem + 5vw, 8rem);
+}
+:root[data-theme="night"] .lab-band {
+  background: var(--paper-2);
+  border-block: 1px solid var(--mark);
+}
+/* the band's links answer as fast as its tiles do */
+.lab-band .link-draw {
+  transition-duration: 0.18s;
+}
+
+/* the head: the title and the link to the whole lab on one line, then the
+   count, and the sentence beside it from lg */
+.lab-band-head {
+  row-gap: 0;
+  align-items: baseline;
+}
+.lab-band-title {
+  grid-column: 1 / 8;
+  grid-row: 1;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+}
+/* on a phone the link to the whole lab closes the head, under the sentence */
+.lab-band-all {
+  grid-column: 1 / -1;
+  grid-row: 4;
+  justify-self: start;
+  margin-top: 1.5rem;
+  color: var(--mark);
+}
+.lab-count {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  margin-top: clamp(1.75rem, 1rem + 3vw, 3.5rem);
+  /* the figures rise past a 0.8 line: room for them under the title */
+  padding-top: 0.14em;
+  margin-left: -0.05em;
+  font-family: var(--serif-display);
+  font-weight: 340;
+  font-size: clamp(6.5rem, 4rem + 11vw, 12.5rem);
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  font-variant-numeric: lining-nums;
+  color: var(--ink);
+}
+.lab-band-lede {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  margin-top: 1.5rem;
+  max-width: 30em;
+  text-wrap: pretty;
+  color: var(--ink-2);
+}
+/* in running text a link is always underlined */
+.lab-band-lede .link-draw {
+  background-size: 100% 1px;
+  color: var(--ink);
+  transition: color 0.18s var(--ease-out);
+}
+@media (min-width: 640px) {
+  .lab-band-all {
+    grid-column: 8 / -1;
+    grid-row: 1;
+    justify-self: end;
+    margin-top: 0;
+    text-align: right;
+  }
+}
+@media (min-width: 1024px) {
+  .lab-band-title {
+    grid-column: 1 / 7;
+  }
+  .lab-band-all {
+    grid-column: 7 / -1;
+  }
+  .lab-count {
+    grid-column: 1 / 7;
+  }
+  /* beside the count, its last line on the count's foot */
+  .lab-band-lede {
+    grid-column: 7 / -1;
+    grid-row: 2;
+    align-self: end;
+    margin-top: 0;
+  }
+}
+
+/* three stills, each with its title under it; one column on a phone */
+.lab-stills {
+  display: grid;
+  gap: 2.25rem;
+  margin-top: clamp(3rem, 2rem + 4vw, 5.5rem);
+}
+@media (min-width: 768px) {
+  .lab-stills {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* the page grid's gutter, so the stills stand on its column lines */
+    column-gap: clamp(1rem, 0.5rem + 1.6vw, 1.5rem);
+  }
+}
+.lab-still {
+  display: block;
+}
+.lab-still-cap {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-top: 0.875rem;
+}
+.lab-still-title {
+  font-family: var(--serif-lede);
+  font-size: 1.375rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  transition: color 0.18s var(--ease-out);
+}
+/* no hairlines at rest: the mat is a surface, and each capture brings its
+   own frame; the mat's edge is drawn when its still is hovered or focused */
+.lab-band .lab-thumb,
+.lab-band .lab-thumb img {
+  border-color: transparent;
+}
+.lab-still:is(:hover, :focus-visible) .lab-thumb {
+  border-color: var(--rule-strong);
+}
+/* by night the band is the raised paper, so the stills' mat is the page's,
+   a step down into it */
+:root[data-theme="night"] .lab-band .lab-thumb {
+  background-color: var(--paper);
+}
+
+/* five more, by name, on one quiet line; on a phone, where it wraps, the
+   names stand apart by space alone, so no line starts with a dot */
+.lab-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-top: clamp(2.25rem, 1.5rem + 2.5vw, 3.5rem);
+  color: var(--ink-2);
+}
+@media (min-width: 640px) {
+  .lab-more {
+    column-gap: 0;
+  }
+  .lab-more li + li::before {
+    content: "·" / "";
+    margin-inline: 0.75rem;
+    color: var(--ink-3);
+  }
+}
+.lab-more a {
+  transition:
+    color 0.18s var(--ease-out),
+    background-size 0.18s var(--ease-out);
+}
+.lab-more a:focus-visible {
+  color: var(--ink);
+}
+@media (hover: hover) {
+  .lab-more a:hover {
+    color: var(--ink);
+  }
+  .lab-still:hover .lab-still-title,
+  .lab-band-lede .link-draw:hover {
+    color: var(--mark);
+  }
+}
+.lab-still:focus-visible .lab-still-title {
+  color: var(--mark);
 }
 
 /* ------------------------------------------------------------------ print

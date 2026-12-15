@@ -8,6 +8,7 @@ import { profile } from "@/content/profile";
 import { JsonLd } from "@/lib/jsonld";
 import { labLede } from "./lede";
 import { SubjectNav } from "@/components/lab/SubjectNav";
+import { LabThumb } from "@/components/lab/LabThumb";
 
 
 /**
@@ -79,7 +80,7 @@ export default function LabIndex() {
                   aria-describedby={`start-${b.slug}-s`}
                   className="group flex h-full flex-col gap-2 py-5"
                 >
-                  <Thumb slug={b.slug} className="mb-2" />
+                  <LabThumb slug={b.slug} className="mb-2" />
                   <span className="t-meta text-ink-3">
                     <span className="text-mark">{b.index}</span> · {b.category}
                   </span>
@@ -109,7 +110,7 @@ export default function LabIndex() {
                     aria-describedby={`${b.slug}-s`}
                     className="group grid grid-cols-[5.5rem_minmax(0,1fr)] gap-x-4 py-4 sm:block sm:py-0"
                   >
-                    <Thumb slug={b.slug} />
+                    <LabThumb slug={b.slug} />
                     <span className="block sm:mt-3">
                       <span className="t-meta block text-mark">{b.index}</span>
                       <span id={`${b.slug}-t`} className="mt-1 block font-serif text-[1.3rem] leading-tight tracking-[-0.01em] text-ink transition-colors group-hover:text-mark">
@@ -141,38 +142,5 @@ export default function LabIndex() {
         </p>
       </section>
     </div>
-  );
-}
-
-
-/**
- * A still of the experiment, captured from its own stage in both themes
- * (docs/tools/lab-thumbs.cjs). Only the current theme's image is shown, and
- * a hidden lazy image is never fetched. The title beside it names the link,
- * so the image is decorative. Each still is mounted on the same paper mat,
- * inset from the frame, so a capture whose labels run to its edge (and the
- * stages' own differing grounds) still reads as one set of prints.
- */
-function Thumb({ slug, className = "" }: { slug: string; className?: string }) {
-  return (
-    <span
-      className={`lab-thumb relative block aspect-[4/3] overflow-hidden border border-rule bg-paper-2 p-[clamp(0.375rem,1.4%,0.625rem)] transition-colors group-hover:border-(--rule-strong) ${className}`}
-    >
-      {(["day", "night"] as const).map((t) => (
-        // eslint-disable-next-line @next/next/no-img-element -- fixed-size stills, already sized and compressed
-        <img
-          key={t}
-          src={`/lab/thumbs/${slug}-${t}.webp`}
-          srcSet={`/lab/thumbs/${slug}-${t}.webp 1x, /lab/thumbs/${slug}-${t}@2x.webp 2x`}
-          alt=""
-          width={480}
-          height={360}
-          loading="lazy"
-          decoding="async"
-          data-theme-img={t}
-          className="size-full border border-rule object-cover object-left-top"
-        />
-      ))}
-    </span>
   );
 }
