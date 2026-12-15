@@ -126,7 +126,8 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
               className="md:grid md:grid-cols-[4.5rem_minmax(0,1fr)] md:gap-4 md:border-b md:border-rule md:py-2.5"
             >
               <dt className="text-ink-3">{k}</dt>
-              <T as="dd" v={v} className="mt-1 [overflow-wrap:anywhere] md:mt-0" />
+              {/* the label is a label, in capitals; the value is content, in sentence case */}
+              <T as="dd" v={v} className="mt-1 normal-case [overflow-wrap:anywhere] md:mt-0" />
             </div>
           ))}
         </dl>

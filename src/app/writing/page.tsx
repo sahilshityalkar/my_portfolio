@@ -2,7 +2,7 @@ import { writingDescription } from "@/content/descriptions";
 import { pageMeta } from "@/lib/social";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { posts } from "@/content/writing";
+import { posts, subjects } from "@/content/writing";
 import { profile } from "@/content/profile";
 import { PostList } from "@/components/PostList";
 import { JsonLd, personId } from "@/lib/jsonld";
@@ -51,9 +51,21 @@ export default function WritingIndex() {
           RSS feed
         </a>
       </p>
-      <div className="mt-12">
-        <PostList posts={posts} headingLevel="h2" reveal={false} />
-      </div>
+      {/* grouped by subject so the product work leads; notes keep their numbers */}
+      {subjects.map((g, i) => (
+        <section key={g.id} aria-labelledby={`subject-${g.id}`} className={i === 0 ? "mt-12" : "mt-16"}>
+          {/* labelled like the lab's subject groups; the list's own top rule closes the heading */}
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 pb-3">
+            <h2 id={`subject-${g.id}`} className="t-meta text-ink">
+              {g.label}
+            </h2>
+            <p className="t-meta normal-case text-ink-3">
+              {g.note} · {g.posts.length} {g.posts.length === 1 ? "note" : "notes"}
+            </p>
+          </div>
+          <PostList posts={g.posts} headingLevel="h3" reveal={false} />
+        </section>
+      ))}
     </div>
   );
 }

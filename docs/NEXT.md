@@ -644,3 +644,18 @@ Interview probes: what did you decide and what did agents write (show a rejected
 - [x] D12-10 By night the case page screenshot is the brightest thing on the page. Fixed: by night the case page screenshot is brightness(0.9) on its mat (the As built lens stays 0.86).
 - [x] D12-11 Home Plate I leaves a large empty area beside it at 1366 to 1920. Fixed with evidence rather than a smaller plate (every plate is already a 4:3 drawing): from xl the row shows ReplyAI's three decisions (verified copy, the same lines the résumé prints) between the proof and the facts; the text column now runs 650px beside a 554 to 609px plate.
 - [x] D12-12 Optimistic UI: request timeline half empty; the code block clips its comment line. Fixed: the excerpted comment in sim.ts is two lines, so the code block no longer clips at 1440. Kept: the timeline reserves rows for the last seven requests, so it does not jump as they arrive.
+
+## Hiring panel round 12, 15 December (director 5, principal 6, design 7)
+
+- [ ] H12-1 OWNER: confirm or replace the three Experience bullets; team size, reporting line, hiring or mentoring, one real number each (biggest lift).
+- [ ] H12-2 OWNER: confirm or cut the Clyra cases; or show Clyra as one short overview until facts can be public.
+- [ ] H12-3 OWNER: a paragraph in the owner's words on how he directs and verifies AI agents (About), so the README and the site agree.
+- [ ] H12-4 OWNER: own or re-voice the notes, keeping only what he can defend line by line.
+- [ ] H12-5 OWNER: 2021 to 2024 history.
+- [ ] H12-6 OWNER: logistics (remote, relocation, notice) and confirm the availability line.
+- [ ] H12-7 OWNER: an in-app ReplyAI screen (inbox or safety routing) for As built.
+- [ ] H12-8 OWNER: name the code that is his in the README; decide repo visibility.
+- [x] H12-9 Case page metadata values are letter-spaced caps (ROLE values, STACK values); set values in sentence case, keep caps for labels.
+- [x] H12-10 /writing: group by subject (ReplyAI, then this site) so product work leads.
+- [ ] H12-11 Hero chrome (CAP callout, side ruler) competes in a 30-second read. Already quieted to 40% (H11-11); hiding until the glass opens would remove the identity's first sign, so this stays as is unless a later review disagrees.
+- [ ] H12-12 OWNER: leadership facts on résumé page 1 once H12-1 and H12-5 exist.
