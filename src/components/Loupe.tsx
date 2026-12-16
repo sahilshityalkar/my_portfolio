@@ -6,8 +6,8 @@ import { glassReady, inspect, lastPointer, letterKey, useStore, type InspectMode
 import { EMPTY, measure, type Model } from "./glass/model";
 import { draw, drawLens, hatch, readMono, readPalette, type Frame, type Palette } from "./glass/draw";
 import { isTyping } from "./glass/keys";
-import { clickAction, demoPath, keyAction, modeChange, movesGeometry, SceneCache } from "./glass/controller";
-import { demoMayRun, lensRadius as radiusFor, quality, sceneKey as keyFor, wantsSmall, windowOrigin, windowSide } from "./glass/plan";
+import { clickAction, keyAction, modeChange, movesGeometry, SceneCache } from "./glass/controller";
+import { lensRadius as radiusFor, quality, sceneKey as keyFor, wantsSmall, windowOrigin, windowSide } from "./glass/plan";
 
 /**
  * The Loupe: the site's signature.
@@ -247,67 +247,7 @@ export function Loupe() {
       kick();
     };
 
-    /* ---- the one-time demonstration ----
-       On a first visit, once the name has inked and the visitor is still, the
-       glass crosses the surname by itself, then closes. Moving the mouse,
-       scrolling or a key closes it at once; only pressing L keeps it (the
-       visitor asked). Never on touch or with reduced motion. */
-    let demo: { from: { x: number; y: number }; timers: number[] } | null = null;
-    const endDemo = (close: boolean) => {
-      if (!demo) return;
-      demo.timers.forEach(clearTimeout);
-      demo = null;
-      if (close && current === "lens") inspect.set("off");
-    };
-    const demoTimer = window.setTimeout(() => {
-      // only on the home page, with the surname on screen; the once-per-session
-      // flag is spent only when the demonstration actually runs
-      const word = document.querySelector<HTMLElement>("#intro-title .mask-line:nth-child(2) > span")?.firstChild;
-      const r = document.createRange();
-      if (word) r.selectNodeContents(word);
-      const b = r.getBoundingClientRect();
-      const ok = demoMayRun({
-        fine: matchMedia("(pointer: fine)").matches,
-        reduced: reduced.matches,
-        mode: current,
-        scrollY: window.scrollY,
-        word: word ? b : null,
-        viewportH: H,
-      });
-      if (!ok) return;
-      try {
-        if (sessionStorage.getItem("glass-demo")) return;
-        sessionStorage.setItem("glass-demo", "1");
-      } catch {
-        return;
-      }
-      // the lens crosses the name only: it stops short of the role and the
-      // statement under it, which a first-time visitor is reading
-      const below = document.querySelector('#intro [data-spec="Role"]')?.parentElement?.getBoundingClientRect().top;
-      demo = { from: { ...pointer }, timers: [] };
-      const path = demoPath(b, below, lensRadius());
-      pointer = { ...path.start, seen: true };
-      inspect.set("lens");
-      radius.target = Math.min(radius.target, path.radius);
-      for (const s of path.steps)
-        demo.timers.push(
-          window.setTimeout(() => {
-            if (!demo) return;
-            px.target = s.x;
-            py.target = s.y;
-            kick();
-          }, s.ms),
-        );
-      demo.timers.push(window.setTimeout(() => endDemo(true), path.closeAt));
-    }, 3600);
-
     const onMove = (e: PointerEvent) => {
-      if (demo) {
-        // a deliberate move ends the demonstration and closes the glass: the
-        // visitor did not ask for it; a nudge doesn't count
-        if (Math.hypot(e.clientX - demo.from.x, e.clientY - demo.from.y) < 24) return;
-        endDemo(true);
-      }
       pointer = { x: e.clientX, y: e.clientY, seen: true };
       if (current === "lens") {
         px.target = e.clientX;
@@ -318,17 +258,7 @@ export function Loupe() {
 
     const onKey = (e: KeyboardEvent) => {
       const plain = !isTyping(e.target) && !e.metaKey && !e.ctrlKey && !e.altKey;
-      const from = demo?.from;
-      const a = keyAction({ key: e.key, plain, letterKey: letterKey.get(), demo: !!demo, mode: current });
-      if (a.endDemo) endDemo(a.endDemo === "close");
-      // "Press L" while the demo runs means "let me try": the open lens is
-      // handed to the visitor's pointer, not toggled shut
-      if (a.handOff && from) {
-        pointer = { x: from.x, y: from.y, seen: true };
-        px.target = from.x;
-        py.target = from.y;
-        kick();
-      }
+      const a = keyAction({ key: e.key, plain, letterKey: letterKey.get(), mode: current });
       if (a.set) inspect.set(a.set);
     };
 
@@ -372,26 +302,11 @@ export function Loupe() {
       if (current !== "off") kick();
     };
 
-    // another interaction on the page (dragging the hero's measure) wants the stage
-    const onYield = () => {
-      clearTimeout(demoTimer);
-      endDemo(true);
-    };
-
-    // a visitor who has started doing something (pressed As built, a key,
-    // a link) is never interrupted by the demonstration; a press on a control
-    // while it runs ends it and leaves that control's result alone
     const onDown = (e: Event) => {
       if (e instanceof PointerEvent) downAt = { x: e.clientX, y: e.clientY };
-      clearTimeout(demoTimer);
-      if (demo && isInteractive(e.target)) endDemo(true);
     };
-    const onAnyKey = () => clearTimeout(demoTimer);
 
     const onScroll = () => {
-      // a visitor who has scrolled away is reading: no demo when they come back
-      if (window.scrollY > 40) clearTimeout(demoTimer);
-      if (demo) endDemo(true);
       if (current !== "off") kick();
     };
     // transitions end in bursts (a reveal, a row of underlines): one remeasure
@@ -438,9 +353,7 @@ export function Loupe() {
     addEventListener("pointermove", onMove, { passive: true });
     addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("scroll", onInnerScroll, { capture: true, passive: true });
-    addEventListener("glass:yield", onYield);
     addEventListener("pointerdown", onDown, true);
-    addEventListener("keydown", onAnyKey, true);
     addEventListener("keydown", onKey);
     glassReady.current = true;
     addEventListener("click", onClick);
@@ -450,12 +363,8 @@ export function Loupe() {
     document.addEventListener("animationend", onSettle);
 
     return () => {
-      clearTimeout(demoTimer);
       clearTimeout(settle);
-      endDemo(false);
-      removeEventListener("glass:yield", onYield);
       removeEventListener("pointerdown", onDown, true);
-      removeEventListener("keydown", onAnyKey, true);
       unsub();
       cancelAnimationFrame(raf);
       ro.disconnect();

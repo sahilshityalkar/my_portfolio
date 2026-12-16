@@ -52,7 +52,8 @@ export function AsBuilt({ src, alt, url, detail }: AsBuiltImage) {
     const ring = ringRef.current;
     const read = readRef.current;
     const fig = layer?.closest("figure");
-    // the plate's column: the figure plus the full-cover case link above it
+    // the figure's parent: the plate plus the case link over it (the Work
+    // section), or the whole Work tile with its link (the first screen)
     const host = fig?.parentElement;
     if (!layer || !shot || !ring || !read || !fig || !host) return;
 
@@ -151,14 +152,21 @@ export function AsBuilt({ src, alt, url, detail }: AsBuiltImage) {
     const canHover = (e: PointerEvent) =>
       (e.pointerType === "mouse" || e.pointerType === "pen") && fine.matches && inspect.get() === "off";
 
+    // the host can be larger than the drawing (on the home page's Work tile
+    // it holds the tile's title too): the lens is out only over the drawing
+    let out = false;
+    const over = (p: { x: number; y: number }) => p.x >= 0 && p.y >= 0 && p.x <= w && p.y <= h;
+
     const enter = (e: PointerEvent) => {
       if (!canHover(e)) return;
       inside = true;
       setNear(true);
+      client = { x: e.clientX, y: e.clientY };
       if (flood) return;
       measure();
-      client = { x: e.clientX, y: e.clientY };
       const p = local();
+      if (!over(p)) return;
+      out = true;
       // no pickup lag: the glass is already under the pointer on the first frame
       x.config = y.config = springs.glass;
       x.snap(p.x);
@@ -169,11 +177,19 @@ export function AsBuilt({ src, alt, url, detail }: AsBuiltImage) {
       paint();
       kick();
     };
+    const close = () => {
+      out = false;
+      r.config = springs.aperture;
+      r.target = 0;
+      kick();
+    };
     const move = (e: PointerEvent) => {
       if (!inside) return enter(e);
       client = { x: e.clientX, y: e.clientY };
       if (flood) return;
       const p = local();
+      if (!over(p)) return out ? close() : undefined;
+      if (!out) return enter(e);
       x.target = p.x;
       y.target = p.y;
       kick();
@@ -181,16 +197,14 @@ export function AsBuilt({ src, alt, url, detail }: AsBuiltImage) {
     const leave = () => {
       inside = false;
       if (flood) return;
-      r.config = springs.aperture;
-      r.target = 0;
-      kick();
+      close();
     };
 
     // scrolling moves the plate under a still pointer: follow it, no layout read
     const onScroll = () => {
-      if (!inside || flood) return;
+      if (!inside || flood || !out) return;
       const p = local();
-      if (p.x < 0 || p.y < 0 || p.x > w || p.y > h) return leave();
+      if (!over(p)) return close();
       x.target = p.x;
       y.target = p.y;
       kick();
@@ -213,8 +227,9 @@ export function AsBuilt({ src, alt, url, detail }: AsBuiltImage) {
       } else {
         x.config = y.config = springs.glass;
         r.config = springs.aperture;
-        if (inside && fine.matches) {
-          const p = local();
+        const p = local();
+        out = inside && fine.matches && over(p);
+        if (out) {
           x.target = p.x;
           y.target = p.y;
           setBase(hoverR());
@@ -249,6 +264,7 @@ export function AsBuilt({ src, alt, url, detail }: AsBuiltImage) {
     const unsub = inspect.subscribe(() => {
       if (inspect.get() === "off") return;
       inside = false;
+      out = false;
       if (flood) setFlooded(false);
       setFlood(false);
       r.target = 0;
@@ -288,11 +304,6 @@ export function AsBuilt({ src, alt, url, detail }: AsBuiltImage) {
       removeEventListener("keydown", onKey);
     };
   }, []);
-
-  // the plate's caption names what is showing (toggle, Esc, or the glass)
-  useEffect(() => {
-    layerRef.current?.closest<HTMLElement>("[data-plate-col]")?.toggleAttribute("data-asbuilt", flooded);
-  }, [flooded]);
 
   const toggle = () => {
     const next = !flooded;

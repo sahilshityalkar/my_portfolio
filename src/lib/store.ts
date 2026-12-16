@@ -50,7 +50,7 @@ export const glassReady = { current: false };
 export type Theme = "day" | "night";
 export const theme = createStore<Theme>("day");
 
-/** The home-page section currently in view (for the header and the ruler). */
+/** The home-page section currently in view (for the header). */
 export const section = createStore<string | null>(null);
 
 /**

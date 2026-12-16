@@ -235,6 +235,41 @@ has its own share card, BlogPosting JSON-LD, a sitemap entry and an RSS
 item; the ReplyAI case links to its note. Print leaves Writing out, so the
 résumé stays two pages.
 
+## Seventh pass: the quiet front door (15 December 2026)
+
+The plan for this entry called it the "Fifth pass"; that number was already
+taken above, so it is numbered in order.
+
+**Why.** The owner's reaction to the live page overruled earlier "signature"
+decisions. The first screen was too dense, the navigation was confusing and
+the lab was suppressed. A research pass over about 160 portfolios supported a
+quiet first screen with one lit object. This pass follows that reaction and
+that research.
+
+**What changed.**
+
+- **The first screen** is the name, a role line, one sentence and three tiles.
+  Work holds Plate I, the ReplyAI drawing, as the one lit object. Lab is a
+  dark tile with the count of experiments. Contact shows the city and the
+  time zone, with the address.
+- **The ruler and the section numbers are removed.** The header is five plain
+  links, with Lab and Writing as their own pages.
+- **The lab is second on the page**, as a dark band, with its count and its
+  own look.
+- **Work is three cards**, one line each, in place of the longer index entries.
+- **Paper grain** sits on the page.
+- **The lens opens only when asked.** The automatic first-visit demonstration
+  of the glass (second pass) is removed, with its timers, its session flag and
+  its decisions. The glass's code loads on first use (L, the Inspect button or
+  a click).
+- **The hero's readouts**, the cap-height callout and the draggable measure,
+  rest hidden instead of at reduced opacity (fourth pass): they show when the
+  name or the statement is hovered or focused, while the measure is dragged and
+  while the glass is open, and never on touch screens. The "Drag the measure"
+  note says so.
+
+Older entries above are history and stay as written.
+
 ## Day and Night
 
 Day is the default: warm paper `#f5f2ec`, graphite ink, a single vermilion
@@ -274,11 +309,12 @@ when nothing moves.
 
 ## Navigation model
 
-One long, numbered **index** page (01 Index → 06 Contact), like a catalogue:
-each section is an entry, not a separate site. Case studies (`/work/[slug]`)
-and experiments (`/lab/[slug]`) are real routes with their own URLs,
-metadata and static generation. The glass works identically on every route,
-which is what binds the pages into one world.
+One home page, with five plain links in the header: Work and About and
+Contact are sections on it, while Lab (`/lab`) and Writing (`/writing`) are
+pages of their own. The sections are not numbered. Case studies
+(`/work/[slug]`) and experiments (`/lab/[slug]`) are real routes with their own
+URLs, metadata and static generation. The glass works identically on every
+route, which is what binds the pages into one world.
 
 ## Mobile is its own design
 

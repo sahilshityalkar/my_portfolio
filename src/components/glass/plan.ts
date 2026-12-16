@@ -1,10 +1,9 @@
 /**
  * The glass's decisions, apart from the DOM and the canvas: how big the lens
  * is, which window it draws into, when the cached scene behind it is still
- * good, where the aperture is heading, when to drop quality, and whether the
- * first-visit demonstration may run. Loupe.tsx owns the state and the
- * listeners; everything here is a pure function of what it is given, so it
- * can be tested on its own (tests/glass-plan.test.ts).
+ * good, where the aperture is heading, and when to drop quality. Loupe.tsx
+ * owns the state and the listeners; everything here is a pure function of
+ * what it is given, so it can be tested on its own (tests/glass-plan.test.ts).
  */
 
 export type Mode = "off" | "lens" | "full";
@@ -57,21 +56,4 @@ export function quality(frameAvg: number, dpr: number, slowFrames: number): { sl
     return n > 40 ? { slowFrames: 0, drop: true } : { slowFrames: n, drop: false };
   }
   return { slowFrames: 0, drop: false };
-}
-
-/**
- * Whether the first-visit demonstration may start: a fine pointer, no
- * reduced motion, the glass closed, the visitor still at the top of the page,
- * and the surname wide enough and on screen.
- */
-export function demoMayRun(s: {
-  fine: boolean;
-  reduced: boolean;
-  mode: Mode;
-  scrollY: number;
-  word: { width: number; top: number; bottom: number } | null;
-  viewportH: number;
-}) {
-  if (!s.fine || s.reduced || s.mode !== "off" || s.scrollY > 40 || !s.word) return false;
-  return s.word.width >= 50 && s.word.bottom >= 0 && s.word.top <= s.viewportH;
 }

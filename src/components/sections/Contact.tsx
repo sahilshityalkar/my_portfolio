@@ -1,9 +1,8 @@
-import { links, profile } from "@/content/profile";
+import { links, profile, shownFacts } from "@/content/profile";
 import { T } from "@/components/Draftable";
 import { draft } from "@/content/types";
 import { CopyEmail } from "@/components/CopyEmail";
 import { SectionHead } from "@/components/SectionHead";
-import { sheet } from "@/content/sections";
 import { PrintButton } from "@/components/PrintButton";
 
 export function Contact() {
@@ -13,10 +12,11 @@ export function Contact() {
     { label: "GitHub", value: links.github?.replace(/^https?:\/\//, ""), href: links.github },
     { label: "X", value: links.x?.replace(/^https?:\/\/(www\.)?/, ""), href: links.x },
   ].filter((r) => r.label !== "Résumé" || r.href);
+  const facts = shownFacts();
 
   return (
     <section id="contact" aria-labelledby="contact-title" data-spec="Contact" className="wrap pt-12 sm:pt-16">
-      <SectionHead n={sheet("contact")} id="contact-title" title="Contact" />
+      <SectionHead id="contact-title" title="Contact" />
       <div className="grid-12 mt-6 gap-y-10 sm:mt-10 sm:gap-y-12">
         <div className="col-span-12" data-reveal>
           {links.email ? (
@@ -52,10 +52,24 @@ export function Contact() {
             <T as="p" v={draft("your@email.com")} className="t-title" />
           )}
         </div>
-        {/* the page's call to action, so in the reading face, not set as metadata */}
-        <p className="col-span-12 max-w-[40ch] text-pretty text-ink-2 md:col-span-5" data-reveal>
-          <T v={profile.availability} />
-        </p>
+        <div className="col-span-12 md:col-span-5" data-reveal>
+          {/* the page's call to action, so in the reading face, not set as metadata */}
+          <p className="max-w-[40ch] text-pretty text-ink-2">
+            <T v={profile.availability} />
+          </p>
+          {/* what an employer abroad asks first; only the facts that are
+              written show (the drafts in profile.ts wait for the owner) */}
+          {facts.length ? (
+            <dl data-facts className="mt-6 grid gap-y-1.5">
+              {facts.map((f) => (
+                <div key={f.label} className="grid grid-cols-[5.5rem_minmax(0,1fr)] sm:grid-cols-[7rem_minmax(0,1fr)]">
+                  <dt className="t-meta pt-1 text-ink-3">{f.label}</dt>
+                  <dd>{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : null}
+        </div>
         <ul className="col-span-12 md:col-span-6 md:col-start-7" data-reveal>
           {rows.map((r) => (
             <li key={r.label} className="grid grid-cols-[5.5rem_minmax(0,1fr)] border-t border-rule py-3 last:border-b sm:grid-cols-[7rem_minmax(0,1fr)]">

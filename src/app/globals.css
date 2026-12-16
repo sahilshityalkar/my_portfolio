@@ -144,9 +144,10 @@
   --color-mark: var(--mark);
   --color-rule: var(--rule);
   /* one hover timing for every transition-colors and friends: the drawn
-     underline's curve at a hover's pace (interface moves take 0.5s, entrances
-     0.7 to 0.9s, all on the same curve) */
-  --default-transition-duration: 300ms;
+     underline's curve at a hover's pace, under 200ms like the tiles' and the
+     cards' (interface moves take 0.5s, entrances 0.7 to 0.9s, all on the
+     same curve) */
+  --default-transition-duration: 180ms;
   --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -174,24 +175,6 @@ body {
   line-height: 1.55;
   font-optical-sizing: auto;
   overflow-x: clip;
-}
-
-/* The drafting ruler is the scrollbar on wide screens (see Ruler.tsx). Wheel,
-   trackpad, keyboard and touch scrolling are untouched; only the bar is hidden. */
-@media (min-width: 1024px) {
-  html.ruler {
-    scrollbar-width: none;
-  }
-  html.ruler::-webkit-scrollbar {
-    display: none;
-  }
-  /* the ruler and its labels sit in the right gutter: keep right-aligned
-     content clear of them where the page meets the window's edge. Every
-     page reserves the same gutter, header included, so the right edge holds
-     still from the header down and from page to page */
-  :is(header .wrap, main .wrap, footer.wrap) {
-    padding-right: max(var(--gutter), calc(3.5rem - max(0px, (100vw - var(--max)) / 2)));
-  }
 }
 
 ::selection {
@@ -246,6 +229,33 @@ body::before {
     var(--paper);
 }
 
+/* The paper's grain, on the home page's ground only (the header's band
+   included, so the two still meet without a seam). An inline SVG, so no
+   request and no animation: fractal noise turned grey and added around the
+   paper's own colour, so the average stays the paper exactly and only the
+   texture is new. Each pixel strays at most about 4% from the paper by day
+   (k = 0.15 in the colour matrix: 0.05 per channel, offset paper - k/2),
+   less by night (k = 0.12), where the eye reads texture on dark sooner.
+   It is a background, not an element: text sits on top of it, the glass
+   does not measure it, the lab's dark surfaces and the raised sheets cover
+   it with their own grounds, and print replaces it with white. If a paper
+   colour changes, change its offsets here too. */
+:root {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='g' filterUnits='userSpaceOnUse' x='0' y='0' width='256' height='256' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0.05 0.05 0.05 0 0.8858 0.05 0.05 0.05 0 0.874 0.05 0.05 0.05 0 0.8505 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+:root[data-theme="night"] {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='g' filterUnits='userSpaceOnUse' x='0' y='0' width='256' height='256' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0.04 0.04 0.04 0 0.0067 0.04 0.04 0.04 0 0.0027 0.04 0.04 0.04 0 -0.0012 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+:root:has(#intro) body {
+  background-image: var(--grain);
+}
+:root:has(#intro) .header-band {
+  background:
+    radial-gradient(60rem 38rem at 28% -6rem, var(--glow), transparent 70%) fixed,
+    var(--grain),
+    var(--paper);
+}
+
 /* ------------------------------------------------------------------ type */
 /* In the components layer, so a size or tracking utility next to one of
    these (text-[10px], tracking-normal...) overrides it as written. */
@@ -278,9 +288,10 @@ body::before {
 
   .t-meta {
     font-family: var(--mono);
-    /* 12px: the drafting hand carries first-screen facts (start date, city,
-       stack), so it is never the smallest text a reader must read; only
-       decorative marks (ruler numbers, the key cap, drawing labels) go below */
+    /* 12px: the drafting hand carries facts a reader needs (the tiles' notes,
+       a card's year and role, dates and places), so it is never the smallest
+       text a reader must read; only decorative marks (the key cap, drawing
+       labels) go below. The start date, city and stack are print-only. */
     font-size: 0.75rem;
     line-height: 1.4;
     /* lightly tracked: a label, not a shouted eyebrow */
@@ -737,9 +748,6 @@ html:not(.js) .asbuilt-toggle {
   -webkit-text-stroke: 0;
   hyphens: none;
 }
-.callout[data-ready] {
-  opacity: 1;
-}
 .callout-num {
   display: inline-block;
   color: var(--ink-2);
@@ -875,27 +883,36 @@ html:not(.js) .asbuilt-toggle {
 :root:has([data-measuring]) #work {
   filter: opacity(0.12);
 }
-/* At rest the callouts step back, so the first read is name, role,
-   statement and contact rather than the readings. Pointing at the name or
-   the statement, focusing the handle or dragging it brings the redline up. */
-.callout-cap[data-ready],
-.callout-measure[data-ready] .callout-label,
-.callout-measure[data-ready]::before {
-  opacity: 0.4;
-  transition: opacity 0.4s var(--ease-out);
+/* The cap and the measure rest hidden: the first read is name, role,
+   statement and contact, not the readings. They show while the name or the
+   statement is pointed at or holds focus (the handle is focusable), while
+   the measure is dragged, and while the glass is open (GlassMount sets
+   data-glass on the document), and only once measured (data-ready), so a
+   readout never shows before its position is set. Quick, ease-out, and
+   instant with reduced motion. */
+.callout-cap,
+.callout-measure {
+  opacity: 0;
+  transition: opacity 0.15s var(--ease-out);
 }
-/* the measure's handle and its Drag cue stay at full strength: they are the
-   invitation, and quieted with the reading nobody found them */
-/* the measure's reading is the live value of a control, so it stays legible
-   at rest: quieter than the name, not faint */
-.callout-measure[data-ready] .callout-label {
-  opacity: 0.7;
-}
-#intro-title:hover .callout-cap,
-[data-measuring] .callout-measure .callout-label,
-[data-spec="Statement"]:is(:hover, :focus-within) .callout-measure .callout-label,
-[data-spec="Statement"]:is(:hover, :focus-within) .callout-measure::before {
+#intro-title:is(:hover, :focus-within) .callout-cap[data-ready],
+[data-spec="Statement"]:is(:hover, :focus-within) .callout-measure[data-ready],
+[data-measuring] .callout-measure[data-ready],
+:root[data-glass] :is(.callout-cap, .callout-measure)[data-ready] {
   opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .callout-cap,
+  .callout-measure {
+    transition: none;
+  }
+}
+/* no pointer to ask with: never shown on touch */
+@media (pointer: coarse) {
+  .callout-cap,
+  .callout-measure {
+    display: none;
+  }
 }
 @media (max-width: 639.98px) {
   .callout-cap,
@@ -906,21 +923,6 @@ html:not(.js) .asbuilt-toggle {
 @media print {
   .callout {
     display: none;
-  }
-}
-
-/* Lab card: the spring's curve redraws itself when the card is hovered. */
-.lab-draw {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-}
-.group:hover .lab-draw,
-.group:focus-visible .lab-draw {
-  animation: draw 1.4s var(--ease-out) both;
-}
-@keyframes draw {
-  from {
-    stroke-dashoffset: 1;
   }
 }
 
@@ -946,6 +948,11 @@ html:not(.js) .asbuilt-toggle {
    The day/night change is a View Transition: the new light washes over the
    old one along a soft, wide edge, like gallery lights dimming across a room.
    Direction follows the change: dusk falls from above, dawn rises from below. */
+
+/* clicks during a transition (the 300 ms lab morph) reach the page */
+::view-transition {
+  pointer-events: none;
+}
 
 ::view-transition-old(root),
 ::view-transition-new(root) {
@@ -989,6 +996,59 @@ html:not(.js) .asbuilt-toggle {
   }
 }
 
+/* ------------------------------------------------------------------ lab open
+   A still on the home band, opened, grows into its experiment's stage
+   (content/lab.ts, labOpen), in a view transition React starts. React
+   mostly leaves the root out of its transitions; when it takes it in, the
+   root's snapshots do not move (the wash's rule above) and this first rule
+   ends it at once, so the page itself still cuts, as navigations always
+   did. In a lab-open transition the header is lifted out of the page so the
+   still passes under it, and the still alone moves. */
+:root:not([data-transition])::view-transition-group(root) {
+  animation: none;
+}
+:root:active-view-transition-type(lab-open) body > header {
+  view-transition-name: site-header;
+}
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 1;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+/* the still and the stage share a corner, the top left, as the stills were
+   taken from it. The night still gives way to the stage early in the
+   flight (by day a slow crossfade of dark into light reads as grey murk,
+   and the still, taken narrower than the stage, as a blown-up ghost); the
+   browser's own crossfade keeps the box opaque while it does. */
+::view-transition-group(.lab-morph) {
+  overflow: clip;
+  animation-duration: 0.3s;
+  animation-timing-function: var(--ease-out);
+}
+::view-transition-old(.lab-morph),
+::view-transition-new(.lab-morph) {
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+  animation-duration: 0.15s;
+  animation-timing-function: var(--ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(.lab-morph),
+  ::view-transition-image-pair(.lab-morph),
+  ::view-transition-new(.lab-morph) {
+    animation: none;
+  }
+  ::view-transition-old(.lab-morph) {
+    display: none;
+  }
+}
+
 /* ------------------------------------------------------------------ motion off
    Reduced motion keeps the composition and the light, drops the travel. */
 
@@ -1021,37 +1081,79 @@ html:not(.js) .asbuilt-toggle {
   overflow-x: clip;
 }
 
-/* Wide screens: "Sahil" sits left and "Shityalkar" right, so the surname
-   rises into the field beside the first name instead of starting a full
-   line below it; the hero gives the first screen back to the work. */
-@media (min-width: 1024px) {
+/* ------------------------------------------------------------------ first screen
+   The name, one line (the role and the statement), three tiles, and on fine
+   pointers one cue (Hero.tsx, hero/Tiles.tsx). Four sizes of type: the name
+   (and the Lab tile's numeral), the statement and the tile titles, the role
+   and the contact lines, and the mono labels. */
+#intro {
+  padding-top: calc(var(--header-h) + 2rem);
+  padding-bottom: 1.5rem;
+}
+.hero-wrap {
+  display: flex;
+  flex-direction: column;
+}
+.hero-line {
+  margin-top: 1.5rem;
+}
+.tiles {
+  margin-top: 2rem;
+}
+.hero-cue {
+  margin-top: 1.25rem;
+}
+@media (min-width: 640px) {
   #intro {
-    /* on short, wide screens the name gives up a little size so the Work
-       section's rule still peeks above the fold */
-    --name-fs: clamp(3.4rem, min(12.2vw, 19.5svh), 12.5rem);
+    padding-top: calc(var(--header-h) + 2.5rem);
   }
-  #intro-title {
-    font-size: var(--name-fs);
+  .hero-line {
+    margin-top: 2rem;
   }
-  #intro-title .mask-line + .mask-line {
-    margin-top: calc(-0.2em - var(--rise, 0.34em));
-  }
-  /* the work list beside the surname: pulled up into the field under
-     "Sahil" so its label starts 1.5rem below that baseline. The first
-     baseline sits 0.685em into the name (ascent 0.735em less half of the
-     0.1em of negative leading); the name block, with the mask padding on
-     each line, ends 1.81em down, so the field under the baseline is 1.125em
-     (measured in Chromium at 122, 168, 175 and 200px). */
-  #intro .hero-index {
-    margin-top: calc(var(--name-fs) * -1.125 + 1.5rem);
+  .tiles {
+    margin-top: 2.5rem;
   }
 }
 
-/* Short laptop screens (1366x768, 1280x800): the name gives up a little
-   more height so the Work title is whole on the first screen. */
-@media (min-width: 1024px) and (max-height: 820px) {
+/* Wide screens: the name on one line, and the first screen is the screen.
+   The tiles take the height the rest leaves them (within bounds), so the
+   whole of it fits from 1366x768 up; the name gives up a little size on a
+   short screen. */
+@media (min-width: 1024px) {
   #intro {
-    --name-fs: clamp(3.4rem, min(12.2vw, 16svh), 12.5rem);
+    --name-fs: clamp(3.4rem, min(10.6vw, 17svh), 12.5rem);
+    padding-block: 0;
+  }
+  .hero-wrap {
+    min-height: 100svh;
+    padding-top: calc(var(--header-h) + clamp(1.25rem, 4svh, 3rem));
+    padding-bottom: clamp(1rem, 3svh, 2rem);
+  }
+  #intro-title {
+    font-size: var(--name-fs);
+    display: flex;
+    column-gap: 0.24em;
+    white-space: nowrap;
+  }
+  .hero-line {
+    margin-top: clamp(1rem, 2.6svh, 1.75rem);
+  }
+  .tiles {
+    flex: 1 1 auto;
+    min-height: 15rem;
+    /* never taller than wide: about a square at most */
+    max-height: min(25rem, 28vw);
+    margin-top: clamp(1.5rem, 4.5svh, 3rem);
+  }
+  .hero-cue {
+    margin-top: clamp(0.75rem, 2svh, 1.25rem);
+  }
+  /* the cap's label hangs under its tick: beside it, it would sit on the
+     surname */
+  .callout-cap::after {
+    left: 50%;
+    top: calc(100% + 0.6rem);
+    transform: translateX(-50%);
   }
 }
 
@@ -1064,23 +1166,699 @@ html:not(.js) .asbuilt-toggle {
   }
 }
 
-/* Short phone screens (375x667 and the like): the hero tightens so the whole
-   recruiter line, the work cue and the Work rule all fit on the first screen.
-   Unlayered, so it wins over the utilities it adjusts. */
+/* Short phone screens (375x667 and the like): the first screen tightens so
+   the tiles still fit. */
 @media (max-width: 1023.98px) and (max-height: 700px) {
   #intro {
     padding-top: calc(var(--header-h) + 1.25rem);
     padding-bottom: 0.5rem;
   }
-  #intro > .wrap {
-    row-gap: 1rem;
+  .hero-line {
+    margin-top: 1rem;
   }
-  #intro > .wrap > .grid {
-    row-gap: 0.75rem;
-    padding-top: 1rem;
+  .tiles {
+    margin-top: 1.25rem;
   }
-  #work {
-    padding-top: 0.5rem;
+}
+
+/* The tiles. Each is one link laid over the whole tile; its other controls
+   sit above the link, and its drawing and lines let the pointer through to
+   it. Three materials and no outlines: the Work tile is a lit sheet raised
+   off the paper (the first screen's one lit object), the Lab tile is the
+   night paper, and Contact is set on the page itself. Compact below lg (a
+   title and one line, stacked); three in a row from lg, on the page's
+   column lines. */
+.tiles {
+  display: grid;
+  gap: 0.5rem;
+}
+.tile {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-radius: 2px;
+  color: var(--ink);
+  transition:
+    box-shadow 0.18s var(--ease-out),
+    background-color 0.18s var(--ease-out);
+}
+.tile-link {
+  grid-area: 1 / 1 / -1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-radius: inherit;
+}
+.tile-foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "title arrow" "note arrow";
+  align-items: center;
+  column-gap: 1rem;
+  padding: 0.875rem 1rem;
+}
+.tile-title {
+  grid-area: title;
+  line-height: 1.15;
+}
+.tile-foot .tile-note {
+  grid-area: note;
+  margin-top: 0.25rem;
+}
+.tile-note {
+  color: var(--ink-2);
+}
+.tile-arrow {
+  grid-area: arrow;
+  font-family: var(--serif-lede);
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--ink-3);
+  transition:
+    transform 0.18s var(--ease-out),
+    color 0.18s var(--ease-out);
+}
+.tile-link:focus-visible .tile-arrow {
+  color: var(--ink);
+  transform: translateX(0.2em);
+}
+@media (hover: hover) {
+  .tile-link:hover .tile-arrow {
+    color: var(--ink);
+    transform: translateX(0.2em);
+  }
+}
+
+/* Work: the sheet. Lighter than the paper it lies on, by day and by night,
+   with a soft shadow in two layers (contact, then the lift); hover lifts it
+   a little further. */
+.tile-sheet {
+  background: #fcfbf8;
+  box-shadow:
+    0 1px 2px rgb(28 27 25 / 0.07),
+    0 14px 32px -14px rgb(28 27 25 / 0.2);
+}
+@media (hover: hover) {
+  .tile-sheet:has(.tile-link:hover) {
+    box-shadow:
+      0 1px 2px rgb(28 27 25 / 0.08),
+      0 20px 40px -14px rgb(28 27 25 / 0.27);
+  }
+}
+:root[data-theme="night"] .tile-sheet {
+  background: #1c1b18;
+  box-shadow:
+    inset 0 1px 0 rgb(235 229 218 / 0.05),
+    0 1px 2px rgb(0 0 0 / 0.5),
+    0 16px 36px -12px rgb(0 0 0 / 0.8);
+}
+@media (hover: hover) {
+  :root[data-theme="night"] .tile-sheet:has(.tile-link:hover) {
+    box-shadow:
+      inset 0 1px 0 rgb(235 229 218 / 0.06),
+      0 1px 2px rgb(0 0 0 / 0.55),
+      0 22px 44px -12px rgb(0 0 0 / 0.9);
+  }
+}
+/* the drawing is on the sheet from lg only (below it, Plate I stays in the
+   Work section); it lets the pointer through to the tile's link, all but
+   its As built toggle */
+.tile-sheet > .plate {
+  display: none;
+  pointer-events: none;
+  background: transparent;
+}
+.tile-sheet .asbuilt-toggle {
+  pointer-events: auto;
+}
+
+/* Lab: the night paper, in either light (the lab band further down is the
+   same material). By night, where the page is already dark, it goes a step
+   darker still. */
+.tile-dark {
+  --paper: #11100f;
+  --paper-2: #191816;
+  --ink: #ebe5da;
+  --ink-2: #b4ac9f;
+  --ink-3: #9a9285;
+  --rule: rgb(235 229 218 / 0.12);
+  --rule-strong: rgb(235 229 218 / 0.28);
+  --selection: #3b3328;
+  background: var(--paper);
+}
+@media (hover: hover) {
+  .tile-dark:has(.tile-link:hover) {
+    background: #1d1b19;
+  }
+}
+:root[data-theme="night"] .tile-dark {
+  --paper: #070706;
+}
+@media (hover: hover) {
+  :root[data-theme="night"] .tile-dark:has(.tile-link:hover) {
+    background: #000;
+  }
+}
+.tile-dark .tile-link {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "num title arrow" "num note arrow";
+  align-items: center;
+  column-gap: 1rem;
+  padding: 0.875rem 1rem;
+}
+.tile-dark .tile-foot {
+  display: contents;
+}
+.tile-num {
+  grid-area: num;
+  font-family: var(--serif-display);
+  font-weight: 340;
+  font-size: 2.75rem;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  font-variant-numeric: lining-nums;
+}
+.tile-dark .tile-note {
+  grid-area: note;
+  align-self: start;
+}
+.tile-dark .tile-title {
+  align-self: end;
+}
+/* the still under the count: only where the tile has room for it */
+.tile-still {
+  display: none;
+}
+
+/* Contact: on the page, no surface until hovered. The lines are text for
+   reading and copying; Copy and Résumé are their own controls. */
+.tile-plain {
+  grid-template-rows: auto auto;
+}
+@media (hover: hover) {
+  .tile-plain:has(.tile-link:hover) {
+    background: var(--paper-2);
+  }
+}
+.tile-plain .tile-link {
+  grid-template-rows: subgrid;
+}
+.tile-plain .tile-foot {
+  grid-row: 1;
+  padding-bottom: 0.25rem;
+}
+.tile-facts {
+  position: relative;
+  grid-area: 2 / 1;
+  padding: 0 1rem 0.875rem;
+  pointer-events: none;
+  font-family: var(--serif-lede);
+  font-size: 1.125rem;
+  line-height: 1.35;
+}
+.tile-facts :is(a, button) {
+  pointer-events: auto;
+}
+/* with a mouse and room, the address can be selected by dragging; on a phone
+   the tile's link stays reachable under it (the tab stop is never covered) */
+@media (hover: hover) and (min-width: 640px) {
+  .tile-mail > span {
+    pointer-events: auto;
+  }
+}
+.tile-mail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.25rem;
+}
+.tile-place {
+  color: var(--ink-2);
+}
+.tile-resume {
+  margin-left: 1rem;
+}
+/* the header carries a Résumé button from sm, except from md to 860px:
+   nothing is offered twice on one screen */
+@media (min-width: 640px) and (max-width: 767.98px), (min-width: 860px) {
+  .tile-resume {
+    display: none;
+  }
+}
+@media (min-width: 640px) {
+  .tile-facts {
+    font-size: 1.1875rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* the page grid's gutter, so the tiles stand on its column lines */
+    column-gap: clamp(1rem, 0.5rem + 1.6vw, 1.5rem);
+  }
+  .tile {
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .tile-foot {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas: "title note arrow";
+    align-items: baseline;
+    column-gap: 0.875rem;
+    padding: 1.125rem 1.25rem 1rem;
+  }
+  .tile-foot .tile-note {
+    margin-top: 0;
+  }
+  /* Work: the drawing fills the sheet above the title; the sheet keeps the
+     tile's height, and the drawing keeps its proportions inside it */
+  .tile-sheet > .plate {
+    display: block;
+    grid-area: 1 / 1;
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 0;
+  }
+  /* the drawing starts under the plate's caption and its toggle, which
+     share a strip at the top of the sheet */
+  .tile-sheet > .plate svg {
+    top: 2.75rem;
+    height: calc(100% - 2.75rem);
+  }
+  .tile-sheet .tile-link {
+    grid-template-rows: subgrid;
+  }
+  .tile-sheet .tile-foot {
+    grid-row: 2;
+  }
+  /* Lab: the count at the name's size, alone on the night paper; the
+     title strip under it reads like the Work tile's (title, what it holds,
+     arrow), on the same baseline */
+  .tile-dark .tile-link {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas: "num num num" ". . ." "title note arrow";
+    align-items: baseline;
+    column-gap: 0.875rem;
+    padding: 1.25rem 1.25rem 1rem;
+  }
+  .tile-num {
+    font-size: var(--name-fs);
+    line-height: 0.8;
+    /* the figures rise past a 0.8 line: room for them under the edge */
+    padding-top: 0.14em;
+    margin-left: -0.05em;
+  }
+  .tile-dark .tile-note {
+    align-self: baseline;
+  }
+  .tile-dark .tile-title {
+    align-self: baseline;
+  }
+  /* Contact: the address and the city at the top, the title at the foot */
+  .tile-plain {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  .tile-plain .tile-foot {
+    grid-row: 3;
+    padding-bottom: 1rem;
+  }
+  .tile-facts {
+    grid-area: 1 / 1;
+    padding: 1.25rem 1.25rem 0;
+  }
+}
+
+/* The Lab tile's still: on a screen wide and tall enough that the tile's
+   empty middle can hold it (at 1024 wide or 768 tall it would be a strip),
+   one still from the lab sits there, to the right under the count. Faint
+   and in grey, so the count stays the loudest thing in the tile and the
+   accent stays in Plate I. It is placed on the tile, out of the flow,
+   between the count's foot and the title strip, so it can neither size the
+   tile nor move anything; it is lazy, so where it is hidden it is never
+   fetched. Cropped wide, to the drawing in the still and not its readouts. */
+@media (min-width: 1280px) and (min-height: 820px) {
+  .tile-dark .tile-still {
+    display: block;
+    position: absolute;
+    right: 1.25rem;
+    /* the link's padding, the count's box (a 0.8 line and 0.14em above it), a gap */
+    top: calc(1.25rem + 0.94 * var(--name-fs) + 1.25rem);
+    bottom: 4.25rem;
+    max-height: 12rem;
+    width: auto;
+    margin-top: auto;
+    aspect-ratio: 16 / 9;
+    padding: 0;
+    border-color: transparent;
+    background: transparent;
+    opacity: 0.42;
+    filter: grayscale(1);
+    /* no edge of its own: it fades into the paper on every side */
+    mask-image:
+      linear-gradient(to right, transparent, #000 22%, #000 88%, transparent),
+      linear-gradient(to bottom, transparent, #000 22%, #000 80%, transparent);
+    mask-composite: intersect;
+    transition: opacity 0.18s var(--ease-out);
+  }
+  .tile-dark .tile-still img {
+    border-color: transparent;
+  }
+  .tile-link:is(:hover, :focus-visible) .tile-still {
+    opacity: 0.6;
+  }
+}
+
+/* ------------------------------------------------------------------ lab band
+   The lab, second on the home page, in a look of its own (sections/Lab.tsx):
+   the night paper and ink in either light, as the Lab tile on the first
+   screen is. By day it is the night page itself; by night, where the page is
+   already dark, it is the raised paper with a rule in the accent above and
+   below. Inside it the accent has one job, the link to the whole lab. The
+   count, three stills at a readable size and one line of five more names;
+   no outlines but the stills' own frames, and nothing moves until it is
+   hovered or focused. */
+.lab-band {
+  --paper: #11100f;
+  --paper-2: #191816;
+  --paper-3: #24221f;
+  --ink: #ebe5da;
+  --ink-2: #b4ac9f;
+  --ink-3: #9a9285;
+  --rule: rgb(235 229 218 / 0.12);
+  --rule-strong: rgb(235 229 218 / 0.28);
+  --mark: #cfa868;
+  --mark-soft: rgb(207 168 104 / 0.12);
+  --selection: #3b3328;
+  color-scheme: dark;
+  position: relative;
+  background: var(--paper);
+  color: var(--ink);
+  padding-block: clamp(4rem, 3rem + 5vw, 8rem);
+}
+:root[data-theme="night"] .lab-band {
+  background: var(--paper-2);
+  border-block: 1px solid var(--mark);
+}
+/* the band's links answer as fast as its tiles do */
+.lab-band .link-draw {
+  transition-duration: 0.18s;
+}
+
+/* the head: the title and the link to the whole lab on one line, then the
+   count, and the sentence beside it from lg */
+.lab-band-head {
+  row-gap: 0;
+  align-items: baseline;
+}
+.lab-band-title {
+  grid-column: 1 / 8;
+  grid-row: 1;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+}
+/* on a phone the link to the whole lab closes the head, under the sentence */
+.lab-band-all {
+  grid-column: 1 / -1;
+  grid-row: 4;
+  justify-self: start;
+  margin-top: 1.5rem;
+  color: var(--mark);
+}
+.lab-count {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  margin-top: clamp(1.75rem, 1rem + 3vw, 3.5rem);
+  /* the figures rise past a 0.8 line: room for them under the title */
+  padding-top: 0.14em;
+  margin-left: -0.05em;
+  font-family: var(--serif-display);
+  font-weight: 340;
+  font-size: clamp(6.5rem, 4rem + 11vw, 12.5rem);
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  font-variant-numeric: lining-nums;
+  color: var(--ink);
+}
+.lab-band-lede {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  margin-top: 1.5rem;
+  max-width: 30em;
+  text-wrap: pretty;
+  color: var(--ink-2);
+}
+/* in running text a link is always underlined */
+.lab-band-lede .link-draw {
+  background-size: 100% 1px;
+  color: var(--ink);
+  transition: color 0.18s var(--ease-out);
+}
+@media (min-width: 640px) {
+  .lab-band-all {
+    grid-column: 8 / -1;
+    grid-row: 1;
+    justify-self: end;
+    margin-top: 0;
+    text-align: right;
+  }
+}
+@media (min-width: 1024px) {
+  .lab-band-title {
+    grid-column: 1 / 7;
+  }
+  .lab-band-all {
+    grid-column: 7 / -1;
+  }
+  .lab-count {
+    grid-column: 1 / 7;
+  }
+  /* beside the count, its last line on the count's foot */
+  .lab-band-lede {
+    grid-column: 7 / -1;
+    grid-row: 2;
+    align-self: end;
+    margin-top: 0;
+  }
+}
+
+/* three stills, each with its title under it; one column on a phone */
+.lab-stills {
+  display: grid;
+  gap: 2.25rem;
+  margin-top: clamp(3rem, 2rem + 4vw, 5.5rem);
+}
+@media (min-width: 768px) {
+  .lab-stills {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* the page grid's gutter, so the stills stand on its column lines */
+    column-gap: clamp(1rem, 0.5rem + 1.6vw, 1.5rem);
+  }
+}
+.lab-still {
+  display: block;
+}
+.lab-still-cap {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-top: 0.875rem;
+}
+.lab-still-title {
+  font-family: var(--serif-lede);
+  font-size: 1.375rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  transition: color 0.18s var(--ease-out);
+}
+/* no hairlines at rest: the mat is a surface, and each capture brings its
+   own frame; the mat's edge is drawn when its still is hovered or focused */
+.lab-band .lab-thumb,
+.lab-band .lab-thumb img {
+  border-color: transparent;
+}
+.lab-still:is(:hover, :focus-visible) .lab-thumb {
+  border-color: var(--rule-strong);
+}
+/* by night the band is the raised paper, so the stills' mat is the page's,
+   a step down into it */
+:root[data-theme="night"] .lab-band .lab-thumb {
+  background-color: var(--paper);
+}
+
+/* five more, by name, on one quiet line; on a phone, where it wraps, the
+   names stand apart by space alone, so no line starts with a dot */
+.lab-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-top: clamp(2.25rem, 1.5rem + 2.5vw, 3.5rem);
+  color: var(--ink-2);
+}
+@media (min-width: 640px) {
+  .lab-more {
+    column-gap: 0;
+  }
+  .lab-more li + li::before {
+    content: "·" / "";
+    margin-inline: 0.75rem;
+    color: var(--ink-3);
+  }
+}
+.lab-more a {
+  transition:
+    color 0.18s var(--ease-out),
+    background-size 0.18s var(--ease-out);
+}
+.lab-more a:focus-visible {
+  color: var(--ink);
+}
+@media (hover: hover) {
+  .lab-more a:hover {
+    color: var(--ink);
+  }
+  .lab-still:hover .lab-still-title,
+  .lab-band-lede .link-draw:hover {
+    color: var(--mark);
+  }
+}
+.lab-still:focus-visible .lab-still-title {
+  color: var(--mark);
+}
+
+/* ------------------------------------------------------------------ work
+   The Work section's three cards (Work.tsx): a picture, the title, one line,
+   a year and role line, and one link that covers the card. Stacked on a
+   phone; from md each picture stands beside its words; from lg the three
+   stand in one row on the page's gutter, ReplyAI a little wider, with their
+   pictures at one height and their year lines and links level. No
+   hairlines at rest: the pictures are the surfaces. */
+.case-cards {
+  display: grid;
+  row-gap: clamp(3rem, 2rem + 3vw, 4.5rem);
+}
+.case-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  row-gap: 1.25rem;
+}
+/* the screenshot that stands in for the plate is shown from lg only */
+.case-pic {
+  display: none;
+}
+.case-text {
+  display: flex;
+  flex-direction: column;
+}
+.case-title {
+  font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.25rem);
+  line-height: 1.05;
+}
+/* the description: the reading face at the body's size */
+.case-kicker {
+  margin-top: 0.75rem;
+  max-width: 40ch;
+}
+.case-meta {
+  margin-top: 1.5rem;
+}
+/* at card size the drawn numeral names a plate, so its caption steps out
+   (the hero case's plate keeps it: below lg it sits beside As built) */
+.case-card[data-compact] > .plate figcaption {
+  display: none;
+}
+
+@media screen {
+  /* the card's one link covers the card; the plate lies above it and lets
+     the pointer through to it (so As built's lens, which listens on the
+     card, still opens), all but its As built toggle */
+  .case-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+  }
+  .case-card > .plate {
+    position: relative;
+    z-index: 11;
+    pointer-events: none;
+  }
+  .case-card .asbuilt-toggle {
+    pointer-events: auto;
+  }
+  /* hover and focus: the line underlines, the arrow steps on, and the
+     picture's edge is drawn */
+  .case-link {
+    transition: background-size 0.18s var(--ease-out);
+  }
+  .case-arrow {
+    display: inline-block;
+    color: var(--ink-3);
+    transition:
+      transform 0.18s var(--ease-out),
+      color 0.18s var(--ease-out);
+  }
+  .case-cta:has(.case-link:is(:hover, :focus-visible)) .case-arrow {
+    color: var(--ink);
+    transform: translateX(0.2em);
+  }
+  .case-card > :is(.plate, .case-pic) {
+    outline: 1px solid transparent;
+    outline-offset: -1px;
+    transition: outline-color 0.18s var(--ease-out);
+  }
+  .case-card:has(.case-link:is(:hover, :focus-visible)) > :is(.plate, .case-pic) {
+    outline-color: var(--rule-strong);
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .case-card {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(1rem, 0.5rem + 1.6vw, 1.5rem);
+    align-items: start;
+  }
+  .case-text {
+    padding-top: 0.25rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  /* two rows shared by all three cards (subgrid): the pictures, then the
+     words. The plates set the picture row's height; the screenshot fills
+     it, contained on its mat, and adds no height of its own */
+  .case-cards {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 4fr);
+    grid-template-rows: auto auto;
+    column-gap: clamp(1rem, 0.5rem + 1.6vw, 1.5rem);
+    row-gap: 0;
+  }
+  .case-card {
+    grid-row: span 2;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
+    row-gap: 1.5rem;
+    /* normal: the screenshot's mat and the words stretch to their rows, and
+       a plate (it has an aspect ratio) keeps its own height */
+    align-items: normal;
+  }
+  .case-card[data-shot] > .plate {
+    display: none;
+  }
+  .case-pic {
+    display: block;
+    position: relative;
+    background: var(--paper-2);
+  }
+  .case-text {
+    padding-top: 0;
+  }
+  /* the year line and the link sit level across the row, at its foot */
+  .case-meta {
+    margin-top: auto;
+    padding-top: 1.75rem;
   }
 }
 
@@ -1120,7 +1898,8 @@ html:not(.js) .asbuilt-toggle {
   body > canvas,
   body > [data-loupe-skip],
   main button,
-  [data-plate-col],
+  #work .plate,
+  #work .case-pic,
   #intro div[data-measure-yield],
   #work ol > li[data-compact],
   #lab,
@@ -1175,6 +1954,10 @@ html:not(.js) .asbuilt-toggle {
   }
   #intro > .wrap > .grid {
     padding-top: 3mm !important;
+  }
+  /* the wrap's row gap already sets the line off from the name */
+  #intro .hero-line {
+    margin-top: 0 !important;
   }
   .t-title {
     font-size: 15pt !important;
@@ -1254,6 +2037,9 @@ html:not(.js) .asbuilt-toggle {
   /* each case as one row: what it is on the left, the facts on the right */
   #work ol {
     margin-top: 3mm !important;
+    /* a list, not the screen's grid of cards: the case's top margin
+       collapses into the list's, as the résumé has always set it */
+    display: block;
   }
   #work ol > li {
     break-inside: avoid;
@@ -1276,24 +2062,21 @@ html:not(.js) .asbuilt-toggle {
   [data-section-head] {
     break-after: avoid;
   }
-  #work ol > li > div {
-    grid-column: 1 / -1 !important;
-    order: 0 !important;
+  #work .case-text {
     padding-top: 0 !important;
     max-width: none !important;
     /* one column, so the case reads (and a parser extracts it) in order:
        the story, then the role and stack, then where to see it */
     display: block;
   }
-  #work ol > li > div > * {
+  #work .case-text > * {
     margin-top: 1.5mm !important;
     max-width: none !important;
   }
-  #work ol > li > div > p:last-child {
+  #work .case-text > p:last-child {
     row-gap: 1mm !important;
   }
-  /* no address after a title: the case study line carries it */
-  #work h3 a::after,
+  /* no address after the role: the case study line carries it */
   #intro [data-spec="Role"] a::after {
     content: none !important;
   }
@@ -1498,16 +2281,16 @@ html:not(.js) .asbuilt-toggle {
 
 /* The printed résumé: the shipped case's decisions, under its summary */
 @media print {
-  #work ol > li > div > ul {
+  #work .case-text > ul {
     margin-top: 2mm !important;
     font-size: 9pt;
     line-height: 1.35;
     color: var(--ink-2);
   }
-  #work ol > li > div > ul > li + li {
+  #work .case-text > ul > li + li {
     margin-top: 1mm;
   }
-  #work ol > li > div > ul .t-meta {
+  #work .case-text > ul .t-meta {
     font-size: 7pt;
   }
 }

@@ -2,7 +2,7 @@
  * The glass's rules for what happens next, apart from the DOM: what a change
  * of mode does to the lens, what a key or a click asks for, when the cached
  * scene behind the lens must be drawn again, which finished transitions move
- * anything the glass draws, and the path of the first-visit demonstration.
+ * anything the glass draws.
  * Loupe.tsx owns the listeners, the springs and the canvas, and asks these
  * functions what to do; each is pure, so the state machine is tested on its
  * own (tests/glass-controller.test.ts).
@@ -32,28 +32,14 @@ export function modeChange(
 }
 
 /**
- * A key press. `plain`: no modifier and not typing in a field. While the
- * demonstration runs, any key ends it; L hands the open lens to the visitor
- * instead of closing it, Escape ends it without forcing it shut twice.
- * Otherwise Escape closes and L toggles.
+ * A key press. `plain`: no modifier and not typing in a field. Escape closes
+ * an open glass and L toggles it; `set` is the mode to set, or null to leave it.
  */
-export function keyAction(k: { key: string; plain: boolean; letterKey: boolean; demo: boolean; mode: Mode }): {
-  endDemo: "close" | "keep" | null;
-  handOff: boolean;
-  set: Mode | null;
-} {
-  const isL = k.plain && k.letterKey && k.key.toLowerCase() === "l";
-  if (k.demo) {
-    if (isL) return { endDemo: "keep", handOff: true, set: null };
-    if (k.key !== "Escape") return { endDemo: "close", handOff: false, set: null };
-    // Escape: the demo ends open, then Escape closes it like any lens
-    if (!k.plain) return { endDemo: "keep", handOff: false, set: null };
-    return { endDemo: "keep", handOff: false, set: k.mode !== "off" ? "off" : null };
-  }
-  if (!k.plain) return { endDemo: null, handOff: false, set: null };
-  if (k.key === "Escape") return { endDemo: null, handOff: false, set: k.mode !== "off" ? "off" : null };
-  if (isL) return { endDemo: null, handOff: false, set: k.mode === "off" ? "lens" : "off" };
-  return { endDemo: null, handOff: false, set: null };
+export function keyAction(k: { key: string; plain: boolean; letterKey: boolean; mode: Mode }): { set: Mode | null } {
+  if (!k.plain) return { set: null };
+  if (k.key === "Escape") return { set: k.mode !== "off" ? "off" : null };
+  if (k.letterKey && k.key.toLowerCase() === "l") return { set: k.mode === "off" ? "lens" : "off" };
+  return { set: null };
 }
 
 /**
@@ -95,25 +81,4 @@ export function movesGeometry(e: { kind: "transition" | "animation" | "other"; p
   if (e.kind === "transition" && !GEOMETRY.test(e.property ?? "")) return false;
   if (e.kind !== "other" && e.inControl) return false;
   return true;
-}
-
-/**
- * The demonstration's path across the surname's box: it starts at 12% of the
- * word, steps to 42, 72 and 90%, then closes. The lens stops short of the
- * row below (the role and the statement a first-time visitor is reading),
- * though never smaller than 60% of the word's height.
- */
-export function demoPath(word: { left: number; top: number; width: number; height: number }, below: number | undefined, radius: number) {
-  const y = word.top + word.height * 0.55;
-  const at = (f: number) => word.left + word.width * f;
-  return {
-    start: { x: at(0.12), y },
-    radius: below === undefined ? radius : Math.min(radius, Math.max(word.height * 0.6, below - y - 8)),
-    steps: [
-      { ms: 500, x: at(0.42), y },
-      { ms: 1300, x: at(0.72), y },
-      { ms: 2100, x: at(0.9), y },
-    ],
-    closeAt: 3300,
-  };
 }

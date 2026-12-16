@@ -10,16 +10,18 @@ export function InspectHint() {
     <button
       type="button"
       onClick={() => (mode !== "off" ? inspect.set("off") : openGlass())}
-      className="t-meta group flex max-w-[44ch] items-center gap-3 normal-case [html:not(.js)_&]:hidden text-left text-ink-3 transition-colors hover:text-ink"
+      // one line where there is room; the accent stays inside the drawing, so
+      // the mark is in ink
+      className="t-meta group flex max-w-[44ch] items-center gap-3 normal-case [html:not(.js)_&]:hidden text-left text-ink-3 transition-colors duration-150 hover:text-ink sm:max-w-none"
     >
       <span
         aria-hidden="true"
-        className="relative grid size-8 shrink-0 place-items-center rounded-full border border-(--rule-strong) transition-[border-color,transform] duration-700 ease-(--ease-out) group-hover:scale-110 group-hover:border-mark"
+        className="relative grid size-8 shrink-0 place-items-center rounded-full bg-(--rule) transition-[background-color,transform] duration-150 ease-(--ease-out) group-hover:scale-110 group-hover:bg-(--rule-strong)"
       >
-        <span className="size-1 rounded-full bg-mark" />
+        <span className="size-1 rounded-full bg-ink-2" />
       </span>
-      {/* both messages share one cell, so the hint never changes height; the
-          hero is bottom-anchored and would otherwise shift when the glass opens */}
+      {/* both messages share one cell, so the hint never changes size when
+          the glass opens */}
       <span className="grid">
         <span className={`col-start-1 row-start-1 ${mode === "off" ? "" : "invisible"}`}>
           <span className="hidden [@media(pointer:fine)]:inline">

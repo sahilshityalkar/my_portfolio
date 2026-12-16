@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { clickAction, demoPath, keyAction, modeChange, movesGeometry, SceneCache } from "../src/components/glass/controller.ts";
+import { clickAction, keyAction, modeChange, movesGeometry, SceneCache } from "../src/components/glass/controller.ts";
 import { lensRadius } from "../src/components/glass/plan.ts";
 
 const env = { coarse: false, w: 1440, h: 900, pointer: { x: 500, y: 400, seen: true } };
@@ -30,7 +30,7 @@ test("glass: on touch there is no lens, only the scan in and out", () => {
 
 test("glass: L toggles and Escape closes, only as plain keys with the letter key on", () => {
   const k = (key: string, mode: "off" | "lens" | "full", o: Partial<Parameters<typeof keyAction>[0]> = {}) =>
-    keyAction({ key, plain: true, letterKey: true, demo: false, mode, ...o }).set;
+    keyAction({ key, plain: true, letterKey: true, mode, ...o }).set;
   assert.equal(k("l", "off"), "lens");
   assert.equal(k("L", "lens"), "off");
   assert.equal(k("l", "full"), "off");
@@ -40,16 +40,6 @@ test("glass: L toggles and Escape closes, only as plain keys with the letter key
   assert.equal(k("l", "off", { letterKey: false }), null); // switched off (WCAG 2.1.4)
   assert.equal(k("Escape", "lens", { letterKey: false }), "off"); // Escape always works
   assert.equal(k("k", "lens"), null);
-});
-
-test("glass: during the demonstration, L hands the lens over, other keys close it, Escape closes it once", () => {
-  const d = (key: string, o: Partial<Parameters<typeof keyAction>[0]> = {}) => keyAction({ key, plain: true, letterKey: true, demo: true, mode: "lens", ...o });
-  assert.deepEqual(d("l"), { endDemo: "keep", handOff: true, set: null });
-  assert.deepEqual(d("ArrowDown"), { endDemo: "close", handOff: false, set: null });
-  assert.deepEqual(d("Escape"), { endDemo: "keep", handOff: false, set: "off" });
-  // L while typing is just a letter: it ends the demonstration like any key
-  assert.deepEqual(d("l", { plain: false }), { endDemo: "close", handOff: false, set: null });
-  assert.deepEqual(d("l", { letterKey: false }), { endDemo: "close", handOff: false, set: null });
 });
 
 test("glass: a click floods a lens and returns a flood, but not on touch, a control, a drag or a selection", () => {
@@ -83,18 +73,4 @@ test("glass: only a geometry change outside a control asks for a new measurement
   assert.ok(movesGeometry({ kind: "animation", inControl: false }));
   assert.ok(!movesGeometry({ kind: "animation", inControl: true }));
   assert.ok(movesGeometry({ kind: "other", inControl: false })); // a resize, fonts loaded
-});
-
-test("glass: the demonstration crosses the surname left to right and stops short of the row below", () => {
-  const word = { left: 700, top: 250, width: 680, height: 180 };
-  const p = demoPath(word, 470, 180);
-  assert.deepEqual(p.start, { x: 700 + 680 * 0.12, y: 250 + 180 * 0.55 });
-  assert.deepEqual(p.steps.map((s) => s.ms), [500, 1300, 2100]);
-  assert.ok(p.steps.every((s, i) => s.x > (i ? p.steps[i - 1]!.x : p.start.x) && s.y === p.start.y));
-  assert.ok(p.closeAt > p.steps.at(-1)!.ms);
-  // the row below is 470: the lens may reach 470 - 349 - 8 = 113, but never less than 60% of the word
-  assert.equal(p.radius, 113);
-  assert.equal(demoPath(word, 360, 180).radius, 180 * 0.6);
-  assert.equal(demoPath(word, undefined, 180).radius, 180);
-  assert.equal(demoPath(word, 2000, 180).radius, 180);
 });

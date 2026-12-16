@@ -3,7 +3,10 @@
 // Checks: horizontal overflow on / at 320 to 1920 in Day and Night; status,
 // en/em dashes, console errors and a weight budget (JS and total bytes) on
 // every route in the sitemap and the 404; CLS (largest session window, by
-// src/lib/vitals.ts) and LCP on / at desktop and phone sizes, against a budget;
+// src/lib/vitals.ts) and LCP on / at desktop and phone sizes, against a budget
+// (LCP as a visitor gets it: taken once the page has loaded and before the
+// tool scrolls, since a real visit stops LCP at the first input, while CLS is
+// measured across the whole scroll);
 // the glass (L) and As built toggles; the page still showing the name and
 // email without JavaScript; a keyboard walk (every Tab stop ringed, on screen
 // and uncovered; the skip link, the phone menu and the glass by keyboard) and
@@ -183,6 +186,10 @@ function focusState() {
       new PerformanceObserver((l) => window.__shifts.push(...l.getEntries())).observe({ type: "layout-shift", buffered: true });
       new PerformanceObserver((l) => l.getEntries().forEach((e) => (window.__lcp = e.startTime))).observe({ type: "largest-contentful-paint", buffered: true });`);
     await page.goto(base + "/", { waitUntil: "networkidle" });
+    // LCP before this tool's own scroll walk: a visitor's first scroll or key
+    // ends LCP, so a block first painted during the walk (the Contact
+    // address, far down the page) is not their LCP
+    const lcp = await page.evaluate(() => Math.round(window.__lcp));
     await page.evaluate(async () => {
       for (let y = 0; y < document.body.scrollHeight; y += 500) {
         scrollTo(0, y);
@@ -190,10 +197,11 @@ function focusState() {
       }
     });
     await page.waitForTimeout(500);
-    const m = await page.evaluate(() => ({ cls: Math.round(window.__cls() * 1000) / 1000, lcp: Math.round(window.__lcp) }));
+    const m = { cls: await page.evaluate(() => Math.round(window.__cls() * 1000) / 1000), lcp };
     r[`cls_${name}`] = m.cls;
     r[`lcp_${name}_ms`] = m.lcp;
     if (m.cls > 0) r.problems.push(`CLS ${m.cls} on / (${name})`);
+    if (!m.lcp) r.problems.push(`no LCP recorded on / (${name}) before the scroll`);
     if (m.lcp > BUDGET.lcpMs) r.problems.push(`LCP ${m.lcp} ms on / (${name}, budget ${BUDGET.lcpMs})`);
     await ctx.close();
   }

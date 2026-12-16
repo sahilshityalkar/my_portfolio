@@ -4,22 +4,32 @@
 
 Personal portfolio of Sahil Shityalkar, Frontend Lead Engineer at Clyra.
 
-A calm, editorial site with one secret: press **L** (or tap **Inspect**) and a
-glass slides over the page, showing its live engineering drawing, measured
-from the DOM. Three smaller moments carry the same idea without a keypress:
+A calm, editorial site. The first screen is the name, one line and three
+tiles: Work (the ReplyAI drawing, Plate I), Lab (the number of experiments)
+and Contact (the address, the city and the time zone). Below it come three
+work cards, the lab as a band (dark by day, the raised paper with an accent
+rule by night), then Experience, About, Writing and Contact.
 
-- **As built:** on the ReplyAI plate, a lens turns the drawing into the
-  shipped product.
-- **The measure:** drag the handle at the end of the hero's MEASURE
-  dimension and the statement re-sets live at the new line length (drawn on
-  a canvas with the same line-breaking rules, so the page never shifts).
+The site's secret is optional and never starts by itself: press **L** (or
+tap **Inspect**) and a glass slides over the page, showing its live
+engineering drawing, measured from the DOM. Three smaller moments carry the
+same idea, each one started by the visitor:
+
+- **As built:** on Plate I, in the Work tile, a lens turns the drawing into
+  the shipped product.
+- **The measure:** hover or focus the hero statement with a mouse or a
+  keyboard and its MEASURE dimension appears; drag its handle and the
+  statement re-sets live at the new line length (drawn on a canvas with the
+  same line-breaking rules, so the page never shifts). It is not shown on
+  touch screens.
 - **The title block:** the footer prints this visit's measured LCP, CLS and
   transfer size.
 
 Print the home page (or use **Print résumé**) and it sets itself as a
 two-page A4 summary. The concept and every trade-off are in
 [docs/DECISIONS.md](docs/DECISIONS.md), and a recording of the signature flow
-is in [docs/demo.webm](docs/demo.webm).
+(from before the quiet front door: it shows the old first screen and the lens
+opening by itself) is in [docs/demo.webm](docs/demo.webm).
 
 ## How this was built
 
@@ -40,7 +50,7 @@ The lab is most of the code (100 self-contained experiments under
 | --- | --- |
 | `src/components/Loupe.tsx`, `src/components/glass/` | The glass: measuring the live DOM and drawing it on a canvas. Its rules (what a key, a click or a mode change does; when the cached scene is stale) are pure functions in `glass/controller.ts` and `glass/plan.ts`, tested in `tests/glass-*.test.ts` |
 | `src/components/TitleBlock.tsx`, `src/lib/vitals.ts` | The footer's own web vitals, and the CLS that CI uses too |
-| `src/components/hero/` | The hero's draggable measure, set on a canvas with the page's own line breaking |
+| `src/components/sections/Hero.tsx`, `src/components/hero/` | The first screen: the name, one line and the three tiles (`Tiles.tsx`); the statement's measure, shown on hover or focus and set on a canvas with the page's own line breaking |
 | `src/app/work/[slug]/page.tsx`, `src/components/sections/` | Case studies and the home page sections |
 | `src/app/globals.css` | Type, grid, themes and the print résumé |
 | `tests/`, `tests/browser/`, `docs/tools/verify-site.cjs` | Unit tests, interaction specs, and the browser check CI runs |
@@ -215,11 +225,10 @@ After changing an experiment, capture it again against a production server:
 node docs/tools/lab-thumbs.cjs --base http://localhost:3100 halftone
 ```
 
-The home page features three experiments, set in `src/content/lab.ts`
-(title, summary, tech, `slug`, and a `preview` drawing: `optimistic`,
-`combobox`, `virtual`, `glass`, `spring` or `blueprint`). While `labLive` there is `false`, the Lab section is left
-off the home page and the nav, the ruler and the sheet numbers close up
-around it (`src/content/sections.ts`).
+The home page's lab band shows three experiments as stills and names five
+more, set in `src/content/lab.ts` (`lab` and `labMore`). While `labLive`
+there is `false`, the band is left off the home page and the nav
+(`src/content/sections.ts`).
 
 How the 100 were planned, built and reviewed is in
 [docs/LAB-PLAN.md](docs/LAB-PLAN.md).
