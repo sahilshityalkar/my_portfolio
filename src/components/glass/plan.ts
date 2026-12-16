@@ -2,8 +2,8 @@
  * The glass's decisions, apart from the DOM and the canvas: how big the lens
  * is, which window it draws into, when the cached scene behind it is still
  * good, where the aperture is heading, and when to drop quality. Loupe.tsx
- * owns the state and the listeners; everything here is a pure function of what it is given, so it
- * can be tested on its own (tests/glass-plan.test.ts).
+ * owns the state and the listeners; everything here is a pure function of
+ * what it is given, so it can be tested on its own (tests/glass-plan.test.ts).
  */
 
 export type Mode = "off" | "lens" | "full";

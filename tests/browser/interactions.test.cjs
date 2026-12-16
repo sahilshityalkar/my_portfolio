@@ -186,11 +186,11 @@ test("the header: Work from another page lands on the Work section", async () =>
 test("the header: the current page is marked", async () => {
   const a = await open("/lab/glass");
   const lab = a.page.locator('body > header nav[aria-label="Primary"] a', { hasText: "Lab" });
-  assert.ok(await lab.getAttribute("aria-current"));
+  assert.equal(await lab.getAttribute("aria-current"), "page");
   await a.ctx.close();
   const b = await open("/writing");
   const writing = b.page.locator('body > header nav[aria-label="Primary"] a', { hasText: "Writing" });
-  assert.ok(await writing.getAttribute("aria-current"));
+  assert.equal(await writing.getAttribute("aria-current"), "page");
   await b.ctx.close();
 });
 
@@ -477,13 +477,13 @@ test("the lab band: a still opens its page", async () => {
     const seen = await page.evaluate(() => window.__viewTransitions);
     const animated = seen.flatMap((t) => t.animated ?? []);
 
+    assert.ok(seen.find((t) => t.types.includes("lab-open")), `the still's link starts a lab-open view transition (${reducedMotion})`);
     if (reducedMotion === "reduce") {
       assert.deepEqual(running, [], "nothing animates right after the click with reduced motion");
       const moving = animated.filter((a) => a.ms > 0).map((a) => a.on);
       assert.deepEqual(moving, [], "with reduced motion the page changes at once");
     } else {
       const open = seen.find((t) => t.types.includes("lab-open"));
-      assert.ok(open, "the still's link starts a lab-open view transition");
       const morph = (open.animated ?? []).find((a) => a.on === `::view-transition-group(lab-still-${first})`);
       assert.ok(morph && morph.ms > 0, `the still grows into its page (animated: ${JSON.stringify(open.animated)})`);
     }

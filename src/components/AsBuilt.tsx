@@ -305,11 +305,6 @@ export function AsBuilt({ src, alt, url, detail }: AsBuiltImage) {
     };
   }, []);
 
-  // the plate's caption names what is showing (toggle, Esc, or the glass)
-  useEffect(() => {
-    layerRef.current?.closest<HTMLElement>("[data-plate-col]")?.toggleAttribute("data-asbuilt", flooded);
-  }, [flooded]);
-
   const toggle = () => {
     const next = !flooded;
     setNear(true);

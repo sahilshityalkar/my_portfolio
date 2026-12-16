@@ -1,13 +1,12 @@
 /**
- * One heading system for every section: a printed rule and the title, at one
- * size for every section, so the sections read as equals and the items inside them (a case, an employer)
- * step down from it. Work is the page's primary section: its head aligns to
- * the bottom and is printed rather than revealed.
+ * One heading system for every section: a rule and the title, at one size
+ * for every section, so the sections read as equals and the items inside them
+ * (a case, an employer) step down from it. Work is the page's primary
+ * section: its head aligns to the bottom, and its title and aside are printed
+ * rather than revealed.
  *
- * The rule is printed, not revealed: it is on the page from the first frame,
- * so the next section's rule can peek above the fold. Work's
- * title is printed too (it sits on the first screen at desktop sizes); the
- * other titles and the asides rise in.
+ * The rule is on the page from the first frame. The other sections' titles
+ * and asides rise in as they are scrolled to.
  */
 export function SectionHead({
   title,

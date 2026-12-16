@@ -44,7 +44,7 @@ export function Tiles() {
       </div>
 
       <div data-tile="lab" className="tile tile-dark">
-        <Link href="/lab" className="tile-link">
+        <Link href="/lab" className="tile-link" aria-label={`Lab, ${builds.length} interactive experiments`}>
           <span className="tile-num">{builds.length}</span>
           {/* on a screen large enough to give it room: one still from the
               lab, faint, in the tile's empty lower half (globals.css) */}

@@ -288,9 +288,10 @@ body::before {
 
   .t-meta {
     font-family: var(--mono);
-    /* 12px: the drafting hand carries first-screen facts (start date, city,
-       stack), so it is never the smallest text a reader must read; only
-       decorative marks (the key cap, drawing labels) go below */
+    /* 12px: the drafting hand carries facts a reader needs (the tiles' notes,
+       a card's year and role, dates and places), so it is never the smallest
+       text a reader must read; only decorative marks (the key cap, drawing
+       labels) go below. The start date, city and stack are print-only. */
     font-size: 0.75rem;
     line-height: 1.4;
     /* lightly tracked: a label, not a shouted eyebrow */
@@ -948,6 +949,11 @@ html:not(.js) .asbuilt-toggle {
    old one along a soft, wide edge, like gallery lights dimming across a room.
    Direction follows the change: dusk falls from above, dawn rises from below. */
 
+/* clicks during a transition (the 300 ms lab morph) reach the page */
+::view-transition {
+  pointer-events: none;
+}
+
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
@@ -1173,9 +1179,6 @@ html:not(.js) .asbuilt-toggle {
   .tiles {
     margin-top: 1.25rem;
   }
-  #work {
-    padding-top: 0.5rem;
-  }
 }
 
 /* The tiles. Each is one link laid over the whole tile; its other controls
@@ -1234,9 +1237,15 @@ html:not(.js) .asbuilt-toggle {
     transform 0.18s var(--ease-out),
     color 0.18s var(--ease-out);
 }
-.tile-link:is(:hover, :focus-visible) .tile-arrow {
+.tile-link:focus-visible .tile-arrow {
   color: var(--ink);
   transform: translateX(0.2em);
+}
+@media (hover: hover) {
+  .tile-link:hover .tile-arrow {
+    color: var(--ink);
+    transform: translateX(0.2em);
+  }
 }
 
 /* Work: the sheet. Lighter than the paper it lies on, by day and by night,
@@ -1248,10 +1257,12 @@ html:not(.js) .asbuilt-toggle {
     0 1px 2px rgb(28 27 25 / 0.07),
     0 14px 32px -14px rgb(28 27 25 / 0.2);
 }
-.tile-sheet:has(.tile-link:hover) {
-  box-shadow:
-    0 1px 2px rgb(28 27 25 / 0.08),
-    0 20px 40px -14px rgb(28 27 25 / 0.27);
+@media (hover: hover) {
+  .tile-sheet:has(.tile-link:hover) {
+    box-shadow:
+      0 1px 2px rgb(28 27 25 / 0.08),
+      0 20px 40px -14px rgb(28 27 25 / 0.27);
+  }
 }
 :root[data-theme="night"] .tile-sheet {
   background: #1c1b18;
@@ -1260,11 +1271,13 @@ html:not(.js) .asbuilt-toggle {
     0 1px 2px rgb(0 0 0 / 0.5),
     0 16px 36px -12px rgb(0 0 0 / 0.8);
 }
-:root[data-theme="night"] .tile-sheet:has(.tile-link:hover) {
-  box-shadow:
-    inset 0 1px 0 rgb(235 229 218 / 0.06),
-    0 1px 2px rgb(0 0 0 / 0.55),
-    0 22px 44px -12px rgb(0 0 0 / 0.9);
+@media (hover: hover) {
+  :root[data-theme="night"] .tile-sheet:has(.tile-link:hover) {
+    box-shadow:
+      inset 0 1px 0 rgb(235 229 218 / 0.06),
+      0 1px 2px rgb(0 0 0 / 0.55),
+      0 22px 44px -12px rgb(0 0 0 / 0.9);
+  }
 }
 /* the drawing is on the sheet from lg only (below it, Plate I stays in the
    Work section); it lets the pointer through to the tile's link, all but
@@ -1292,14 +1305,18 @@ html:not(.js) .asbuilt-toggle {
   --selection: #3b3328;
   background: var(--paper);
 }
-.tile-dark:has(.tile-link:hover) {
-  background: #1d1b19;
+@media (hover: hover) {
+  .tile-dark:has(.tile-link:hover) {
+    background: #1d1b19;
+  }
 }
 :root[data-theme="night"] .tile-dark {
   --paper: #070706;
 }
-:root[data-theme="night"] .tile-dark:has(.tile-link:hover) {
-  background: #000;
+@media (hover: hover) {
+  :root[data-theme="night"] .tile-dark:has(.tile-link:hover) {
+    background: #000;
+  }
 }
 .tile-dark .tile-link {
   grid-template-columns: auto minmax(0, 1fr) auto;
@@ -1337,8 +1354,10 @@ html:not(.js) .asbuilt-toggle {
 .tile-plain {
   grid-template-rows: auto auto;
 }
-.tile-plain:has(.tile-link:hover) {
-  background: var(--paper-2);
+@media (hover: hover) {
+  .tile-plain:has(.tile-link:hover) {
+    background: var(--paper-2);
+  }
 }
 .tile-plain .tile-link {
   grid-template-rows: subgrid;
@@ -1358,6 +1377,13 @@ html:not(.js) .asbuilt-toggle {
 }
 .tile-facts :is(a, button) {
   pointer-events: auto;
+}
+/* with a mouse and room, the address can be selected by dragging; on a phone
+   the tile's link stays reachable under it (the tab stop is never covered) */
+@media (hover: hover) and (min-width: 640px) {
+  .tile-mail > span {
+    pointer-events: auto;
+  }
 }
 .tile-mail {
   display: flex;
@@ -2049,8 +2075,7 @@ html:not(.js) .asbuilt-toggle {
   #work .case-text > p:last-child {
     row-gap: 1mm !important;
   }
-  /* no address after a title: the case study line carries it */
-  #work h3 a::after,
+  /* no address after the role: the case study line carries it */
   #intro [data-spec="Role"] a::after {
     content: none !important;
   }

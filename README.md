@@ -7,8 +7,8 @@ Personal portfolio of Sahil Shityalkar, Frontend Lead Engineer at Clyra.
 A calm, editorial site. The first screen is the name, one line and three
 tiles: Work (the ReplyAI drawing, Plate I), Lab (the number of experiments)
 and Contact (the address, the city and the time zone). Below it come three
-work cards, the lab as a dark band, then Experience, About, Writing and
-Contact.
+work cards, the lab as a band (dark by day, the raised paper with an accent
+rule by night), then Experience, About, Writing and Contact.
 
 The site's secret is optional and never starts by itself: press **L** (or
 tap **Inspect**) and a glass slides over the page, showing its live
@@ -28,7 +28,8 @@ same idea, each one started by the visitor:
 Print the home page (or use **Print résumé**) and it sets itself as a
 two-page A4 summary. The concept and every trade-off are in
 [docs/DECISIONS.md](docs/DECISIONS.md), and a recording of the signature flow
-is in [docs/demo.webm](docs/demo.webm).
+(from before the quiet front door: it shows the old first screen and the lens
+opening by itself) is in [docs/demo.webm](docs/demo.webm).
 
 ## How this was built
 

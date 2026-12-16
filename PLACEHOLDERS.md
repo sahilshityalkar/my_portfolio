@@ -94,10 +94,11 @@ would rather not stand behind (remove it from `src/content/writing.ts`).
    sound like you. Paragraph 2 (MERN to Next.js, ReplyAI) is also demo.
 6. [ ] **The lab** (`/lab`, `src/app/lab`, `docs/LAB-PLAN.md`): the
    experiments are built and live, featured on the home page's lab band
-   (Optimistic UI, Combobox and Virtual list as stills, five more by name). They were built by AI agents working from a brief
-   and reviewed by another agent, so read the ones you will talk about in an
-   interview, and decide whether the lab should say how it was made. Each
-   page's "How it works" is written to be true of its code.
+   (Optimistic UI, Combobox and Virtual list as stills, five more by name).
+   They were built by AI agents working from a brief and reviewed by another
+   agent, so read the ones you will talk about in an interview, and decide
+   whether the lab should say how it was made. Each page's "How it works" is
+   written to be true of its code.
 7. [ ] **Source repo visibility**: if this site's repo is made public, set
    `links.source` in `profile.ts` to its GitHub URL. The footer title block
    then shows "Source ↗". It stays hidden while `null`.
