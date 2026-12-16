@@ -38,9 +38,11 @@ export function Hero() {
                 <CapCallout />
               </span>
             </span>
-          </span>{" "}
+          </span>
           {last ? (
             <span className="mask-line pl-[12%] italic sm:pl-[16.66%] lg:pl-0" style={{ ["--i" as string]: 1 }}>
+              {/* the space sits inside the surname so on paper it is italic, as the surname is */}
+              {" "}
               <span className="ink">{last}</span>
             </span>
           ) : null}

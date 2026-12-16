@@ -1955,8 +1955,9 @@ html:not(.js) .asbuilt-toggle {
   #intro > .wrap > .grid {
     padding-top: 3mm !important;
   }
+  /* the wrap's row gap already sets the line off from the name */
   #intro .hero-line {
-    margin-top: 3mm !important;
+    margin-top: 0 !important;
   }
   .t-title {
     font-size: 15pt !important;
