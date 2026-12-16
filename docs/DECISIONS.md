@@ -235,32 +235,6 @@ has its own share card, BlogPosting JSON-LD, a sitemap entry and an RSS
 item; the ReplyAI case links to its note. Print leaves Writing out, so the
 résumé stays two pages.
 
-## Day and Night
-
-Day is the default: warm paper `#f5f2ec`, graphite ink, a single vermilion
-"drafting pencil" accent. Night is **the same gallery after closing**, not an
-inverted theme: warm charcoal paper, parchment type, and the pencil turns to
-brass. A faint, warm pool of light sits at the top of the page, like one lamp
-left on. No neon, no glow, no stars.
-
-The switch is a designed moment, built with the **View Transitions API**: the
-new light washes across the old view along a soft, wide edge. Dusk falls from
-above and dawn rises from below, while the old view settles back very
-slightly. Reduced motion gets a short crossfade, and browsers without View
-Transitions switch instantly. The choice is persisted, and an inline boot
-script applies it before first paint, so there's never a flash.
-
-## Typography
-
-- **Newsreader** (variable: weight and *optical size*) for everything you
-  read. Optical sizing gives the 160px name the tight, high-contrast cut of a
-  display face and the body text a sturdier text cut, from one family.
-  Editorial and warm, and deliberately not Inter.
-- **IBM Plex Mono** for meta, labels and the blueprint annotations: the
-  draftsman's hand.
-- Two families total, self-hosted with `next/font/local` (no network at build
-  time, no layout shift thanks to fallback metric adjustment).
-
 ## Seventh pass: the quiet front door (15 December 2026)
 
 The plan for this entry called it the "Fifth pass"; that number was already
@@ -295,6 +269,32 @@ that research.
   note says so.
 
 Older entries above are history and stay as written.
+
+## Day and Night
+
+Day is the default: warm paper `#f5f2ec`, graphite ink, a single vermilion
+"drafting pencil" accent. Night is **the same gallery after closing**, not an
+inverted theme: warm charcoal paper, parchment type, and the pencil turns to
+brass. A faint, warm pool of light sits at the top of the page, like one lamp
+left on. No neon, no glow, no stars.
+
+The switch is a designed moment, built with the **View Transitions API**: the
+new light washes across the old view along a soft, wide edge. Dusk falls from
+above and dawn rises from below, while the old view settles back very
+slightly. Reduced motion gets a short crossfade, and browsers without View
+Transitions switch instantly. The choice is persisted, and an inline boot
+script applies it before first paint, so there's never a flash.
+
+## Typography
+
+- **Newsreader** (variable: weight and *optical size*) for everything you
+  read. Optical sizing gives the 160px name the tight, high-contrast cut of a
+  display face and the body text a sturdier text cut, from one family.
+  Editorial and warm, and deliberately not Inter.
+- **IBM Plex Mono** for meta, labels and the blueprint annotations: the
+  draftsman's hand.
+- Two families total, self-hosted with `next/font/local` (no network at build
+  time, no layout shift thanks to fallback metric adjustment).
 
 ## Motion language
 
